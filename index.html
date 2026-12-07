@@ -154,10 +154,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .me{display:flex;align-items:center;gap:8px}
 .donate{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:calc(999px*var(--rk));background:#00d64f;color:#03220f;font-weight:800;font-size:14px;opacity:var(--btn-a)}
 .donate:hover{background:#19e463}
-.links{display:flex;align-items:center;gap:8px}
+.links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.how{display:grid;gap:10px;margin-bottom:16px;max-height:min(58vh,520px);overflow-y:auto;padding-right:4px}
+.how div{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:calc(16px*var(--rk))}
+.how i{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#001018;font-style:normal;font-weight:800;font-size:14px;display:grid;place-items:center}
+.how b{display:block;font-size:15px;margin-bottom:2px}.how span{color:var(--muted);font-size:14px;line-height:1.45}
+.linkbtn{display:block;margin:14px auto 0;color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .tlink{height:38px;font-size:13px;font-weight:700;color:var(--text);padding:0 14px;border-radius:calc(999px*var(--rk));border:1px solid var(--line);background:var(--panel);opacity:var(--btn-a)}
 .tlink:hover{background:var(--hover)}
-@media (max-width:640px){.topbar{flex-wrap:wrap}.topbar .brand{margin-right:auto}.me{display:contents}.me .logout,.me .avatar{order:2}.links{order:3;flex-basis:100%}.links .donate,.links .tlink{height:34px;padding:0 13px}}
+@media (max-width:640px){.topbar{flex-wrap:wrap}.topbar .brand{margin-right:auto}.me{display:contents}.me .logout,.me .avatar{order:2}.links{order:3;flex-basis:100%}.links .donate,.links .tlink{height:34px;padding:0 12px;font-size:12.5px}}
 .tos-body.in-modal{padding:0 4px 0 0;max-height:min(54vh,460px);margin-bottom:16px}
 .cr{border:1px solid var(--line);border-radius:calc(16px*var(--rk));padding:14px;margin-bottom:12px;display:grid;gap:5px}
 .cr small{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
@@ -488,6 +493,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
         <div class="hint" id="userHint"></div>
       </label>
       <button class="btn primary full" id="loginBtn" type="submit">Continue</button>
+      <button class="linkbtn" id="restoreBtn" type="button">Have a backup file? Restore it</button>
     </form>
 
     <div class="card glass view" id="avatarCard" hidden>
@@ -540,6 +546,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
           <div class="me">
             <div class="links">
               <a class="donate" href="https://cash.app/$pcxclipz" target="_blank" rel="noopener noreferrer">Donate</a>
+              <button class="tlink" data-act="how">How it works</button>
               <button class="tlink" data-act="terms">Terms</button>
               <button class="tlink" data-act="credits">Credits</button>
             </div>
@@ -586,6 +593,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <input type="file" id="folderIn" multiple hidden webkitdirectory>
 <input type="file" id="imgIn" hidden>
 <input type="file" id="importIn" hidden accept=".wave,application/octet-stream">
+<input type="file" id="restoreIn" hidden accept=".wave,application/octet-stream">
 
 <script>
 (() => {
@@ -692,6 +700,14 @@ const store = {
   del(k){ delete mem[k]; try { localStorage.removeItem('wave.' + k); } catch (e) {} },
   wipe(){ Object.keys(mem).forEach(k => delete mem[k]); try { Object.keys(localStorage).filter(k => k.startsWith('wave.')).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
 };
+const Log = {
+  lines: (() => { try { return JSON.parse(localStorage.getItem('wave.log') || '[]'); } catch (e) { return []; } })(),
+  add(s){ const d = new Date(), z = (n, l = 2) => String(n).padStart(l, '0'); this.lines.push(`${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}.${z(d.getMilliseconds(), 3)} ${s}`); if (this.lines.length > 600) this.lines.splice(0, 150); },
+  save(){ try { localStorage.setItem('wave.log', JSON.stringify(this.lines.slice(-350))); } catch (e) {} },
+  text(){ return `Wave.mp4 playback log · ${new Date().toString()}\n${navigator.userAgent}\ninstalled:${isInstalled()} audioSession:${!!navigator.audioSession} worker:${typeof Worker}\n\n` + this.lines.join('\n'); }
+};
+addEventListener('pagehide', () => Log.save());
+document.addEventListener('visibilitychange', () => { Log.add(document.hidden ? '— app in background —' : '— app opened —'); if (document.hidden) Log.save(); });
 const ss = {
   get(){ try { return sessionStorage.getItem('wave.session') || mem._session || null; } catch (e) { return mem._session || null; } },
   set(v){ mem._session = v; try { sessionStorage.setItem('wave.session', v); } catch (e) {} },
@@ -837,7 +853,7 @@ function applySettings(){
    ===================================================================== */
 const BH = (() => {
   const cv = $('#bh'), ctx = cv.getContext('2d');
-  const QUALITY = { low: { disk: 450, star: .4, dpr: 1 }, medium: { disk: 1000, star: .7, dpr: 1.5 }, high: { disk: 1800, star: 1, dpr: 2 }, ultra: { disk: 3200, star: 1.4, dpr: 2 } };
+  const QUALITY = { low: { disk: 450, star: .4, dpr: 1 }, medium: { disk: 1000, star: .7, dpr: 1.5 }, high: { disk: 1800, star: 1, dpr: 3 }, ultra: { disk: 3200, star: 1.4, dpr: 3 } };
   let W = 0, H = 0, stars = [], disk = [], last = 0, frames = 0, fpsT = 0, idleAt = performance.now(), built = '', clock = 0;
   const ptr = { x: .5, y: .5, tx: .5, ty: .5, moved: -1e9 }, pos = { cx: 0, cy: 0, R: 0, ready: false };
   const newP = () => ({ r: 1.6 + Math.pow(Math.random(), 1.6) * 3.6, a: Math.random() * 6.2832, s: .6 + Math.random() * .8, j: Math.random() });
@@ -855,6 +871,7 @@ const BH = (() => {
   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, wake, { passive: true }));
   function target(){
     for (const [scr, spot] of [['#install', '#holeSpotI'], ['#auth', '#holeSpot']]) if ($(scr).classList.contains('on')) { const b = $(spot).getBoundingClientRect(); return { cx: b.left + b.width / 2, cy: b.top + b.height / 2, R: b.width * .15 }; }
+    if ($('#tos').classList.contains('on')) return { cx: W / 2, cy: -H * .35, R: pos.R || 40 };   // the Terms card fills the screen: the hole slides away instead of sitting behind the glass as a smudge
     if ($('#app').classList.contains('on')) { const m = $('#content').getBoundingClientRect(); return { cx: m.left + m.width * .5, cy: m.top + m.height * .5, R: Math.min(m.width, m.height) * .085 }; }
     return null;
   }
@@ -989,30 +1006,9 @@ setInterval(() => { if (S.user && document.visibilityState === 'visible') Stats.
 addEventListener('pagehide', () => Stats.save());
 { let hidT = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) hidT = Date.now(); else if (S.user && hidT && Date.now() - hidT > 60000) Stats.open(); }); }
 
-/* =====================================================================
-   iPhone/iPad background helper.
-   iOS puts a web app to sleep the moment it stops making sound — even for the split second between two songs —
-   and a sleeping app can't start the next song or answer the lock-screen Play button.
-   So while music is playing (and after you pause) a silent clip loops alongside it.
-   It is never audible and is only used on iPhone and iPad.
-   ===================================================================== */
-const Keep = (() => {
-  if (!isIOS) return { start(){}, hold(){}, stop(){}, onBeat: null };
-  let a = null, until = 0;
-  function make(){
-    const rate = 44100, n = rate, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
-    const w = (o, str) => [...str].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
-    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
-    a = new Audio(); a.loop = true; a.preload = 'auto'; a.src = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
-    a.addEventListener('timeupdate', () => { if (until && Date.now() > until) stop(); if (api.onBeat) api.onBeat(); });
-  }
-  function start(){ if (!a) make(); until = 0; if (a.paused) a.play().catch(() => {}); }          // always called just BEFORE the song starts, so the song stays the one shown on the lock screen
-  function hold(ms){ if (!a || a.paused) return; if (!(ms > 0)) return stop(); until = Date.now() + ms; }   // keep going for a while after a pause, then let the phone rest
-  function stop(){ until = 0; if (a && !a.paused) a.pause(); }
-  const api = { start, hold, stop, onBeat: null };
-  return api;
-})();
+/* The silent "keep awake" clip that earlier versions looped on iPhone is gone: the phone could show IT on the lock screen instead of the song
+   (a one-second loop that said "playing"), and restarting it took the sound away from other apps. These are left as do-nothing stand-ins. */
+const Keep = { start(){}, hold(){}, stop(){}, onBeat: null };
 
 /* =====================================================================
    Player — two audio elements (crossfade) through Web Audio (EQ, reverb, visualizer, volume)
@@ -1026,32 +1022,36 @@ const Player = (() => {
   const el = () => els[P.active];
   // what the listener wants ("play" or "pause"), kept separately from what the audio is doing, so a stuck song can be noticed and restarted
   P.intent = 'pause'; P.progAt = 0; P.progT = -1; P.tick = 0; P.skips = 0; P.errTry = null;
-  const setIntent = v => { P.intent = v; P.progAt = Date.now(); P.stuckAt = 0; P.frozen = false; P.handFail = false; P.sysAt = 0; };
+  const setIntent = v => { P.intent = v; P.intentAt = P.progAt = Date.now(); P.stuckAt = 0; P.frozen = false; P.handFail = false; P.sysAt = 0; P.hold = false; P.quick = false; };
+  P.hold = false; P.quick = false; P.intentAt = 0; P.dataAt = 0; P.lbl = '';
+  const log = msg => { try { const e = els[P.active]; Log.add(`${msg} | p${P.active} rs${e.readyState} ns${e.networkState} ${e.paused ? 'paused' : 'run'}${e.muted ? ' muted' : ''}${e.ended ? ' ended' : ''} ${(e.currentTime || 0).toFixed(1)}/${isFinite(e.duration) ? e.duration.toFixed(0) : '?'} want:${P.intent}${P.hold ? ' HOLD' : ''}${P.pendingSeek != null ? ' seek→' + (+P.pendingSeek).toFixed(1) : ''}${AS ? ' as:' + AS.state : ''}${document.hidden ? ' bg' : ''}`); } catch (er) {} };
   P.pos = 0; P.seekTries = 0; P.seekAt = 0; P.hidAt = 0; P.stuckAt = 0; P.tries = 0; P.nextTry = 0; P.frozen = false; P.handFrom = -1; P.handAt = 0; P.handFail = false; P.selfAt = 0; P.sysAt = 0; P.sysInt = false; P.intAt = 0;
   const AS = isIOS && navigator.audioSession ? navigator.audioSession : null;
   try { if (AS) AS.type = 'playback'; } catch (e) {}
+  const interrupted = () => !!AS && AS.state === 'interrupted';
+  // "Hold": another app (TikTok, a call, Discord…) has the sound. Wave steps aside and waits — it never fights for the sound,
+  // because every attempt to start would cut the other app off. It comes back when the phone says the other sound is over,
+  // when the phone restarts the song itself, when you open Wave, or when you press play.
+  const setHold = v => { if (P.hold !== v) { P.hold = v; log(v ? 'HOLD: another app has the sound' : 'hold over'); refresh(); } };
+  function release(){ if (P.hold) { setHold(false); P.stuckAt = 0; } kick(); }
   if (AS) AS.addEventListener?.('statechange', () => {
-    if (AS.state === 'interrupted') { P.intAt = Date.now(); if (Date.now() - P.sysAt < 2500) P.sysInt = true; }   // a call, Discord or another app took the sound
-    else if (AS.state === 'active') kick();                                                                        // the phone handed the sound back
+    log('audio session → ' + AS.state);
+    if (AS.state === 'interrupted') {
+      P.intAt = Date.now();
+      if (P.intent === 'play' && cur() && st().autoResume && (el().paused || Date.now() - P.sysAt < 2500)) { P.sysInt = true; setHold(true); }
+    } else if (AS.state === 'active') release();
   });
-  // Start a player. The silent helper always goes first, so the song stays the one shown on the lock screen.
+  // Start a player.
   function go(e){
-    P.selfAt = Date.now(); Keep.start();
-    if (P.handFrom < 0) readySpare();
+    P.selfAt = Date.now(); log('play()');
     let pr; try { pr = e.play(); } catch (er) {}
     if (pr && pr.then) pr.then(() => applyPending(e)).catch(er => {
-      if (er && er.name === 'NotAllowedError' && e === el() && P.intent === 'play' && !P.stuckAt) { const now = Date.now(); P.stuckAt = now; P.tries = 0; P.nextTry = now + 500; }   // refused: try again very soon
+      log('play() refused: ' + (er && er.name));
+      if (!er || er.name !== 'NotAllowedError' || e !== el() || P.intent !== 'play') return;
+      if (interrupted()) setHold(true);
+      else if (!P.stuckAt) { const now = Date.now(); P.stuckAt = now; P.tries = 0; P.nextTry = now + 600; P.quick = true; }   // refused for no visible reason: one quick second try
     });
-  }
-  // An iPhone only lets a player start by itself once you've pressed play on it. Wave has two players (songs are handed from one to the other),
-  // so the spare one gets "pressed" during your tap as well. It is kept muted while it waits, so the lock screen never mistakes it for the song.
-  function readySpare(){
-    if (!isIOS) return;
-    const o = els[1 - P.active];
-    try {
-      if (!o.__unlocked) { const pr = o.play(), ok = !o.paused; if (pr && pr.catch) pr.catch(() => {}); o.pause(); if (ok) o.__unlocked = true; }
-      else if (o.paused) o.pause();   // no effect on the sound: it only keeps the phone's "touched last" order as helper → spare → song
-    } catch (er) {}
+    if (P.handFrom < 0) readySpare();   // after the song, so the song is the very first thing the phone is asked to play
   }
   // Start (again) whatever should be playing. Safe to call at any time; does nothing if you paused.
   function kick(){
@@ -1059,6 +1059,14 @@ const Player = (() => {
     if (e.ended) return onEnded(e);
     if (e.paused) go(e);
   }
+  // An iPhone only lets a player start by itself once you've pressed play on it. Wave has two players (songs are handed from one to the other),
+  // so the spare one gets "pressed" during your tap as well. It stays muted while it waits, so the lock screen never mistakes it for the song.
+  function readySpare(){
+    if (!isIOS) return;
+    const o = els[1 - P.active]; if (o.__unlocked) return;
+    try { const pr = o.play(), ok = !o.paused; if (pr && pr.catch) pr.catch(() => {}); o.pause(); if (ok) o.__unlocked = true; } catch (er) {}
+  }
+  document.addEventListener('click', () => { if (isIOS && cur() && P.intent === 'play' && P.handFrom < 0) readySpare(); }, true);
   const keepMs = () => +st().keepReady < 0 ? Infinity : (+st().keepReady || 0) * 60000;
   const rest = () => { const ms = keepMs(); if (ms > 0) { Keep.start(); Keep.hold(ms); } else Keep.stop(); };   // after a pause: stay awake so the lock-screen Play button keeps working
   const cur = () => mediaById(P.order[P.i]);
@@ -1146,14 +1154,16 @@ const Player = (() => {
   // until the player has really been seen there, and the jump is repeated a few times if needed (never more than 6, at least 300 ms apart).
   const setPending = t => { P.pendingSeek = t; P.seekTries = 0; P.seekAt = 0; };
   function applyPending(e){
-    if (P.pendingSeek == null || e !== el() || e.readyState < 1 || !isFinite(e.duration)) return;
+    if (P.pendingSeek == null || e !== el() || e.readyState < 1 || !isFinite(e.duration) || e.seeking) return;
     const t = Math.min(P.pendingSeek, Math.max(0, e.duration - .5)), now = Date.now();
-    if (P.seekTries && now - P.seekAt < 300) return;
-    if (P.seekTries && !e.seeking && e.currentTime > t - 1.5 && e.currentTime < t + (now - P.seekAt) / 1000 * (e.playbackRate || 1) + 1.5) { setPending(null); P.lastT = P.pos = e.currentTime; progress(); return; }
-    if (P.seekTries >= 6) { setPending(null); P.lastT = P.pos = e.currentTime; return; }
-    if (e.seeking) return;
-    try { e.currentTime = t; } catch (er) { return; }
-    P.seekTries++; P.seekAt = now;
+    const jump = () => { try { e.currentTime = t; } catch (er) { return; } P.seekTries++; P.seekAt = now; log('jump to ' + t.toFixed(1) + ' (try ' + P.seekTries + ')'); };
+    const done = why => { log(why); setPending(null); P.lastT = P.pos = e.currentTime; progress(); };
+    if (!P.seekTries) return jump();
+    if (now - P.seekAt < 700) return;
+    if (e.currentTime > t - 1.5 && e.currentTime < t + (now - P.seekAt) / 1000 * (e.playbackRate || 1) + 1.5) return done('at the saved spot');
+    if (e.readyState < 3) return;                         // still loading: never jump around while the phone is fetching the file
+    if (P.seekTries >= 3) return done('saved spot not reached, carrying on');
+    jump();                                               // the phone dropped the jump (it does that before a file is ready): repeat it now that the song is running
   }
   // While paused a player cannot move by itself. If it suddenly reports an earlier time, the phone has reset it (this happens after the app sat in the background for a while).
   const lostPlace = e => P.pendingSeek == null && P.pos > 2 && e.paused && !e.seeking && !e.ended && e.currentTime < P.pos - 2;
@@ -1161,8 +1171,8 @@ const Player = (() => {
   function seekTo(t){ const e = el(); if (!cur()) return; if (e.readyState >= 1 && isFinite(e.duration)) { setPending(null); e.currentTime = clamp(t, 0, e.duration - .25); P.lastT = P.pos = e.currentTime; } else { setPending(Math.max(0, t)); P.pos = P.pendingSeek; } progress(); saveResume(); }
   function play(){
     const e = el(); if (!cur()) return;
-    const wasFrozen = P.frozen; setIntent('play');
-    if (!e.paused && !e.ended && !wasFrozen) return;
+    const wasFrozen = P.frozen; setIntent('play'); log('you pressed play');
+    if (!e.paused && !e.ended && !wasFrozen) { refresh(); return; }
     ensureCtx(); P.ctx?.resume?.();
     if (e.error || e.networkState === 3 || !e.getAttribute('src')) { load(true, false, e.ended ? 0 : curTime(), true); return; }   // the phone threw the file away while the app was resting: load it again, at the same spot
     if (e.ended) { try { e.currentTime = 0; } catch (er) {} P.pos = 0; }
@@ -1177,7 +1187,7 @@ const Player = (() => {
     setIntent('pause');
     if (P.handFrom >= 0) { const o = els[P.handFrom]; bringIn(); try { o.pause(); } catch (er) {} }
     if (P.pendingSeek == null && e.readyState >= 1 && !e.seeking && !e.ended && e.currentTime > 0) P.pos = e.currentTime;
-    rest();   // the silent helper first; the song has to be the last thing touched, so the lock screen follows the song and shows it as paused
+    log('pause()');
     if (!e.paused && st().smoothPause && canFade()) { ramp(P.active, 0, .25); const k = P.active; setTimeout(() => { if (P.active === k) els[k].pause(); }, 260); }
     else { try { e.pause(); } catch (er) {} }
     refresh();
@@ -1280,15 +1290,23 @@ const Player = (() => {
       if (!started) { const now = Date.now(); P.handFail = true; P.stuckAt = now; P.tries = 0; P.nextTry = now + 900; }   // accepted but nothing is moving yet: give it a moment, then switch players
     };
     e.addEventListener('ended', () => { if (k === P.active) onEnded(e); else handDone(); });
-    e.addEventListener('play', () => { if (k !== P.active) return; if (P.intent !== 'play') setIntent('play'); refresh(); });   // also covers the phone resuming the music itself, e.g. after a call
+    e.addEventListener('play', () => { if (k !== P.active) return; if (P.intent !== 'play') { log('started by the phone'); setIntent('play'); } if (P.hold) setHold(false); refresh(); });
+    ['progress', 'loadeddata', 'canplay', 'canplaythrough'].forEach(ev => e.addEventListener(ev, () => { if (k === P.active) P.dataAt = Date.now(); }));
+    ['waiting', 'stalled', 'ended', 'error', 'loadedmetadata', 'playing', 'emptied'].forEach(ev => e.addEventListener(ev, () => { if (k === P.active) log('event ' + ev + (ev === 'error' && e.error ? ' code ' + e.error.code : '')); }));   // also covers the phone resuming the music itself, e.g. after a call
     e.addEventListener('pause', () => {
       if (k !== P.active) { handDone(); return; }
       // still paused when this arrives, and neither you nor Wave asked for it = the phone stopped the music
       if (e.paused && !e.ended && P.intent === 'play' && e.getAttribute('src') && Date.now() - P.selfAt > 600) {
         if (isIOS && st().autoResume) {
-          // only a pause that cuts into music that was playing fine starts this; while Wave is already working on it, it just carries on
-          if (!P.stuckAt) { const now = Date.now(); P.sysAt = now; P.sysInt = !AS || AS.state === 'interrupted' || now - P.intAt < 2500; P.stuckAt = now; P.tries = 0; P.nextTry = now + 700; }   // keep wanting to play; first new try in under a second
-        } else { setIntent('pause'); Keep.hold(keepMs()); }
+          // only a pause that cuts into music that was playing fine counts; while Wave is already waiting or working on it, nothing changes
+          const now = Date.now();
+          if (!P.hold && (!P.stuckAt || now - P.progAt < 1500)) {   // (the heartbeat can notice the stop a split second before this event arrives)
+            P.sysAt = now; P.sysInt = !AS || interrupted() || now - P.intAt < 2500;
+            log('paused by the phone' + (P.sysInt ? ' — another app has the sound' : ''));
+            if (P.sysInt) setHold(true);                                         // wait politely
+            else { P.stuckAt = now; P.tries = 0; P.nextTry = now + 2600; }      // no other app involved: decided in a moment (headphones unplugged → stay paused)
+          }
+        } else { log('paused from outside'); setIntent('pause'); }
       }
       saveResume(); refresh();
     });
@@ -1302,7 +1320,7 @@ const Player = (() => {
       const m = cur(); if (!m) return;
       if (P.errTry !== m.id) { P.errTry = m.id; load(P.intent === 'play', false, P.pendingSeek ?? P.pos ?? 0, true); return; }   // first try the same song once more
       if (P.intent !== 'play') return;
-      if (++P.skips >= Math.min(4, P.order.length)) { setIntent('pause'); Keep.hold(keepMs()); toast("These files can't be played on this device", 3500); refresh(); return; }
+      if (++P.skips >= Math.min(4, P.order.length)) { setIntent('pause'); toast("These files can't be played on this device", 3500); refresh(); return; }
       toast("This device can't play that file — skipping"); next(true);
     });
   });
@@ -1313,24 +1331,24 @@ const Player = (() => {
     else { setIntent('pause'); rest(); P.pos = 0; refresh(); }
   }
   const setFrozen = v => { if (P.frozen !== v) { P.frozen = v; refresh(); } };
-  const WAITS = [2000, 2500, 6000, 6000, 12000];
-  // One recovery step: play → pause + play → load the song again (now and then on the other player) → repeat.
+  const WAITS = [7000, 13000];   // after the first try: wait 7 s, then 13 s, then 30 s between tries
+  // One recovery step: play → pause + play → load the song again → repeat. Deliberately slow: on a phone, poking a player that is
+  // still opening its file only makes it start over.
   function recover(n){
     const e = el(), swap = P.handFail, step = swap ? 2 : n % 3;
-    P.handFail = false;
-    if (step === 0) go(e);
+    P.handFail = false; log('recover: ' + (swap ? 'switch player' : ['play', 'pause + play', 'reload'][step]));
+    if (step === 0 || (step === 1 && (e.paused || e.readyState < 3))) go(e);
     else if (step === 1) { P.selfAt = Date.now(); try { e.pause(); } catch (er) {} go(e); }
     else {
       const keep = [P.stuckAt, P.tries, P.nextTry, P.frozen];
       const at = swap ? 0 : (P.pendingSeek ?? (e.currentTime > .3 ? e.currentTime : P.pos) ?? 0);
-      if (isIOS && (swap || n % 6 === 5) && els[1 - P.active].__unlocked) P.active = 1 - P.active;
+      if (isIOS && swap && els[1 - P.active].__unlocked) P.active = 1 - P.active;
       P.selfAt = Date.now(); load(true, false, at, true);
       [P.stuckAt, P.tries, P.nextTry, P.frozen] = keep;
     }
   }
-  /* Heartbeat. Checks that music which should be playing really is, and if it isn't, keeps working on it until it is.
-     It only stops trying when you pause. Phones slow ordinary timers to a crawl in the background,
-     so this is also driven by the audio itself, by the silent helper and by a background worker. */
+  /* Heartbeat. Checks that music which should be playing really is. If another app has the sound it waits; if the song is still
+     loading it waits; only when nothing has moved for a good while does it step in. It stops when you pause. */
   function beat(){
     const now = Date.now(); if (now - P.tick < 400) return;
     const gapMs = P.tick ? now - P.tick : 0; P.tick = now;
@@ -1339,25 +1357,34 @@ const Player = (() => {
     const e = el();
     if (P.handFrom >= 0 && now - P.handAt > 4000) { const o = els[P.handFrom]; bringIn(); try { o.pause(); } catch (er) {} }   // the old song never reported finishing
     if (P.pendingSeek != null) applyPending(e);
-    if (!document.hidden) { progress(); if (playing() !== document.body.classList.contains('is-playing')) refresh(); }
-    if (P.intent !== 'play' || P.seeking || e.seeking) { P.progAt = now; P.progT = e.currentTime; P.stuckAt = 0; P.handFail = false; if (P.frozen) setFrozen(false); return; }
-    if (!e.paused && !e.ended && e.currentTime !== P.progT) { P.progT = e.currentTime; P.progAt = now; P.stuckAt = 0; P.handFail = false; P.sysAt = 0; if (P.frozen) setFrozen(false); return; }   // moving along fine
+    if (!document.hidden) { progress(); if (stateLabel() !== P.lbl || playing() !== document.body.classList.contains('is-playing')) refresh(); }
+    const moved = !e.paused && !e.ended && P.progT >= 0 && e.currentTime !== P.progT;
+    if (P.intent !== 'play') {
+      if (moved && !e.muted && !e.seeking && now - P.intentAt > 1500) { log('song is running although marked paused → marked playing'); setIntent('play'); refresh(); }   // the truth wins
+      P.progAt = now; P.progT = e.currentTime; P.stuckAt = 0; P.handFail = false; if (P.frozen) setFrozen(false); return;
+    }
+    if (P.seeking || e.seeking) { P.progAt = now; P.progT = e.currentTime; return; }
+    if (moved) { P.progT = e.currentTime; P.progAt = now; P.stuckAt = 0; P.handFail = false; P.sysAt = 0; P.quick = false; if (P.hold) setHold(false); if (P.frozen) setFrozen(false); return; }   // moving along fine
+    if (P.progT < 0) P.progT = e.currentTime;
     if (e.ended) { if (now - P.progAt > 800 || gapMs > 5000) { P.progAt = now; onEnded(e); } return; }   // the "finished" signal got lost
-    if (gapMs > 5000) { P.progAt = now; if (!P.stuckAt) { P.stuckAt = now; P.tries = 0; } P.nextTry = now; }   // the app was asleep and the music isn't moving: act right now
+    if (P.hold) { P.progAt = now; return; }                                         // another app has the sound: wait
+    if (interrupted()) { setHold(true); return; }
+    if (gapMs > 5000) { P.progAt = now; if (!P.stuckAt) { P.stuckAt = now; P.tries = 0; P.nextTry = now + 1500; } }   // the app was asleep and the music isn't moving
     const d = e.duration;
     if (!e.paused && P.pendingSeek == null && isFinite(d) && e.currentTime > .5 && d - e.currentTime < 3 && now - P.progAt > 1500) { P.progAt = now; onEnded(e); return; }   // frozen right at the end: some files never report that they finished
-    if (!P.stuckAt) { P.stuckAt = P.progAt; P.tries = 0; P.nextTry = P.progAt + 1500; }
-    if (now - P.stuckAt > 3500) setFrozen(true);   // be honest on screen while we keep trying
+    if (!P.stuckAt) { P.stuckAt = P.progAt; P.tries = 0; P.nextTry = P.progAt + 5000; }
+    if (now - P.stuckAt > 3500) setFrozen(true);   // be honest on screen
     if (now < P.nextTry) return;
-    if (P.sysAt && !P.sysInt && e.paused) { if (now - P.sysAt < 2600) { P.nextTry = P.sysAt + 2600; return; } setIntent('pause'); rest(); refresh(); return; }   // the phone paused it on purpose (headphones unplugged), not another app: stay paused like every music app
-    const n = P.tries++;
-    P.nextTry = now + (WAITS[n] || 10000);
+    if (P.sysAt && !P.sysInt && e.paused) { log('no other app involved (headphones?) → stays paused'); setIntent('pause'); refresh(); return; }
+    const n = P.tries++; P.nextTry = now + (WAITS[n] || 30000);
+    if (!P.handFail && !e.paused && e.readyState < 3 && now - P.dataAt < 8000) { log('still loading, leaving it alone'); return; }
     recover(n);
   }
   Keep.onBeat = beat;
   setInterval(beat, 1000);
   try { const w = new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},500)'], { type: 'text/javascript' }))); w.onmessage = beat; } catch (er) {}
 
+  setInterval(() => { if (P.intent === 'play' && document.hidden) Log.save(); }, 20000);
   /* ----- resume ----- */
   function saveResume(){ if (!S.user || !cur() || P.src?.type !== 'playlist') return; store.set('resume.' + S.user, { src: P.src, ids: P.ids, order: P.order, i: P.i, t: el().ended ? 0 : (curTime() || 0) }); }
   function restore(){
@@ -1370,7 +1397,7 @@ const Player = (() => {
   /* ----- UI: rows, now-playing card, banner, big view ----- */
   const srcName = () => { const s = P.src; if (!s) return ''; return plById(s.id)?.name || 'a deleted playlist'; };
   const playing = () => !!cur() && !el().paused && !el().ended && P.intent === 'play' && !P.frozen;
-  const stateLabel = () => playing() ? 'Now playing' : (P.intent === 'play' ? 'Resuming…' : 'Paused');
+  const stateLabel = () => playing() ? 'Now playing' : P.intent !== 'play' ? 'Paused' : P.hold ? 'Waiting — another app is playing' : (!el().paused && el().readyState < 3 ? 'Loading…' : 'Resuming…');
   const repBtn = sz => { const s = st(); return `<button class="iconbtn${s.repeat !== 'off' ? ' on' : ''}" data-pl-act="repeat" title="Repeat">${ic('repeat', sz)}${s.repeat === 'one' ? '<sup>1</sup>' : ''}</button>`; };
   const castPill = () => `<button class="pill" data-pl-act="cast" title="Play on a TV, speaker or another device">${ic('cast', 14)}<span>Stream</span></button>`;
   const sleepPill = () => `<button class="pill${P.sleep ? ' on' : ''}" data-pl-act="sleep" title="Sleep timer">${ic('moon', 14)}<span data-sleep-label>${P.sleep ? fmtTime(remaining()) : 'Sleep'}</span></button>`;
@@ -1429,6 +1456,7 @@ const Player = (() => {
   }
   // light update: play/pause icons, toggles, labels — keeps inputs intact
   function refresh(){
+    P.lbl = stateLabel();
     const m = cur(), s = st();
     document.body.classList.toggle('is-playing', playing());
     $$('[data-pl-act="toggle"]').forEach(b => { const big = b.closest('.big-ctrl'); b.innerHTML = ic(playing() ? 'pause' : 'play', big ? 28 : 20); });
@@ -1445,7 +1473,7 @@ const Player = (() => {
     $$('[data-t="cur"]').forEach(x => x.textContent = fmtTime(t));
     $$('[data-t="dur"]').forEach(x => x.textContent = fmtDur(d));
     // the lock screen / Control Center gets the same numbers the app shows, straight from the file that's actually loaded
-    try { if (real && P.pendingSeek == null && 'setPositionState' in navigator.mediaSession) navigator.mediaSession.setPositionState({ duration: e.duration, position: clamp(e.currentTime, 0, e.duration), playbackRate: e.playbackRate || 1 }); } catch (er) {}
+    try { if (d > 0 && 'setPositionState' in navigator.mediaSession) navigator.mediaSession.setPositionState({ duration: d, position: clamp(t, 0, d), playbackRate: e.playbackRate || 1 }); } catch (er) {}
   }
   function markPlaying(){
     const id = cur()?.id, on = playing();
@@ -1531,17 +1559,19 @@ const Player = (() => {
   function desktopPresence(){
     const d = window.waveDesktop; if (!d) return;
     const m = cur(), e = el(), on = !!m && playing() && st().discordRpc;
-    const info = on ? { playing: true, title: m.title, artist: m.artist, playlist: srcName(), position: e.currentTime || 0, duration: (isFinite(e.duration) && e.duration) || m.duration || 0, rate: e.playbackRate || 1 } : { playing: false };
-    const key = on ? [info.title, info.artist, info.playlist, Math.round((Date.now() / 1000 - info.position / info.rate) / 3), Math.round(info.duration), info.rate].join('|') : 'off';
+    if (on) P.idleAt = 0; else if (!P.idleAt) P.idleAt = Date.now();
+    const info = on ? { playing: true, title: m.title, artist: m.artist, playlist: srcName(), position: e.currentTime || 0, duration: (isFinite(e.duration) && e.duration) || m.duration || 0, rate: e.playbackRate || 1 } : (st().discordRpc && S.user ? { playing: false, idle: true, since: P.idleAt } : { playing: false });
+    const key = on ? [info.title, info.artist, info.playlist, Math.round((Date.now() / 1000 - info.position / info.rate) / 3), Math.round(info.duration), info.rate].join('|') : (info.idle ? 'idle' + info.since : 'off');
     if (key === lastPresence) return; lastPresence = key;
     try { d.presence(info); } catch (er) {}
   }
+  if (window.waveDesktop) setInterval(desktopPresence, 10000);
   function mediaSessionState(){ try { navigator.mediaSession.playbackState = cur() ? (playing() ? 'playing' : 'paused') : 'none'; if (!cur()) navigator.mediaSession.metadata = null; } catch (e) {} }
   // keep the screen honest: whenever you come back to the app (or once a second while it's open), re-read what the audio is really doing
   const resync = () => {
     if (!cur()) return;
     const away = P.hidAt ? Date.now() - P.hidAt : 0; P.hidAt = 0;
-    if (isIOS && away > 180000 && P.intent === 'pause' && el().paused && P.handFrom < 0) load(false, false, el().ended ? 0 : curTime());   // paused and away for minutes: the phone may have dropped the file
+    if (P.hold) setHold(false);   // you opened Wave: it may take the sound back
     kick(); P.progAt = Date.now(); if (P.stuckAt) P.nextTry = Date.now() + 1200; refresh();
   };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); else { P.hidAt = Date.now(); saveResume(); } });
@@ -1760,6 +1790,19 @@ function tosHTML(){ return `
 $('#tosBody').innerHTML = tosHTML();
 function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
+}
+function openHow(){
+  const steps = [
+    ['Add your music', 'On Home, tap <b style="display:inline">Add files</b> and pick songs or a whole folder. Any audio or video file works — videos play as sound only.'],
+    ['Put it in a playlist', 'Songs wait in the Queue. Tap <b style="display:inline">Add all to playlist</b> (or the + on one song) and give the playlist a name.'],
+    ['Play', 'Go to Playlists, open one and tap a song. Music always plays from a playlist — that is where play, next, shuffle, repeat, the sleep timer and Stream are.'],
+    ['Make it yours', 'Rename songs, add the artist and a picture, give playlists an icon, pin your favourites, and change colours and the background in Settings.'],
+    ['No internet needed', 'Everything is stored on this device. After the app is installed it works with no Wi-Fi or data.'],
+    ['Lock screen and other apps', 'Control the music from your lock screen. If another app plays sound, Wave pauses and lets it play, then carries on afterwards or when you open Wave again.'],
+    ['Keep it safe', 'Deleting the app from a phone deletes its music too. In Settings → Backup, <b style="display:inline">Back up everything</b> saves one file you can restore from the first screen after reinstalling.'],
+    ['Usage', 'The Usage tab shows how much you use Wave and on which days. Those numbers never leave your device.']
+  ];
+  openModal(`<h3>How Wave.mp4 works</h3><p class="sub">Your own music, offline, in a few steps.</p><div class="how">${steps.map(([t, d], i) => `<div><i>${i + 1}</i><p><b>${t}</b><span>${d}</span></p></div>`).join('')}</div><div class="m-row"><button class="btn primary" data-m="close">Got it</button></div>`);
 }
 function openCredits(){
   openModal(`<h3>Credits</h3><p class="sub">The people behind Wave.mp4.</p>
@@ -2263,10 +2306,81 @@ async function unpack(file){
   return { head, blobs: head.files.map(f => file.slice(base + f.off, base + f.off + f.len, f.type)) };
 }
 const safeName = s => String(s).replace(/[^\p{L}\p{N} ._-]+/gu, '').trim().slice(0, 60) || 'Wave';
-async function deliver(blob, name){
-  openModal(`<h3>Your file is ready</h3><p class="sub"><b>${esc(name)}</b> · ${fmtBytes(blob.size)}<br>Send it to anyone with Wave.mp4 — they can bring it in with <b>Import</b>.</p>
+async function deliver(blob, name, text, saved){
+  openModal(`<h3>Your file is ready</h3><p class="sub"><b>${esc(name)}</b> · ${fmtBytes(blob.size)}<br>${text || 'Send it to anyone with Wave.mp4 — they can bring it in with <b>Import</b>.'}${isIOS ? '<br>Tap Save file, then choose <b>Save to Files</b>.' : ''}</p>
     <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="dlSave">${ic('download', 16)}Save file</button></div>`);
-  $('#dlSave').onclick = () => { const u = URL.createObjectURL(blob), a = Object.assign(document.createElement('a'), { href: u, download: name }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); closeModal(); };
+  $('#dlSave').onclick = async () => {
+    if (isIOS && navigator.canShare) {   // iPhone: the share sheet is the reliable way to put a file into Files / iCloud Drive
+      try { const f = new File([blob], name, { type: 'application/octet-stream' }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); closeModal(); saved?.(); return; } }
+      catch (er) { if (er && er.name === 'AbortError') return; }
+    }
+    const u = URL.createObjectURL(blob), a = Object.assign(document.createElement('a'), { href: u, download: name }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); closeModal(); saved?.();
+  };
+}
+/* Full backup: one file with the profile, every song, playlists, settings and usage. A phone deletes a web app's storage together with the app,
+   and gives web apps nowhere else to keep files, so a file the user saves themselves is the only thing that survives deleting Wave. */
+async function exportEverything(){
+  if (!S.user) return;
+  const acc = accounts()[S.user] || {}, blobs = [], add = b => { blobs.push(b); return blobs.length - 1; };
+  Stats.save();
+  const bg = await DB.get('kv', 'bg').catch(() => null);
+  const meta = { kind: 'backup', version: 1, app: 'Wave.mp4', exported: Date.now(),
+    profile: { name: acc.name, avatar: acc.avatar || null, tos: !!acc.tos, created: acc.created || Date.now() },
+    settings: S.settings, bg: bg instanceof Blob ? add(bg) : null, stats: Stats.data || null, resume: store.get('resume.' + S.user) || null,
+    media: S.media.filter(m => m.blob).map(m => ({ id: m.id, order: m.order, title: m.title, artist: m.artist, icon: m.icon || null, fileName: m.fileName, ext: m.ext, type: m.type, kind: m.kind, size: m.size, duration: m.duration, inQueue: !!m.inQueue, added: m.added, file: add(m.blob) })),
+    playlists: S.playlists.map(pl => ({ id: pl.id, name: pl.name, songs: pl.songs, fx: pl.fx || null, pinned: pl.pinned || 0, created: pl.created, iconType: pl.iconType || '', icon: pl.icon ? add(pl.icon) : null })) };
+  deliver(pack(meta, blobs), safeName(acc.name || 'Wave') + ' Wave backup.wave', `Your whole library: ${plural(meta.media.length, 'song')} and ${plural(meta.playlists.length, 'playlist')}. Keep it somewhere safe — after reinstalling Wave, tap <b>Restore it</b> on the first screen.`,
+    () => { const all = accounts(); if (all[S.user]) { all[S.user].lastBackup = Date.now(); saveAccounts(all); } if ($('#page-settings').classList.contains('on')) renderSettings(); });
+}
+// fresh = from the first screen (creates or opens the profile in the backup); otherwise everything is added to the profile that is signed in
+async function restoreBackup(head, blobs, fresh, tell){
+  let id = S.user;
+  if (fresh) {
+    const all = accounts(), name = String(head.profile?.name || 'me').slice(0, 20);
+    id = Object.keys(all).find(k => keyOf(all[k].name) === keyOf(name)) || uid();
+    all[id] = { ...(all[id] || {}), name, avatar: head.profile?.avatar || all[id]?.avatar || null, tos: !!head.profile?.tos || !!all[id]?.tos, created: all[id]?.created || head.profile?.created || Date.now(), last: Date.now() };
+    saveAccounts(all);
+  }
+  const [oldM, oldP] = await Promise.all([DB.all('media'), DB.all('playlists')]);
+  const mine = new Set(oldM.filter(m => m.user === id).map(m => m.id)), taken = new Set(oldM.map(m => m.id)), map = {};
+  let order = oldM.filter(m => m.user === id).reduce((a, m) => Math.max(a, m.order || 0), 0), n = 0;
+  const list = (head.media || []).filter(x => x.file != null && blobs[x.file]);
+  for (const x of list) {
+    n++; if (tell && (n === 1 || n % 5 === 0 || n === list.length)) tell(`Restoring song ${n} of ${list.length}…`);
+    if (x.id && mine.has(x.id)) { map[x.id] = x.id; continue; }   // already here
+    const nid = x.id && !taken.has(x.id) ? x.id : uid(); map[x.id] = nid;
+    await DB.put('media', { id: nid, user: id, order: fresh ? (x.order || ++order) : ++order, title: x.title, artist: x.artist, icon: x.icon || null, fileName: x.fileName, ext: x.ext, type: x.type, kind: x.kind, size: x.size, duration: x.duration, inQueue: !!x.inQueue, added: x.added || Date.now(), blob: new Blob([blobs[x.file]], { type: x.type || '' }) });
+  }
+  const plMine = new Set(oldP.filter(q => q.user === id).map(q => q.id)), plTaken = new Set(oldP.map(q => q.id)), pmap = {};
+  for (const q of head.playlists || []) {
+    if (q.id && plMine.has(q.id)) { pmap[q.id] = q.id; continue; }
+    const nid = q.id && !plTaken.has(q.id) ? q.id : uid(); pmap[q.id] = nid;
+    await DB.put('playlists', { id: nid, user: id, name: q.name, songs: (q.songs || []).map(x => map[x]).filter(Boolean), fx: q.fx || { reverb: 0, room: 'hall' }, pinned: q.pinned || 0, created: q.created || Date.now(), updated: Date.now(), iconType: q.iconType || '', icon: q.icon != null && blobs[q.icon] ? new Blob([blobs[q.icon]], { type: q.iconType || '' }) : null });
+  }
+  if (fresh) {
+    if (head.settings) { S.settings = { ...DEFAULTS, ...head.settings, keys: { ...DEFAULT_KEYS, ...(head.settings.keys || {}) } }; saveSettings(); }
+    if (head.bg != null && blobs[head.bg]) { const bb = new Blob([blobs[head.bg]], { type: blobs[head.bg].type }); await DB.put('kv', bb, 'bg'); if (bgURL) URL.revokeObjectURL(bgURL); bgURL = URL.createObjectURL(bb); }
+    if (head.stats && !store.get('stats.' + id)) store.set('stats.' + id, head.stats);
+    const r = head.resume; if (r && r.src) store.set('resume.' + id, { ...r, src: { ...r.src, id: pmap[r.src.id] || r.src.id }, ids: (r.ids || []).map(x => map[x] || x), order: (r.order || []).map(x => map[x] || x) });
+    applySettings();
+  }
+  return { id, songs: list.length, playlists: (head.playlists || []).length };
+}
+$('#restoreBtn').addEventListener('click', () => $('#restoreIn').click());
+$('#restoreIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  $('#loginErr').classList.remove('on');
+  let data; try { data = await unpack(f); } catch (er) { return showErr('#loginErr', "That isn't a Wave.mp4 backup file."); }
+  if (data.head.kind !== 'backup') return showErr('#loginErr', 'That file holds a ' + (data.head.kind === 'playlist' ? 'single playlist' : 'settings export') + ', not a full backup. Pick a username first, then bring it in with Import in Settings.');
+  $('#loginBtn').disabled = $('#restoreBtn').disabled = true;
+  try { const r = await restoreBackup(data.head, data.blobs, true, msg => hint('#userHint', '#userBox', msg, 'good')); startSession(r.id, true); resume(r.id); toast(`Welcome back — ${plural(r.songs, 'song')} and ${plural(r.playlists, 'playlist')} restored`, 3500); }
+  catch (er) { showErr('#loginErr', "That backup couldn't be restored" + (/quota|space/i.test(String(er && er.name) + (er && er.message)) ? ': this device is out of storage.' : '.')); }
+  $('#loginBtn').disabled = $('#restoreBtn').disabled = false;
+});
+async function copyLog(){
+  const text = Log.text();
+  try { await navigator.clipboard.writeText(text); toast('Playback log copied — paste it to the developer', 3000); }
+  catch (er) { openModal(`<h3>Playback log</h3><p class="sub">Press and hold inside the box, choose Select All, then Copy.</p><textarea readonly style="width:100%;height:42vh;user-select:text;-webkit-user-select:text;font:12px/1.4 ui-monospace,Menlo,monospace;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px">${esc(text)}</textarea><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`); }
 }
 async function exportPlaylist(p){
   const songs = p.songs.map(mediaById).filter(Boolean), blobs = [];
@@ -2304,6 +2418,10 @@ $('#importIn').addEventListener('change', async e => {
     S.settings = { ...DEFAULTS, ...head.settings, keys: { ...DEFAULT_KEYS, ...(head.settings?.keys || {}) } };
     if (head.bg != null && blobs[head.bg]) { const b = new Blob([blobs[head.bg]], { type: blobs[head.bg].type }); await DB.put('kv', b, 'bg'); if (bgURL) URL.revokeObjectURL(bgURL); bgURL = URL.createObjectURL(b); }
     saveSettings(); applySettings(); if ($('#page-settings').classList.contains('on')) { S.snapshot = JSON.stringify(S.settings); renderSettings(); } toast('Settings imported');
+  } else if (head.kind === 'backup') {
+    if (!await confirmBox('Restore this backup?', `It holds ${plural((head.media || []).length, 'song')} and ${plural((head.playlists || []).length, 'playlist')}. Everything is added to your library; songs and playlists you already have are left alone. Your settings stay as they are.`, 'Restore')) return;
+    try { const r = await restoreBackup(head, blobs, false, msg => toast(msg, 1500)); await loadLibrary(); toast(`Restored ${plural(r.songs, 'song')} and ${plural(r.playlists, 'playlist')}`, 3000); }
+    catch (er) { toast("That backup couldn't be restored — is the device out of storage?", 4000); }
   } else toast("That file type isn't supported");
 });
 
@@ -2501,9 +2619,8 @@ const UI = [
     T('resume', 'Resume where you left off', 'Remembers your song and spot when you come back'),
     T('nowPlayingBanner', 'Show “Now playing” on the Playlists page'),
     T('removeFromQueue', 'Remove songs from the queue after adding them to a playlist'),
-    { k: 'keepReady', t: 'seg', l: 'Keep lock-screen Play ready after pausing', s: 'How long the Play button on your lock screen and Control Center keeps working after you pause. “Always” lasts until you close Wave and uses a little more battery.', opts: [[5, '5 min'], [15, '15 min'], [60, '1 hour'], [-1, 'Always']], when: () => isIOS },
     { ...T('discordRpc', 'Show what I’m playing on Discord', 'Shows the song, artist and time on your Discord profile while Discord is open'), when: () => !!window.waveDesktop },
-    { ...T('autoResume', 'Never stop unless I pause', 'If a call, Discord or another app cuts the music off, Wave keeps trying until it is playing again. Unplugging headphones still pauses.'), when: () => isIOS },
+    { ...T('autoResume', 'Come back after other sounds', 'When a call, TikTok, Discord or another app plays sound, Wave pauses and lets it play. It starts again when the phone says that sound is over, or as soon as you open Wave. Off: it just stays paused.'), when: () => isIOS },
     { t: 'sub', l: 'Sleep timer' },
     { ...R('sleepFade', 'Sleep timer fade-out', 5, 120, ' s', 'How long the music fades before it stops'), when: () => CAN_SET_VOLUME || !isIOS },
     { t: 'sub', l: 'Speed' },
@@ -2551,7 +2668,7 @@ function ctrlHTML(o){
     case 'keys': return KEY_ACTIONS.map(([k, l]) => `<div class="kb"><span>${esc(l)}</span><button class="kbd" data-kb="${k}"></button></div>`).join('') + `<div class="stack"><button class="btn sm ghost full" data-act="resetKeys">Reset shortcuts</button><p class="note" style="margin-top:8px">Press Backspace while setting a shortcut to clear it, or Esc to cancel.</p></div>`;
     case 'bg': return `<div class="stack"><div class="bgprev" id="bgPrev"></div><div class="btnrow"><button class="btn sm primary" data-act="bgUpload">${ic('upload', 16)}Upload background</button><button class="btn sm ghost" data-act="bgRemove" id="bgRemoveBtn">Remove</button></div><p class="note" style="margin-top:10px">JPG, PNG, GIF or WEBP. It stays on this device. The black hole is hidden while a custom background is on.</p></div>`;
     case 'presets': return `<div class="stack"><div class="top"><span>Quick presets<small>Set several options at once</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="presetSaver">Battery saver</button><button class="btn sm ghost" data-act="presetBest">Best looking</button></div></div>`;
-    case 'backup': return `<div class="stack"><div class="top"><span>Playlists<small>Export a playlist with its songs, icon and reverb. Send the file to anyone — they import it and get the whole thing.</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="expPl">${ic('upload', 16)}Export a playlist</button><button class="btn sm ghost" data-act="imp">${ic('download', 16)}Import</button></div></div>
+    case 'backup': return `<div class="stack"><div class="top"><span>Everything<small>Saves your profile, every song, your playlists, settings and usage into one file. Keep it in Files or iCloud Drive. On a phone, deleting the app deletes its music — this file is how you get it all back.${accounts()[S.user]?.lastBackup ? ' Last backup: ' + new Date(accounts()[S.user].lastBackup).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) + '.' : ' You have not made a backup yet.'}</small></span></div><div class="btnrow"><button class="btn sm primary" data-act="backupAll">${ic('upload', 16)}Back up everything</button><button class="btn sm ghost" data-act="restoreAll">${ic('download', 16)}Restore a backup</button></div></div><div class="stack"><div class="top"><span>Playback log<small>If music misbehaves, copy this and send it to the developer. It records what the player did (starts, pauses, times) — no song names.</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="copyLog">Copy playback log</button></div></div><div class="stack"><div class="top"><span>Playlists<small>Export a playlist with its songs, icon and reverb. Send the file to anyone — they import it and get the whole thing.</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="expPl">${ic('upload', 16)}Export a playlist</button><button class="btn sm ghost" data-act="imp">${ic('download', 16)}Import</button></div></div>
       <div class="stack"><div class="top"><span>Settings & background<small>Export your whole look and setup, including your custom background and shortcuts</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="expSet">${ic('upload', 16)}Export settings</button><button class="btn sm ghost" data-act="imp">${ic('download', 16)}Import</button></div></div>`;
     case 'account': { const acc = curAcc() || { name: '' }; return `<div class="stack"><div class="acct"><div class="avatar"></div><div><b>${esc(acc.name)}</b>${acc.testAccount ? '<p class="sub">Test account</p>' : ''}</div></div></div><div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="changePic">${ic('camera', 16)}Change picture</button><button class="btn sm ghost" data-act="logout">Log out</button></div></div>`; }
     case 'reset': return `<div class="stack"><div class="top"><span>Undo changes<small>Puts settings back to how they were when you opened this page</small></span></div><button class="btn sm ghost full" data-act="undo" id="undoBtn">Reset settings</button></div>
@@ -2603,6 +2720,10 @@ document.addEventListener('click', async e => {
   switch (a.dataset.act) {
     case 'logout': logout(); break;
     case 'terms': openTerms(); break;
+    case 'how': openHow(); break;
+    case 'backupAll': exportEverything(); break;
+    case 'restoreAll': $('#importIn').click(); break;
+    case 'copyLog': copyLog(); break;
     case 'credits': openCredits(); break;
     case 'bgUpload': $('#bgIn').click(); break;
     case 'bgRemove': await DB.del('kv', 'bg'); if (bgURL) URL.revokeObjectURL(bgURL); bgURL = null; setSetting('bgImage', false); paintBgPreview(); toast('Background removed'); break;
@@ -2677,8 +2798,11 @@ const Fit = (() => {
   addEventListener('pageshow', () => { if (!root.classList.contains('gapfix')) measure(); });
   // the page itself never scrolls (only the lists inside it do); snap back if the keyboard or a jump nudged it
   const typing = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !['range', 'checkbox', 'file', 'color'].includes(a.type); };
-  addEventListener('scroll', () => { if (!typing() && (scrollY || scrollX)) scrollTo(0, 0); }, { passive: true });
-  document.addEventListener('focusout', () => setTimeout(() => { if (!typing()) scrollTo(0, 0); }, 80));
+  const kbUp = () => { const vv = window.visualViewport; return !!vv && root.clientHeight - vv.height > 120; };
+  const settle = () => { if ((scrollY || scrollX) && !(typing() && kbUp())) scrollTo(0, 0); };   // only the keyboard may move the page, and only while it is up
+  addEventListener('scroll', settle, { passive: true });
+  document.addEventListener('focusout', () => setTimeout(settle, 80));
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => { setTimeout(settle, 60); setTimeout(settle, 400); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) measure(); });
   return { measure, recheck: measure };   // once stretched it stays that way until the phone is rotated
 })();
