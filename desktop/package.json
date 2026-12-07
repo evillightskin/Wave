@@ -1,0 +1,28 @@
+{
+  "name": "wave-desktop",
+  "productName": "Wave",
+  "version": "1.0.0",
+  "description": "Wave.mp4 — play your own music anywhere, fully offline. Made by lightskinsuicide.",
+  "author": "lightskinsuicide",
+  "main": "main.js",
+  "scripts": {
+    "start": "node prepare.js && electron .",
+    "dist": "node prepare.js && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.lightskinsuicide.wave",
+    "productName": "Wave",
+    "copyright": "Made by lightskinsuicide",
+    "files": ["main.js", "preload.js", "discord.js", "web/**/*"],
+    "directories": { "output": "dist" },
+    "icon": "web/icon-512.png",
+    "win": { "target": ["nsis"] },
+    "nsis": { "oneClick": true, "perMachine": false, "shortcutName": "Wave" },
+    "mac": { "target": ["dmg"], "category": "public.app-category.music", "identity": null },
+    "linux": { "target": ["AppImage"], "category": "Audio" }
+  }
+}

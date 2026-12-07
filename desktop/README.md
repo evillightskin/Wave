@@ -1,0 +1,28 @@
+# Wave desktop app (Windows and Mac) with Discord status
+
+Made by lightskinsuicide.
+
+This folder turns the Wave web app into a real desktop program. When Discord is open on the same computer,
+your profile shows "Listening to Wave" with the song, artist, time bar and "Wave.mp4 · made by lightskinsuicide".
+
+## Build the installers on GitHub (no tools needed on your computer)
+
+1. Upload this whole `desktop` folder to the same repository as Wave's `index.html` (so it sits next to it).
+2. In the repository: Add file → Create new file. Name it `.github/workflows/desktop.yml` and paste in the
+   contents of `desktop-workflow.yml`. Commit.
+3. Open the Actions tab → "Build Wave desktop app" → Run workflow.
+4. When it finishes (about 5–10 minutes), open the run and download `Wave-Windows` and `Wave-Mac` under Artifacts.
+
+Run step 3 again whenever you change Wave, so the desktop app gets the new version.
+
+## Discord picture
+
+In the Discord Developer Portal → your Wave application → Rich Presence → Art Assets, upload the Wave icon
+and name it exactly `wave`. Without it the status still works but has no picture.
+
+## Notes
+
+- The installers aren't code-signed. Windows shows "Windows protected your PC" → More info → Run anyway.
+  On Mac: right-click the app → Open.
+- Each person needs the Discord desktop app open, with "Share my activity" turned on in Discord's settings.
+- The desktop app keeps its own songs and playlists, separate from the phone app. Use Export / Import to move playlists.
