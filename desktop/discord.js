@@ -75,12 +75,14 @@ class DiscordPresence {
 
 // Turns "what Wave is playing" into the status people see on your profile.
 function activityFor(info, credit) {
+  // Sitting in the app with nothing playing: say so instead of showing nothing.
+  if (info && info.idle) return { type: 2, details: 'Idle', state: 'Sitting idle in the app', timestamps: { start: Math.round(info.since || Date.now()) }, assets: { large_image: 'wave', large_text: String(credit || 'Wave.mp4').slice(0, 128) }, instance: false };
   if (!info || !info.playing || !info.title) return null;
   const clip = (s, fallback) => { s = String(s || '').trim() || fallback; if (s.length < 2) s += ' '; return s.slice(0, 128); };
   const rate = info.rate > 0 ? info.rate : 1, now = Date.now();
   const start = Math.round(now - (info.position || 0) * 1000 / rate);
   const a = {
-    type: 2,   // "Listening to Wave"
+    type: 2,   // "Listening to <the Discord application's name>" — name the application Wave.mp4 in the Discord Developer Portal
     details: clip(info.title, 'Unknown song'),
     state: clip(info.artist && info.artist !== 'Unknown artist' ? 'by ' + info.artist : (info.playlist ? 'from ' + info.playlist : 'Unknown artist'), 'Unknown artist'),
     timestamps: { start },

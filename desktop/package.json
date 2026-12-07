@@ -1,9 +1,11 @@
 {
   "name": "wave-desktop",
   "productName": "Wave",
-  "version": "1.0.0",
-  "description": "Wave.mp4 — play your own music anywhere, fully offline. Made by lightskinsuicide.",
-  "author": "lightskinsuicide",
+  "version": "1.1.0",
+  "description": "Wave.mp4 — play your own music anywhere, fully offline. By Nightmare.",
+  "author": {
+    "name": "Nightmare"
+  },
   "main": "main.js",
   "scripts": {
     "start": "node prepare.js && electron .",
@@ -16,13 +18,39 @@
   "build": {
     "appId": "com.lightskinsuicide.wave",
     "productName": "Wave",
-    "copyright": "Made by lightskinsuicide",
-    "files": ["main.js", "preload.js", "discord.js", "web/**/*"],
-    "directories": { "output": "dist" },
+    "copyright": "Copyright © 2026 Nightmare",
+    "files": [
+      "main.js",
+      "preload.js",
+      "discord.js",
+      "web/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
     "icon": "web/icon-512.png",
-    "win": { "target": ["nsis"] },
-    "nsis": { "oneClick": true, "perMachine": false, "shortcutName": "Wave" },
-    "mac": { "target": ["dmg"], "category": "public.app-category.music", "identity": null },
-    "linux": { "target": ["AppImage"], "category": "Audio" }
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Wave"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.music",
+      "identity": null
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Audio"
+    }
   }
 }

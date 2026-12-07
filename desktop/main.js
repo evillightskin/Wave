@@ -6,11 +6,15 @@ const { pathToFileURL } = require('url');
 const { DiscordPresence, activityFor } = require('./discord');
 
 const DISCORD_APP_ID = '1579341388506734722';
-const CREDIT = 'Wave.mp4 · made by lightskinsuicide';
+const CREDIT = 'made by lightskinsuicide';   // third line of the Discord status
 const WEB = path.join(__dirname, 'web');
 
 // Wave's files are served from wave://app/ so its saved songs, playlists and settings always live in the same place.
 protocol.registerSchemesAsPrivileged([{ scheme: 'wave', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
+
+// Music must never be slowed down or paused because the window is minimised, covered or in the background.
+for (const sw of ['disable-renderer-backgrounding', 'disable-background-timer-throttling', 'disable-backgrounding-occluded-windows']) app.commandLine.appendSwitch(sw);
+app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
