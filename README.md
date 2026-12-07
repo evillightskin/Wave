@@ -23,6 +23,6 @@ Play your own music anywhere — fully offline, no account service needed.
 2. Each time you change anything, bump `VERSION` at the top of `sw.js` (e.g. `wave-mp4-v11` → `wave-mp4-v12`).
 3. Open the installed app once while online; it picks up the new version, and the next launch uses it.
 
-## Test account
+## Signing in
 
-Username `test`, password `test1234`. Remove `seedTestAccount()` from `index.html` before a public release.
+There are no passwords: a username is just the name of a profile saved on the device. Typing the same username again opens the same profile.

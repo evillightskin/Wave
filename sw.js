@@ -1,6 +1,6 @@
 /* Wave.mp4 service worker — keeps the app working with no internet.
    Your songs are never sent anywhere; they live in the app's storage on your device. */
-const VERSION = 'wave-mp4-v11';
+const VERSION = 'wave-mp4-v14';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
