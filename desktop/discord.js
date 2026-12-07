@@ -79,7 +79,7 @@ function activityFor(info, credit) {
   if (info && info.idle) {
     const base = { timestamps: { start: Math.round(info.since || Date.now()) }, assets: { large_image: 'wave', large_text: String(credit || 'Wave.mp4').slice(0, 128) }, instance: false };
     if (info.status === 'launcher') return { type: 0, details: 'In the launcher', state: 'Signing in', ...base };
-    if (info.status === 'cinema') return { type: 3, details: String(info.title || 'A video').padEnd(2, ' ').slice(0, 128), state: 'Watching in Cinema', ...base };
+    if (info.status === 'cinema') return { type: 3, details: 'Watching a movie', state: String(info.title || 'A video').padEnd(2, ' ').slice(0, 128), ...base };
     return { type: 2, details: 'Idle', state: 'Sitting idle in the app', ...base };
   }
   if (!info || !info.playing || !info.title) return null;
