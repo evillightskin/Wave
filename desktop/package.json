@@ -1,8 +1,8 @@
 {
   "name": "wave-desktop",
   "productName": "Wave",
-  "version": "1.1.0",
-  "description": "Wave.mp4 — play your own music anywhere, fully offline. By Nightmare.",
+  "version": "1.2.0",
+  "description": "Wave",
   "author": {
     "name": "Nightmare"
   },
@@ -37,7 +37,8 @@
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "shortcutName": "Wave"
+      "shortcutName": "Wave",
+      "artifactName": "Wave Setup.${ext}"
     },
     "mac": {
       "target": [
