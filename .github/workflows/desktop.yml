@@ -1,16 +1,23 @@
 name: Build Wave desktop app
 
-# Run it by hand: Actions tab → "Build Wave desktop app" → Run workflow.
+# Run it by hand: Actions tab -> "Build Wave desktop app" -> Run workflow -> choose what to build.
+# Windows is the default. The Mac build is separate so that a busy Mac machine at GitHub never fails the Windows build.
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: "Build for"
+        type: choice
+        default: Windows
+        options:
+          - Windows
+          - Mac
+          - Windows and Mac
 
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+  windows:
+    if: ${{ inputs.target != 'Mac' }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,8 +34,30 @@ jobs:
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: Wave-${{ matrix.os == 'windows-latest' && 'Windows' || 'Mac' }}
-          path: |
-            desktop/dist/*.exe
-            desktop/dist/*.dmg
+          name: Wave-Windows
+          path: desktop/dist/*.exe
+          if-no-files-found: error
+
+  mac:
+    if: ${{ inputs.target != 'Windows' }}
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        working-directory: desktop
+        run: npm install
+      - name: Build installer
+        working-directory: desktop
+        run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wave-Mac
+          path: desktop/dist/*.dmg
           if-no-files-found: error
