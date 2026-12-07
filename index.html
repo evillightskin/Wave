@@ -155,6 +155,20 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .donate{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:calc(999px*var(--rk));background:#00d64f;color:#03220f;font-weight:800;font-size:14px;opacity:var(--btn-a)}
 .donate:hover{background:#19e463}
 .links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+*{scrollbar-width:none!important;-ms-overflow-style:none!important}
+*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+#verBox{margin-top:16px}
+#verBox .v-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#verBox .v-tag{font-size:12px;font-weight:800;letter-spacing:.6px;color:#001018;background:var(--accent);border-radius:999px;padding:5px 11px}
+#verBox ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.5;display:grid;gap:4px}
+#verBox .v-old{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:14px}
+#verBox .v-old b{font-size:14px}#verBox .v-old small{color:var(--muted);margin-left:8px;font-weight:600}
+.bugf{display:grid;gap:12px;margin-bottom:16px}
+.bugf label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.bugf textarea,.bugf input[type=text]{width:100%;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:calc(14px*var(--rk));padding:12px 14px;font:inherit;font-size:16px;font-weight:500;resize:none;user-select:text;-webkit-user-select:text}
+.bugf textarea:focus,.bugf input[type=text]:focus{outline:none;border-color:var(--accent)}
+.bugf .chk{display:flex;align-items:flex-start;gap:10px;font-weight:600;color:var(--text);font-size:14px}.bugf .chk input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin-top:1px}
+.bugf .note{font-size:12.5px;color:var(--muted);line-height:1.45}
 .how{display:grid;gap:10px;margin-bottom:16px;max-height:min(58vh,520px);overflow-y:auto;padding-right:4px}
 .how div{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:calc(16px*var(--rk))}
 .how i{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#001018;font-style:normal;font-weight:800;font-size:14px;display:grid;place-items:center}
@@ -535,6 +549,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
     <div class="side-brand brand">Wave<b>.mp4</b></div>
     <button data-page="home" class="on"><span data-ic="home"></span>Home</button>
     <button data-page="playlists"><span data-ic="list"></span>Playlists</button>
+    <button data-page="cinema"><span data-ic="film"></span>Cinema</button>
     <button data-page="wrapped"><span data-ic="chart"></span>Usage</button>
     <button data-page="settings"><span data-ic="gear"></span>Settings</button>
   </nav>
@@ -549,6 +564,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
               <button class="tlink" data-act="how">How it works</button>
               <button class="tlink" data-act="terms">Terms</button>
               <button class="tlink" data-act="credits">Credits</button>
+              <button class="tlink" data-act="bug">Report bug</button>
             </div>
             <button class="logout" data-act="logout">Log out</button>
             <button class="avatar" data-gopage="settings" aria-label="Your account"></button>
@@ -570,9 +586,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
           <div id="qList" class="songs"></div>
           <div class="q-foot" id="qFoot" hidden><span id="qTotal"></span><button class="linkbtn" id="clearQ">Clear queue</button></div>
         </section>
+        <section class="panel glass" id="verBox"></section>
       </div>
 
       <div class="page" id="page-playlists"></div>
+      <div class="page" id="page-cinema"></div>
       <div class="page" id="page-wrapped"></div>
 
       <div class="page" id="page-settings">
@@ -595,6 +613,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 <input type="file" id="importIn" hidden accept=".wave,application/octet-stream">
 <input type="file" id="restoreIn" hidden accept=".wave,application/octet-stream">
 
+<script src="config.js"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
@@ -608,6 +627,8 @@ const I = {
   list:'<path d="M3 6h12M3 12h12M3 18h7"/><circle cx="17" cy="18" r="3"/><path d="M20 18V6l2-.5"/>',
   spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
   chart:'<path d="M18 20V10M12 20V4M6 20v-6"/>',
+  film:'<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 9h5M2 15h5M17 9h5M17 15h5"/>',
+  bug:'<path d="M8 6V5a4 4 0 0 1 8 0v1"/><rect x="7" y="6" width="10" height="14" rx="5"/><path d="M12 10v10M3 13h4M17 13h4M4 7l3 3M20 7l-3 3M4 20l3-3M20 20l-3-3"/>',
   cast:'<path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 20h.01"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -704,7 +725,7 @@ const Log = {
   lines: (() => { try { return JSON.parse(localStorage.getItem('wave.log') || '[]'); } catch (e) { return []; } })(),
   add(s){ const d = new Date(), z = (n, l = 2) => String(n).padStart(l, '0'); this.lines.push(`${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}.${z(d.getMilliseconds(), 3)} ${s}`); if (this.lines.length > 600) this.lines.splice(0, 150); },
   save(){ try { localStorage.setItem('wave.log', JSON.stringify(this.lines.slice(-350))); } catch (e) {} },
-  text(){ return `Wave.mp4 playback log · ${new Date().toString()}\n${navigator.userAgent}\ninstalled:${isInstalled()} audioSession:${!!navigator.audioSession} worker:${typeof Worker}\n\n` + this.lines.join('\n'); }
+  text(){ return `Wave.mp4 playback log · version ${typeof APP_VERSION === 'number' ? APP_VERSION : '?'} · ${new Date().toString()}\n${navigator.userAgent}\ninstalled:${isInstalled()} audioSession:${!!navigator.audioSession} worker:${typeof Worker}\n\n` + this.lines.join('\n'); }
 };
 addEventListener('pagehide', () => Log.save());
 document.addEventListener('visibilitychange', () => { Log.add(document.hidden ? '— app in background —' : '— app opened —'); if (document.hidden) Log.save(); });
@@ -872,6 +893,7 @@ const BH = (() => {
   function target(){
     for (const [scr, spot] of [['#install', '#holeSpotI'], ['#auth', '#holeSpot']]) if ($(scr).classList.contains('on')) { const b = $(spot).getBoundingClientRect(); return { cx: b.left + b.width / 2, cy: b.top + b.height / 2, R: b.width * .15 }; }
     if ($('#tos').classList.contains('on')) return { cx: W / 2, cy: -H * .35, R: pos.R || 40 };   // the Terms card fills the screen: the hole slides away instead of sitting behind the glass as a smudge
+    if ($('#app').classList.contains('on') && $('#page-cinema').classList.contains('on') && document.getElementById('cineVid')) return { cx: W / 2, cy: -H * .35, R: pos.R || 40 };   // watching a video: the hole stays out of the way
     if ($('#app').classList.contains('on')) { const m = $('#content').getBoundingClientRect(); return { cx: m.left + m.width * .5, cy: m.top + m.height * .5, R: Math.min(m.width, m.height) * .085 }; }
     return null;
   }
@@ -1013,6 +1035,7 @@ const Keep = { start(){}, hold(){}, stop(){}, onBeat: null };
 /* =====================================================================
    Player — two audio elements (crossfade) through Web Audio (EQ, reverb, visualizer, volume)
    ===================================================================== */
+const Bus = { video: null, onMusicPlay: null };   // lets the Cinema (cinema.js) and the music player stay out of each other's way
 const Player = (() => {
   const els = [new Audio(), new Audio()];
   els.forEach(e => { e.preload = 'auto'; });
@@ -1022,7 +1045,7 @@ const Player = (() => {
   const el = () => els[P.active];
   // what the listener wants ("play" or "pause"), kept separately from what the audio is doing, so a stuck song can be noticed and restarted
   P.intent = 'pause'; P.progAt = 0; P.progT = -1; P.tick = 0; P.skips = 0; P.errTry = null;
-  const setIntent = v => { P.intent = v; P.intentAt = P.progAt = Date.now(); P.stuckAt = 0; P.frozen = false; P.handFail = false; P.sysAt = 0; P.hold = false; P.quick = false; };
+  const setIntent = v => { P.silAt = 0; P.silTries = 0; P.needOpen = false; P.intent = v; P.intentAt = P.progAt = Date.now(); P.stuckAt = 0; P.frozen = false; P.handFail = false; P.sysAt = 0; P.hold = false; P.quick = false; };
   P.hold = false; P.quick = false; P.intentAt = 0; P.dataAt = 0; P.lbl = '';
   const log = msg => { try { const e = els[P.active]; Log.add(`${msg} | p${P.active} rs${e.readyState} ns${e.networkState} ${e.paused ? 'paused' : 'run'}${e.muted ? ' muted' : ''}${e.ended ? ' ended' : ''} ${(e.currentTime || 0).toFixed(1)}/${isFinite(e.duration) ? e.duration.toFixed(0) : '?'} want:${P.intent}${P.hold ? ' HOLD' : ''}${P.pendingSeek != null ? ' seek→' + (+P.pendingSeek).toFixed(1) : ''}${AS ? ' as:' + AS.state : ''}${document.hidden ? ' bg' : ''}`); } catch (er) {} };
   P.pos = 0; P.seekTries = 0; P.seekAt = 0; P.hidAt = 0; P.stuckAt = 0; P.tries = 0; P.nextTry = 0; P.frozen = false; P.handFrom = -1; P.handAt = 0; P.handFail = false; P.selfAt = 0; P.sysAt = 0; P.sysInt = false; P.intAt = 0;
@@ -1032,7 +1055,7 @@ const Player = (() => {
   // "Hold": another app (TikTok, a call, Discord…) has the sound. Wave steps aside and waits — it never fights for the sound,
   // because every attempt to start would cut the other app off. It comes back when the phone says the other sound is over,
   // when the phone restarts the song itself, when you open Wave, or when you press play.
-  const setHold = v => { if (P.hold !== v) { P.hold = v; log(v ? 'HOLD: another app has the sound' : 'hold over'); refresh(); } };
+  const setHold = v => { if (!v) P.needOpen = false; if (P.hold !== v) { P.hold = v; log(v ? 'HOLD: another app has the sound' : 'hold over'); refresh(); } };
   function release(){ if (P.hold) { setHold(false); P.stuckAt = 0; } kick(); }
   if (AS) AS.addEventListener?.('statechange', () => {
     log('audio session → ' + AS.state);
@@ -1044,6 +1067,7 @@ const Player = (() => {
   // Start a player.
   function go(e){
     P.selfAt = Date.now(); log('play()');
+    try { Bus.onMusicPlay && Bus.onMusicPlay(); } catch (er) {}
     let pr; try { pr = e.play(); } catch (er) {}
     if (pr && pr.then) pr.then(() => applyPending(e)).catch(er => {
       log('play() refused: ' + (er && er.name));
@@ -1347,6 +1371,26 @@ const Player = (() => {
       [P.stuckAt, P.tries, P.nextTry, P.frozen] = keep;
     }
   }
+  /* The song is running but the phone still says another app owns the sound. On an iPhone that is the "says playing, time goes up, no sound"
+     state you get by pressing Play on the lock screen after TikTok or a call. Wave asks for the sound again (stop → re-declare "this is music"
+     → start), twice. If the phone still refuses and Wave isn't on screen, it stops pretending: it pauses, goes back to where the silence began,
+     and waits for you to open Wave, where the phone always hands the sound back. */
+  P.silAt = 0; P.silTries = 0; P.silPos = 0; P.needOpen = false; P.repairUntil = 0;
+  function sessionCheck(now, e){
+    if (!P.silAt) { P.silAt = now; if (!P.silTries) P.silPos = e.currentTime; return; }
+    if (now - P.silAt < 2500) return;
+    if (P.silTries < 2) {
+      P.silTries++; P.silAt = now; P.repairUntil = now + 1600; log('running but the phone has not given the sound back → asking again (' + P.silTries + ')');
+      P.selfAt = now; try { e.pause(); } catch (er) {}
+      setTimeout(() => { try { AS.type = 'auto'; AS.type = 'playback'; } catch (er) {} if (P.intent === 'play' && el() === e && !P.hold) go(e); }, 450);
+      return;
+    }
+    if (!document.hidden) { P.silAt = now + 60000; return; }   // on screen there is sound; leave it
+    log('still no sound in the background → paused until Wave is opened');
+    P.selfAt = now; try { e.pause(); } catch (er) {}
+    try { if (e.readyState >= 1 && isFinite(P.silPos) && P.silPos < e.currentTime) e.currentTime = P.silPos; } catch (er) {}
+    P.pos = P.silPos; P.silAt = 0; P.silTries = 0; P.needOpen = true; setHold(true);
+  }
   /* Heartbeat. Checks that music which should be playing really is. If another app has the sound it waits; if the song is still
      loading it waits; only when nothing has moved for a good while does it step in. It stops when you pause. */
   function beat(){
@@ -1364,11 +1408,11 @@ const Player = (() => {
       P.progAt = now; P.progT = e.currentTime; P.stuckAt = 0; P.handFail = false; if (P.frozen) setFrozen(false); return;
     }
     if (P.seeking || e.seeking) { P.progAt = now; P.progT = e.currentTime; return; }
-    if (moved) { P.progT = e.currentTime; P.progAt = now; P.stuckAt = 0; P.handFail = false; P.sysAt = 0; P.quick = false; if (P.hold) setHold(false); if (P.frozen) setFrozen(false); return; }   // moving along fine
+    if (moved) { P.progT = e.currentTime; P.progAt = now; P.stuckAt = 0; P.handFail = false; P.sysAt = 0; P.quick = false; if (P.hold) setHold(false); if (P.frozen) setFrozen(false); if (interrupted()) sessionCheck(now, e); else { P.silAt = 0; P.silTries = 0; } return; }   // moving along fine
     if (P.progT < 0) P.progT = e.currentTime;
     if (e.ended) { if (now - P.progAt > 800 || gapMs > 5000) { P.progAt = now; onEnded(e); } return; }   // the "finished" signal got lost
     if (P.hold) { P.progAt = now; return; }                                         // another app has the sound: wait
-    if (interrupted()) { setHold(true); return; }
+    if (interrupted()) { if (now > P.repairUntil) setHold(true); return; }   // (not while Wave itself has stopped the song for a moment to ask for the sound again)
     if (gapMs > 5000) { P.progAt = now; if (!P.stuckAt) { P.stuckAt = now; P.tries = 0; P.nextTry = now + 1500; } }   // the app was asleep and the music isn't moving
     const d = e.duration;
     if (!e.paused && P.pendingSeek == null && isFinite(d) && e.currentTime > .5 && d - e.currentTime < 3 && now - P.progAt > 1500) { P.progAt = now; onEnded(e); return; }   // frozen right at the end: some files never report that they finished
@@ -1397,7 +1441,7 @@ const Player = (() => {
   /* ----- UI: rows, now-playing card, banner, big view ----- */
   const srcName = () => { const s = P.src; if (!s) return ''; return plById(s.id)?.name || 'a deleted playlist'; };
   const playing = () => !!cur() && !el().paused && !el().ended && P.intent === 'play' && !P.frozen;
-  const stateLabel = () => playing() ? 'Now playing' : P.intent !== 'play' ? 'Paused' : P.hold ? 'Waiting — another app is playing' : (!el().paused && el().readyState < 3 ? 'Loading…' : 'Resuming…');
+  const stateLabel = () => playing() ? 'Now playing' : P.intent !== 'play' ? 'Paused' : P.hold ? (P.needOpen ? 'Open Wave to bring the sound back' : 'Waiting — another app is playing') : (!el().paused && el().readyState < 3 ? 'Loading…' : 'Resuming…');
   const repBtn = sz => { const s = st(); return `<button class="iconbtn${s.repeat !== 'off' ? ' on' : ''}" data-pl-act="repeat" title="Repeat">${ic('repeat', sz)}${s.repeat === 'one' ? '<sup>1</sup>' : ''}</button>`; };
   const castPill = () => `<button class="pill" data-pl-act="cast" title="Play on a TV, speaker or another device">${ic('cast', 14)}<span>Stream</span></button>`;
   const sleepPill = () => `<button class="pill${P.sleep ? ' on' : ''}" data-pl-act="sleep" title="Sleep timer">${ic('moon', 14)}<span data-sleep-label>${P.sleep ? fmtTime(remaining()) : 'Sleep'}</span></button>`;
@@ -1463,7 +1507,7 @@ const Player = (() => {
     $$('[data-pl-act="shuffle"]').forEach(b => b.classList.toggle('on', s.shuffle));
     $$('[data-pl-act="repeat"]').forEach(b => { b.classList.toggle('on', s.repeat !== 'off'); const sup = b.querySelector('sup'); if (s.repeat === 'one' && !sup) b.insertAdjacentHTML('beforeend', '<sup>1</sup>'); if (s.repeat !== 'one' && sup) sup.remove(); });
     $$('[data-pl-act="sleep"]').forEach(b => { b.classList.toggle('on', !!P.sleep); const l = b.querySelector('[data-sleep-label]'); if (l) l.textContent = P.sleep ? fmtTime(remaining()) : 'Sleep'; });
-    $$('#plNow .nc-top small').forEach(x => x.textContent = stateLabel());
+    $$('#plNow .nc-top small, [data-live-label]').forEach(x => x.textContent = stateLabel());
     syncVol(); progress(); markPlaying(); renderBanner(); mediaSessionState(); desktopPresence();
   }
   function progress(){
@@ -1473,7 +1517,7 @@ const Player = (() => {
     $$('[data-t="cur"]').forEach(x => x.textContent = fmtTime(t));
     $$('[data-t="dur"]').forEach(x => x.textContent = fmtDur(d));
     // the lock screen / Control Center gets the same numbers the app shows, straight from the file that's actually loaded
-    try { if (d > 0 && 'setPositionState' in navigator.mediaSession) navigator.mediaSession.setPositionState({ duration: d, position: clamp(t, 0, d), playbackRate: e.playbackRate || 1 }); } catch (er) {}
+    try { if (d > 0 && !Bus.video && 'setPositionState' in navigator.mediaSession) navigator.mediaSession.setPositionState({ duration: d, position: clamp(t, 0, d), playbackRate: e.playbackRate || 1 }); } catch (er) {}
   }
   function markPlaying(){
     const id = cur()?.id, on = playing();
@@ -1503,13 +1547,15 @@ const Player = (() => {
      so Wave lets you pick the sound output where the browser allows it, and shows how to connect a device where it doesn't. */
   let sinkId = '';
   const canSink = () => !!navigator.mediaDevices?.enumerateDevices && (P.ctx ? typeof P.ctx.setSinkId === 'function' : typeof el().setSinkId === 'function');
+  let castTarget = null;
   async function setSink(id){
     const real = id === 'default' ? '' : id;
-    try { if (P.ctx) await P.ctx.setSinkId(real); else await Promise.all(els.map(e => e.setSinkId(real))); sinkId = real; return true; } catch (er) { return false; }
+    try { if (castTarget) await castTarget.setSinkId(real); else if (P.ctx) await P.ctx.setSinkId(real); else await Promise.all(els.map(e => e.setSinkId(real))); sinkId = real; return true; } catch (er) { return false; }
   }
-  async function castMenu(){
-    if (!cur()) { toast('Play a song first'); return; }
-    const e = el();
+  async function castMenu(target){
+    const vidEl = target instanceof HTMLMediaElement ? target : null;
+    if (!vidEl && !cur()) { toast('Play a song first'); return; }
+    const e = vidEl || el(); castTarget = vidEl;
     if (typeof e.webkitShowPlaybackTargetPicker === 'function') { try { e.webkitShowPlaybackTargetPicker(); return; } catch (er) {} }
     let outs = [];
     if (canSink()) { try { outs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications'); } catch (er) {} }
@@ -1552,21 +1598,26 @@ const Player = (() => {
     const u = c.toDataURL('image/png'); artCache.set(m.id, u); return u;
   }
   function mediaSession(){ try {
-    const m = cur(); if (!m || !('mediaSession' in navigator)) return;
+    const m = cur(); if (!m || !('mediaSession' in navigator) || Bus.video) return;
     navigator.mediaSession.metadata = new MediaMetadata({ title: m.title, artist: m.artist, album: srcName() + ' · Wave.mp4', artwork: [{ src: artFor(m), sizes: '512x512', type: m.icon ? 'image/jpeg' : 'image/png' }] });
   } catch (e) {} }
   let lastPresence = '';
   function desktopPresence(){
     const d = window.waveDesktop; if (!d) return;
-    const m = cur(), e = el(), on = !!m && playing() && st().discordRpc;
+    const m = cur(), e = el(), on = !!m && playing() && st().discordRpc && !!S.user;
     if (on) P.idleAt = 0; else if (!P.idleAt) P.idleAt = Date.now();
-    const info = on ? { playing: true, title: m.title, artist: m.artist, playlist: srcName(), position: e.currentTime || 0, duration: (isFinite(e.duration) && e.duration) || m.duration || 0, rate: e.playbackRate || 1 } : (st().discordRpc && S.user ? { playing: false, idle: true, since: P.idleAt } : { playing: false });
-    const key = on ? [info.title, info.artist, info.playlist, Math.round((Date.now() / 1000 - info.position / info.rate) / 3), Math.round(info.duration), info.rate].join('|') : (info.idle ? 'idle' + info.since : 'off');
+    const vid = Bus.video && Bus.video.now ? Bus.video.now() : null;
+    const info = on ? { playing: true, title: m.title, artist: m.artist, playlist: srcName(), position: e.currentTime || 0, duration: (isFinite(e.duration) && e.duration) || m.duration || 0, rate: e.playbackRate || 1 }
+      : !st().discordRpc ? { playing: false }
+      : !S.user ? { playing: false, idle: true, status: 'launcher', since: P.idleAt }
+      : vid ? { playing: false, idle: true, status: 'cinema', title: vid.title, since: vid.since }
+      : { playing: false, idle: true, since: P.idleAt };
+    const key = on ? [info.title, info.artist, info.playlist, Math.round((Date.now() / 1000 - info.position / info.rate) / 3), Math.round(info.duration), info.rate].join('|') : (info.idle ? (info.status || 'idle') + (info.title || '') + info.since : 'off');
     if (key === lastPresence) return; lastPresence = key;
     try { d.presence(info); } catch (er) {}
   }
   if (window.waveDesktop) setInterval(desktopPresence, 10000);
-  function mediaSessionState(){ try { navigator.mediaSession.playbackState = cur() ? (playing() ? 'playing' : 'paused') : 'none'; if (!cur()) navigator.mediaSession.metadata = null; } catch (e) {} }
+  function mediaSessionState(){ if (Bus.video) return; try { navigator.mediaSession.playbackState = cur() ? (playing() ? 'playing' : 'paused') : 'none'; if (!cur()) navigator.mediaSession.metadata = null; } catch (e) {} }
   // keep the screen honest: whenever you come back to the app (or once a second while it's open), re-read what the audio is really doing
   const resync = () => {
     if (!cur()) return;
@@ -1578,14 +1629,15 @@ const Player = (() => {
   addEventListener('pagehide', () => saveResume());
   addEventListener('pageshow', resync); addEventListener('focus', resync);
   try { const ms = navigator.mediaSession;
-    ms.setActionHandler('play', play); ms.setActionHandler('pause', pause);
-    ms.setActionHandler('nexttrack', () => next(false)); ms.setActionHandler('previoustrack', prev);
-    ms.setActionHandler('seekto', d => seekTo(d.seekTime));
+    const to = (music, vid) => (...a) => Bus.video ? Bus.video[vid](...a) : music(...a);
+    ms.setActionHandler('play', to(play, 'play')); ms.setActionHandler('pause', to(pause, 'pause'));
+    ms.setActionHandler('nexttrack', to(() => next(false), 'next')); ms.setActionHandler('previoustrack', to(prev, 'prev'));
+    ms.setActionHandler('seekto', to(d => seekTo(d.seekTime), 'seekTo'));
     // no seekforward/seekbackward handlers: on iPhone they replace the lock screen's next/previous buttons with ±10s
   } catch (e) {}
 
   return { start, toggle, play, pause, next: () => next(false), prev, seekBy, stop, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
-    get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, label: stateLabel, srcName, gotoSource,
+    get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, label: stateLabel, srcName, gotoSource, castMenu, resession(){ mediaSession(); mediaSessionState(); progress(); },
     removeIds(ids){ if (!P.order.length) return; const c = P.order[P.i]; if (ids.includes(c)) { stop(); return; } P.order = P.order.filter(x => !ids.includes(x)); P.ids = P.ids.filter(x => !ids.includes(x)); P.i = P.order.indexOf(c); },
     syncOrder(plId, songs){ if (P.src?.type !== 'playlist' || P.src.id !== plId || !P.order.length) return; const c = P.order[P.i]; P.ids = songs.filter(id => mediaById(id)); if (!st().shuffle) { P.order = P.ids.slice(); P.i = Math.max(0, P.order.indexOf(c)); } } };
 })();
@@ -1760,7 +1812,7 @@ $('#avatarNext').addEventListener('click', () => {
 const TOS_UPDATED = 'December 7, 2026';
 function tosHTML(){ return `
   <h3>1. What Wave.mp4 is</h3>
-  <p>Wave.mp4 is a personal, offline media player. It plays audio files, and the sound from video files, that <b>you</b> choose from your own device. Wave.mp4 does not sell, stream, host, share or provide any music or other media, and it works without Wi-Fi or mobile data.</p>
+  <p>Wave.mp4 is a personal, offline media player. It plays audio files and video files that <b>you</b> choose from your own device. Wave.mp4 does not sell, stream, host, share or provide any music or other media, and it works without Wi-Fi or mobile data.</p>
   <h3>2. Your content is your responsibility</h3>
   <p>By using Wave.mp4 you agree that you alone are responsible for any files you add, play, upload, download, import, export, back up, send to another device or listen to. You agree that you own those files or have the legal right to use them, and that you won't use Wave.mp4 to copy, share or distribute content you don't have permission to use.</p>
   <h3>3. We are not responsible for user content</h3>
@@ -1778,18 +1830,80 @@ function tosHTML(){ return `
   <p>Your media is stored on the device you use, not on any server. If you clear your browser or app data, remove the app, reset Wave.mp4 or lose your device, your files may be lost. Backups are your responsibility: you can save a backup file in Settings, and a backup contains copies of your music, so only share it with people who have the right to those files.</p>
   <h3>6. Usage numbers</h3>
   <p>The Usage page counts how long you use the app, on which days, and what you play. These numbers are worked out and kept on your device only. They are never sent to us or to anyone else.</p>
-  <h3>7. Discord and other devices</h3>
+  <h3>7. Bug reports</h3>
+  <p>A bug report contains what you typed, your username, your device type and — if you leave the box ticked — the playback log (what the player did, without song names). It goes to the Wave.mp4 developers on Discord, and only when you press the button.</p>
+  <h3>8. Discord and other devices</h3>
   <p>In the computer app, while Discord is open, Wave.mp4 can show the song you are playing on your Discord profile. You can turn this off in Settings. When you send sound to a TV, speaker or headphones, your device's own system (such as AirPlay, Cast or Bluetooth) does the sending; Wave.mp4 doesn't control those devices and isn't responsible for them.</p>
-  <h3>8. Donations</h3>
+  <h3>9. Donations</h3>
   <p>Donations are voluntary gifts made through Cash App. They are not purchases, they don't unlock anything, and Wave.mp4 can't refund them.</p>
-  <h3>9. No warranty</h3>
+  <h3>10. No warranty</h3>
   <p>Wave.mp4 is provided "as is", with no guarantees. Some file types don't play on every device, and phones can pause or stop any app that is in the background. We are not liable for lost data, damage or problems caused by using the app.</p>
-  <h3>10. Changes</h3>
+  <h3>11. Changes</h3>
   <p>These terms may be updated from time to time. If you keep using Wave.mp4 after a change, you accept the new terms. If you don't agree, stop using the app.</p>
   <p style="margin-top:14px">Last updated: ${TOS_UPDATED}</p>`; }
 $('#tosBody').innerHTML = tosHTML();
 function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
+}
+const APP_VERSION = 16;
+const CHANGELOG = [
+  [16, 'December 7, 2026', ['New Cinema tab: add your own videos and watch them, with skip, next, shuffle, repeat, sleep timer and Stream', 'Report bug button on Home for telling the developers what went wrong', 'This version box and history', 'Scroll bars are hidden', 'iPhone: fixes for "says playing but no sound" after another app used the sound, and for labels saying Paused while music plays', 'Computer: the Discord status shows when you are in the launcher or watching a video']],
+  [15, 'December 7, 2026', ['When another app plays sound, Wave pauses and waits instead of fighting it', 'Removed the silent helper clip that could show up on the lock screen as a one-second loop', 'Resuming a song at its saved spot is gentler and more reliable', 'How it works button, full backup and restore, playback log', 'Launch page no longer stays slid up; sharper black hole', 'Computer: idle Discord status']],
+  [14, 'December 7, 2026', ['Sign in with just a username', 'Terms and Credits buttons on Home', 'Stream button in playlists', 'Wrapped became Usage, with time in the app by day']],
+  [13, 'December 7, 2026', ['Songs no longer overlap when one hands over to the next']],
+  [12, 'December 6, 2026', ['Reworked background playback on iPhone: the next song starts by itself', 'Video files are handed to the phone as audio only']],
+  [11, 'Earlier', ['Fits the whole iPhone screen, pop-ups sit on top of the keyboard', 'Lock-screen controls with the right song and time', 'Computer app with Discord status', 'Playlists with icons, pinning, drag to reorder, reverb, sleep timer, visualizer', 'Custom colours, backgrounds and the black hole']]
+];
+function renderVersion(){
+  const box = $('#verBox'); if (!box) return;
+  const [v, date, notes] = CHANGELOG[0], li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+  box.innerHTML = `<div class="v-top"><div><h2>What's new</h2><p class="sub">You are on version ${v} · ${esc(date)}</p></div><span class="v-tag">VERSION ${v}</span></div><ul>${li(notes)}</ul>
+    <button class="linkbtn" style="margin:12px 0 0" data-act="verHist">${S.verOpen ? 'Hide version history' : 'Show version history'}</button>
+    ${S.verOpen ? `<div class="v-old">${CHANGELOG.slice(1).map(([n, d, a]) => `<div><b>Version ${n}</b><small>${esc(d)}</small><ul>${li(a)}</ul></div>`).join('')}</div>` : ''}`;
+}
+/* Bug reports. A website cannot keep a secret: anything inside these files can be read by anyone, and a Discord webhook address is a secret
+   (whoever has it can post to the channel or delete the webhook). So the webhook is NOT in the app. Reports go to a small relay whose public
+   address is set in config.js; the relay keeps the webhook. Until a relay is set up, Send copies the report and opens the Discord server to paste it. */
+const DISCORD_INVITE = 'https://discord.gg/nFFr3zE9Dg';
+const bugEndpoint = () => typeof window.WAVE_BUG_URL === 'string' && /^https:\/\/[^\s]+$/.test(window.WAVE_BUG_URL.trim()) ? window.WAVE_BUG_URL.trim() : '';
+const deviceName = () => { const u = navigator.userAgent; return (window.waveDesktop ? 'Computer app' : isIOS ? 'iPhone/iPad' : /Android/i.test(u) ? 'Android' : /Mac/i.test(u) ? 'Mac browser' : /Windows/i.test(u) ? 'Windows browser' : 'Browser') + (isInstalled() && !window.waveDesktop ? ' (installed)' : ''); };
+function openBug(){
+  const direct = !!bugEndpoint();
+  openModal(`<h3>Report a bug</h3><p class="sub">Tell the developers what went wrong. They read every report.</p>
+    <div class="bugf">
+      <label>What went wrong?<textarea id="bugWhat" rows="4" maxlength="1000" placeholder="Example: the music stops when I lock my phone"></textarea></label>
+      <label>What were you doing when it happened? (optional)<textarea id="bugSteps" rows="2" maxlength="600" placeholder="Example: I pressed play on the lock screen after watching a video"></textarea></label>
+      <label>Your Discord name, if you want a reply (optional)<input type="text" id="bugWho" maxlength="60" autocomplete="off"></label>
+      <label class="chk"><input type="checkbox" id="bugLog" checked><span>Include the playback log<br><span class="note">It lists what the player did (starts, pauses, times). No song names.</span></span></label>
+      <div class="note">${direct ? `Sending shares what you typed, your username (${esc(accounts()[S.user]?.name || '')}) and your device type with the Wave.mp4 developers on Discord. Nothing is sent until you press Send.` : 'Your report is copied, then the Wave.mp4 Discord server opens so you can paste it in the bug reports channel.'}</div>
+      <div class="err" id="bugErr"></div>
+    </div>
+    <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="bugSend">${direct ? 'Send report' : 'Copy report'}</button></div>`);
+  $('#bugSend').onclick = sendBug;
+}
+async function sendBug(){
+  const what = $('#bugWhat').value.trim(), steps = $('#bugSteps').value.trim(), who = $('#bugWho').value.trim(), withLog = $('#bugLog').checked, err = m => { const e = $('#bugErr'); e.textContent = m; e.classList.add('on'); };
+  if (what.length < 8) return err('Please describe what went wrong (a sentence is enough).');
+  const user = accounts()[S.user]?.name || '—', url = bugEndpoint(), btn = $('#bugSend');
+  if (!url) {   // no relay yet: copy the report and send the person to the Discord server
+    const text = `**Wave.mp4 bug report**\n**What went wrong:** ${what}${steps ? `\n**What I was doing:** ${steps}` : ''}\n**User:** ${user} · **Version:** ${APP_VERSION} · **Device:** ${deviceName()}${who ? `\n**Discord:** ${who}` : ''}${withLog ? '\n```\n' + Log.lines.slice(-25).join('\n').slice(-1300) + '\n```' : ''}`;
+    let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch (e) {}
+    openModal(`<h3>${copied ? 'Report copied' : 'Copy your report'}</h3><p class="sub">${copied ? 'Now open the Wave.mp4 Discord server and paste it in the bug reports channel.' : 'Press and hold inside the box, choose Select All, then Copy. Then paste it in the bug reports channel of the Wave.mp4 Discord server.'}</p>
+      ${copied ? '' : `<textarea readonly style="width:100%;height:30vh;user-select:text;-webkit-user-select:text;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:14px">${esc(text)}</textarea>`}
+      <div class="m-row"><button class="btn ghost" data-m="close">Done</button><a class="btn primary" href="${DISCORD_INVITE}" target="_blank" rel="noopener noreferrer">Open Discord server</a></div>`);
+    return;
+  }
+  if (!navigator.onLine) return err('You are offline. Reports need the internet — connect and press Send again.');
+  const sent = (store.get('bugs') || []).filter(t => Date.now() - t < 600000);
+  if (sent.length >= 3) return err('You have sent 3 reports in the last 10 minutes. Please wait a little before sending another.');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  const fd = new FormData();
+  Object.entries({ what, steps, who, user, version: String(APP_VERSION), device: deviceName(), ua: navigator.userAgent, log: withLog ? Log.text().slice(-150000) : '' }).forEach(([k, v]) => fd.append(k, v));
+  try {
+    const r = await fetch(url, { method: 'POST', body: fd });
+    if (!r.ok) throw new Error('status ' + r.status);
+    store.set('bugs', sent.concat(Date.now())); closeModal(); toast('Thanks — your report was sent to the developers', 3200);
+  } catch (e) { btn.disabled = false; btn.textContent = 'Send report'; err("The report couldn't be sent. Check your internet connection and try again."); }
 }
 function openHow(){
   const steps = [
@@ -1800,7 +1914,9 @@ function openHow(){
     ['No internet needed', 'Everything is stored on this device. After the app is installed it works with no Wi-Fi or data.'],
     ['Lock screen and other apps', 'Control the music from your lock screen. If another app plays sound, Wave pauses and lets it play, then carries on afterwards or when you open Wave again.'],
     ['Keep it safe', 'Deleting the app from a phone deletes its music too. In Settings → Backup, <b style="display:inline">Back up everything</b> saves one file you can restore from the first screen after reinstalling.'],
-    ['Usage', 'The Usage tab shows how much you use Wave and on which days. Those numbers never leave your device.']
+    ['Cinema', 'The Cinema tab is for videos: add MP4 or other video files and watch them, with skip, next, shuffle, repeat, a sleep timer and Stream.'],
+    ['Usage', 'The Usage tab shows how much you use Wave and on which days. Those numbers never leave your device.'],
+    ['Something broken?', 'Tap <b style="display:inline">Report bug</b> on Home. Your report goes straight to the developers.']
   ];
   openModal(`<h3>How Wave.mp4 works</h3><p class="sub">Your own music, offline, in a few steps.</p><div class="how">${steps.map(([t, d], i) => `<div><i>${i + 1}</i><p><b>${t}</b><span>${d}</span></p></div>`).join('')}</div><div class="m-row"><button class="btn primary" data-m="close">Got it</button></div>`);
 }
@@ -1833,7 +1949,7 @@ async function enterApp(id){
   S.user = id; S.openPl = null;
   const acc = curAcc();
   $('#greetName').textContent = acc.name;
-  paintAvatar(); Stats.load(); Stats.open();
+  paintAvatar(); Stats.load(); Stats.open(); renderVersion();
   updateClock(); clearInterval(clockT); clockT = setInterval(updateClock, 1000);
   setPage('home'); show('app');
   try { navigator.storage?.persist?.(); } catch (e) {}
@@ -1860,9 +1976,12 @@ function setPage(p){
   if (p === 'settings') { S.snapshot = JSON.stringify(S.settings); renderSettings(); }
   if (p === 'playlists') renderPlaylistsPage();
   if (p === 'wrapped') renderWrapped();
+  if (p === 'cinema') { if (window.WaveCinema) WaveCinema.render(); else $('#page-cinema').innerHTML = `<h1 class="page-title">Cinema</h1><div class="empty"><div class="big">${ic('film', 30)}</div><b>Cinema isn\'t installed</b>The file cinema.js is missing next to index.html. Upload it and reopen Wave.</div>`; }
+  else if (window.WaveCinema) WaveCinema.leave();
 }
 $$('.nav button[data-page]').forEach(b => b.addEventListener('click', () => { if (b.dataset.page === 'playlists') { S.openPl = null; S.songSearch = ''; } setPage(b.dataset.page); }));
 function logout(){
+  if (window.WaveCinema) WaveCinema.leave(true);
   Player.stop(); Stats.save(); Stats.data = null;
   store.del('session'); ss.del(); clearInterval(clockT); S.user = null; S.media = []; S.playlists = [];
   $('#lUser').value = '';
@@ -1957,7 +2076,7 @@ function getDuration(blob){ return new Promise(r => {
 }); }
 async function loadLibrary(){
   const [media, pls] = await Promise.all([DB.all('media'), DB.all('playlists')]);
-  S.media = media.filter(m => m.user === S.user);
+  S.media = media.filter(m => m.user === S.user && !m.cinema);
   S.playlists = pls.filter(p => p.user === S.user).sort((a, b) => a.created - b.created);
   renderQueue(); renderPlaylistsPage(); scanVideo();
 }
@@ -2168,7 +2287,7 @@ function renderBanner(){
   const m = Player.cur(), src = Player.src;
   const show = S.settings.nowPlayingBanner && m && !(src?.type === 'playlist' && src.id === S.openPl);
   el.hidden = !show; if (!show) return;
-  el.innerHTML = `${songIcon(m)}<div class="meta"><small>${Player.label()}</small><div class="t">${esc(m.title)} <span class="r" style="display:inline">· ${esc(m.artist)}</span></div><div class="r">from <b>${esc(Player.srcName())}</b></div></div><button class="btn sm primary" data-pl-act="goto"><span class="lbl">Go to it</span>${ic('arrow', 16)}</button>`;
+  el.innerHTML = `${songIcon(m)}<div class="meta"><small data-live-label>${Player.label()}</small><div class="t">${esc(m.title)} <span class="r" style="display:inline">· ${esc(m.artist)}</span></div><div class="r">from <b>${esc(Player.srcName())}</b></div></div><button class="btn sm primary" data-pl-act="goto"><span class="lbl">Go to it</span>${ic('arrow', 16)}</button>`;
 }
 function filteredSongs(p){ const q = S.songSearch.trim().toLowerCase(), songs = p.songs.map(mediaById).filter(Boolean); return q ? songs.filter(m => (m.title + ' ' + m.artist).toLowerCase().includes(q)) : songs; }
 function paintSongList(p){
@@ -2554,6 +2673,7 @@ const comboOf = e => [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shi
 const KEY_NAMES = { Space: 'Space', ArrowRight: '→', ArrowLeft: '←', ArrowUp: '↑', ArrowDown: '↓', Enter: 'Enter', Backquote: '`', Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', Backslash: '\\' };
 const prettyKey = c => !c ? 'Not set' : c.split('+').map(p => KEY_NAMES[p] || p.replace(/^Key/, '').replace(/^Digit/, '').replace(/^Numpad/, 'Num ')).join(' + ');
 addEventListener('keydown', e => {
+  if (!capturing && Bus.video) { Bus.video.key(e); return; }   // while a video is open the keys belong to the video, not to the music shortcuts
   if (capturing) {
     e.preventDefault(); e.stopPropagation();
     if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
@@ -2721,6 +2841,8 @@ document.addEventListener('click', async e => {
     case 'logout': logout(); break;
     case 'terms': openTerms(); break;
     case 'how': openHow(); break;
+    case 'bug': openBug(); break;
+    case 'verHist': S.verOpen = !S.verOpen; renderVersion(); break;
     case 'backupAll': exportEverything(); break;
     case 'restoreAll': $('#importIn').click(); break;
     case 'copyLog': copyLog(); break;
@@ -2823,7 +2945,9 @@ function startAuth(){
   if (isInstalled()) startAuth();
   else { renderInstall(); show('install'); }
 })();
+window.WaveAPI = { $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION };
 })();
 </script>
+<script src="cinema.js" defer></script>
 </body>
 </html>
