@@ -36,13 +36,16 @@
 .cine-opts{display:grid;gap:8px;margin-bottom:16px}
 .cine-opts button{padding:13px 14px;border-radius:calc(14px*var(--rk));border:1px solid var(--line);background:var(--field);font-weight:600;font-size:15px;color:var(--text);text-align:left}
 .cine-opts button.on{border-color:var(--accent);color:var(--accent)}
+.cine-warn{font-size:11.5px;font-weight:700;color:#ffb347;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cine-note{margin:12px 0 0;padding:12px 14px;border:1px solid rgba(255,179,71,.45);background:rgba(255,179,71,.08);border-radius:calc(14px*var(--rk));font-size:13.5px;line-height:1.45;color:var(--text)}
+.cine-note b{color:#ffb347}
 .cine-name{width:100%;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:calc(14px*var(--rk));padding:12px 14px;font:inherit;font-size:16px;margin-bottom:16px;user-select:text;-webkit-user-select:text}`;
   document.head.appendChild(css);
 
   const pick = Object.assign(document.createElement('input'), { type: 'file', multiple: true, hidden: true, id: 'cineIn', accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv,.avi' });
   document.body.appendChild(pick);
 
-  const C = { user: null, items: [], cur: null, v: null, urls: new Map(), prefs: { pos: {}, shuffle: false, repeat: 'off' }, sleep: null, since: 0, saved: 0, drag: false };
+  const C = { user: null, items: [], cur: null, v: null, urls: new Map(), prefs: { pos: {}, shuffle: false, repeat: 'off', audio: {} }, sleep: null, since: 0, saved: 0, drag: false };
   const key = () => 'cinema.' + S.user;
   const savePrefs = () => { try { store.set(key(), C.prefs); } catch (e) {} };
   const byId = id => C.items.find(x => x.id === id);
@@ -51,8 +54,61 @@
 
   async function load(){
     C.user = S.user;
-    C.prefs = Object.assign({ pos: {}, shuffle: false, repeat: 'off' }, store.get(key()) || {});
+    C.prefs = Object.assign({ pos: {}, shuffle: false, repeat: 'off', audio: {} }, store.get(key()) || {});
     C.items = (await DB.all('media')).filter(m => m.user === S.user && m.cinema && m.blob).sort((a, b) => (a.added || 0) - (b.added || 0));
+    checkSound();
+  }
+
+  /* ---------- sound check ----------
+     A video file is a box holding a picture track and a sound track, and the sound can be stored in many formats. Phones and browsers
+     only play some of them: movies often carry Dolby (AC-3 / E-AC-3) or DTS sound, which a computer browser cannot play, so the picture
+     runs silently. Wave reads which format a file uses, says so up front, and double-checks while playing. */
+  const SOUND = { 'mp4a': ['AAC', 'mp4a.40.2'], 'ac-3': ['Dolby Digital (AC-3)', 'ac-3'], 'ec-3': ['Dolby Digital Plus (E-AC-3)', 'ec-3'], 'dtsc': ['DTS', 'dtsc'], 'dtsh': ['DTS-HD', 'dtsh'], 'dtsl': ['DTS-HD', 'dtsl'], 'dtse': ['DTS Express', 'dtse'],
+    'mlpa': ['Dolby TrueHD', 'mlpa'], 'Opus': ['Opus', 'opus'], 'fLaC': ['FLAC', 'flac'], 'alac': ['Apple Lossless', 'alac'], '.mp3': ['MP3', 'mp3'], 'samr': ['AMR', 'samr'], 'sowt': ['PCM', ''], 'twos': ['PCM', ''], 'lpcm': ['PCM', ''] };
+  const four = (dv, o) => String.fromCharCode(dv.getUint8(o), dv.getUint8(o + 1), dv.getUint8(o + 2), dv.getUint8(o + 3));
+  // returns the format code of the first sound track in an MP4/MOV file, 'none' if it has no sound track, '' if it can't tell
+  async function audioKind(blob){
+    try {
+      const size = blob.size, rd = async (o, n) => new DataView(await blob.slice(o, Math.min(size, o + n)).arrayBuffer());
+      let off = 0, moov = null;
+      for (let g = 0; g < 400 && off + 8 <= size; g++) {
+        const h = await rd(off, 16); if (h.byteLength < 8) break;
+        let sz = h.getUint32(0), hdr = 8; const type = four(h, 4);
+        if (!g && !['ftyp', 'moov', 'mdat', 'free', 'skip', 'wide', 'pnot', 'styp'].includes(type)) return '';
+        if (sz === 1) { if (h.byteLength < 16) break; sz = h.getUint32(8) * 4294967296 + h.getUint32(12); hdr = 16; } else if (sz === 0) sz = size - off;
+        if (sz < hdr) break;
+        if (type === 'moov') { moov = { off, sz }; break; }
+        off += sz;
+      }
+      if (!moov || moov.sz > 96 * 1048576 || moov.off + moov.sz > size) return '';
+      const dv = await rd(moov.off, moov.sz);
+      const kids = (a, b) => { const out = []; let p = a; for (let g = 0; g < 20000 && p + 8 <= b; g++) { let sz = dv.getUint32(p), hdr = 8; const type = four(dv, p + 4); if (sz === 1) { if (p + 16 > b) break; sz = dv.getUint32(p + 8) * 4294967296 + dv.getUint32(p + 12); hdr = 16; } else if (sz === 0) sz = b - p; if (sz < hdr || p + sz > b) break; out.push({ type, p, hdr, end: p + sz }); p += sz; } return out; };
+      const find = (box, t) => kids(box.p + box.hdr, box.end).find(x => x.type === t);
+      for (const tr of kids(dv.getUint32(0) === 1 ? 16 : 8, dv.byteLength)) {
+        if (tr.type !== 'trak') continue;
+        const mdia = find(tr, 'mdia'), hdlr = mdia && find(mdia, 'hdlr'); if (!hdlr || four(dv, hdlr.p + hdlr.hdr + 8) !== 'soun') continue;
+        const minf = find(mdia, 'minf'), stbl = minf && find(minf, 'stbl'), stsd = stbl && find(stbl, 'stsd'); if (!stsd || stsd.p + stsd.hdr + 16 > stsd.end) continue;
+        return four(dv, stsd.p + stsd.hdr + 12);
+      }
+      return 'none';
+    } catch (e) { return ''; }
+  }
+  const tester = document.createElement('video');
+  // '' = fine or unknown; otherwise a short reason why this device will stay silent
+  function soundProblem(code){
+    if (!code) return '';
+    if (code === 'none') return 'This file has no sound track';
+    const k = SOUND[code]; if (!k) return '';
+    if (!k[1]) return '';
+    return tester.canPlayType(`video/mp4; codecs="${k[1]}"`) || tester.canPlayType(`audio/mp4; codecs="${k[1]}"`) ? '' : k[0] + ' sound';
+  }
+  const soundOf = m => C.prefs.audio[m.id] ?? m.audio ?? '';
+  let checking = false;
+  async function checkSound(){
+    if (checking) return; checking = true; let dirty = false;
+    for (const m of C.items.slice()) { if (C.prefs.audio[m.id] !== undefined || m.audio !== undefined) continue; C.prefs.audio[m.id] = await audioKind(m.blob); dirty = true; }
+    checking = false;
+    if (dirty) { savePrefs(); if (!C.cur && page.classList.contains('on')) render(); }
   }
 
   /* length + a still picture for the card (best effort: some phones won't hand over a frame until the video is played) */
@@ -79,8 +135,8 @@
     let n = 0, failed = 0;
     for (const f of vids) {
       toast(`Adding video ${++n} of ${vids.length}…`, 60000);
-      const info = await probe(f);
-      const rec = { id: uid(), user: S.user, cinema: true, title: f.name.replace(/\.[^.]+$/, '').replace(/_+/g, ' ').trim() || 'Video', fileName: f.name, type: f.type || '', size: f.size, duration: info.duration, poster: info.poster, added: Date.now() + n, blob: f };
+      const info = await probe(f), audio = await audioKind(f);
+      const rec = { id: uid(), user: S.user, cinema: true, audio, title: f.name.replace(/\.[^.]+$/, '').replace(/_+/g, ' ').trim() || 'Video', fileName: f.name, type: f.type || '', size: f.size, duration: info.duration, poster: info.poster, added: Date.now() + n, blob: f };
       try { await DB.put('media', rec); C.items.push(rec); } catch (e) { failed++; }
     }
     toast(failed ? `${failed === vids.length ? 'Those videos' : plural(failed, 'video')} couldn't be saved — this device may be out of storage` : `${plural(vids.length, 'video')} added`, 3200);
@@ -94,7 +150,7 @@
     return `<div class="cine-card" data-id="${esc(m.id)}">
       <button class="cine-poster" data-c="open" aria-label="Play ${esc(m.title)}" style="${m.poster ? '' : 'background:' + grad(m.title)}">${m.poster ? `<img src="${m.poster}" alt="" draggable="false">` : `<span class="cine-ph">${ic('film', 34)}</span>`}
         ${m.duration > 0 ? `<span class="cine-len">${fmtTime(m.duration)}</span>` : ''}${pct > 1 ? `<i class="cine-prog" style="width:${pct.toFixed(1)}%"></i>` : ''}</button>
-      <div class="cine-meta"><div class="t" title="${esc(m.title)}">${esc(m.title)}</div><button data-c="menu" aria-label="More">${ic('dots', 18)}</button></div>
+      <div class="cine-meta"><div class="t" title="${esc(m.title)}">${esc(m.title)}</div><button data-c="menu" aria-label="More">${ic('dots', 18)}</button></div>${soundProblem(soundOf(m)) ? `<div class="cine-warn">No sound on this device</div>` : ''}
     </div>`;
   }
   function render(){
@@ -127,12 +183,14 @@
         <button data-c="repeat" title="Repeat">${ic('repeat', 20)}</button>
       </div>
       <div class="cine-extra">${pill('sleep', 'moon', 'Sleep')}${pill('cast', 'cast', 'Stream')}${pill('full', 'expand', 'Full screen')}</div>
+      <div id="cineNote"></div>
     </div>`;
+    C.heard = false; C.playedMs = 0; C.tick = 0; note(soundProblem(soundOf(m)));
     const v = C.v = $('#cineVid'), want = C.prefs.pos[id] || 0;
     v.addEventListener('loadedmetadata', () => { if (want > 5 && isFinite(v.duration) && want < v.duration - 15) { try { v.currentTime = want; } catch (e) {} } paint(); }, { once: true });
     v.addEventListener('timeupdate', onTime);
-    v.addEventListener('play', () => { try { if (Player.isPlaying()) Player.pause(); } catch (e) {} paint(); });
-    v.addEventListener('pause', () => { savePos(); paint(); });
+    v.addEventListener('play', () => { try { if (Player.isPlaying()) Player.pause(); } catch (e) {} paint(); status(); });
+    v.addEventListener('pause', () => { savePos(); paint(); status(); });
     v.addEventListener('ended', onEnded);
     v.addEventListener('error', () => { if (v.getAttribute('src')) toast("This device can't play that video file", 3500); });
     v.addEventListener('click', toggle);
@@ -143,6 +201,11 @@
     Bus.video = api; session(m);
     if (autoplay) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
     paint(); $('#content').scrollTop = 0;
+  }
+  // tell the person plainly when (and why) a video is silent here
+  function note(why){
+    const box = $('#cineNote'); if (!box) return;
+    box.innerHTML = why ? `<div class="cine-note"><b>No sound on this device.</b> ${esc(why)}${why.includes('no sound track') ? '.' : `, and ${window.waveDesktop ? 'the computer app' : isIOS ? 'this phone' : 'this browser'} can't play that format. The picture still plays. To get sound, convert the file so its audio is AAC (the free app HandBrake can do it: pick the audio codec "AAC") and add it again.`}</div>` : '';
   }
   function paintTime(){
     const v = C.v; if (!v) return;
@@ -164,6 +227,12 @@
   function onTime(){
     const v = C.v; if (!v) return;
     paintTime();
+    // double-check with the player itself: after a few seconds of running, has it produced any sound data at all?
+    const now = Date.now(); if (!v.paused && C.tick && now - C.tick < 1500) C.playedMs += now - C.tick; C.tick = now;
+    if (!C.heard && C.playedMs > 3500 && typeof v.webkitAudioDecodedByteCount === 'number') {
+      C.heard = true;
+      if (v.webkitAudioDecodedByteCount === 0 && !v.muted && !$('#cineNote .cine-note')) { const m = byId(C.cur), code = m && soundOf(m), k = SOUND[code]; note(code === 'none' ? 'This file has no sound track' : k ? k[0] + ' sound' : 'Its sound is stored in a format'); }
+    }
     if (Date.now() - C.saved > 4000) { C.saved = Date.now(); savePos(); }
     try { if (isFinite(v.duration) && v.duration > 0) navigator.mediaSession.setPositionState({ duration: v.duration, position: Math.min(v.currentTime, v.duration), playbackRate: v.playbackRate || 1 }); } catch (e) {}
   }
@@ -174,6 +243,7 @@
   function session(m){
     try { navigator.mediaSession.metadata = new MediaMetadata({ title: m.title, artist: 'Cinema · Wave.mp4', artwork: m.poster ? [{ src: m.poster, sizes: '480x270', type: 'image/jpeg' }] : [] }); } catch (e) {}
   }
+  const status = () => { try { Player.presence && Player.presence(); } catch (e) {} };   // Discord status follows the video straight away
   function toggle(){ const v = C.v; if (!v) return; if (v.paused || v.ended) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } else v.pause(); }
   function skip(sec){ const v = C.v; if (!v || !isFinite(v.duration)) return; v.currentTime = Math.max(0, Math.min(v.duration - .2, v.currentTime + sec)); paintTime(); }
   // dir: +1 next, -1 previous. auto = the video finished by itself
@@ -220,6 +290,7 @@
     if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} }
     C.cur = null; C.v = null; C.sleep = null; Bus.video = null;
     try { Player.resession(); Player.refresh(); } catch (e) {}
+    status();
     if (!silent) render();
   }
   // leaving the Cinema tab (or logging out) stops the video
@@ -255,7 +326,7 @@
       closeModal();
       if (!await confirmBox('Delete this video?', `"${m.title}" is removed from Wave on this device. The original file in your Files or Photos is not touched.`, 'Delete')) return;
       try { await DB.del('media', m.id); } catch (e) {}
-      C.items = C.items.filter(x => x.id !== m.id); delete C.prefs.pos[m.id]; savePrefs();
+      C.items = C.items.filter(x => x.id !== m.id); delete C.prefs.pos[m.id]; delete C.prefs.audio[m.id]; savePrefs();
       if (C.urls.has(m.id)) { URL.revokeObjectURL(C.urls.get(m.id)); C.urls.delete(m.id); }
       toast('Video deleted'); render();
     };
@@ -283,6 +354,6 @@
   });
   addEventListener('pagehide', savePos);
 
-  window.WaveCinema = { render, leave };
+  window.WaveCinema = { render, leave, audioKind, soundProblem };
   if (page.classList.contains('on')) render();
 })();
