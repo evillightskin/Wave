@@ -2,5 +2,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('waveDesktop', {
   isDesktop: true,
-  presence: info => ipcRenderer.send('wave:presence', info)
+  presence: info => ipcRenderer.send('wave:presence', info),
+  onUpdate: fn => ipcRenderer.on('wave:update', (event, build) => { try { fn(build); } catch (e) {} })   // "a newer Wave was downloaded"
 });

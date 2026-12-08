@@ -1,7 +1,7 @@
 {
   "name": "wave-desktop",
   "productName": "Wave",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Wave",
   "author": {
     "name": "Nightmare"
@@ -18,11 +18,12 @@
   "build": {
     "appId": "com.lightskinsuicide.wave",
     "productName": "Wave",
-    "copyright": "Copyright © 2026 Nightmare",
+    "copyright": "Copyright \u00a9 2026 Nightmare",
     "files": [
       "main.js",
       "preload.js",
       "discord.js",
+      "updater.js",
       "web/**/*"
     ],
     "directories": {

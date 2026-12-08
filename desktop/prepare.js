@@ -9,5 +9,5 @@ for (const f of files) {
   fs.copyFileSync(src, path.join(to, f));
 }
 // extra files: copied when they are there (the app works without them, that part just isn't available)
-for (const f of ['cinema.js', 'config.js']) { const src = path.join(from, f); if (fs.existsSync(src)) fs.copyFileSync(src, path.join(to, f)); else console.warn(`Note: ${f} is not in the repository`); }
+for (const f of ['cinema.js']) { const src = path.join(from, f); if (fs.existsSync(src)) fs.copyFileSync(src, path.join(to, f)); else console.warn(`Note: ${f} is not in the repository`); }
 console.log('Wave web files copied into desktop/web');
