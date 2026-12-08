@@ -17,7 +17,11 @@
 <style>
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--accent:#5ee7ff;--accent2:#7b5cff;--on-accent:#061018;--bg:#01020a;--panel:rgba(18,22,34,.55);--panel2:rgba(30,36,54,.65);--field:rgba(0,0,0,.35);--line:rgba(255,255,255,.1);--hover:rgba(255,255,255,.06);--text:#eef2ff;--muted:rgba(238,242,255,.6);--danger:#ff3b3b;--ok:#3ddc84;--btn-a:1;--rk:1;--navh:66px;--launch:#1a56db}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);-webkit-font-smoothing:antialiased}
+.fontgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-top:8px}
+.fontgrid button{padding:10px 8px;border-radius:calc(14px*var(--rk));border:1px solid var(--line);background:var(--hover);text-align:center;line-height:1.2}
+.fontgrid button b{display:block;font-size:22px;font-weight:700}.fontgrid button small{font-size:12px;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.fontgrid button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 body{overflow:hidden;overscroll-behavior:none;position:relative}
 /* iPhone/iPad home-screen apps report a page that is one status bar too short; this stretches it to the real screen */
 html.gapfix{height:calc(100% + var(--gap,0px))}
@@ -124,7 +128,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 @media (max-width:820px){.hero,.card{flex-basis:100%}.auth-wrap{row-gap:10px}.hero .brand{margin-top:-3px;margin-bottom:6px}}
 
 /* ---------- terms ---------- */
-#tos{background:rgba(0,0,0,.4);align-items:center;justify-content:center;padding:max(16px,var(--sat)) 16px max(16px,var(--sab))}
+#tos{background:rgba(0,0,0,.4);align-items:center;justify-content:center;padding:max(16px,calc(var(--sat) + var(--topx,0px))) 16px max(16px,var(--sab))}
 .tos-card{width:100%;max-width:640px;max-height:100%;display:flex;flex-direction:column;border-radius:calc(26px*var(--rk));overflow:hidden}
 .tos-head{padding:22px 24px 14px;border-bottom:1px solid var(--line)}
 .tos-head .brand{font-size:18px;margin-bottom:12px}
@@ -162,18 +166,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .hb.half{flex:1 1 calc(50% - 8px);max-width:calc(50% - 8px)}
 @media (max-width:760px){.hb.half{flex-basis:100%;max-width:100%}}
 .hb .greet{margin:clamp(10px,3vh,34px) 0 clamp(2px,1.5vh,14px)}
-.hb-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;padding:6px 8px 6px 12px;border-radius:calc(14px*var(--rk));border:1px dashed var(--accent);background:var(--panel)}
-.hb-bar b{font-size:13px;margin-right:auto}
-.hb-bar button{height:32px;min-width:32px;padding:0 9px;border-radius:999px;border:1px solid var(--line);background:var(--hover);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px}
-.hb-bar button:disabled{opacity:.3}
-body.arranging .hb.off > :not(.hb-bar){opacity:.3;pointer-events:none}
-#hbTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1 1 100%;order:-1;padding:12px 14px;border-radius:calc(18px*var(--rk));background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px}
-#hbTop span{margin-right:auto;line-height:1.35}
-#hbTop button{height:36px;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.22);color:inherit;font-weight:800;font-size:13px}
 .tabsort{display:grid;gap:6px;margin-top:8px}
 .tabsort div{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:calc(12px*var(--rk));background:var(--hover);border:1px solid var(--line);font-weight:700;font-size:14px}
 .tabsort div span{margin-right:auto}
-.tabsort button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}.tabsort button:disabled{opacity:.25}
+.tabsort button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);flex:none}.tabsort button:disabled{opacity:.25}
+.tabsort button.txt{width:auto;min-width:64px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.tabsort div.off span{opacity:.45}
 #mileBox{padding:14px 18px}
 .m-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .m-head h2{font-size:17px}.m-head span{color:var(--muted);font-size:13px;font-weight:600}
@@ -195,21 +193,26 @@ details.trim{margin:4px 0 14px;border:1px solid var(--line);border-radius:calc(1
 details.trim summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:12px 0;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
 details.trim summary::-webkit-details-marker{display:none}
 details.trim summary small{font-weight:600;color:var(--muted)}
-.tr-top{display:flex;align-items:center;gap:10px;margin:2px 0 14px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.tr-play{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
-.tr-keep{margin-left:auto;color:var(--muted);font-weight:600;text-align:right;line-height:1.35}
-.tr-strip{position:relative;height:78px;margin:0 14px;border-radius:12px;background:rgba(127,127,127,.14);border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
-.tr-strip canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;pointer-events:none}
+.tr-top{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.tr-play{width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
+.tr-keep{margin-left:auto;color:var(--muted);font-weight:600;text-align:right}
+.tr-nudge{height:28px;padding:0 7px;border-radius:999px;border:1px solid var(--line);background:var(--hover);font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:2px;flex:none}
+.tr-strip{position:relative;height:54px;margin:0 12px;border-radius:10px;background:rgba(127,127,127,.14);border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.tr-strip canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;pointer-events:none}
 .tr-dim{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.66);pointer-events:none}
-.tr-dim.l{left:0;border-radius:12px 0 0 12px}.tr-dim.r{right:0;border-radius:0 12px 12px 0}
-.tr-h{position:absolute;top:-5px;bottom:-5px;width:30px;margin-left:-15px;display:grid;place-items:center;cursor:ew-resize;z-index:3}
-.tr-h i{width:10px;height:100%;border-radius:6px;background:var(--accent);box-shadow:0 0 0 2px rgba(0,0,0,.4)}
-.tr-cut{position:absolute;top:0;bottom:0;min-width:4px;background:repeating-linear-gradient(45deg,rgba(255,90,90,.55) 0 6px,rgba(255,90,90,.3) 6px 12px);border-left:2px solid #ff6b6b;border-right:2px solid #ff6b6b;cursor:grab}
-.tr-ch{position:absolute;top:0;bottom:0;width:22px;left:-11px;cursor:ew-resize}.tr-ch.r{left:auto;right:-11px}
-.tr-x{position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#ff6b6b;color:#fff;font-size:15px;font-weight:800;line-height:1;display:grid;place-items:center;z-index:5}
-.tr-ph{position:absolute;top:-7px;bottom:-7px;width:2px;margin-left:-1px;background:var(--text);pointer-events:none;z-index:1;border-radius:2px}
-.tr-btns{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
-details.trim .note{font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:12px}
+.tr-dim.l{left:0;border-radius:10px 0 0 10px}.tr-dim.r{right:0;border-radius:0 10px 10px 0}
+.tr-seg{position:absolute;top:0;bottom:0;pointer-events:none}
+.tr-seg.off{background:repeating-linear-gradient(45deg,rgba(255,90,90,.6) 0 6px,rgba(255,90,90,.34) 6px 12px)}
+.tr-seg.sel{box-shadow:0 0 0 2px var(--text) inset}
+.tr-pt{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;border-radius:2px;background:#ffd166;pointer-events:none;z-index:2}
+.tr-pt::before{content:"";position:absolute;left:-4px;top:-5px;width:11px;height:11px;border-radius:50%;background:#ffd166}
+.tr-h{position:absolute;top:-4px;bottom:-4px;width:26px;margin-left:-13px;display:grid;place-items:center;cursor:ew-resize;z-index:3;pointer-events:none}
+.tr-h i{width:8px;height:100%;border-radius:5px;background:var(--accent);box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.tr-ph{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:var(--text);pointer-events:none;z-index:4;border-radius:2px}
+.tr-ph::before{content:"";position:absolute;left:-5px;top:-6px;border:6px solid transparent;border-top-color:var(--text)}
+.tr-btns{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.tr-btns .btn{height:36px;padding:0 12px;font-size:13px}
+details.trim .note{font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:10px}
 .big-hint{width:100%;text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:16px}
 .upnext small{color:var(--muted);font-size:12.5px;font-weight:600}
 .bl-row{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:calc(12px*var(--rk));cursor:pointer;min-width:0}
@@ -362,7 +365,7 @@ details.trim .note{font-size:12.5px;color:var(--muted);line-height:1.45;margin-b
 @media (max-width:560px){.nc-vol{max-width:none;flex-basis:100%;order:3}}
 
 /* big view */
-#big{position:absolute;inset:0;z-index:40;display:flex;justify-content:center;padding:calc(var(--sat) + 10px) calc(clamp(14px,3vw,36px) + var(--sar)) calc(var(--sab) + 18px) calc(clamp(14px,3vw,36px) + var(--sal));transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.7)),var(--panel);overflow-y:auto}
+#big{position:absolute;inset:0;z-index:40;display:flex;justify-content:center;padding:calc(var(--sat) + var(--topx,0px) + 10px) calc(clamp(14px,3vw,36px) + var(--sar)) calc(var(--sab) + 18px) calc(clamp(14px,3vw,36px) + var(--sal));transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.7)),var(--panel);overflow-y:auto}
 #big.open{transform:none}
 .big-in{width:100%;max-width:1100px;display:flex;flex-direction:column;min-height:100%}
 .big-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
@@ -486,9 +489,9 @@ details.trim .note{font-size:12.5px;color:var(--muted);line-height:1.45;margin-b
 .chips button{height:46px;border-radius:calc(12px*var(--rk));background:var(--hover);border:1px solid var(--line);font-weight:700;font-size:14px;opacity:var(--btn-a)}
 .chips button.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
 @keyframes fade{from{opacity:0}}
-@media (max-width:560px){#modal{align-items:flex-end;padding:0 10px max(12px,var(--sab))}#modal.kb{padding-bottom:10px}.m-card{max-width:none;max-height:calc(100% - var(--sat) - 12px);border-radius:calc(26px*var(--rk))}#modal.kb .m-card{max-height:100%}}
+@media (max-width:560px){#modal{align-items:flex-end;padding:0 10px max(12px,var(--sab))}#modal.kb{padding-bottom:10px}.m-card{max-width:none;max-height:calc(100% - var(--sat) - var(--topx,0px) - 12px);border-radius:calc(26px*var(--rk))}#modal.kb .m-card{max-height:100%}}
 
-#toast{position:absolute;left:50%;top:calc(var(--sat) + 12px);z-index:95;transform:translate(-50%,-24px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:92%;text-align:center}
+#toast{position:absolute;left:50%;top:calc(var(--sat) + var(--topx,0px) + 12px);z-index:95;transform:translate(-50%,-24px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:92%;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #dropAll{position:absolute;inset:12px;z-index:60;border:2px dashed var(--accent);border-radius:24px;background:rgba(0,0,0,.6);display:none;place-items:center;font-weight:800;font-size:20px;color:var(--accent);pointer-events:none;text-align:center;padding:20px}
 #dropAll.on{display:grid}
@@ -720,7 +723,7 @@ const I = {
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   note:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
-  wave:'<path d="M2 12h2l3-7 4 14 4-10 3 5h4"/>',
+  wave:'<path d="M2 12h2l3-7 4 14 4-10 3 5h4"/>', mic:'<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
   grip:'<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
   key:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
@@ -861,7 +864,7 @@ const DEFAULTS = {
   volume: 80, autoplay: true, crossfade: 0, smoothPause: true, prevRestarts: true, resume: true,
   speed: 100, keepPitch: true, eqPreset: 'flat', eqBass: 0, eqMid: 0, eqTreble: 0, shuffle: false, repeat: 'all',
   fxEngine: !isIOS, sleepFade: 30, keepReady: -1, autoResume: true, discordRpc: true, vizStyle: 'bars',
-  plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, lockHold: true,
+  plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, lockHold: true, font: 'system', vocalsOnly: false,
   homeOrder: ['greet', 'queue', 'miles', 'ver'], homeHalf: {}, homeHide: {}, tabOrder: ['home', 'playlists', 'cinema', 'wrapped', 'settings'],
   keysOn: true, keys: { ...DEFAULT_KEYS },
   bhOn: true, bhColor: '#3a8bff', bhSize: 100, bhSpeed: 100, bhBright: 100, bhInteractive: true,
@@ -886,8 +889,32 @@ const S = { settings: loadSettings(), user: null, media: [], playlists: [], open
 const saveSettings = () => store.set('settings', S.settings);
 let bgURL = null;
 
+/* Fonts that are already on phones and computers (nothing is downloaded, so they work with no internet).
+   Each list names the font on iPhone/Mac first, then the closest ones on Windows and Android. */
+const FONTS = {
+  system: ['Standard', '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif'],
+  rounded: ['Rounded', 'ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Varela Round","Segoe UI",Roboto,sans-serif'],
+  soft: ['Soft', '"Avenir Next",Avenir,"Segoe UI Variable",Candara,Corbel,Roboto,sans-serif'],
+  geometric: ['Geometric', 'Futura,"Century Gothic","Avenir Next","Trebuchet MS",sans-serif'],
+  classic: ['Classic', '"Gill Sans","Gill Sans MT",Optima,"Trebuchet MS",Calibri,sans-serif'],
+  wide: ['Wide', 'Verdana,Tahoma,"DejaVu Sans",sans-serif'],
+  tall: ['Tall', '"Avenir Next Condensed","DIN Condensed","Arial Narrow",Bahnschrift,"Roboto Condensed",sans-serif-condensed,sans-serif'],
+  heavy: ['Heavy', 'Impact,Haettenschweiler,"Arial Black","Roboto Black",sans-serif'],
+  serif: ['Serif', 'ui-serif,"New York",Georgia,Cambria,"Times New Roman",serif'],
+  elegant: ['Elegant', 'Didot,"Bodoni 72",Baskerville,"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif'],
+  slab: ['Slab', 'Rockwell,"Rockwell Nova","Roboto Slab","Courier New",serif'],
+  mono: ['Mono', 'ui-monospace,"SF Mono",Menlo,Consolas,"Cascadia Mono","Roboto Mono",monospace'],
+  typewriter: ['Typewriter', '"American Typewriter","Courier New",Courier,monospace'],
+  marker: ['Marker', '"Marker Felt","Chalkboard SE","Comic Sans MS","Segoe Print",casual,cursive'],
+  notes: ['Notepad', 'Noteworthy,"Bradley Hand","Ink Free","Segoe Print","Comic Sans MS",cursive'],
+  script: ['Handwriting', '"Snell Roundhand","Savoye LET","Segoe Script","Lucida Handwriting","Dancing Script",cursive'],
+  chalk: ['Chalk', 'Chalkduster,"Segoe Print","Comic Sans MS",fantasy'],
+  engraved: ['Engraved', 'Copperplate,"Copperplate Gothic Light","Copperplate Gothic Bold",Papyrus,serif']
+};
+if (isIOS) document.documentElement.style.setProperty('--topx', '24px');   // newer iPhones blur a strip just under the clock; keep headers and messages below it
 function applySettings(){
   const st = S.settings, root = document.documentElement.style;
+  root.setProperty('--font', (FONTS[st.font] || FONTS.system)[1]);
   try { applyLayout(); } catch (e) {}
   [['cinema', 'tabCinema'], ['wrapped', 'tabUsage']].forEach(([pg, k]) => { const b = document.querySelector(`.nav button[data-page="${pg}"]`); if (b) b.hidden = st[k] === false; });
   const bgHex = st.oled ? '#000000' : st.bgColor, bg = hexRgb(bgHex), light = !st.oled && lum(bg) > .5, ac = hexRgb(st.accent);
@@ -1112,20 +1139,21 @@ const Player = (() => {
   P.intent = 'pause'; P.progAt = 0; P.progT = -1; P.tick = 0; P.skips = 0; P.errTry = null;
   const setIntent = v => { P.silAt = 0; P.silTries = 0; P.needOpen = false; P.intent = v; P.intentAt = P.progAt = Date.now(); P.stuckAt = 0; P.frozen = false; P.handFail = false; P.sysAt = 0; P.hold = false; P.quick = false; };
   P.hold = false; P.quick = false; P.intentAt = 0; P.dataAt = 0; P.lbl = '';
-  const log = msg => { try { const e = els[P.active]; Log.add(`${msg} | p${P.active} rs${e.readyState} ns${e.networkState} ${e.paused ? 'paused' : 'run'}${e.muted ? ' muted' : ''}${e.ended ? ' ended' : ''} ${(e.currentTime || 0).toFixed(1)}/${isFinite(e.duration) ? e.duration.toFixed(0) : '?'} want:${P.intent}${P.hold ? ' HOLD' : ''}${P.holdOn ? ' SILENT-HOLD' : ''}${P.back ? ' BACK' : ''}${P.pendingSeek != null ? ' seek→' + (+P.pendingSeek).toFixed(1) : ''}${P.want != null ? ' want→' + (+P.want).toFixed(1) : ''}${AS ? ' as:' + AS.state : ''}${document.hidden ? ' bg' : ''}`); } catch (er) {} };
+  const log = msg => { try { const e = els[P.active]; Log.add(`${msg} | p${P.active} rs${e.readyState} ns${e.networkState} ${e.paused ? 'paused' : 'run'}${e.muted ? ' muted' : ''}${e.ended ? ' ended' : ''} ${(e.currentTime || 0).toFixed(1)}/${isFinite(e.duration) ? e.duration.toFixed(0) : '?'} want:${P.intent}${P.hold ? ' HOLD' : ''}${P.holdOn ? ' SILENT-HOLD' : ''}${P.back ? ' BACK' : ''}${P.pendingSeek != null ? ' seek→' + (+P.pendingSeek).toFixed(1) : ''}${P.want != null ? ' want→' + (+P.want).toFixed(1) : ''}${AS ? ' as:' + (asState() || '?') : ''}${document.hidden ? ' bg' : ''}`); } catch (er) {} };
   P.pos = 0; P.seekTries = 0; P.seekAt = 0; P.hidAt = 0; P.stuckAt = 0; P.tries = 0; P.nextTry = 0; P.frozen = false; P.handFrom = -1; P.handAt = 0; P.handFail = false; P.selfAt = 0; P.sysAt = 0; P.sysInt = false; P.intAt = 0;
   const AS = isIOS && navigator.audioSession ? navigator.audioSession : null;   // iPhone: only looked at (for the log, and to tell "another app took the sound" from "headphones unplugged") — never changed
-  const interrupted = () => !!AS && AS.state === 'interrupted';
+  const asState = () => (AS && typeof AS.state === 'string' ? AS.state : null);   // some iPhones have audioSession but no readable state (seen in a real log): then it is "unknown"
+  const interrupted = () => asState() === 'interrupted';
   // "Hold": another app (TikTok, a call, Discord…) has the sound. Wave steps aside and waits — it never fights for the sound,
   // because every attempt to start would cut the other app off. It comes back when the phone says the other sound is over,
   // when the phone restarts the song itself, when you open Wave, or when you press play.
   const setHold = v => { if (!v) P.needOpen = false; if (P.hold !== v) { P.hold = v; log(v ? 'HOLD: another app has the sound' : 'hold over'); refresh(); } };
   function release(){ if (P.hold) { setHold(false); P.stuckAt = 0; } kick(); }
   if (AS) AS.addEventListener?.('statechange', () => {
-    log('audio session → ' + AS.state);
+    log('audio session → ' + (asState() || 'changed (state not readable on this phone)'));
     if (SIMPLE) {
-      if (AS.state === 'interrupted') { P.intAt = Date.now(); if (Date.now() - P.sysAt < 2500 && P.intent !== 'play' && st().autoResume) P.back = true; }
-      else if (AS.state === 'active') sBack('the other sound is over');
+      if (asState() === 'interrupted') { P.intAt = Date.now(); if (Date.now() - P.sysAt < 2500 && P.intent !== 'play' && st().autoResume) P.back = true; }
+      else if (asState() === 'active') sBack('the other sound is over');
       return;
     }
     if (AS.state === 'interrupted') {
@@ -1223,8 +1251,25 @@ const Player = (() => {
     if (n.muted) { P.selfAt = Date.now(); if (n.currentTime > 0) { try { n.currentTime = 0; } catch (er) {} } n.muted = false; P.lastT = 0; P.pos = 0; }
     o.muted = true;   // the finished player goes quiet for good, so the lock screen only ever follows the song that is on
   }
+  /* ----- vocals only ----- */
+  const voxPill = () => `<button class="pill${st().vocalsOnly ? ' on' : ''}" data-pl-act="vox">${ic('mic', 14)}<span data-vox-label>${Vox.busy ? 'Vocals ' + Vox.pct + '%' : 'Vocals'}</span></button>`;
+  function paintVox(){ $$('[data-pl-act="vox"]').forEach(b => { b.classList.toggle('on', !!st().vocalsOnly); const l = b.querySelector('[data-vox-label]'); if (l) l.textContent = Vox.busy ? 'Vocals ' + Vox.pct + '%' : 'Vocals'; }); }
+  function swapSrc(){ const m = cur(); if (!m || P.holdOn) return; const t = curTime(), on = SIMPLE ? playing() : P.intent === 'play' && !el().paused; load(on, false, t, true); }   // same song, same spot, other file
+  async function voxPrepare(m, loud){
+    if (m.vox) return; if (m.voxNo) { if (loud) toast(Vox.why(m), 4500); return; }
+    if (Vox.busy) { if (loud) toast('Still working on another song — try again in a moment'); return; }
+    if (loud) toast('Making a vocals-only copy of this song. Keep Wave open — it takes a little while', 4200);
+    const ok = await Vox.make(m);
+    if (ok && st().vocalsOnly && cur() && cur().id === m.id) { swapSrc(); toast('Vocals only'); }
+  }
+  function voxToggle(){
+    const s = st(), m = cur(); s.vocalsOnly = !s.vocalsOnly; saveSettings(); paintVox();
+    if (!s.vocalsOnly) { toast('Whole song again'); if (m && m.vox) swapSrc(); return; }
+    if (m && m.vox) { swapSrc(); toast('Vocals only'); } else if (m) voxPrepare(m, true); else toast('Vocals only: on');
+  }
   function load(play, xfade, at, quiet){
     const m = cur(); if (!m) return stop();
+    if (st().vocalsOnly && !m.vox && !m.voxNo && !document.hidden) setTimeout(() => { if (st().vocalsOnly && cur() === m) voxPrepare(m); }, 400);   // "Vocals" is on and this song has no copy yet
     if (!(at > 0)) at = startAt(m);   // a trimmed song starts where its kept part starts
     if (SIMPLE) return sLoad(play, at, quiet);
     ensureCtx(); P.ctx?.resume?.();
@@ -1496,7 +1541,11 @@ const Player = (() => {
   function sHidden(){   // Wave just went to the background
     const e = els[0], now = Date.now(); if (!cur() || P.holdOn || !(e.paused || e.ended)) return;
     P.stale = true;   // a paused player that sat in the background can "play" without sound on newer iPhones — it gets its file again on the next play
-    if (!e.ended && P.intent !== 'play' && !P.back && holdAllowed() && P.pausedAt && now - P.pausedAt < 120000 && AS && AS.state === 'active') sHoldStart('left Wave just after pausing');
+    // You paused, then left: the phone would freeze Wave within seconds and lock-screen Play would reach nothing (seen in a real log:
+    // the press only arrived when the app was opened again). So keep the player awake. Only after YOUR pause, and only if it was recent —
+    // then no other app can be playing yet, so nothing is taken away from anyone.
+    const known = asState();
+    if (!e.ended && P.intent !== 'play' && !P.back && holdAllowed() && P.pausedAt && now - P.pausedAt < HOLD_MS && (known == null || known === 'active')) sHoldStart('left Wave after pausing');
   }
   const sWant = t => { P.want = t > .5 ? t : null; P.wantTries = 0; P.wantAt = 0; };
   function sCur(){
@@ -1590,7 +1639,7 @@ const Player = (() => {
     e.addEventListener('pause', () => {
       if (P.holdOn) { if (e.paused && Date.now() - P.selfAt > 600) sHoldStop('the phone took the sound'); return; }   // another app started playing: let it
       if (e.paused && !e.ended && P.intent === 'play' && e.getAttribute('src') && Date.now() - P.selfAt > 600) {   // still paused when this arrives, and neither you nor Wave asked for it
-        const now = Date.now(), other = !AS || AS.state === 'interrupted' || now - P.intAt < 2500;
+        const now = Date.now(), known = asState(), other = known == null || known === 'interrupted' || now - P.intAt < 2500;
         log('paused by the phone' + (other ? ' — another app has the sound' : ''));
         if (!e.seeking && e.currentTime > 0 && P.want == null) P.pos = e.currentTime;
         setIntent('pause'); P.sysAt = now; P.back = other && !!st().autoResume;
@@ -1754,7 +1803,7 @@ const Player = (() => {
           ${repBtn(18)}
         </div>
         ${PHONE_VOLUME ? '' : `<div class="nc-vol"><button class="iconbtn" data-pl-act="mute" title="Mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="100" value="${vol}" style="--p:${vol}%" aria-label="Volume"><span class="volpct" data-volpct>${vol}%</span></div>`}
-        <div class="grp">${sleepPill()}${castPill()}${isIOS ? '' : `<button class="pill" data-pl-act="fx" title="Reverb">${ic('wave', 14)}Reverb</button>`}</div>
+        <div class="grp">${sleepPill()}${castPill()}${voxPill()}${isIOS ? '' : `<button class="pill" data-pl-act="fx" title="Reverb">${ic('wave', 14)}Reverb</button>`}</div>
       </div>`;
   }
   function bigHTML(m){
@@ -1774,7 +1823,7 @@ const Player = (() => {
             ${repBtn(22)}
           </div>
           ${PHONE_VOLUME ? '' : `<div class="nc-vol" style="max-width:none;width:100%;margin-top:12px"><button class="iconbtn" data-pl-act="mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="100" value="${vol}" style="--p:${vol}%" aria-label="Volume"><span class="volpct" data-volpct>${vol}%</span></div>`}
-          <div class="big-extra">${sleepPill()}${castPill()}${isIOS ? '' : `<button class="pill" data-pl-act="fx">${ic('wave', 14)}Reverb</button>`}${PHONE_VOLUME ? `<span class="phone-vol">${ic('vol', 14)}Use your phone’s volume buttons</span>` : ''}</div>
+          <div class="big-extra">${sleepPill()}${castPill()}${voxPill()}${isIOS ? '' : `<button class="pill" data-pl-act="fx">${ic('wave', 14)}Reverb</button>`}${PHONE_VOLUME ? `<span class="phone-vol">${ic('vol', 14)}Use your phone’s volume buttons</span>` : ''}</div>
           ${PHONE_VOLUME ? `<p class="big-hint">Swipe up or down to change song</p>` : ''}
         </div>
         ${PHONE_VOLUME ? '' : `<div class="big-right"><div class="viz-card glass upnext"><div class="viz-top"><b>Up next</b><small>Scroll to change song</small></div><div id="bigList">${bigListHTML()}</div></div></div>`}
@@ -1872,7 +1921,7 @@ const Player = (() => {
     const a = b.dataset.plAct;
     if (a === 'goto') { e.stopPropagation(); closeBig(); gotoSource(); return; }
     ({ toggle, next: () => next(false), prev, shuffle: toggleShuffle, repeat: cycleRepeat, mute: toggleMute,
-       big: openBig, close: closeBig, sleep: sleepMenu, cast: castMenu,
+       big: openBig, close: closeBig, sleep: sleepMenu, cast: castMenu, vox: voxToggle,
        fx: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) openFx(p); },
        edit: () => { const m = cur(); if (m) openEditSong(m); } })[a]?.();
   });
@@ -1974,6 +2023,7 @@ const Player = (() => {
 
   return { start, toggle, play, pause, next: () => next(false), prev, seekBy, stop, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
     get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
+    paintVox, swapSrc,
     syncSet(ids){   // the setlist was reordered or changed while it is playing
       if (P.src?.type !== 'setlist' || !P.order.length) return; const c = P.order[P.i], was = P.i;
       const next = ids.filter(id => mediaById(id)); if (!next.includes(c)) next.splice(Math.min(was, next.length), 0, c);   // the song that is on stays on
@@ -1993,6 +2043,18 @@ const isPreview = (() => { try { return !!window.waveDesktop || location.protoco
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; if ($('#install').classList.contains('on')) renderInstall(); });
 addEventListener('appinstalled', () => { deferredPrompt = null; renderInstall(true); });
 let instPlat = null;
+/* The computer installer. The build workflow publishes "Wave Setup.exe" in a GitHub release called "desktop"; this asks GitHub where it is. */
+const REPO = (() => { const h = location.hostname.match(/^([^.]+)\.github\.io$/), seg = location.pathname.split('/').filter(Boolean)[0]; return h && seg ? `${h[1]}/${seg}` : 'evillightskin/Wave'; })();
+let desktopDL = null;   // null = not asked yet · false = nothing published (or no internet) · { exe, dmg, page }
+async function findDesktop(){
+  if (desktopDL !== null) return; desktopDL = false;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/desktop`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (r.ok) { const j = await r.json(), pick = ext => ((j.assets || []).find(a => String(a.name).toLowerCase().endsWith(ext)) || {}).browser_download_url || ''; desktopDL = { exe: pick('.exe'), dmg: pick('.dmg') }; }
+    else if (r.status !== 404) desktopDL = { page: `https://github.com/${REPO}/releases/tag/desktop` };   // (GitHub is busy: send people to the page instead)
+  } catch (e) {}
+  if ($('#install').classList.contains('on')) renderInstall();
+}
 const detectPlat = () => isIOS ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : /Mac/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'windows';
 function renderInstall(done){
   const card = $('#instCard'), mine = detectPlat(); instPlat ||= mine;
@@ -2006,11 +2068,18 @@ function renderInstall(done){
     mac: ['In <b>Safari</b>: click <b>File</b> → <b>Add to Dock</b> in the menu bar, then <b>Add</b>', `In <b>Chrome</b> or <b>Edge</b>: click the <b>install icon</b> ${inst} at the right end of the address bar`, 'Open <b>Wave</b> from your Dock or Launchpad']
   };
   const firefox = /Firefox/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) && !isIOS;
+  const pc = instPlat === 'windows' || instPlat === 'mac'; if (pc && desktopDL === null) findDesktop();
+  const file = pc && desktopDL ? (instPlat === 'windows' ? desktopDL.exe : desktopDL.dmg) || desktopDL.page : '';
+  const dl = !pc ? '' : file
+    ? `<a class="btn primary full" id="instDL" href="${esc(file)}" ${desktopDL.page && file === desktopDL.page ? 'target="_blank" rel="noopener"' : ''}>${ic('download', 18)}Download Wave for ${NAMES[instPlat]}${instPlat === 'windows' ? ' (.exe)' : ''}</a>
+       <p class="inst-note" style="margin-top:8px">${instPlat === 'windows' ? 'Open the file you downloaded to install Wave, then start it from the Start menu. If Windows shows “Windows protected your PC”, click <b>More info</b> → <b>Run anyway</b>.' : 'Open the file you downloaded and drag Wave into Applications.'}</p><div class="divider">or install from the browser</div>`
+    : desktopDL === null ? `<p class="inst-note">Looking for the ${NAMES[instPlat]} installer…</p>` : '';
   card.innerHTML = done
     ? `<div class="step">Installed</div><h2>You’re all set</h2><p class="sub">Wave is installed. Open it from your ${WHERE[mine]} to get started — it works with no internet.</p>`
     : `<div class="step">Required</div><h2>Add Wave to your device</h2><p class="sub">Wave only runs as an app, so your music plays anywhere — no Wi-Fi, data or account service needed. Pick your device and follow the steps.</p>
       ${deferredPrompt ? `<button class="btn primary full" data-inst="prompt">${ic('install', 18)}Install app</button><div class="divider">or do it yourself</div>` : ''}
       <div class="seg inst-tabs" role="tablist">${Object.keys(NAMES).map(k => `<button data-plat="${k}" role="tab" class="${k === instPlat ? 'on' : ''}">${NAMES[k]}</button>`).join('')}</div>
+      ${dl}
       <ol class="steps">${STEPS[instPlat].map(x => `<li><span>${x}</span></li>`).join('')}</ol>
       ${firefox && (instPlat === 'windows' || instPlat === 'mac') ? '<p class="inst-note">Firefox on computers can’t install web apps. Use Chrome, Edge or Safari instead.</p>' : ''}
       <p class="inst-note">Already installed? Open <b>Wave</b> from your ${WHERE[mine]} instead of this browser tab.</p>`;
@@ -2162,12 +2231,13 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 19;
+const APP_VERSION = 1, BUILD = 20;
 const FEATURES = [
   'Your own music and videos, kept on your device — no internet needed after installing',
   'Playlists with pictures, pinning, drag to reorder, reverb, sleep timer and Stream to a TV or speaker',
   'Play a whole playlist or one song at a time, and trim songs (start later, stop earlier, skip a part)',
   'Setlist mode: line songs up in your own order without changing your playlists',
+  'Vocals only: hear just the singing of a song',
   'Cinema tab for your videos, with a progress bar, volume, sleep timer and a warning when a video has sound this device cannot play',
   'Lock-screen controls. When another app plays sound, Wave pauses and lets it play',
   'iPhone has its own, simpler player made for how iPhones handle music',
@@ -2194,6 +2264,7 @@ function openHow(){
     ['One song or the whole playlist', 'Inside a playlist, the <b style="display:inline">Whole playlist / One song</b> button chooses whether the music carries on to the next song by itself.'],
     ['Setlist mode', 'On the Playlists tab, <b style="display:inline">Setlist mode</b> lets you line songs up in any order and play them, without changing your playlists.'],
     ['Trim a song', 'Tap the pencil on a song, then <b style="display:inline">Trim</b>: drag the ends of the line to start later or stop earlier, and cut parts out of the middle. The file itself is never changed.'],
+    ['Vocals only', 'The <b style="display:inline">Vocals</b> button on the player makes a vocals-only copy of the song (it takes a little while the first time) and plays that instead. It works by keeping what is the same in both ears, so it is best on stereo songs and a little music can still come through.'],
     ['Milestones and Usage', 'Home shows your milestones and login streak. The Usage tab shows how much you use Wave and on which days. Those numbers never leave your device.'],
     ['Make it yours', 'Settings → Appearance → Layout: move the Home boxes around, make them half-width or hide them, change the order of the tabs, and hide the Cinema or Usage tab.']
   ];
@@ -2263,7 +2334,7 @@ function setPage(p){
   $('#content').scrollTop = 0;
   if (p === 'settings') { S.snapshot = JSON.stringify(S.settings); renderSettings(); }
   if (p === 'playlists') renderPlaylistsPage();
-  if (p === 'home') renderMilestones(); else if (S.arranging) { S.arranging = false; applyLayout(); }
+  if (p === 'home') renderMilestones();
   if (p === 'wrapped') renderWrapped();
   if (p === 'cinema') { if (window.WaveCinema) WaveCinema.render(); else $('#page-cinema').innerHTML = `<h1 class="page-title">Cinema</h1><div class="empty"><div class="big">${ic('film', 30)}</div><b>Cinema isn\'t installed</b>The file cinema.js is missing next to index.html. Upload it and reopen Wave.</div>`; }
   else if (window.WaveCinema) WaveCinema.leave();
@@ -2291,7 +2362,91 @@ const mediaById = id => S.media.find(m => m.id === id);
 const plById = id => S.playlists.find(p => p.id === id);
 const queue = () => S.media.filter(m => m.inQueue !== false).sort((a, b) => a.order - b.order);
 const urls = new Map();
-function mediaURL(m){ if (!urls.has(m.id)) urls.set(m.id, URL.createObjectURL(m.blob)); return urls.get(m.id); }
+function mediaURL(m, raw){   // the file to play: the vocals-only copy when "Vocals" is on and the song has one (raw = always the original)
+  const v = !raw && S.settings.vocalsOnly && m.vox instanceof Blob, k = v ? m.id + ':vox' : m.id;
+  if (!urls.has(k)) urls.set(k, URL.createObjectURL(v ? m.vox : m.blob)); return urls.get(k);
+}
+/* =====================================================================
+   Vocals only. Makes a second, vocals-only copy of a song, on this device.
+   In a stereo song the singer is nearly always in the exact middle (the same in the left and right ear) while most instruments are spread
+   to the sides. For every tiny slice of time and pitch Wave keeps what is identical in both ears, drops the rest, and removes the deep bass.
+   It is not studio-clean: drums or bass that also sit in the middle can leak through, and it cannot work on mono songs.
+   ===================================================================== */
+function voxWorker(){
+  self.onmessage = ev => {
+    const L = ev.data.L, R = ev.data.R, sr = ev.data.sr, n = L.length, N = sr > 40000 ? 4096 : 2048, H = N >> 2, half = N >> 1;
+    const win = new Float32Array(N), cosT = new Float32Array(half), sinT = new Float32Array(half), rev = new Uint32Array(N);
+    for (let i = 0; i < N; i++) win[i] = Math.sin(Math.PI * (i + .5) / N);
+    for (let i = 0; i < half; i++) { cosT[i] = Math.cos(2 * Math.PI * i / N); sinT[i] = Math.sin(2 * Math.PI * i / N); }
+    for (let i = 0, bits = Math.round(Math.log2(N)); i < N; i++) { let x = i, y = 0; for (let b = 0; b < bits; b++) { y = (y << 1) | (x & 1); x >>= 1; } rev[i] = y; }
+    const fft = (re, im, inv) => {
+      for (let i = 0; i < N; i++) { const j = rev[i]; if (j > i) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+      for (let size = 2; size <= N; size <<= 1) {
+        const h = size >> 1, step = N / size;
+        for (let i = 0; i < N; i += size) for (let j = 0, k = 0; j < h; j++, k += step) {
+          const c = cosT[k], sn = inv ? sinT[k] : -sinT[k], a = i + j, b = a + h, tr = re[b] * c - im[b] * sn, ti = re[b] * sn + im[b] * c;
+          re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+        }
+      }
+    };
+    const wgt = new Float32Array(half + 1);   // voices live between about 100 Hz and 7 kHz
+    for (let k = 0; k <= half; k++) { const f = k * sr / N; wgt[k] = f < 100 ? 0 : f < 200 ? (f - 100) / 100 : f < 6500 ? 1 : f < 11000 ? 1 - (f - 6500) / 4500 * .7 : .3; }
+    const out = new Float32Array(n), lr = new Float32Array(N), li = new Float32Array(N), rr = new Float32Array(N), ri = new Float32Array(N);
+    let mid = 0, side = 0, last = 0, f = 0;
+    for (let p = -N + H; p < n; p += H, f++) {
+      for (let i = 0; i < N; i++) { const q = p + i, ok = q >= 0 && q < n, w = win[i]; lr[i] = ok ? L[q] * w : 0; rr[i] = ok ? R[q] * w : 0; li[i] = 0; ri[i] = 0; }
+      fft(lr, li, false); fft(rr, ri, false);
+      for (let k = 0; k <= half; k++) {
+        const a = lr[k], b = li[k], c = rr[k], d = ri[k], pw = a * a + b * b + c * c + d * d, sim = pw > 1e-12 ? Math.max(0, 2 * (a * c + b * d) / pw) : 0;
+        mid += (a + c) * (a + c) + (b + d) * (b + d); side += (a - c) * (a - c) + (b - d) * (b - d);
+        const s2 = sim * sim, m = s2 * s2 * s2 * wgt[k], mr = m * (a + c) * .5, mi = m * (b + d) * .5;   // sim^6: only what is (nearly) the same in both ears stays
+        lr[k] = mr; li[k] = mi; if (k > 0 && k < half) { lr[N - k] = mr; li[N - k] = -mi; }
+      }
+      fft(lr, li, true);
+      for (let i = 0; i < N; i++) { const q = p + i; if (q >= 0 && q < n) out[q] += lr[i] / N * win[i] * .5; }
+      if (f - last >= 120) { last = f; self.postMessage({ pct: Math.max(0, Math.min(99, Math.round(p / n * 100))) }); }
+    }
+    let peak = 0; for (let i = 0; i < n; i++) { const v = Math.abs(out[i]); if (v > peak) peak = v; }
+    const g = peak > 0 ? Math.min(4, .92 / peak) : 1, pcm = new Int16Array(n);
+    for (let i = 0; i < n; i++) pcm[i] = Math.max(-32768, Math.min(32767, Math.round(out[i] * g * 32767)));
+    self.postMessage({ pcm: pcm, mono: side < mid * 1e-4, quiet: peak < .003 }, [pcm.buffer]);
+  };
+}
+const Vox = {
+  busy: null, pct: 0,
+  why(m){ return m.voxNo === 'mono' ? 'This song is mono (the same in both ears), so the vocals cannot be separated from it' : m.voxNo === 'quiet' ? 'Nothing sits in the middle of this song — no vocals could be found' : m.voxNo === 'big' ? 'That file is too big to make a vocals-only copy on this device' : ''; },
+  async make(m){
+    if (this.busy || m.vox || m.voxNo) return false;
+    this.busy = m.id; this.pct = 0; Player.paintVox(); let ok = false;
+    try {
+      if (m.size > 90e6) throw new Error('big');
+      const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC || typeof Worker !== 'function') throw new Error('unsupported');
+      let ctx; try { ctx = new OC(2, 1, 32000); } catch (e) { ctx = new OC(2, 1, 44100); }   // 32 kHz is plenty for a voice and halves the work
+      const buf = await m.blob.arrayBuffer();
+      const au = await new Promise((res, rej) => { try { const pr = ctx.decodeAudioData(buf, res, rej); if (pr && pr.catch) pr.catch(rej); } catch (e) { rej(e); } });
+      if (au.numberOfChannels < 2) throw new Error('mono');
+      const L = new Float32Array(au.getChannelData(0)), R = new Float32Array(au.getChannelData(1)), sr = au.sampleRate;
+      const url = URL.createObjectURL(new Blob(['(' + voxWorker.toString() + ')()'], { type: 'text/javascript' })), w = new Worker(url);
+      const res = await new Promise((resolve, reject) => {
+        w.onmessage = e => { if (e.data.pcm) resolve(e.data); else { this.pct = e.data.pct; Player.paintVox(); } };
+        w.onerror = e => reject(new Error(e.message || 'worker')); w.postMessage({ L, R, sr }, [L.buffer, R.buffer]);
+      });
+      w.terminate(); URL.revokeObjectURL(url);
+      if (res.mono) throw new Error('mono'); if (res.quiet) throw new Error('quiet');
+      const pcm = res.pcm, hd = new DataView(new ArrayBuffer(44)), put = (o, t) => { for (let i = 0; i < t.length; i++) hd.setUint8(o + i, t.charCodeAt(i)); };
+      put(0, 'RIFF'); hd.setUint32(4, 36 + pcm.byteLength, true); put(8, 'WAVEfmt '); hd.setUint32(16, 16, true); hd.setUint16(20, 1, true); hd.setUint16(22, 1, true);
+      hd.setUint32(24, sr, true); hd.setUint32(28, sr * 2, true); hd.setUint16(32, 2, true); hd.setUint16(34, 16, true); put(36, 'data'); hd.setUint32(40, pcm.byteLength, true);
+      m.vox = new Blob([hd, pcm], { type: 'audio/wav' });
+      ok = await DB.put('media', m); if (!ok) delete m.vox;
+    } catch (e) {
+      const why = e && e.message;
+      if (why === 'mono' || why === 'quiet' || why === 'big') { m.voxNo = why; DB.put('media', m); toast(this.why(m), 4500); }
+      else toast('Could not make a vocals-only copy of this song', 3200);
+    }
+    this.busy = null; Player.paintVox(); return ok;
+  },
+  async drop(m){ if (!m.vox) return; delete m.vox; const k = m.id + ':vox'; if (urls.has(k)) { URL.revokeObjectURL(urls.get(k)); urls.delete(k); } await DB.put('media', m); }
+};
 /* Video files (MP4, MOV, M4V) carry a picture track next to the sound. An iPhone treats those as video: it reads the whole picture too,
    which is slow from storage and is exactly what gets stalled or paused when the app is in the background.
    Wave finds the picture track(s) and labels them as unused space in the copy it hands to the player (4 bytes each; your file is not changed),
@@ -2375,7 +2530,7 @@ async function cleanup(ids){
     if (m.inQueue !== false || S.playlists.some(p => p.songs.includes(id))) continue;
     Player.removeIds([id]);
     S.media = S.media.filter(x => x.id !== id); await DB.del('media', id);
-    if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id); }
+    for (const k of [id, id + ':vox']) if (urls.has(k)) { URL.revokeObjectURL(urls.get(k)); urls.delete(k); }
   }
 }
 
@@ -2897,7 +3052,7 @@ $('#restoreIn').addEventListener('change', async e => {
 });
 // the last things the player did, small enough to fit one screenshot
 function viewLog(){
-  const rows = Log.lines.slice(-42).map(l => esc(l.replace(/ \| /, '\n   '))).join('\n');
+  const rows = Log.lines.slice(-140).map(l => esc(l.replace(/ \| /, '\n   '))).join('\n');
   openModal(`<h3>Playback log</h3><p class="sub">Version ${APP_VERSION} (build ${BUILD}) · ${esc(deviceName())}. Take a screenshot of this right after something goes wrong.</p><pre style="max-height:56vh;overflow:auto;white-space:pre-wrap;word-break:break-word;font:10.5px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 14px;color:var(--text)">${rows || 'Nothing has been played yet.'}</pre><div class="m-row"><button class="btn ghost" data-act="copyLog">Copy all</button><button class="btn primary" data-m="close">Done</button></div>`);
   const pre = $('#modal pre'); if (pre) pre.scrollTop = pre.scrollHeight;
 }
@@ -3055,34 +3210,46 @@ function openEditSong(m){
     <label class="f"><span>Name</span><input class="field" id="eName" maxlength="120"></label>
     <label class="f"><span>Artist</span><input class="field" id="eArtist" maxlength="120"></label>
     <details class="trim" id="eTrim"${m.trim ? ' open' : ''}><summary><span>Trim</span><small id="trState">${m.trim ? 'On' : 'Off'}</small></summary>
-      <div class="tr-top"><button type="button" class="tr-play" id="trPlay" aria-label="Listen">${ic('play', 18)}</button><span id="trTime">0:00</span><span class="tr-keep" id="trKeep"></span></div>
-      <div class="tr-strip" id="trStrip"><canvas id="trWave"></canvas><div class="tr-dim l" id="trDimL"></div><div class="tr-dim r" id="trDimR"></div><div id="trCuts"></div><div class="tr-ph" id="trPh"></div><div class="tr-h" id="trA" data-h="a"><i></i></div><div class="tr-h" id="trB" data-h="b"><i></i></div></div>
-      <div class="tr-btns"><button type="button" class="btn sm ghost" id="trCut">${ic('x', 15)}Cut out a part</button><button type="button" class="btn sm ghost" id="trReset">Reset</button></div>
-      <p class="note">Drag the two ends of the line to choose where the song starts and stops. <b>Cut out a part</b> drops a red block on the line — drag its edges over what you want gone. Tap the line to listen from there. The file itself is never changed.</p>
+      <div class="tr-top"><button type="button" class="tr-play" id="trPlay" aria-label="Listen">${ic('play', 16)}</button><button type="button" class="tr-nudge" id="trBack" aria-label="Move the line back one second">${ic('prev', 13)}1s</button><span id="trTime">0:00</span><button type="button" class="tr-nudge" id="trFwd" aria-label="Move the line forward one second">1s${ic('next', 13)}</button><span class="tr-keep" id="trKeep"></span></div>
+      <div class="tr-strip" id="trStrip"><canvas id="trWave"></canvas><div class="tr-dim l" id="trDimL"></div><div class="tr-dim r" id="trDimR"></div><div id="trSegs"></div><div class="tr-h" id="trA"><i></i></div><div class="tr-h" id="trB"><i></i></div><div class="tr-ph" id="trPh"></div></div>
+      <div class="tr-btns"><button type="button" class="btn sm ghost" id="trSplit">Split</button><button type="button" class="btn sm ghost" id="trCut">Cut out</button><button type="button" class="btn sm ghost" id="trReset">Reset</button></div>
+      <p class="note">Slide the white line to a spot (or play and pause there) and press <b>Split</b>. Put the line on a part and press <b>Cut out</b>. Drag the blue ends to trim the start and end.</p>
     </details>
-    <p class="filemeta">${esc(m.fileName)} · ${fmtBytes(m.size)}${m.kind === 'video' ? ' · video file, plays as audio' : ''}</p>
+    <p class="filemeta">${esc(m.fileName)} · ${fmtBytes(m.size)}${m.kind === 'video' ? ' · video file, plays as audio' : ''}${m.vox ? ` · vocals-only copy ${fmtBytes(m.vox.size)} <button type="button" class="linkbtn" id="eVoxDel">Delete it</button>` : ''}</p>
     <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="eSave">Save</button></div>`);
-  /* ----- trim: a line with two end handles and red "cut" blocks, plus a preview player ----- */
-  const pv = new Audio(); pv.preload = 'metadata'; pv.src = mediaURL(m); $('#eTrim').appendChild(pv); pv.hidden = true;
-  const TR = { d: m.duration > 0 ? m.duration : 0, a: m.trim?.a || 0, b: m.trim?.b || 0, x: cutsOf(m.trim).map(c => [c[0], c[1]]) };
-  const r1 = v => Math.round(v * 10) / 10, tfmt = v => fmtTime(Math.max(0, v));
-  const paintTrim = () => {
-    const d = TR.d; if (!d) { $('#trKeep').textContent = 'Reading the song…'; return; }
-    if (!(TR.b > 0) || TR.b > d) TR.b = d;
-    const pc = v => clamp(v / d * 100, 0, 100) + '%';
+  /* ----- trim, the way video editors do it: slide the white line, Split there, then Cut out the part the line is on.
+     The song between the two blue ends is a row of parts [a, …splits, b]; each part is either kept or cut out. Parts cannot overlap, by construction. ----- */
+  const pv = new Audio(); pv.preload = 'metadata'; pv.src = mediaURL(m, true); $('#eTrim').appendChild(pv); pv.hidden = true;
+  const MINP = .3, r1 = v => Math.round(v * 10) / 10, tfmt = v => fmtTime(Math.max(0, v));
+  const TR = { d: m.duration > 0 ? m.duration : 0, a: m.trim?.a || 0, b: m.trim?.b || 0, pts: [], off: [false], ph: m.trim?.a || 0 };
+  { const cuts = cutsOf(m.trim).map(c => [c[0], c[1]]).sort((p, q) => p[0] - q[0]), end = () => TR.b > 0 ? TR.b : Infinity;   // rebuild the parts from a saved trim
+    for (const c of cuts) for (const t of c) if (t > TR.a + MINP && t < end() - MINP && !TR.pts.some(p => Math.abs(p - t) < MINP)) TR.pts.push(t);
+    TR.pts.sort((p, q) => p - q); const B = [TR.a, ...TR.pts, end()]; TR.off = B.slice(1).map((e, i) => { const mid = isFinite(e) ? (B[i] + e) / 2 : B[i] + 1; return cuts.some(c => mid >= c[0] && mid < c[1]); }); }
+  const bounds = () => [TR.a, ...TR.pts, TR.b], segAt = t => { const B = bounds(); for (let i = 0; i < B.length - 1; i++) if (t >= B[i] && t < B[i + 1]) return i; return -1; };
+  const keptLen = () => { const B = bounds(); let n = 0; for (let i = 0; i < B.length - 1; i++) if (!TR.off[i]) n += B[i + 1] - B[i]; return n; };
+  let raf = 0, built = -1;
+  const layout = () => {
+    raf = 0; const d = TR.d; if (!$('#trStrip')) return; if (!d) { $('#trKeep').textContent = 'Reading the song…'; return; }
+    if (!(TR.b > 0) || TR.b > d) TR.b = d; TR.ph = clamp(TR.ph, 0, d);
+    const pc = v => clamp(v / d * 100, 0, 100) + '%', B = bounds(), box = $('#trSegs'), cur = segAt(TR.ph);
     $('#trDimL').style.width = pc(TR.a); $('#trDimR').style.left = pc(TR.b); $('#trDimR').style.width = clamp(100 - TR.b / d * 100, 0, 100) + '%';
-    $('#trA').style.left = pc(TR.a); $('#trB').style.left = pc(TR.b); $('#trPh').style.left = pc(pv.currentTime || 0);
-    $('#trCuts').innerHTML = TR.x.map((c, i) => `<div class="tr-cut" data-cut="${i}" style="left:${pc(c[0])};width:${clamp((c[1] - c[0]) / d * 100, 0, 100)}%"><div class="tr-ch" data-edge="${i}:0"></div><button type="button" class="tr-x" data-x="${i}" aria-label="Put this part back">×</button><div class="tr-ch r" data-edge="${i}:1"></div></div>`).join('');
-    const len = effLen({ duration: d, trim: { a: TR.a, b: TR.b < d ? TR.b : 0, x: TR.x } }), on = TR.a > .05 || TR.b < d - .05 || TR.x.length;
-    $('#trTime').textContent = `${tfmt(pv.currentTime || 0)} / ${tfmt(d)}`;
-    $('#trKeep').innerHTML = on ? `Starts ${tfmt(TR.a)} · stops ${tfmt(TR.b)}${TR.x.length ? ` · ${plural(TR.x.length, 'cut')}` : ''}<br>Plays for ${tfmt(len)}` : 'Whole song';
+    $('#trA').style.left = pc(TR.a); $('#trB').style.left = pc(TR.b); $('#trPh').style.left = pc(TR.ph);
+    if (built !== TR.pts.length) { built = TR.pts.length; box.innerHTML = TR.off.map(() => '<div class="tr-seg"></div>').join('') + TR.pts.map(() => '<div class="tr-pt"></div>').join(''); }   // (only rebuilt when a split is added or removed, so dragging stays smooth)
+    const kids = box.children;
+    TR.off.forEach((off, i) => { const el = kids[i]; el.style.left = pc(B[i]); el.style.width = clamp((B[i + 1] - B[i]) / d * 100, 0, 100) + '%'; el.className = 'tr-seg' + (off ? ' off' : '') + (i === cur && TR.pts.length ? ' sel' : ''); });
+    TR.pts.forEach((p, i) => { kids[TR.off.length + i].style.left = pc(p); });
+    const cutN = TR.off.filter(Boolean).length, on = TR.a > .05 || TR.b < d - .05 || cutN > 0;
+    $('#trTime').textContent = `${tfmt(TR.ph)} / ${tfmt(d)}`;
+    $('#trKeep').textContent = on ? `Plays for ${tfmt(keptLen())}${cutN ? ` · ${plural(cutN, 'part')} cut out` : ''}` : 'Whole song';
     $('#trState').textContent = on ? 'On' : 'Off';
+    $('#trCut').textContent = cur >= 0 && TR.off[cur] ? 'Put back' : 'Cut out';
   };
+  const paintTrim = () => { if (!raf) raf = requestAnimationFrame(layout); };
   const drawWave = pk => {
-    const c = $('#trWave'); if (!c) return; const w = c.clientWidth || 300, h = c.clientHeight || 78, dpr = Math.min(2, devicePixelRatio || 1); c.width = w * dpr; c.height = h * dpr;
+    const c = $('#trWave'); if (!c) return; const w = c.clientWidth || 300, h = c.clientHeight || 54, dpr = Math.min(2, devicePixelRatio || 1); c.width = w * dpr; c.height = h * dpr;
     const g = c.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, w, h); g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#fff'; g.globalAlpha = .8;
     const bars = Math.max(20, Math.floor(w / 3));
-    for (let i = 0; i < bars; i++) { const v = pk ? pk[Math.floor(i / bars * pk.length)] / 100 : .28 + .1 * Math.sin(i * .9), bh = Math.max(2, v * (h - 14)); g.fillRect(i * 3, (h - bh) / 2, 2, bh); }
+    for (let i = 0; i < bars; i++) { const v = pk ? pk[Math.floor(i / bars * pk.length)] / 100 : .28 + .1 * Math.sin(i * .9), bh = Math.max(2, v * (h - 10)); g.fillRect(i * 3, (h - bh) / 2, 2, bh); }
   };
   const loadWave = async () => {   // the picture of the sound; skipped for very big files, where a plain line is drawn instead
     if (Array.isArray(m.pk) && m.pk.length) return m.pk;
@@ -3094,62 +3261,66 @@ function openEditSong(m){
     if (!TR.d && au.duration > 0) TR.d = au.duration;
     return m.pk = pk.map(v => Math.round(v / (max || 1) * 100));
   };
-  drawWave(m.pk || null); paintTrim();
-  $('#eTrim').addEventListener('toggle', () => { if ($('#eTrim').open) { drawWave(m.pk || null); paintTrim(); loadWave().then(pk => { if ($('#trWave')) { drawWave(pk); paintTrim(); } }).catch(() => {}); } });
-  if ($('#eTrim').open) loadWave().then(pk => { if ($('#trWave')) { drawWave(pk); paintTrim(); } }).catch(() => {});
-  pv.addEventListener('loadedmetadata', () => { if (isFinite(pv.duration) && pv.duration > 0) { TR.d = pv.duration; paintTrim(); } });
-  pv.addEventListener('play', () => { if (Player.isPlaying()) Player.pause(); $('#trPlay').innerHTML = ic('pause', 18); });
-  pv.addEventListener('pause', () => { const b = $('#trPlay'); if (b) b.innerHTML = ic('play', 18); });
+  const showWave = () => { drawWave(m.pk || null); layout(); loadWave().then(pk => { if ($('#trWave')) { drawWave(pk); layout(); } }).catch(() => {}); };
+  layout(); $('#eTrim').addEventListener('toggle', () => { if ($('#eTrim').open) showWave(); }); if ($('#eTrim').open) showWave();
+  // where playing may be: the next spot at or after t that is kept (or -1 when nothing is left)
+  const nextKept = t => { const B = bounds(); for (let i = 0; i < B.length - 1; i++) if (!TR.off[i] && t < B[i + 1] - .05) return Math.max(t, B[i]); return -1; };
+  const seekPv = t => { try { pv.currentTime = t; } catch (e) {} };
+  pv.addEventListener('loadedmetadata', () => { if (isFinite(pv.duration) && pv.duration > 0) { TR.d = pv.duration; layout(); } });
+  pv.addEventListener('play', () => { if (Player.isPlaying()) Player.pause(); $('#trPlay').innerHTML = ic('pause', 16); });
+  pv.addEventListener('pause', () => { const b = $('#trPlay'); if (b) b.innerHTML = ic('play', 16); });
   pv.addEventListener('timeupdate', () => {
-    if (!$('#trPh')) return; const t = pv.currentTime;
-    if (!pv.paused && TR.d) {   // the preview plays exactly what the song will play
-      if (t >= TR.b - .05) { pv.pause(); try { pv.currentTime = TR.a; } catch (e) {} }
-      else if (t < TR.a - .2) { try { pv.currentTime = TR.a; } catch (e) {} }
-      else for (const c of TR.x) if (t >= c[0] && t < c[1] - .25) { try { pv.currentTime = c[1]; } catch (e) {} break; }
-    }
+    if (!$('#trPh') || pv.paused || !TR.d || TR.drag) return; const t = pv.currentTime, go = nextKept(t);   // the preview plays exactly what the song will play
+    if (go < 0) { pv.pause(); TR.ph = nextKept(0) < 0 ? TR.a : nextKept(0); seekPv(TR.ph); }
+    else if (go > t + .25) { seekPv(go); TR.ph = go; } else TR.ph = t;
     paintTrim();
   });
-  $('#trPlay').onclick = () => { if (!pv.paused) return pv.pause(); const t = pv.currentTime || 0; if (TR.d && (t < TR.a || t >= TR.b - .3)) { try { pv.currentTime = TR.a; } catch (e) {} } pv.play().catch(() => {}); };
-  $('#trReset').onclick = () => { TR.a = 0; TR.b = TR.d; TR.x = []; paintTrim(); };
-  $('#trCut').onclick = () => {
-    const d = TR.d; if (!d) return; if (TR.x.length >= 6) return toast('Six cuts is the most a song can have');
-    const span = TR.b - TR.a, len = Math.max(1, Math.min(d * .12, span * .6)), mid = clamp(pv.currentTime > TR.a && pv.currentTime < TR.b ? pv.currentTime : TR.a + span / 2, TR.a + len / 2, TR.b - len / 2);
-    if (span < 3) return toast('The kept part is too short to cut');
-    TR.x.push([r1(mid - len / 2), r1(mid + len / 2)]); paintTrim();
+  $('#trPlay').onclick = () => { if (!pv.paused) return pv.pause(); let t = nextKept(TR.ph); if (t < 0) t = nextKept(0); if (t < 0) return; TR.ph = t; seekPv(t); pv.play().catch(() => {}); layout(); };
+  const nudge = by => { if (!TR.d) return; TR.ph = clamp(Math.round((TR.ph + by) * 10) / 10, 0, TR.d); seekPv(TR.ph); layout(); };
+  $('#trBack').onclick = () => nudge(-1); $('#trFwd').onclick = () => nudge(1);
+  $('#trReset').onclick = () => { TR.a = 0; TR.b = TR.d; TR.pts = []; TR.off = [false]; layout(); };
+  $('#trSplit').onclick = () => {
+    const t = r1(TR.ph); if (!TR.d) return;
+    if (!(t > TR.a + MINP && t < TR.b - MINP)) return toast('Slide the white line to where the split should be, between the two blue ends');
+    if (TR.pts.some(p => Math.abs(p - t) < MINP)) return toast('There is already a split here');
+    if (TR.pts.length >= 16) return toast('That is the most splits a song can have');
+    const k = segAt(t); TR.pts.push(t); TR.pts.sort((p, q) => p - q); TR.off.splice(k + 1, 0, TR.off[k]); layout();
   };
-  $('#trCuts').addEventListener('click', e => { const x = e.target.closest('[data-x]'); if (x) { TR.x.splice(+x.dataset.x, 1); paintTrim(); } });
+  $('#trCut').onclick = () => {
+    const i = segAt(TR.ph); if (!TR.d) return;
+    if (i < 0) return toast('Put the white line on the part you want to cut out');
+    if (!TR.off[i]) { if (!TR.pts.length) return toast('Press Split first, to mark where the part begins and ends'); if (TR.off.filter(x => !x).length <= 1) return toast('That would cut out the whole song'); }
+    TR.off[i] = !TR.off[i]; layout();
+  };
   $('#trStrip').addEventListener('pointerdown', e => {
-    const d = TR.d; if (!d || e.target.closest('[data-x]')) return; e.preventDefault();
-    const strip = $('#trStrip'), rect = strip.getBoundingClientRect(), at = ev => clamp((ev.clientX - rect.left) / rect.width, 0, 1) * d;
-    // what is being grabbed is decided by where the finger is, not by which piece happens to be on top:
-    // the nearest end handle or cut edge within reach wins; otherwise a red block is moved as a whole; otherwise the line is tapped to listen
-    const X = e.clientX, px = v => rect.left + v / d * rect.width, cand = [{ m: 'a', x: px(TR.a), r: 16 }, { m: 'b', x: px(TR.b), r: 16 }];
-    TR.x.forEach((c, i) => { const r = Math.min(16, Math.max(6, (px(c[1]) - px(c[0])) / 3)); cand.push({ m: 'edge', i, side: 0, x: px(c[0]), r }, { m: 'edge', i, side: 1, x: px(c[1]), r }); });
-    cand.sort((p, q) => Math.abs(p.x - X) - Math.abs(q.x - X));
-    const near = Math.abs(cand[0].x - X) <= cand[0].r ? cand[0] : null, inCut = TR.x.findIndex(c => X >= px(c[0]) && X <= px(c[1]));
-    const mode = near ? near.m : inCut >= 0 ? 'move' : 'scrub', ci = near && near.m === 'edge' ? near.i : inCut, side = near ? near.side : 0;
-    const t0 = at(e), c0 = ci >= 0 ? TR.x[ci].slice() : null;
+    const d = TR.d; if (!d) return; e.preventDefault();
+    const strip = $('#trStrip'), rect = strip.getBoundingClientRect(), at = ev => clamp((ev.clientX - rect.left) / rect.width, 0, 1) * d, px = v => rect.left + v / d * rect.width, X = e.clientX;
+    // the nearest blue end or split within reach is dragged; anywhere else moves the white line
+    const cand = [{ m: 'a', x: px(TR.a) }, { m: 'b', x: px(TR.b) }, ...TR.pts.map((p, i) => ({ m: 'pt', i, x: px(p) }))].sort((p, q) => Math.abs(p.x - X) - Math.abs(q.x - X));
+    const hit = Math.abs(cand[0].x - X) <= 10 ? cand[0] : null; let lastSeek = 0; TR.drag = true;
     const move = ev => {
       const t = at(ev);
-      if (mode === 'a') { TR.a = r1(clamp(t, 0, TR.b - 1)); if (TR.a < .15) TR.a = 0; }
-      else if (mode === 'b') { TR.b = r1(clamp(t, TR.a + 1, d)); if (TR.b > d - .15) TR.b = d; }
-      else if (mode === 'edge') { const c = TR.x[ci]; if (side === 0) c[0] = r1(clamp(t, TR.a, c[1] - .5)); else c[1] = r1(clamp(t, c[0] + .5, TR.b)); }
-      else if (mode === 'move') { const len = c0[1] - c0[0], s0 = clamp(c0[0] + (t - t0), TR.a, TR.b - len); TR.x[ci] = [r1(s0), r1(s0 + len)]; }
-      else { try { pv.currentTime = t; } catch (er) {} }
-      if (mode === 'a' || mode === 'b') TR.x = TR.x.map(c => [Math.max(c[0], TR.a), Math.min(c[1], TR.b)]).filter(c => c[1] - c[0] >= .3);   // cuts cannot stick out past the ends
+      if (!hit) { TR.ph = t; const now = Date.now(); if (now - lastSeek > 180) { lastSeek = now; seekPv(t); } }   // the line follows the finger at once; the sound catches up
+      else if (hit.m === 'a') { TR.a = r1(clamp(t, 0, (TR.pts.length ? TR.pts[0] : TR.b) - MINP)); if (TR.a < .15) TR.a = 0; }
+      else if (hit.m === 'b') { TR.b = r1(clamp(t, (TR.pts.length ? TR.pts[TR.pts.length - 1] : TR.a) + MINP, d)); if (TR.b > d - .15) TR.b = d; }
+      else { const i = hit.i; TR.pts[i] = r1(clamp(t, (i ? TR.pts[i - 1] : TR.a) + MINP, (i < TR.pts.length - 1 ? TR.pts[i + 1] : TR.b) - MINP)); }   // a split can never pass its neighbours
       paintTrim();
     };
-    const up = () => { strip.removeEventListener('pointermove', move); strip.removeEventListener('pointerup', up); strip.removeEventListener('pointercancel', up); };
+    const up = () => { TR.drag = false; strip.removeEventListener('pointermove', move); strip.removeEventListener('pointerup', up); strip.removeEventListener('pointercancel', up); if (!hit) seekPv(TR.ph); layout(); };
     try { strip.setPointerCapture(e.pointerId); } catch (er) {}
     strip.addEventListener('pointermove', move); strip.addEventListener('pointerup', up); strip.addEventListener('pointercancel', up);
-    if (mode === 'scrub') move(e);
+    move(e);
   });
   const readTrim = () => {
     const d = TR.d; if (!d) return { trim: m.trim || null };
-    const x = TR.x.map(c => [r1(c[0]), r1(c[1])]).filter(c => c[1] - c[0] >= .3).sort((p, q) => p[0] - q[0]).reduce((out, c) => { const l = out[out.length - 1]; if (l && c[0] <= l[1]) l[1] = Math.max(l[1], c[1]); else out.push(c); return out; }, []);
-    const t = { a: TR.a > .05 ? r1(TR.a) : 0, b: TR.b < d - .05 ? r1(TR.b) : 0, x };
+    const B = bounds(), off = TR.off.slice(); let i0 = 0, i1 = off.length - 1;
+    while (i0 < i1 && off[i0]) i0++; while (i1 > i0 && off[i1]) i1--;   // parts cut off the very start or end simply move the start and the stop
+    const a = B[i0], b = B[i1 + 1], x = [];
+    for (let i = i0; i <= i1; i++) if (off[i]) { const l = x[x.length - 1]; if (l && Math.abs(l[1] - B[i]) < .01) l[1] = r1(B[i + 1]); else x.push([r1(B[i]), r1(B[i + 1])]); }
+    const t = { a: a > .05 ? r1(a) : 0, b: b < d - .05 ? r1(b) : 0, x };
     return { trim: t.a || t.b || x.length ? t : null };
   };
+  if ($('#eVoxDel')) $('#eVoxDel').onclick = async () => { await Vox.drop(m); closeModal(); toast('Vocals-only copy deleted'); if (Player.cur() === m && S.settings.vocalsOnly) Player.swapSrc(); };
   $('#eName').value = m.title; $('#eArtist').value = m.artist;
   const paint = () => { $('#eIconWrap').innerHTML = songIcon({ ...m, icon, title: $('#eName').value || m.title }).replace('class="qicon"', 'class="qicon" id="eIcon"'); $('#eIcon').onclick = change; $('#eIconReset').hidden = !icon; };
   const change = () => pickImage((data, err) => { if (err) return toast(err); icon = data; paint(); });
@@ -3207,6 +3378,8 @@ const T = (k, l, s, extra) => ({ k, t: 'toggle', l, s, ...extra });
 const UI = [
   { id: 'account', g: 'Account', icon: 'user', items: [{ t: 'account' }] },
   { id: 'appearance', g: 'Appearance', icon: 'palette', items: [
+    { t: 'sub', l: 'Font' },
+    { k: 'font', t: 'font', l: 'Text font', s: 'Changes the lettering everywhere in Wave. Tap one to try it' },
     { t: 'sub', l: 'Colors' },
     { k: 'accent', t: 'color', l: 'Accent color', s: 'Buttons, highlights and links' },
     { k: 'accent2', t: 'color', l: 'Second accent', s: 'Used in gradients like the greeting' },
@@ -3286,26 +3459,11 @@ function applyLayout(){
   const st = S.settings;
   tabOrder().forEach((id, i) => { const b = document.querySelector(`.nav button[data-page="${id}"]`); if (b) b.style.order = i + 1; });
   const box = $('#homeBoxes'); if (!box) return;
-  document.body.classList.toggle('arranging', !!S.arranging);
-  box.querySelectorAll('.hb-bar').forEach(x => x.remove()); $('#hbTop')?.remove();
-  const ord = homeOrder();
-  ord.forEach((id, i) => {
-    const el = box.querySelector(`.hb[data-hb="${id}"]`); if (!el) return; const off = !!(st.homeHide || {})[id], half = !!(st.homeHalf || {})[id];
-    el.style.order = i; el.classList.toggle('half', half); el.classList.toggle('off', off); el.hidden = off && !S.arranging;
-    if (S.arranging) el.insertAdjacentHTML('afterbegin', `<div class="hb-bar"><b>${HB_NAMES[id]}</b><button data-hbact="up:${id}" aria-label="Move up" ${i ? '' : 'disabled'}>${ic('up', 16)}</button><button data-hbact="down:${id}" aria-label="Move down" ${i < ord.length - 1 ? '' : 'disabled'}>${ic('down', 16)}</button><button data-hbact="size:${id}">${half ? 'Half width' : 'Full width'}</button><button data-hbact="hide:${id}">${off ? 'Hidden — show' : 'Hide'}</button></div>`);
+  homeOrder().forEach((id, i) => {
+    const el = box.querySelector(`.hb[data-hb="${id}"]`); if (!el) return;
+    el.style.order = i; el.classList.toggle('half', !!(st.homeHalf || {})[id]); el.hidden = !!(st.homeHide || {})[id];
   });
-  if (S.arranging) box.insertAdjacentHTML('afterbegin', `<div id="hbTop"><span>Arranging your Home screen. Use the buttons on each box.</span><button data-hbact="reset:">Reset</button><button data-hbact="done:">Done</button></div>`);
 }
-$('#page-home').addEventListener('click', e => {
-  const b = e.target.closest('[data-hbact]'); if (!b) return; const [act, id] = b.dataset.hbact.split(':'), st = S.settings, ord = homeOrder(), i = ord.indexOf(id);
-  if (act === 'done') S.arranging = false;
-  else if (act === 'reset') { st.homeOrder = HB_IDS.slice(); st.homeHalf = {}; st.homeHide = {}; }
-  else if (act === 'up' && i > 0) { [ord[i - 1], ord[i]] = [ord[i], ord[i - 1]]; st.homeOrder = ord; }
-  else if (act === 'down' && i >= 0 && i < ord.length - 1) { [ord[i + 1], ord[i]] = [ord[i], ord[i + 1]]; st.homeOrder = ord; }
-  else if (act === 'size') st.homeHalf = { ...(st.homeHalf || {}), [id]: !(st.homeHalf || {})[id] };
-  else if (act === 'hide') st.homeHide = { ...(st.homeHide || {}), [id]: !(st.homeHide || {})[id] };
-  saveSettings(); applyLayout();
-});
 try { applyLayout(); } catch (e) {}
 const visibleUI = () => UI.filter(g => !(g.id === 'keys' && isTouchOnly));
 const allCtrls = UI.flatMap(g => g.items);
@@ -3316,9 +3474,12 @@ function ctrlHTML(o){
   switch (o.t) {
     case 'sub': return `<div class="subhead">${esc(o.l)}</div>`;
     case 'info': return `<div class="stack"><p class="note" style="font-size:13px">${esc(o.l)}</p></div>`;
-    case 'layout': { const ord = tabOrder(); return `<div class="stack"><div class="top"><span>Home screen<small>Move the boxes up and down, make them half as wide (two fit side by side on a computer), or hide the ones you don't want</small></span></div><button class="btn sm primary full" data-act="arrangeHome">Arrange the Home screen</button></div>
-      <div class="stack"><div class="top"><span>Order of the tabs<small>Use the arrows to change which tab comes first</small></span></div><div class="tabsort">${ord.map((id, i) => `<div><span>${TAB_NAMES[id]}</span><button data-tabmove="${id}:-1" aria-label="Move ${TAB_NAMES[id]} earlier" ${i ? '' : 'disabled'}>${ic('up', 16)}</button><button data-tabmove="${id}:1" aria-label="Move ${TAB_NAMES[id]} later" ${i < ord.length - 1 ? '' : 'disabled'}>${ic('down', 16)}</button></div>`).join('')}</div>
-      <button class="btn sm ghost full" data-act="resetLayout" style="margin-top:10px">Put the layout back to normal</button><p class="note" style="margin-top:8px">The size of everything is the “Interface size” slider above.</p></div>`; }
+    case 'font': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="fontgrid">${Object.entries(FONTS).map(([id, [name, stack]]) => `<button data-seg="font" data-v="${id}" class="${(S.settings.font || 'system') === id ? 'on' : ''}" style="font-family:${stack.replace(/"/g, "'")}"><b>Aa</b><small>${name}</small></button>`).join('')}</div></div>`;
+    case 'layout': { const ord = tabOrder(), hb = homeOrder(), st = S.settings, arrow = (attr, id, i, len, names) => `<button ${attr}="${id}:-1" aria-label="Move ${names[id]} up" ${i ? '' : 'disabled'}>${ic('up', 16)}</button><button ${attr}="${id}:1" aria-label="Move ${names[id]} down" ${i < len - 1 ? '' : 'disabled'}>${ic('down', 16)}</button>`;
+      return `<div class="stack"><div class="top"><span>Home screen<small>The boxes on Home, top to bottom. Use the arrows to move one, make it half as wide (two halves sit side by side on a computer), or hide it</small></span></div>
+        <div class="tabsort">${hb.map((id, i) => { const off = !!(st.homeHide || {})[id], half = !!(st.homeHalf || {})[id]; return `<div class="${off ? 'off' : ''}"><span>${HB_NAMES[id]}</span>${arrow('data-hbmove', id, i, hb.length, HB_NAMES)}<button class="txt" data-hbset="size:${id}">${half ? 'Half' : 'Full'}</button><button class="txt" data-hbset="hide:${id}">${off ? 'Hidden' : 'Shown'}</button></div>`; }).join('')}</div></div>
+      <div class="stack"><div class="top"><span>Order of the tabs<small>Use the arrows to change which tab comes first</small></span></div><div class="tabsort">${ord.map((id, i) => `<div><span>${TAB_NAMES[id]}</span>${arrow('data-tabmove', id, i, ord.length, TAB_NAMES)}</div>`).join('')}</div>
+      <button class="btn sm ghost full" data-act="resetLayout" style="margin-top:10px">Put the layout back to normal</button><p class="note" style="margin-top:8px">The size of everything is the “Interface size” slider.</p></div>`; }
     case 'toggle': return `<button class="item" data-tog="${o.k}"><span class="lbl">${esc(o.l)}${sub}</span><span class="tog${v ? ' on' : ''}"></span></button>`;
     case 'color': return `<label class="item"><span class="lbl">${esc(o.l)}${sub}</span><span class="colorpick"><span class="hex">${esc(v)}</span><input type="color" data-color="${o.k}" value="${esc(v)}"></span></label>`;
     case 'range': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span><span class="val" data-val="${o.k}">${v}${o.u}</span></div><input type="range" data-range="${o.k}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${v}" style="--p:${rangeP(o, v)}" aria-label="${esc(o.l)}"></div>`;
@@ -3366,6 +3527,8 @@ list.addEventListener('input', e => {
 });
 list.addEventListener('click', e => {
   const kb = e.target.closest('[data-kb]'); if (kb) { capturing = capturing === kb.dataset.kb ? null : kb.dataset.kb; paintKeys(); return; }
+  const hm = e.target.closest('[data-hbmove]'); if (hm) { const [id, d] = hm.dataset.hbmove.split(':'), ord = homeOrder(), i = ord.indexOf(id), j = i + +d; if (i >= 0 && j >= 0 && j < ord.length) { [ord[i], ord[j]] = [ord[j], ord[i]]; S.settings.homeOrder = ord; saveSettings(); applyLayout(); rerenderKeepScroll(); } return; }
+  const hs = e.target.closest('[data-hbset]'); if (hs) { const [what, id] = hs.dataset.hbset.split(':'), key = what === 'size' ? 'homeHalf' : 'homeHide'; S.settings[key] = { ...(S.settings[key] || {}), [id]: !(S.settings[key] || {})[id] }; saveSettings(); applyLayout(); rerenderKeepScroll(); return; }
   const tm = e.target.closest('[data-tabmove]'); if (tm) { const [id, d] = tm.dataset.tabmove.split(':'), ord = tabOrder(), i = ord.indexOf(id), j = i + +d; if (i >= 0 && j >= 0 && j < ord.length) { [ord[i], ord[j]] = [ord[j], ord[i]]; S.settings.tabOrder = ord; saveSettings(); applyLayout(); rerenderKeepScroll(); } return; }
   const t = e.target.closest('[data-tog]'); if (t) { const k = t.dataset.tog, o = allCtrls.find(x => x.k === k); setSetting(k, !S.settings[k]); t.querySelector('.tog').classList.toggle('on', S.settings[k]); if (o?.rerender) rerenderKeepScroll(); if (o?.reload) toast('Restart Wave.mp4 to apply this change', 3200); if (k === 'resume' && !S.settings.resume && S.user) store.del('resume.' + S.user); return; }
   const s = e.target.closest('[data-seg]'); if (s) { const k = s.dataset.seg, raw = s.dataset.v, o = allCtrls.find(x => x.k === k); setSetting(k, isNaN(+raw) ? raw : +raw); s.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === s)); if (o?.rerender) rerenderKeepScroll(); }
@@ -3397,7 +3560,6 @@ document.addEventListener('click', async e => {
       $$('[data-exp]').forEach(b => b.onclick = () => exportPlaylist(plById(b.dataset.exp))); break;
     case 'expSet': exportSettings(); break;
     case 'imp': $('#importIn').click(); break;
-    case 'arrangeHome': S.arranging = true; setPage('home'); applyLayout(); break;
     case 'resetLayout': S.settings.homeOrder = HB_IDS.slice(); S.settings.homeHalf = {}; S.settings.homeHide = {}; S.settings.tabOrder = TAB_IDS.slice(); saveSettings(); applySettings(); renderSettings(); toast('Layout is back to normal'); break;
     case 'undo': S.settings = { ...DEFAULTS, ...JSON.parse(S.snapshot) }; saveSettings(); applySettings(); rerenderKeepScroll(); renderPlaylistsPage(); Player.render(true); toast('Settings put back'); break;
     case 'defaults':

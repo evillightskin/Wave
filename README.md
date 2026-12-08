@@ -36,3 +36,7 @@ Wave runs on iPhone as a home-screen web app, and iPhones treat those more stric
 - When music is **paused** in the background, the phone freezes the app after a few seconds; Play on the lock screen then shows "playing" with no sound (WebKit bug 243258, Apple forum thread 762582). So after a lock-screen pause Wave keeps the same player running a silent clip for up to 10 minutes (Settings → Playback → "Keep lock-screen Play working after a pause").
 - On newer iPhones a paused player that sat in the background can "play" silently when the app is reopened (WebKit bug 295518). So Wave gives the player its file again before playing.
 - After **another app** has played sound (TikTok, a call), the phone only lets a web app start sound again from inside the app. Nothing in a web app can change that; open Wave and it carries on.
+
+## Download for computers
+
+The launch page shows a "Download Wave for Windows (.exe)" button once the desktop build has been run with the newest `.github/workflows/desktop.yml`: that workflow puts `Wave Setup.exe` in a release called `desktop` on this repository, and the page asks GitHub where the file is.
