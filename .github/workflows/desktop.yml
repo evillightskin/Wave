@@ -14,6 +14,10 @@ on:
           - Mac
           - Windows and Mac
 
+# lets the build put the installer on the repository's Releases page
+permissions:
+  contents: write
+
 jobs:
   windows:
     if: ${{ inputs.target != 'Mac' }}
@@ -37,6 +41,14 @@ jobs:
           name: Wave-Windows
           path: desktop/dist/*.exe
           if-no-files-found: error
+      # The launch page (the website) offers this file as "Download Wave for Windows".
+      - name: Publish the installer for the website
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view desktop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create desktop --repo "$GITHUB_REPOSITORY" --title "Wave for computers" --notes "Installers for the Wave desktop app. Windows: download Wave Setup and open it." --latest
+          gh release upload desktop desktop/dist/*.exe --clobber --repo "$GITHUB_REPOSITORY"
 
   mac:
     if: ${{ inputs.target != 'Windows' }}
@@ -61,3 +73,10 @@ jobs:
           name: Wave-Mac
           path: desktop/dist/*.dmg
           if-no-files-found: error
+      - name: Publish the installer for the website
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view desktop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create desktop --repo "$GITHUB_REPOSITORY" --title "Wave for computers" --notes "Installers for the Wave desktop app. Windows: download Wave Setup and open it." --latest
+          gh release upload desktop desktop/dist/*.dmg --clobber --repo "$GITHUB_REPOSITORY"
