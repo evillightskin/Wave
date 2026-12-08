@@ -864,8 +864,8 @@ const DEFAULTS = {
   songDensity: 'comfy',
   volume: 80, autoplay: true, crossfade: 0, smoothPause: true, prevRestarts: true, resume: true,
   speed: 100, keepPitch: true, eqPreset: 'flat', eqBass: 0, eqMid: 0, eqTreble: 0, shuffle: false, repeat: 'all',
-  fxEngine: !isIOS, sleepFade: 30, keepReady: -1, autoResume: true, discordRpc: true, vizStyle: 'bars',
-  plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, lockHold: true, font: 'system', vocalsOnly: false, bgOverNav: false,
+  fxEngine: !isIOS, sleepFade: 30, keepReady: -1, autoResume: true, vizStyle: 'bars',
+  plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, lockHold: true, font: 'system', bgOverNav: false,
   homeOrder: ['greet', 'queue', 'miles', 'ver'], homeHalf: {}, homeHide: {}, tabOrder: ['home', 'playlists', 'cinema', 'wrapped', 'settings'],
   keysOn: true, keys: { ...DEFAULT_KEYS },
   bhOn: true, bhColor: '#3a8bff', bhSize: 100, bhSpeed: 100, bhBright: 100, bhInteractive: true,
@@ -1257,25 +1257,8 @@ const Player = (() => {
     if (n.muted) { P.selfAt = Date.now(); if (n.currentTime > 0) { try { n.currentTime = 0; } catch (er) {} } n.muted = false; P.lastT = 0; P.pos = 0; }
     o.muted = true;   // the finished player goes quiet for good, so the lock screen only ever follows the song that is on
   }
-  /* ----- vocals only ----- */
-  const voxPill = () => `<button class="pill${st().vocalsOnly ? ' on' : ''}" data-pl-act="vox">${ic('mic', 14)}<span data-vox-label>${Vox.busy ? 'Vocals ' + Vox.pct + '%' : 'Vocals'}</span></button>`;
-  function paintVox(){ $$('[data-pl-act="vox"]').forEach(b => { b.classList.toggle('on', !!st().vocalsOnly); const l = b.querySelector('[data-vox-label]'); if (l) l.textContent = Vox.busy ? 'Vocals ' + Vox.pct + '%' : 'Vocals'; }); }
-  function swapSrc(){ const m = cur(); if (!m || P.holdOn) return; const t = curTime(), on = SIMPLE ? playing() : P.intent === 'play' && !el().paused; load(on, false, t, true); }   // same song, same spot, other file
-  async function voxPrepare(m, loud){
-    if (m.vox) return; if (m.voxNo) { if (loud) toast(Vox.why(m), 4500); return; }
-    if (Vox.busy) { if (loud) toast('Still working on another song — try again in a moment'); return; }
-    if (loud) toast('Making a vocals-only copy of this song. Keep Wave open — it takes a little while', 4200);
-    const ok = await Vox.make(m);
-    if (ok && st().vocalsOnly && cur() && cur().id === m.id) { swapSrc(); toast('Vocals only'); }
-  }
-  function voxToggle(){
-    const s = st(), m = cur(); s.vocalsOnly = !s.vocalsOnly; saveSettings(); paintVox();
-    if (!s.vocalsOnly) { toast('Whole song again'); if (m && m.vox) swapSrc(); return; }
-    if (m && m.vox) { swapSrc(); toast('Vocals only'); } else if (m) voxPrepare(m, true); else toast('Vocals only: on');
-  }
   function load(play, xfade, at, quiet){
     const m = cur(); if (!m) return stop();
-    if (st().vocalsOnly && !m.vox && !m.voxNo && !document.hidden) setTimeout(() => { if (st().vocalsOnly && cur() === m) voxPrepare(m); }, 400);   // "Vocals" is on and this song has no copy yet
     if (!(at > 0)) at = startAt(m);   // a trimmed song starts where its kept part starts
     if (SIMPLE) return sLoad(play, at, quiet);
     ensureCtx(); P.ctx?.resume?.();
@@ -1816,7 +1799,7 @@ const Player = (() => {
           ${repBtn(18)}
         </div>
         ${PHONE_VOLUME ? '' : `<div class="nc-vol"><button class="iconbtn" data-pl-act="mute" title="Mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="100" value="${vol}" style="--p:${vol}%" aria-label="Volume"><span class="volpct" data-volpct>${vol}%</span></div>`}
-        <div class="grp">${sleepPill()}${castPill()}${voxPill()}${isIOS ? '' : `<button class="pill" data-pl-act="fx" title="Reverb">${ic('wave', 14)}Reverb</button>`}</div>
+        <div class="grp">${sleepPill()}${castPill()}${isIOS ? '' : `<button class="pill" data-pl-act="fx" title="Reverb">${ic('wave', 14)}Reverb</button>`}</div>
       </div>`;
   }
   function bigHTML(m){
@@ -1836,7 +1819,7 @@ const Player = (() => {
             ${repBtn(22)}
           </div>
           ${PHONE_VOLUME ? '' : `<div class="nc-vol" style="max-width:none;width:100%;margin-top:12px"><button class="iconbtn" data-pl-act="mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="100" value="${vol}" style="--p:${vol}%" aria-label="Volume"><span class="volpct" data-volpct>${vol}%</span></div>`}
-          <div class="big-extra">${sleepPill()}${castPill()}${voxPill()}${isIOS ? '' : `<button class="pill" data-pl-act="fx">${ic('wave', 14)}Reverb</button>`}${PHONE_VOLUME ? `<span class="phone-vol">${ic('vol', 14)}Use your phone’s volume buttons</span>` : ''}</div>
+          <div class="big-extra">${sleepPill()}${castPill()}${isIOS ? '' : `<button class="pill" data-pl-act="fx">${ic('wave', 14)}Reverb</button>`}${PHONE_VOLUME ? `<span class="phone-vol">${ic('vol', 14)}Use your phone’s volume buttons</span>` : ''}</div>
           ${PHONE_VOLUME ? `<p class="big-hint">Swipe up or down to change song</p>` : ''}
         </div>
         ${PHONE_VOLUME ? '' : `<div class="big-right"><div class="viz-card glass upnext"><div class="viz-top"><b>Up next</b><small>Scroll to change song</small></div><div id="bigList">${bigListHTML()}</div></div></div>`}
@@ -1934,7 +1917,7 @@ const Player = (() => {
     const a = b.dataset.plAct;
     if (a === 'goto') { e.stopPropagation(); closeBig(); gotoSource(); return; }
     ({ toggle, next: () => next(false), prev, shuffle: toggleShuffle, repeat: cycleRepeat, mute: toggleMute,
-       big: openBig, close: closeBig, sleep: sleepMenu, cast: castMenu, vox: voxToggle,
+       big: openBig, close: closeBig, sleep: sleepMenu, cast: castMenu,
        fx: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) openFx(p); },
        edit: () => { const m = cur(); if (m) openEditSong(m); } })[a]?.();
   });
@@ -2001,11 +1984,10 @@ const Player = (() => {
   let lastPresence = '';
   function desktopPresence(){
     const d = window.waveDesktop; if (!d) return;
-    const m = cur(), e = el(), on = !!m && playing() && st().discordRpc && !!S.user;
+    const m = cur(), e = el(), on = !!m && playing() && !!S.user;
     if (on) P.idleAt = 0; else if (!P.idleAt) P.idleAt = Date.now();
     const vid = Bus.video && Bus.video.now ? Bus.video.now() : null;
     const info = on ? { playing: true, title: m.title, artist: m.artist, playlist: srcName(), position: e.currentTime || 0, duration: (isFinite(e.duration) && e.duration) || m.duration || 0, rate: e.playbackRate || 1 }
-      : !st().discordRpc ? { playing: false }
       : !S.user ? { playing: false, idle: true, status: 'launcher', since: P.idleAt }
       : vid ? { playing: false, idle: true, status: 'cinema', title: vid.title, since: vid.since }
       : { playing: false, idle: true, since: P.idleAt };
@@ -2036,7 +2018,6 @@ const Player = (() => {
 
   return { start, toggle, play, pause, next: () => next(false), prev, seekBy, stop, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
     get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
-    paintVox, swapSrc,
     syncSet(ids){   // the setlist was reordered or changed while it is playing
       if (P.src?.type !== 'setlist' || !P.order.length) return; const c = P.order[P.i], was = P.i;
       const next = ids.filter(id => mediaById(id)); if (!next.includes(c)) next.splice(Math.min(was, next.length), 0, c);   // the song that is on stays on
@@ -2053,7 +2034,7 @@ let deferredPrompt = null;
 const DESKTOP = window.waveDesktop || null;   // set only inside the Wave desktop app
 const isInstalled = () => !!window.waveDesktop || ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true;
 const isPreview = (() => { try { return !!window.waveDesktop || location.protocol === 'file:' || window.top !== window.self || !('serviceWorker' in navigator); } catch (e) { return true; } })();
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; if ($('#install').classList.contains('on')) renderInstall(); });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); if (PHONE_BLOCK) return; deferredPrompt = e; if ($('#install').classList.contains('on')) renderInstall(); });
 addEventListener('appinstalled', () => { deferredPrompt = null; renderInstall(true); });
 let instPlat = null;
 /* The computer installer. The build workflow publishes "Wave Setup.exe" in a GitHub release called "desktop"; this asks GitHub where it is. */
@@ -2068,14 +2049,24 @@ async function findDesktop(){
   } catch (e) {}
   if ($('#install').classList.contains('on')) renderInstall();
 }
+/* Phones and tablets get the "PC only" page — also when Wave was added to the home screen, and also with "Request Desktop Website".
+   An iPhone asking for the desktop site calls itself a Mac but still has a touch screen (isIOS already catches that); an Android phone
+   doing the same drops the word "Android" but is still a touch-only device that is neither Windows nor a Mac. */
+const isPhoneDevice = (() => {
+  if (window.waveDesktop) return false;
+  const ua = navigator.userAgent, pf = navigator.platform || '';
+  if (isIOS || /Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
+  try { return !/Win|Mac/i.test(pf) && navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches; } catch (e) { return false; }
+})();
+const PHONE_BLOCK = isPhoneDevice && !window.__WAVE_TEST_PHONE;   // (__WAVE_TEST_PHONE exists only for the automated tests of the phone player; nothing on a phone can set it)
 const detectPlat = () => isIOS ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : /Mac/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'windows';
 function renderInstall(done){
-  const card = $('#instCard'), mine = detectPlat(), phone = mine === 'ios' || mine === 'android', mac = mine === 'mac';
+  const card = $('#instCard'), mine = detectPlat(), phone = PHONE_BLOCK || mine === 'ios' || mine === 'android', mac = mine === 'mac';
   const dots = ic('dots', 18), inst = ic('install', 18);
-  if (done) { card.innerHTML = `<div class="step">Installed</div><h2>You’re all set</h2><p class="sub">Wave is installed. Open it from your ${mac ? 'Dock' : 'Start menu or desktop'} to get started — it works with no internet.</p>`; return; }
   // Phones: adding Wave to a phone's home screen is switched off for now (iPhones stop a web app's sound in ways it cannot work around).
-  // The launch page offers the computer download only. Phones that already have Wave installed keep working.
-  if (phone) { card.innerHTML = `<div class="step">Computers only for now</div><h2>Wave is on PC right now</h2><p class="sub">The phone version is paused while it is being worked on. Open this page on a Windows computer to download Wave.</p>`; return; }
+  // Phones and tablets only ever see this page — even when Wave is on the home screen (see PHONE_BLOCK).
+  if (phone) { card.innerHTML = `<div class="step">Computers only for now</div><h2>Wave is on PC only right now</h2><p class="sub">Wave doesn't run on phones or tablets at the moment. Open this page on a Windows computer to download it.</p>`; return; }
+  if (done) { card.innerHTML = `<div class="step">Installed</div><h2>You’re all set</h2><p class="sub">Wave is installed. Open it from your ${mac ? 'Dock' : 'Start menu or desktop'} to get started — it works with no internet.</p>`; return; }
   if (desktopDL === null) findDesktop();
   const file = desktopDL ? (mac ? desktopDL.dmg : desktopDL.exe) || desktopDL.page : '';
   const head = `<div class="step">Download</div><h2>Get Wave for your computer</h2><p class="sub">Wave runs as its own app, so your music plays with no Wi-Fi, data or account service — and it keeps itself up to date.</p>`;
@@ -2229,7 +2220,7 @@ function tosHTML(){ return `
   <h3>7. Milestones</h3>
   <p>The Milestones box on Home (songs added, songs played, days you opened the app, your streak) is worked out and kept on your device only.</p>
   <h3>8. Discord and other devices</h3>
-  <p>In the computer app, while Discord is open, Wave.mp4 can show the song you are playing on your Discord profile. You can turn this off in Settings. When you send sound to a TV, speaker or headphones, your device's own system (such as AirPlay, Cast or Bluetooth) does the sending; Wave.mp4 doesn't control those devices and isn't responsible for them.</p>
+  <p>In the computer app, while Discord is open, Wave.mp4 shows the song you are playing on your Discord profile. When you send sound to a TV, speaker or headphones, your device's own system (such as AirPlay, Cast or Bluetooth) does the sending; Wave.mp4 doesn't control those devices and isn't responsible for them.</p>
   <h3>9. Donations</h3>
   <p>Donations are voluntary gifts made through Cash App. They are not purchases, they don't unlock anything, and Wave.mp4 can't refund them.</p>
   <h3>10. No warranty</h3>
@@ -2242,13 +2233,12 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 22;
+const APP_VERSION = 1, BUILD = 23;
 const FEATURES = [
   'Your own music and videos, kept on your device — no internet needed after installing',
   'Playlists with pictures, pinning, drag to reorder, reverb, sleep timer and Stream to a TV or speaker',
   'Play a whole playlist or one song at a time, and trim songs (start later, stop earlier, skip a part)',
   'Setlist mode: line songs up in your own order without changing your playlists',
-  'Vocals only: hear just the singing of a song',
   'Cinema tab for your videos, with a progress bar, volume, sleep timer and a warning when a video has sound this device cannot play',
   'Lock-screen controls. When another app plays sound, Wave pauses and lets it play',
   'iPhone has its own, simpler player made for how iPhones handle music',
@@ -2275,7 +2265,6 @@ function openHow(){
     ['One song or the whole playlist', 'Inside a playlist, the <b style="display:inline">Whole playlist / One song</b> button chooses whether the music carries on to the next song by itself.'],
     ['Setlist mode', 'On the Playlists tab, <b style="display:inline">Setlist mode</b> lets you line songs up in any order and play them, without changing your playlists.'],
     ['Trim a song', 'Tap the pencil on a song, then <b style="display:inline">Trim</b>: drag the ends of the line to start later or stop earlier, and cut parts out of the middle. The file itself is never changed.'],
-    ['Vocals only', 'The <b style="display:inline">Vocals</b> button on the player makes a vocals-only copy of the song (it takes a little while the first time) and plays that instead. It works by keeping what is the same in both ears, so it is best on stereo songs and a little music can still come through.'],
     ['Milestones and Usage', 'Home shows your milestones and login streak. The Usage tab shows how much you use Wave and on which days. Those numbers never leave your device.'],
     ['Make it yours', 'Settings → Appearance → Layout: move the Home boxes around, make them half-width or hide them, change the order of the tabs, and hide the Cinema or Usage tab.']
   ];
@@ -2373,91 +2362,7 @@ const mediaById = id => S.media.find(m => m.id === id);
 const plById = id => S.playlists.find(p => p.id === id);
 const queue = () => S.media.filter(m => m.inQueue !== false).sort((a, b) => a.order - b.order);
 const urls = new Map();
-function mediaURL(m, raw){   // the file to play: the vocals-only copy when "Vocals" is on and the song has one (raw = always the original)
-  const v = !raw && S.settings.vocalsOnly && m.vox instanceof Blob, k = v ? m.id + ':vox' : m.id;
-  if (!urls.has(k)) urls.set(k, URL.createObjectURL(v ? m.vox : m.blob)); return urls.get(k);
-}
-/* =====================================================================
-   Vocals only. Makes a second, vocals-only copy of a song, on this device.
-   In a stereo song the singer is nearly always in the exact middle (the same in the left and right ear) while most instruments are spread
-   to the sides. For every tiny slice of time and pitch Wave keeps what is identical in both ears, drops the rest, and removes the deep bass.
-   It is not studio-clean: drums or bass that also sit in the middle can leak through, and it cannot work on mono songs.
-   ===================================================================== */
-function voxWorker(){
-  self.onmessage = ev => {
-    const L = ev.data.L, R = ev.data.R, sr = ev.data.sr, n = L.length, N = sr > 40000 ? 4096 : 2048, H = N >> 2, half = N >> 1;
-    const win = new Float32Array(N), cosT = new Float32Array(half), sinT = new Float32Array(half), rev = new Uint32Array(N);
-    for (let i = 0; i < N; i++) win[i] = Math.sin(Math.PI * (i + .5) / N);
-    for (let i = 0; i < half; i++) { cosT[i] = Math.cos(2 * Math.PI * i / N); sinT[i] = Math.sin(2 * Math.PI * i / N); }
-    for (let i = 0, bits = Math.round(Math.log2(N)); i < N; i++) { let x = i, y = 0; for (let b = 0; b < bits; b++) { y = (y << 1) | (x & 1); x >>= 1; } rev[i] = y; }
-    const fft = (re, im, inv) => {
-      for (let i = 0; i < N; i++) { const j = rev[i]; if (j > i) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
-      for (let size = 2; size <= N; size <<= 1) {
-        const h = size >> 1, step = N / size;
-        for (let i = 0; i < N; i += size) for (let j = 0, k = 0; j < h; j++, k += step) {
-          const c = cosT[k], sn = inv ? sinT[k] : -sinT[k], a = i + j, b = a + h, tr = re[b] * c - im[b] * sn, ti = re[b] * sn + im[b] * c;
-          re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
-        }
-      }
-    };
-    const wgt = new Float32Array(half + 1);   // voices live between about 100 Hz and 7 kHz
-    for (let k = 0; k <= half; k++) { const f = k * sr / N; wgt[k] = f < 100 ? 0 : f < 200 ? (f - 100) / 100 : f < 6500 ? 1 : f < 11000 ? 1 - (f - 6500) / 4500 * .7 : .3; }
-    const out = new Float32Array(n), lr = new Float32Array(N), li = new Float32Array(N), rr = new Float32Array(N), ri = new Float32Array(N);
-    let mid = 0, side = 0, last = 0, f = 0;
-    for (let p = -N + H; p < n; p += H, f++) {
-      for (let i = 0; i < N; i++) { const q = p + i, ok = q >= 0 && q < n, w = win[i]; lr[i] = ok ? L[q] * w : 0; rr[i] = ok ? R[q] * w : 0; li[i] = 0; ri[i] = 0; }
-      fft(lr, li, false); fft(rr, ri, false);
-      for (let k = 0; k <= half; k++) {
-        const a = lr[k], b = li[k], c = rr[k], d = ri[k], pw = a * a + b * b + c * c + d * d, sim = pw > 1e-12 ? Math.max(0, 2 * (a * c + b * d) / pw) : 0;
-        mid += (a + c) * (a + c) + (b + d) * (b + d); side += (a - c) * (a - c) + (b - d) * (b - d);
-        const s2 = sim * sim, m = s2 * s2 * s2 * wgt[k], mr = m * (a + c) * .5, mi = m * (b + d) * .5;   // sim^6: only what is (nearly) the same in both ears stays
-        lr[k] = mr; li[k] = mi; if (k > 0 && k < half) { lr[N - k] = mr; li[N - k] = -mi; }
-      }
-      fft(lr, li, true);
-      for (let i = 0; i < N; i++) { const q = p + i; if (q >= 0 && q < n) out[q] += lr[i] / N * win[i] * .5; }
-      if (f - last >= 120) { last = f; self.postMessage({ pct: Math.max(0, Math.min(99, Math.round(p / n * 100))) }); }
-    }
-    let peak = 0; for (let i = 0; i < n; i++) { const v = Math.abs(out[i]); if (v > peak) peak = v; }
-    const g = peak > 0 ? Math.min(4, .92 / peak) : 1, pcm = new Int16Array(n);
-    for (let i = 0; i < n; i++) pcm[i] = Math.max(-32768, Math.min(32767, Math.round(out[i] * g * 32767)));
-    self.postMessage({ pcm: pcm, mono: side < mid * 1e-4, quiet: peak < .003 }, [pcm.buffer]);
-  };
-}
-const Vox = {
-  busy: null, pct: 0,
-  why(m){ return m.voxNo === 'mono' ? 'This song is mono (the same in both ears), so the vocals cannot be separated from it' : m.voxNo === 'quiet' ? 'Nothing sits in the middle of this song — no vocals could be found' : m.voxNo === 'big' ? 'That file is too big to make a vocals-only copy on this device' : ''; },
-  async make(m){
-    if (this.busy || m.vox || m.voxNo) return false;
-    this.busy = m.id; this.pct = 0; Player.paintVox(); let ok = false;
-    try {
-      if (m.size > 90e6) throw new Error('big');
-      const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC || typeof Worker !== 'function') throw new Error('unsupported');
-      let ctx; try { ctx = new OC(2, 1, 32000); } catch (e) { ctx = new OC(2, 1, 44100); }   // 32 kHz is plenty for a voice and halves the work
-      const buf = await m.blob.arrayBuffer();
-      const au = await new Promise((res, rej) => { try { const pr = ctx.decodeAudioData(buf, res, rej); if (pr && pr.catch) pr.catch(rej); } catch (e) { rej(e); } });
-      if (au.numberOfChannels < 2) throw new Error('mono');
-      const L = new Float32Array(au.getChannelData(0)), R = new Float32Array(au.getChannelData(1)), sr = au.sampleRate;
-      const url = URL.createObjectURL(new Blob(['(' + voxWorker.toString() + ')()'], { type: 'text/javascript' })), w = new Worker(url);
-      const res = await new Promise((resolve, reject) => {
-        w.onmessage = e => { if (e.data.pcm) resolve(e.data); else { this.pct = e.data.pct; Player.paintVox(); } };
-        w.onerror = e => reject(new Error(e.message || 'worker')); w.postMessage({ L, R, sr }, [L.buffer, R.buffer]);
-      });
-      w.terminate(); URL.revokeObjectURL(url);
-      if (res.mono) throw new Error('mono'); if (res.quiet) throw new Error('quiet');
-      const pcm = res.pcm, hd = new DataView(new ArrayBuffer(44)), put = (o, t) => { for (let i = 0; i < t.length; i++) hd.setUint8(o + i, t.charCodeAt(i)); };
-      put(0, 'RIFF'); hd.setUint32(4, 36 + pcm.byteLength, true); put(8, 'WAVEfmt '); hd.setUint32(16, 16, true); hd.setUint16(20, 1, true); hd.setUint16(22, 1, true);
-      hd.setUint32(24, sr, true); hd.setUint32(28, sr * 2, true); hd.setUint16(32, 2, true); hd.setUint16(34, 16, true); put(36, 'data'); hd.setUint32(40, pcm.byteLength, true);
-      m.vox = new Blob([hd, pcm], { type: 'audio/wav' });
-      ok = await DB.put('media', m); if (!ok) delete m.vox;
-    } catch (e) {
-      const why = e && e.message;
-      if (why === 'mono' || why === 'quiet' || why === 'big') { m.voxNo = why; DB.put('media', m); toast(this.why(m), 4500); }
-      else toast('Could not make a vocals-only copy of this song', 3200);
-    }
-    this.busy = null; Player.paintVox(); return ok;
-  },
-  async drop(m){ if (!m.vox) return; delete m.vox; const k = m.id + ':vox'; if (urls.has(k)) { URL.revokeObjectURL(urls.get(k)); urls.delete(k); } await DB.put('media', m); }
-};
+function mediaURL(m){ if (!urls.has(m.id)) urls.set(m.id, URL.createObjectURL(m.blob)); return urls.get(m.id); }
 /* Video files (MP4, MOV, M4V) carry a picture track next to the sound. An iPhone treats those as video: it reads the whole picture too,
    which is slow from storage and is exactly what gets stalled or paused when the app is in the background.
    Wave finds the picture track(s) and labels them as unused space in the copy it hands to the player (4 bytes each; your file is not changed),
@@ -2531,6 +2436,7 @@ function getDuration(blob){ return new Promise(r => {
 }); }
 async function loadLibrary(){
   const [media, pls] = await Promise.all([DB.all('media'), DB.all('playlists')]);
+  const old = media.filter(m => m.vox || m.voxNo); if (old.length) { old.forEach(m => { delete m.vox; delete m.voxNo; }); DB.putMany('media', old); }   // (copies left by the removed "Vocals" feature: freed)
   S.media = media.filter(m => m.user === S.user && !m.cinema);
   S.playlists = pls.filter(p => p.user === S.user).sort((a, b) => a.created - b.created);
   renderQueue(); renderPlaylistsPage(); scanVideo();
@@ -2541,7 +2447,7 @@ async function cleanup(ids){
     if (m.inQueue !== false || S.playlists.some(p => p.songs.includes(id))) continue;
     Player.removeIds([id]);
     S.media = S.media.filter(x => x.id !== id); await DB.del('media', id);
-    for (const k of [id, id + ':vox']) if (urls.has(k)) { URL.revokeObjectURL(urls.get(k)); urls.delete(k); }
+    if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id); }
   }
 }
 
@@ -3226,11 +3132,11 @@ function openEditSong(m){
       <div class="tr-btns"><button type="button" class="btn sm ghost" id="trSplit">Split</button><button type="button" class="btn sm ghost" id="trCut">Cut out</button><button type="button" class="btn sm ghost" id="trReset">Reset</button></div>
       <p class="note">Slide the white line to a spot (or play and pause there) and press <b>Split</b>. Put the line on a part and press <b>Cut out</b>. Drag the blue ends to trim the start and end.</p>
     </details>
-    <p class="filemeta">${esc(m.fileName)} · ${fmtBytes(m.size)}${m.kind === 'video' ? ' · video file, plays as audio' : ''}${m.vox ? ` · vocals-only copy ${fmtBytes(m.vox.size)} <button type="button" class="linkbtn" id="eVoxDel">Delete it</button>` : ''}</p>
+    <p class="filemeta">${esc(m.fileName)} · ${fmtBytes(m.size)}${m.kind === 'video' ? ' · video file, plays as audio' : ''}</p>
     <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="eSave">Save</button></div>`);
   /* ----- trim, the way video editors do it: slide the white line, Split there, then Cut out the part the line is on.
      The song between the two blue ends is a row of parts [a, …splits, b]; each part is either kept or cut out. Parts cannot overlap, by construction. ----- */
-  const pv = new Audio(); pv.preload = 'metadata'; pv.src = mediaURL(m, true); $('#eTrim').appendChild(pv); pv.hidden = true;
+  const pv = new Audio(); pv.preload = 'metadata'; pv.src = mediaURL(m); $('#eTrim').appendChild(pv); pv.hidden = true;
   const MINP = .3, r1 = v => Math.round(v * 10) / 10, tfmt = v => fmtTime(Math.max(0, v));
   const TR = { d: m.duration > 0 ? m.duration : 0, a: m.trim?.a || 0, b: m.trim?.b || 0, pts: [], off: [false], ph: m.trim?.a || 0 };
   { const cuts = cutsOf(m.trim).map(c => [c[0], c[1]]).sort((p, q) => p[0] - q[0]), end = () => TR.b > 0 ? TR.b : Infinity;   // rebuild the parts from a saved trim
@@ -3331,7 +3237,6 @@ function openEditSong(m){
     const t = { a: a > .05 ? r1(a) : 0, b: b < d - .05 ? r1(b) : 0, x };
     return { trim: t.a || t.b || x.length ? t : null };
   };
-  if ($('#eVoxDel')) $('#eVoxDel').onclick = async () => { await Vox.drop(m); closeModal(); toast('Vocals-only copy deleted'); if (Player.cur() === m && S.settings.vocalsOnly) Player.swapSrc(); };
   $('#eName').value = m.title; $('#eArtist').value = m.artist;
   const paint = () => { $('#eIconWrap').innerHTML = songIcon({ ...m, icon, title: $('#eName').value || m.title }).replace('class="qicon"', 'class="qicon" id="eIcon"'); $('#eIcon').onclick = change; $('#eIconReset').hidden = !icon; };
   const change = () => pickImage((data, err) => { if (err) return toast(err); icon = data; paint(); });
@@ -3429,7 +3334,6 @@ const UI = [
     T('resume', 'Resume where you left off', 'Remembers your song and spot when you come back'),
     T('nowPlayingBanner', 'Show “Now playing” on the Playlists page'),
     T('removeFromQueue', 'Remove songs from the queue after adding them to a playlist'),
-    { ...T('discordRpc', 'Show what I’m playing on Discord', 'Shows the song, artist and time on your Discord profile while Discord is open'), when: () => !!window.waveDesktop },
     { ...T('autoResume', 'Come back after other sounds', 'When a call, TikTok, Discord or another app plays sound, Wave pauses and lets it play. It starts again when the phone says that sound is over, or as soon as you open Wave. Off: it just stays paused.'), when: () => isIOS },
     { ...T('lockHold', 'Keep lock-screen Play working after a pause', 'iPhones freeze a home-screen app a few seconds after its music is paused in the background, and Play on the lock screen then makes no sound. With this on, Wave stays awake silently for up to 10 minutes after you pause from the lock screen or leave right after pausing. During that time the lock screen can show Wave as playing — pressing the button there starts the music.'), when: () => isIOS },
     { t: 'sub', l: 'Sleep timer' },
@@ -3528,7 +3432,6 @@ function setSetting(k, v){
   if (['eqBass', 'eqMid', 'eqTreble'].includes(k)) { const cur = [S.settings.eqBass, S.settings.eqMid, S.settings.eqTreble].join(); const match = Object.entries(EQ_PRESETS).find(([, a]) => a.join() === cur); S.settings.eqPreset = match ? match[0] : 'custom'; $$('[data-seg="eqPreset"]').forEach(b => b.classList.toggle('on', b.dataset.v === S.settings.eqPreset)); }
   saveSettings(); applySettings(); updateUndo();
   if (k === 'volume') Player.setVolume(v);
-  if (k === 'discordRpc') Player.refresh();
   if (['songDensity', 'nowPlayingBanner'].includes(k)) renderPlaylistsPage();
 }
 $('#setNav').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (b) $('#set-' + b.dataset.jump).scrollIntoView({ behavior: S.settings.reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
@@ -3657,7 +3560,8 @@ function startAuth(){
   await openDB();
   const bg = await DB.get('kv', 'bg');
   if (bg instanceof Blob) { bgURL = URL.createObjectURL(bg); applySettings(); }
-  if (isInstalled()) startAuth();
+  if (PHONE_BLOCK) { renderInstall(); show('install'); }   // phones: nothing but the "PC only" page, however Wave was opened
+  else if (isInstalled()) startAuth();
   else { renderInstall(); show('install'); }
 })();
 window.WaveAPI = { $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, build: BUILD };
