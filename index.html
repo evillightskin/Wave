@@ -157,21 +157,35 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 *{scrollbar-width:none!important;-ms-overflow-style:none!important}
 *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
-#verBox{margin-top:16px}
-#mileBox{margin-top:16px}
-.streak{display:flex;align-items:center;gap:14px;margin-top:14px}
-.streak .num{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.03em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.streak .txt b{display:block;font-size:16px}.streak .txt span{color:var(--muted);font-size:13px}
-.days14{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;max-width:560px}
-.days14 i{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);background:var(--hover);border:1px solid var(--line)}
-.days14 i.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
-.days14 i.today{outline:2px solid var(--accent2);outline-offset:1px}
-.miles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:16px}
-.mile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;padding:11px 12px;border-radius:calc(14px*var(--rk));background:var(--hover);border:1px solid var(--line)}
-.mile .ck{grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);color:transparent}
-.mile.done .ck{background:var(--accent);border-color:transparent;color:var(--on-accent)}
-.mile b{font-size:14px}.mile small{color:var(--muted);font-size:12.5px;line-height:1.3}
-.mile .bar{grid-column:2;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.mile .bar u{display:block;height:100%;background:var(--accent)}
+#homeBoxes{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.hb{flex:1 1 100%;min-width:0;max-width:100%}
+.hb.half{flex:1 1 calc(50% - 8px);max-width:calc(50% - 8px)}
+@media (max-width:760px){.hb.half{flex-basis:100%;max-width:100%}}
+.hb .greet{margin:clamp(10px,3vh,34px) 0 clamp(2px,1.5vh,14px)}
+.hb-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;padding:6px 8px 6px 12px;border-radius:calc(14px*var(--rk));border:1px dashed var(--accent);background:var(--panel)}
+.hb-bar b{font-size:13px;margin-right:auto}
+.hb-bar button{height:32px;min-width:32px;padding:0 9px;border-radius:999px;border:1px solid var(--line);background:var(--hover);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.hb-bar button:disabled{opacity:.3}
+body.arranging .hb.off > :not(.hb-bar){opacity:.3;pointer-events:none}
+#hbTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1 1 100%;order:-1;padding:12px 14px;border-radius:calc(18px*var(--rk));background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px}
+#hbTop span{margin-right:auto;line-height:1.35}
+#hbTop button{height:36px;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.22);color:inherit;font-weight:800;font-size:13px}
+.tabsort{display:grid;gap:6px;margin-top:8px}
+.tabsort div{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:calc(12px*var(--rk));background:var(--hover);border:1px solid var(--line);font-weight:700;font-size:14px}
+.tabsort div span{margin-right:auto}
+.tabsort button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}.tabsort button:disabled{opacity:.25}
+#mileBox{padding:14px 18px}
+.m-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.m-head h2{font-size:17px}.m-head span{color:var(--muted);font-size:13px;font-weight:600}
+.m-line{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:8px}
+.m-streak{font-size:13.5px;font-weight:700;white-space:nowrap}
+.m-streak b{font-size:22px;font-weight:800;margin-right:5px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.m-days{display:flex;gap:5px;flex-wrap:wrap}
+.m-days i{font-style:normal;font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:999px;background:var(--hover);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.m-days i.today{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.m-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.mp{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.mp svg{opacity:.35}.mp.done{color:var(--text);background:var(--hover)}.mp.done svg{opacity:1;color:var(--accent)}
 .ord{flex:none;min-width:26px;height:26px;padding:0 6px;border-radius:999px;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:var(--accent);color:var(--on-accent)}
 .ord.off{background:var(--hover);color:var(--muted);border:1px solid var(--line)}
 .song.spick{cursor:pointer}.song.spick.sel{background:var(--hover)}
@@ -181,14 +195,22 @@ details.trim{margin:4px 0 14px;border:1px solid var(--line);border-radius:calc(1
 details.trim summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:12px 0;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
 details.trim summary::-webkit-details-marker{display:none}
 details.trim summary small{font-weight:600;color:var(--muted)}
-details.trim audio{width:100%;height:40px;margin:2px 0 8px}
-details.trim .note{font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:10px}
-.trimgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.trimgrid label{display:grid;gap:5px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.trimgrid label div{display:flex;gap:6px}.trimgrid .field{min-width:0;flex:1;height:42px;padding:0 10px;font-size:16px}
-.trimgrid .btn{flex:none;height:42px;padding:0 10px}
-details.trim .err{color:#ff7a7a;font-size:13px;font-weight:600;min-height:18px;margin:8px 0 2px}
-details.trim .linkbtn{margin:2px 0 12px;display:inline-block}
+.tr-top{display:flex;align-items:center;gap:10px;margin:2px 0 14px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.tr-play{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
+.tr-keep{margin-left:auto;color:var(--muted);font-weight:600;text-align:right;line-height:1.35}
+.tr-strip{position:relative;height:78px;margin:0 14px;border-radius:12px;background:rgba(127,127,127,.14);border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.tr-strip canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;pointer-events:none}
+.tr-dim{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.66);pointer-events:none}
+.tr-dim.l{left:0;border-radius:12px 0 0 12px}.tr-dim.r{right:0;border-radius:0 12px 12px 0}
+.tr-h{position:absolute;top:-5px;bottom:-5px;width:30px;margin-left:-15px;display:grid;place-items:center;cursor:ew-resize;z-index:3}
+.tr-h i{width:10px;height:100%;border-radius:6px;background:var(--accent);box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.tr-cut{position:absolute;top:0;bottom:0;min-width:4px;background:repeating-linear-gradient(45deg,rgba(255,90,90,.55) 0 6px,rgba(255,90,90,.3) 6px 12px);border-left:2px solid #ff6b6b;border-right:2px solid #ff6b6b;cursor:grab}
+.tr-ch{position:absolute;top:0;bottom:0;width:22px;left:-11px;cursor:ew-resize}.tr-ch.r{left:auto;right:-11px}
+.tr-x{position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#ff6b6b;color:#fff;font-size:15px;font-weight:800;line-height:1;display:grid;place-items:center;z-index:5}
+.tr-ph{position:absolute;top:-7px;bottom:-7px;width:2px;margin-left:-1px;background:var(--text);pointer-events:none;z-index:1;border-radius:2px}
+.tr-btns{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
+details.trim .note{font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:12px}
+.big-hint{width:100%;text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:16px}
 .upnext small{color:var(--muted);font-size:12.5px;font-weight:600}
 .bl-row{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:calc(12px*var(--rk));cursor:pointer;min-width:0}
 .bl-row:hover{background:var(--hover)}
@@ -604,11 +626,12 @@ details.trim .linkbtn{margin:2px 0 12px;display:inline-block}
             <button class="avatar" data-gopage="settings" aria-label="Your account"></button>
           </div>
         </div>
-        <div class="greet">
+        <div id="homeBoxes">
+        <div class="hb" data-hb="greet"><div class="greet">
           <small id="dateLine"><span id="dateText"></span><span class="dot" id="dateDot">·</span><span id="timeText"></span></small>
           <h1 id="greetH"><span id="greetWord">Good morning</span><span id="greetSep">, </span><bdi id="greetName"></bdi></h1>
-        </div>
-        <section class="panel glass">
+        </div></div>
+        <div class="hb" data-hb="queue"><section class="panel glass">
           <div class="q-head">
             <div><h2>Queue</h2><p class="sub" id="qCount">Nothing here yet</p></div>
             <div class="q-actions">
@@ -619,9 +642,10 @@ details.trim .linkbtn{margin:2px 0 12px;display:inline-block}
           </div>
           <div id="qList" class="songs"></div>
           <div class="q-foot" id="qFoot" hidden><span id="qTotal"></span><button class="linkbtn" id="clearQ">Clear queue</button></div>
-        </section>
-        <section class="panel glass" id="mileBox"></section>
-        <section class="panel glass" id="verBox"></section>
+        </section></div>
+        <div class="hb" data-hb="miles"><section class="panel glass" id="mileBox"></section></div>
+        <div class="hb" data-hb="ver"><section class="panel glass" id="verBox"></section></div>
+        </div>
       </div>
 
       <div class="page" id="page-playlists"></div>
@@ -837,7 +861,8 @@ const DEFAULTS = {
   volume: 80, autoplay: true, crossfade: 0, smoothPause: true, prevRestarts: true, resume: true,
   speed: 100, keepPitch: true, eqPreset: 'flat', eqBass: 0, eqMid: 0, eqTreble: 0, shuffle: false, repeat: 'all',
   fxEngine: !isIOS, sleepFade: 30, keepReady: -1, autoResume: true, discordRpc: true, vizStyle: 'bars',
-  plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true,
+  plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, lockHold: true,
+  homeOrder: ['greet', 'queue', 'miles', 'ver'], homeHalf: {}, homeHide: {}, tabOrder: ['home', 'playlists', 'cinema', 'wrapped', 'settings'],
   keysOn: true, keys: { ...DEFAULT_KEYS },
   bhOn: true, bhColor: '#3a8bff', bhSize: 100, bhSpeed: 100, bhBright: 100, bhInteractive: true,
   stars: true, starDensity: 100, lensing: true, particles: true,
@@ -863,6 +888,7 @@ let bgURL = null;
 
 function applySettings(){
   const st = S.settings, root = document.documentElement.style;
+  try { applyLayout(); } catch (e) {}
   [['cinema', 'tabCinema'], ['wrapped', 'tabUsage']].forEach(([pg, k]) => { const b = document.querySelector(`.nav button[data-page="${pg}"]`); if (b) b.hidden = st[k] === false; });
   const bgHex = st.oled ? '#000000' : st.bgColor, bg = hexRgb(bgHex), light = !st.oled && lum(bg) > .5, ac = hexRgb(st.accent);
   const pa = 1 - st.boxTransp / 100, ta = 1 - st.textTransp / 100, ba = 1 - st.btnTransp / 100;
@@ -1081,11 +1107,12 @@ const Player = (() => {
      no muting, no automatic retries and nothing that touches the phone's sound settings. Computers and Android keep the engine below. */
   const SIMPLE = isIOS;
   P.want = null; P.wantTries = 0; P.wantAt = 0; P.back = false; P.ran = false; P.still = 0; P.endAt = 0; P.reTry = null; P.backAt = 0;
+  P.holdOn = false; P.holdAt = 0; P.pausedAt = 0; P.stale = false;
   // what the listener wants ("play" or "pause"), kept separately from what the audio is doing, so a stuck song can be noticed and restarted
   P.intent = 'pause'; P.progAt = 0; P.progT = -1; P.tick = 0; P.skips = 0; P.errTry = null;
   const setIntent = v => { P.silAt = 0; P.silTries = 0; P.needOpen = false; P.intent = v; P.intentAt = P.progAt = Date.now(); P.stuckAt = 0; P.frozen = false; P.handFail = false; P.sysAt = 0; P.hold = false; P.quick = false; };
   P.hold = false; P.quick = false; P.intentAt = 0; P.dataAt = 0; P.lbl = '';
-  const log = msg => { try { const e = els[P.active]; Log.add(`${msg} | p${P.active} rs${e.readyState} ns${e.networkState} ${e.paused ? 'paused' : 'run'}${e.muted ? ' muted' : ''}${e.ended ? ' ended' : ''} ${(e.currentTime || 0).toFixed(1)}/${isFinite(e.duration) ? e.duration.toFixed(0) : '?'} want:${P.intent}${P.hold ? ' HOLD' : ''}${P.back ? ' BACK' : ''}${P.pendingSeek != null ? ' seek→' + (+P.pendingSeek).toFixed(1) : ''}${P.want != null ? ' want→' + (+P.want).toFixed(1) : ''}${AS ? ' as:' + AS.state : ''}${document.hidden ? ' bg' : ''}`); } catch (er) {} };
+  const log = msg => { try { const e = els[P.active]; Log.add(`${msg} | p${P.active} rs${e.readyState} ns${e.networkState} ${e.paused ? 'paused' : 'run'}${e.muted ? ' muted' : ''}${e.ended ? ' ended' : ''} ${(e.currentTime || 0).toFixed(1)}/${isFinite(e.duration) ? e.duration.toFixed(0) : '?'} want:${P.intent}${P.hold ? ' HOLD' : ''}${P.holdOn ? ' SILENT-HOLD' : ''}${P.back ? ' BACK' : ''}${P.pendingSeek != null ? ' seek→' + (+P.pendingSeek).toFixed(1) : ''}${P.want != null ? ' want→' + (+P.want).toFixed(1) : ''}${AS ? ' as:' + AS.state : ''}${document.hidden ? ' bg' : ''}`); } catch (er) {} };
   P.pos = 0; P.seekTries = 0; P.seekAt = 0; P.hidAt = 0; P.stuckAt = 0; P.tries = 0; P.nextTry = 0; P.frozen = false; P.handFrom = -1; P.handAt = 0; P.handFail = false; P.selfAt = 0; P.sysAt = 0; P.sysInt = false; P.intAt = 0;
   const AS = isIOS && navigator.audioSession ? navigator.audioSession : null;   // iPhone: only looked at (for the log, and to tell "another app took the sound" from "headphones unplugged") — never changed
   const interrupted = () => !!AS && AS.state === 'interrupted';
@@ -1281,7 +1308,7 @@ const Player = (() => {
     load(true);
   }
   function seekBy(sec){ if (!cur()) return; seekTo(curTime() + sec); }
-  function stop(){ setIntent('pause'); Keep.stop(); P.handFrom = -1; P.xfading = false; els.forEach(e => { e.muted = false; e.pause(); e.removeAttribute('src'); try { e.load(); } catch (er) {} }); setPending(null); P.want = null; P.back = false; P.pos = 0; P.order = []; P.ids = []; P.i = -1; P.src = null; cancelSleep(true); render(); $('#big').classList.remove('open'); }
+  function stop(){ setIntent('pause'); Keep.stop(); P.handFrom = -1; P.xfading = false; els.forEach(e => { e.muted = false; e.pause(); e.removeAttribute('src'); try { e.load(); } catch (er) {} }); setPending(null); P.want = null; P.back = false; P.holdOn = false; P.stale = false; els[0].loop = false; P.pos = 0; P.order = []; P.ids = []; P.i = -1; P.src = null; cancelSleep(true); render(); $('#big').classList.remove('open'); }
   function toggleShuffle(){
     const s = st(); s.shuffle = !s.shuffle; saveSettings();
     const c = P.order[P.i];
@@ -1401,7 +1428,7 @@ const Player = (() => {
   function onEnded(e){
     if (P.sleep?.end === 'song') return finishSleep();
     const a = startAt(cur());
-    if (st().repeat === 'one') { try { e.currentTime = a; } catch (er) {} P.lastT = P.pos = a; P.want = null; setIntent('play'); go(e); return; }
+    if (st().repeat === 'one') { try { e.currentTime = a; } catch (er) {} P.lastT = P.pos = a; P.want = null; if (SIMPLE) P.progT = -1; setIntent('play'); go(e); return; }
     if (st().autoplay) next(true);
     else {   // "one song at a time": stop here
       setIntent('pause'); rest();
@@ -1414,7 +1441,7 @@ const Player = (() => {
   function trimStep(e, m, t){
     const tr = m && m.trim; if (!tr || e.paused || e.seeking) return false;
     if (tr.b > 0 && t >= tr.b) { log('trim: end of the kept part'); onEnded(e); return true; }
-    if (tr.c && t >= tr.c[0] && t < tr.c[1] - .3) { log('trim: jumping over the removed part'); try { e.currentTime = tr.c[1]; } catch (er) {} }
+    for (const c of cutsOf(tr)) if (t >= c[0] && t < c[1] - .3) { log('trim: jumping over a removed part'); try { e.currentTime = c[1]; } catch (er) {} break; }
     return false;
   }
 
@@ -1425,14 +1452,61 @@ const Player = (() => {
      - When the phone pauses the music (a call, another app's video), Wave just shows it as paused. It carries on when the
        phone restarts it, when the other sound ends, when you open Wave again, or when you press play. It never retries on a timer.
      ===================================================================== */
+  /* Two facts about iPhone home-screen web apps (both are open WebKit bugs, see the notes in README):
+     1. When a song ENDS while the app is in the background, the phone closes the app's sound channel and will not reopen it until the app is opened.
+        → On iPhone a song never "ends": Wave swaps to the next file a blink before the end, while sound is still running (and `loop` is the safety net).
+     2. When the music is PAUSED in the background, the phone freezes the app after a few seconds; Play on the lock screen then shows "playing" with no sound.
+        → "Silent hold": when you pause from the lock screen, the same player keeps going with a tiny silent clip (for up to ten minutes),
+          so the app stays awake and Play brings the real song back. It is never used after another app took the sound, and it can be turned off in Settings. */
+  const HOLD_MS = 10 * 60 * 1000;
+  const holdAllowed = () => SIMPLE && st().lockHold !== false;
+  let silentURL = '';
+  const silent = () => {
+    if (silentURL) return silentURL;
+    const sr = 8000, len = sr * 2, b = new ArrayBuffer(44 + len * 2), v = new DataView(b), w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + len * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, len * 2, true);
+    for (let i = 0; i < len; i++) v.setInt16(44 + i * 2, i % 2 ? 1 : -1, true);   // the quietest possible signal: cannot be heard, but it is "sound"
+    return silentURL = URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+  };
+  function sHoldStart(why){
+    const e = els[0]; if (!cur() || P.holdOn) return;
+    P.holdOn = true; P.holdAt = P.selfAt = Date.now(); P.want = null; log('silent hold: ' + why);
+    e.loop = true; e.src = silent();
+    let pr; try { pr = e.play(); } catch (er) {}
+    if (pr && pr.catch) pr.catch(er => { log('silent hold refused: ' + (er && er.name)); if (P.holdOn && (!er || er.name !== 'AbortError')) sHoldStop('the phone refused it'); });
+    mediaSessionState(); progress();
+  }
+  function sHoldStop(why){   // back to an ordinary pause, with the song loaded at its spot
+    if (!P.holdOn) return; P.holdOn = false; log('silent hold over: ' + why);
+    const e = els[0], m = cur(); P.selfAt = Date.now();
+    try { e.pause(); } catch (er) {}
+    e.loop = false;
+    if (m) { e.src = mediaURL(m); P.ran = false; P.lastT = P.pos; P.progT = -1; sWant(P.pos); if (P.pos > .5) { try { e.currentTime = P.pos; } catch (er) {} } }
+    P.stale = !!document.hidden; mediaSessionState(); refresh();
+  }
+  const sHoldTick = () => { if (Date.now() - P.holdAt > HOLD_MS) sHoldStop('ten minutes are over'); else if (!document.hidden) sHoldStop('Wave is on screen'); };
+  const sLoopWanted = () => { const x = st(); if (P.sleep && P.sleep.end === 'song') return false; if (x.repeat === 'one') return true; return !!x.autoplay && (P.i < P.order.length - 1 || x.repeat === 'all'); };
+  function sEndCheck(e, t, prev){
+    const d = e.duration, lw = sLoopWanted() && !(isFinite(d) && d < 2); if (e.loop !== lw) e.loop = lw;
+    if (!lw || !P.ran || e.paused || e.seeking || P.want != null || !isFinite(d)) return false;   // (P.ran: only once THIS file is really playing)
+    if ((d - t <= .45 && t > 1) || (prev > d - 2.5 && t < 1.5 && prev - t > 1)) { log('end of the song → next one, without letting the sound stop'); onEnded(e); return true; }
+    return false;
+  }
+  function sHidden(){   // Wave just went to the background
+    const e = els[0], now = Date.now(); if (!cur() || P.holdOn || !(e.paused || e.ended)) return;
+    P.stale = true;   // a paused player that sat in the background can "play" without sound on newer iPhones — it gets its file again on the next play
+    if (!e.ended && P.intent !== 'play' && !P.back && holdAllowed() && P.pausedAt && now - P.pausedAt < 120000 && AS && AS.state === 'active') sHoldStart('left Wave just after pausing');
+  }
   const sWant = t => { P.want = t > .5 ? t : null; P.wantTries = 0; P.wantAt = 0; };
   function sCur(){
+    if (P.holdOn) return P.pos;
     const e = els[0], c = e.currentTime || 0; if (e.ended) return c;
     if (e.paused || !P.ran) { if (P.want != null) return P.want; if (P.pos > 2 && c < P.pos - 2 && !e.seeking) return P.pos; }   // not started yet, or the phone reset the paused player
     return c;
   }
   function sSeek(e){
-    const t = P.want; if (t == null || e.readyState < 1) return;
+    const t = P.want; if (t == null || P.holdOn || e.readyState < 1) return;
     const now = Date.now(), c = e.currentTime || 0;
     if (c > t - 2) { if (!e.paused && P.ran) { log('at the saved spot'); P.want = null; P.pos = c; } return; }
     if ((e.seeking && now - P.wantAt < 2500) || now - P.wantAt < 700) return;
@@ -1442,6 +1516,8 @@ const Player = (() => {
   }
   function sSeekTo(t){
     const e = els[0], d = e.duration; t = Math.max(0, t);
+    P.progT = -1;
+    if (P.holdOn) { P.lastT = P.pos = t; progress(); saveResume(); return; }
     if (e.readyState >= 1) { P.want = null; try { e.currentTime = isFinite(d) && d > 1 ? Math.min(t, d - .25) : t; } catch (er) {} P.lastT = P.pos = isFinite(d) && d > 1 ? Math.min(t, d - .25) : t; if (e.paused) sWant(P.pos); }
     else { sWant(t); P.pos = t; if (t <= .5) P.pos = 0; }
     progress(); saveResume();
@@ -1458,9 +1534,11 @@ const Player = (() => {
   }
   function sLoad(play, at, quiet){
     const m = cur(); if (!m) return stop();
-    const e = els[0]; P.active = 0; P.xfading = false; P.handFrom = -1; P.selfAt = Date.now();
-    e.muted = false; e.src = mediaURL(m); applyAudio();
-    P.lastT = P.pos = at || 0; P.progT = -1; P.ran = false; P.still = 0; P.endAt = 0; setPending(null); sWant(at || 0);
+    const e = els[0]; P.active = 0; P.xfading = false; P.handFrom = -1; P.selfAt = Date.now(); P.stale = false;
+    P.lastT = P.pos = at || 0; P.progT = -1; P.ran = false; P.still = 0; P.endAt = 0; setPending(null);
+    if (P.holdOn && !play && document.hidden) { P.want = null; saveResume(); render(); mediaSession(); progress(); return; }   // (next/previous while paused on the lock screen: stay paused, keep holding)
+    P.holdOn = false;
+    e.muted = false; e.loop = sLoopWanted(); e.src = mediaURL(m); applyAudio(); sWant(at || 0);
     if (at > .5) { try { e.currentTime = at; } catch (er) {} }   // asked before the file is open = "start here"
     if (play) { setIntent('play'); P.back = false; sGo(e); if (!quiet) Stats.play(m); }
     saveResume(); render(); mediaSession();
@@ -1468,19 +1546,24 @@ const Player = (() => {
   function sPlay(auto){
     const e = els[0], m = cur(); if (!m) return;
     setIntent('play'); P.back = false; log(auto ? 'carrying on' : 'you pressed play');
+    if (P.holdOn) { log('silent hold → back to the song'); sLoad(true, P.pos, true); return; }
     if (!e.paused && !e.ended) { refresh(); return; }
-    if (e.error || e.networkState === 3 || !e.getAttribute('src')) { sLoad(true, e.ended ? 0 : sCur(), true); return; }   // the phone threw the file away while the app was resting
+    if (P.stale || e.error || e.networkState === 3 || !e.getAttribute('src')) { sLoad(true, e.ended ? 0 : sCur(), true); return; }   // the phone threw the file away while the app was resting
     if (e.ended) { const a = startAt(m); try { e.currentTime = a; } catch (er) {} P.lastT = P.pos = a; P.want = null; }
     else if (P.want == null && P.pos > 2 && (e.currentTime || 0) < P.pos - 2) sWant(P.pos);   // the phone reset the player while it was paused
     sGo(e); sSeek(e); refresh();
   }
   function sPause(){
-    const e = els[0];
+    const e = els[0], now = Date.now(); if (P.holdOn) return;   // already paused
+    const wasOn = !e.paused && !e.ended;
     if (P.want == null && e.readyState >= 1 && !e.seeking && !e.ended && e.currentTime > 0) P.pos = e.currentTime;
-    setIntent('pause'); P.back = false; P.selfAt = Date.now(); log('pause()');
+    setIntent('pause'); P.back = false; P.selfAt = P.pausedAt = now; log('pause()');
+    if (wasOn && document.hidden && holdAllowed()) { saveResume(); sHoldStart('paused while Wave is in the background'); refresh(); return; }
     try { e.pause(); } catch (er) {}
     saveResume(); refresh();
   }
+  // the lock-screen button while Wave is holding silently: whatever the button looks like, a press means "play"
+  const lockPause = () => (SIMPLE && P.holdOn && Date.now() - P.holdAt > 1200) ? play() : pause();
   // one polite attempt to carry on after the phone paused the music; if the phone says no, it stays paused
   function sBack(why){
     const e = els[0], now = Date.now(); if (!P.back || !cur() || now - P.backAt < 1500) return;
@@ -1490,19 +1573,22 @@ const Player = (() => {
   function sWire(e){
     e.addEventListener('timeupdate', () => {
       const m = cur(); if (!m) return;
+      if (P.holdOn) { sHoldTick(); return; }
       sSeek(e);
-      const now = Date.now(), t = e.currentTime || 0, delta = t - P.lastT;
+      const now = Date.now(), t = e.currentTime || 0, prev = P.lastT, delta = t - prev;
       if (!e.paused && delta > 0 && delta < 3) Stats.listen(m, P.src, delta / (st().speed / 100));
+      if (sEndCheck(e, t, prev)) return;
       P.lastT = t; if (!e.paused && !e.seeking && P.want == null) P.pos = t;
       progress();
       if (P.want == null && trimStep(e, m, t)) return;
       if (now - (P.savedAt || 0) > 2000) { P.savedAt = now; saveResume(); }
       sBeat();
     });
-    e.addEventListener('ended', () => { log('event ended'); P.endAt = 0; onEnded(e); });
-    e.addEventListener('play', () => { if (P.intent !== 'play' && !e.paused && Date.now() - P.selfAt > 700) { log('started by the phone'); setIntent('play'); } if (!e.paused) P.back = false; refresh(); });
-    e.addEventListener('playing', () => { log('event playing'); P.ran = true; P.skips = 0; P.errTry = null; sSeek(e); refresh(); });
+    e.addEventListener('ended', () => { if (P.holdOn) return; log('event ended'); P.endAt = 0; onEnded(e); });
+    e.addEventListener('play', () => { if (P.holdOn) return; if (P.intent !== 'play' && !e.paused && Date.now() - P.selfAt > 700) { log('started by the phone'); setIntent('play'); } if (!e.paused) P.back = false; refresh(); });
+    e.addEventListener('playing', () => { if (P.holdOn) return; log('event playing'); if (!P.ran) { P.lastT = e.currentTime || 0; P.progT = -1; } P.ran = true; P.skips = 0; P.errTry = null; sSeek(e); refresh(); });
     e.addEventListener('pause', () => {
+      if (P.holdOn) { if (e.paused && Date.now() - P.selfAt > 600) sHoldStop('the phone took the sound'); return; }   // another app started playing: let it
       if (e.paused && !e.ended && P.intent === 'play' && e.getAttribute('src') && Date.now() - P.selfAt > 600) {   // still paused when this arrives, and neither you nor Wave asked for it
         const now = Date.now(), other = !AS || AS.state === 'interrupted' || now - P.intAt < 2500;
         log('paused by the phone' + (other ? ' — another app has the sound' : ''));
@@ -1511,13 +1597,14 @@ const Player = (() => {
       }
       saveResume(); refresh();
     });
-    e.addEventListener('loadedmetadata', () => { log('event loadedmetadata'); const d = e.duration; if (P.want != null && isFinite(d) && d > 2 && P.want > d - 1) P.want = d - 1; sSeek(e); progress(); });
+    e.addEventListener('loadedmetadata', () => { if (P.holdOn) return; log('event loadedmetadata'); const d = e.duration; if (P.want != null && isFinite(d) && d > 2 && P.want > d - 1) P.want = d - 1; sSeek(e); progress(); });
     e.addEventListener('canplay', () => sSeek(e));
     e.addEventListener('seeked', () => progress());
     e.addEventListener('ratechange', () => progress());
     ['waiting', 'stalled', 'emptied'].forEach(ev => e.addEventListener(ev, () => log('event ' + ev)));
     e.addEventListener('error', () => {
       log('event error' + (e.error ? ' code ' + e.error.code : ''));
+      if (P.holdOn) { sHoldStop('the silent clip failed'); return; }
       if (!e.getAttribute('src')) return;
       const m = cur(); if (!m) return;
       if (P.errTry !== m.id) { P.errTry = m.id; sLoad(P.intent === 'play', P.want ?? P.pos ?? 0, true); return; }   // first try the same song once more
@@ -1531,8 +1618,10 @@ const Player = (() => {
     const now = Date.now(); if (now - P.tick < 400) return; P.tick = now;
     if (P.sleep) tickSleep();
     const m = cur(); if (!m) return;
-    const e = els[0], c = e.currentTime || 0, moved = P.progT >= 0 && c !== P.progT; P.progT = c;
+    if (P.holdOn) { sHoldTick(); return; }
+    const e = els[0], c = e.currentTime || 0, was = P.progT, moved = was >= 0 && c !== was; P.progT = c;
     sSeek(e);
+    if (was >= 0 && sEndCheck(e, c, was)) return;
     if (e.ended) {
       P.still = 0;
       if (P.intent === 'play') { if (!P.endAt) P.endAt = now; else if (now - P.endAt > 900) { P.endAt = 0; log('the end of the song was not reported → moving on'); onEnded(e); } }
@@ -1553,6 +1642,7 @@ const Player = (() => {
   }
   const sReturn = () => {
     if (!cur()) return; const e = els[0];
+    if (P.holdOn) sHoldStop('Wave is on screen');
     if (e.ended && P.intent === 'play') { log('back on screen: the song had ended'); onEnded(e); }
     else if (P.back && e.paused) sBack('you opened Wave');
     refresh();
@@ -1644,7 +1734,7 @@ const Player = (() => {
 
   /* ----- UI: rows, now-playing card, banner, big view ----- */
   const srcName = () => { const s = P.src; if (!s) return ''; return s.type === 'setlist' ? 'Setlist' : (plById(s.id)?.name || 'a deleted playlist'); };
-  const playing = () => SIMPLE ? (!!cur() && !els[0].paused && !els[0].ended) : (!!cur() && !el().paused && !el().ended && P.intent === 'play' && !P.frozen);
+  const playing = () => SIMPLE ? (!!cur() && !P.holdOn && !els[0].paused && !els[0].ended) : (!!cur() && !el().paused && !el().ended && P.intent === 'play' && !P.frozen);
   const stateLabel = () => SIMPLE ? (playing() ? 'Now playing' : P.back ? 'Paused by your phone' : 'Paused') : playing() ? 'Now playing' : P.intent !== 'play' ? 'Paused' : P.hold ? (P.needOpen ? 'Open Wave to bring the sound back' : 'Waiting — another app is playing') : (!el().paused && el().readyState < 3 ? 'Loading…' : 'Resuming…');
   const repBtn = sz => { const s = st(); return `<button class="iconbtn${s.repeat !== 'off' ? ' on' : ''}" data-pl-act="repeat" title="Repeat">${ic('repeat', sz)}${s.repeat === 'one' ? '<sup>1</sup>' : ''}</button>`; };
   const castPill = () => `<button class="pill" data-pl-act="cast" title="Play on a TV, speaker or another device">${ic('cast', 14)}<span>Stream</span></button>`;
@@ -1671,7 +1761,7 @@ const Player = (() => {
     const s = st(), vol = s.volume;
     return `<div class="big-in">
       <div class="big-head"><button class="iconbtn" data-pl-act="close" title="Close">${ic('down', 26)}</button><div class="lbl">Playing from<button data-pl-act="goto">${esc(srcName())}</button></div><button class="iconbtn" data-pl-act="edit" title="Edit song">${ic('edit', 19)}</button></div>
-      <div class="big-body${isIOS ? ' single' : ''}">
+      <div class="big-body${PHONE_VOLUME ? ' single' : ''}">
         <div class="big-left">
           <div class="big-art">${songIcon(m)}</div>
           <div class="big-info"><div class="big-t">${esc(m.title)}</div><div class="big-r">${esc(m.artist)}</div></div>
@@ -1685,8 +1775,9 @@ const Player = (() => {
           </div>
           ${PHONE_VOLUME ? '' : `<div class="nc-vol" style="max-width:none;width:100%;margin-top:12px"><button class="iconbtn" data-pl-act="mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="100" value="${vol}" style="--p:${vol}%" aria-label="Volume"><span class="volpct" data-volpct>${vol}%</span></div>`}
           <div class="big-extra">${sleepPill()}${castPill()}${isIOS ? '' : `<button class="pill" data-pl-act="fx">${ic('wave', 14)}Reverb</button>`}${PHONE_VOLUME ? `<span class="phone-vol">${ic('vol', 14)}Use your phone’s volume buttons</span>` : ''}</div>
+          ${PHONE_VOLUME ? `<p class="big-hint">Swipe up or down to change song</p>` : ''}
         </div>
-        ${isIOS ? '' : `<div class="big-right"><div class="viz-card glass upnext"><div class="viz-top"><b>Up next</b><small>Scroll to change song</small></div><div id="bigList">${bigListHTML()}</div></div></div>`}
+        ${PHONE_VOLUME ? '' : `<div class="big-right"><div class="viz-card glass upnext"><div class="viz-top"><b>Up next</b><small>Scroll to change song</small></div><div id="bigList">${bigListHTML()}</div></div></div>`}
       </div></div>`;
   }
   // big view (computer): the songs around the current one; scrolling anywhere on the page steps through them
@@ -1713,6 +1804,16 @@ const Player = (() => {
       lastStep = now; stepBy(acc > 0 ? 1 : -1); acc = 0;
     }, { passive: false });
     $('#big').addEventListener('click', e => { const r = e.target.closest('[data-jump-i]'); if (r) jumpTo(+r.dataset.jumpI); });
+    // phones: swipe up for the next song, down for the previous one
+    let ts = null;
+    $('#big').addEventListener('touchstart', e => { const b = $('#big'); if (e.touches.length !== 1 || e.target.closest('input')) { ts = null; return; } ts = { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now(), top: b.scrollTop }; }, { passive: true });
+    $('#big').addEventListener('touchend', e => {
+      const b = $('#big'), s0 = ts; ts = null; if (!s0 || !cur() || !b.classList.contains('open')) return;
+      const t = e.changedTouches[0], dx = t.clientX - s0.x, dy = t.clientY - s0.y;
+      if (Math.abs(dy) < 70 || Math.abs(dy) < Math.abs(dx) * 1.5 || Date.now() - s0.at > 800) return;
+      const fits = b.scrollHeight <= b.clientHeight + 2, atEdge = dy < 0 ? s0.top + b.clientHeight >= b.scrollHeight - 2 : s0.top <= 0;
+      if (fits || atEdge) stepBy(dy < 0 ? 1 : -1);
+    }, { passive: true });
   }
   function render(force){
     const m = cur();
@@ -1742,7 +1843,7 @@ const Player = (() => {
   }
   function progress(){
     const m = cur(); if (!m) return;
-    const e = el(), real = isFinite(e.duration) && e.duration > 0, d = real ? e.duration : (m.duration || 0), t = Math.min(curTime(), d || Infinity), p = d ? t / d : 0;
+    const e = el(), real = !P.holdOn && isFinite(e.duration) && e.duration > 0, d = real ? e.duration : (m.duration || 0), t = Math.min(curTime(), d || Infinity), p = d ? t / d : 0;
     if (!P.seeking) $$('.seek').forEach(s => { s.value = Math.round(p * 1000); s.style.setProperty('--p', p * 100 + '%'); });
     $$('[data-t="cur"]').forEach(x => x.textContent = fmtTime(t));
     $$('[data-t="dur"]').forEach(x => x.textContent = fmtDur(d));
@@ -1860,12 +1961,12 @@ const Player = (() => {
     if (P.hold) setHold(false);   // you opened Wave: it may take the sound back
     kick(); P.progAt = Date.now(); if (P.stuckAt) P.nextTry = Date.now() + 1200; refresh();
   };
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); else { P.hidAt = Date.now(); saveResume(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); else { P.hidAt = Date.now(); saveResume(); if (SIMPLE) sHidden(); } });
   addEventListener('pagehide', () => saveResume());
   addEventListener('pageshow', resync); addEventListener('focus', resync);
   try { const ms = navigator.mediaSession;
     const to = (music, vid) => (...a) => Bus.video ? Bus.video[vid](...a) : music(...a);
-    ms.setActionHandler('play', to(play, 'play')); ms.setActionHandler('pause', to(pause, 'pause'));
+    ms.setActionHandler('play', to(play, 'play')); ms.setActionHandler('pause', to(lockPause, 'pause'));
     ms.setActionHandler('nexttrack', to(() => next(false), 'next')); ms.setActionHandler('previoustrack', to(prev, 'prev'));
     ms.setActionHandler('seekto', to(d => seekTo(d.seekTime), 'seekTo'));
     // no seekforward/seekbackward handlers: on iPhone they replace the lock screen's next/previous buttons with ±10s
@@ -2061,7 +2162,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 18;
+const APP_VERSION = 1, BUILD = 19;
 const FEATURES = [
   'Your own music and videos, kept on your device — no internet needed after installing',
   'Playlists with pictures, pinning, drag to reorder, reverb, sleep timer and Stream to a TV or speaker',
@@ -2092,9 +2193,9 @@ function openHow(){
     ['Cinema', 'The Cinema tab is for videos: add MP4 or other video files and watch them, with skip, next, shuffle, repeat, a sleep timer and Stream.'],
     ['One song or the whole playlist', 'Inside a playlist, the <b style="display:inline">Whole playlist / One song</b> button chooses whether the music carries on to the next song by itself.'],
     ['Setlist mode', 'On the Playlists tab, <b style="display:inline">Setlist mode</b> lets you line songs up in any order and play them, without changing your playlists.'],
-    ['Trim a song', 'Tap the pencil on a song, then <b style="display:inline">Trim</b>: start it later, stop it earlier, or skip a part in the middle. The file itself is never changed.'],
+    ['Trim a song', 'Tap the pencil on a song, then <b style="display:inline">Trim</b>: drag the ends of the line to start later or stop earlier, and cut parts out of the middle. The file itself is never changed.'],
     ['Milestones and Usage', 'Home shows your milestones and login streak. The Usage tab shows how much you use Wave and on which days. Those numbers never leave your device.'],
-    ['Tabs you don\'t use', 'Settings → Appearance → Tabs lets you hide the Cinema or Usage tab.']
+    ['Make it yours', 'Settings → Appearance → Layout: move the Home boxes around, make them half-width or hide them, change the order of the tabs, and hide the Cinema or Usage tab.']
   ];
   openModal(`<h3>How Wave.mp4 works</h3><p class="sub">Your own music, offline, in a few steps.</p><div class="how">${steps.map(([t, d], i) => `<div><i>${i + 1}</i><p><b>${t}</b><span>${d}</span></p></div>`).join('')}</div><div class="m-row"><button class="btn primary" data-m="close">Got it</button></div>`);
 }
@@ -2109,7 +2210,7 @@ function openTos(){ $('#tosChk').checked = false; $('#tosAgree').disabled = true
 $('#tosChk').addEventListener('change', e => $('#tosAgree').disabled = !e.target.checked);
 $('#tosAgree').addEventListener('click', () => {
   const all = accounts(), acc = all[pendingUser]; if (!acc) return logout();
-  acc.tos = true; acc.tosAt = Date.now(); saveAccounts(all); resume(pendingUser);
+  acc.tos = true; acc.tosAt = Date.now(); saveAccounts(all); S.welcome = pendingUser; resume(pendingUser);
 });
 $('#tosDecline').addEventListener('click', () => {
   const all = accounts();
@@ -2134,6 +2235,13 @@ async function enterApp(id){
   if (!db) setTimeout(() => toast("This browser isn't letting Wave save — your music won't stay after closing", 5000), 800);
   await loadLibrary();
   Player.restore(); renderMilestones();
+  if (S.welcome && S.welcome === S.user) { S.welcome = null; setTimeout(openInvite, 700); }   // a brand-new profile gets an invitation to the Discord server
+}
+function openInvite(){
+  openModal(`<h2>Welcome to Wave.mp4</h2>
+    <p class="sub" style="margin:6px 0 16px;line-height:1.5">You're in. Come join the Discord server — updates, help, and everyone else who uses Wave.</p>
+    <a class="btn primary full" href="https://discord.gg/nFFr3zE9Dg" target="_blank" rel="noopener noreferrer" data-m="close" style="margin-bottom:10px">Join the Discord server</a>
+    <button class="btn ghost full" data-m="close">Maybe later</button>`);
 }
 function paintAvatar(){
   const acc = curAcc(); if (!acc) return;
@@ -2155,7 +2263,7 @@ function setPage(p){
   $('#content').scrollTop = 0;
   if (p === 'settings') { S.snapshot = JSON.stringify(S.settings); renderSettings(); }
   if (p === 'playlists') renderPlaylistsPage();
-  if (p === 'home') renderMilestones();
+  if (p === 'home') renderMilestones(); else if (S.arranging) { S.arranging = false; applyLayout(); }
   if (p === 'wrapped') renderWrapped();
   if (p === 'cinema') { if (window.WaveCinema) WaveCinema.render(); else $('#page-cinema').innerHTML = `<h1 class="page-title">Cinema</h1><div class="empty"><div class="big">${ic('film', 30)}</div><b>Cinema isn\'t installed</b>The file cinema.js is missing next to index.html. Upload it and reopen Wave.</div>`; }
   else if (window.WaveCinema) WaveCinema.leave();
@@ -2295,9 +2403,10 @@ function songRow(m, ctx){
 function effLen(m){
   const d = m?.duration || 0, t = m?.trim; if (!t || !d) return d;
   const end = t.b > 0 ? Math.min(d, t.b) : d, a = t.a || 0; let len = end - a;
-  if (t.c) len -= Math.max(0, Math.min(t.c[1], end) - Math.max(t.c[0], a));
+  for (const c of cutsOf(t)) len -= Math.max(0, Math.min(c[1], end) - Math.max(c[0], a));
   return Math.max(0, len);
 }
+function cutsOf(t){ return !t ? [] : Array.isArray(t.x) ? t.x : t.c ? [t.c] : []; }
 document.addEventListener('click', e => {
   const row = e.target.closest('.song[data-mid]'); if (!row || !$('#app').contains(row)) return;
   if (e.target.closest('[data-drag]')) return;
@@ -2534,6 +2643,12 @@ function renderPlaylistsPage(){
   }
   renderBanner(); Player.markPlaying();
 }
+/* No hover descriptions: anything that would show a little text box under the mouse is turned into a label for screen readers instead. */
+{ const fix = el => { if (!el.hasAttribute('aria-label') && !el.textContent.trim()) el.setAttribute('aria-label', el.getAttribute('title')); el.removeAttribute('title'); };
+  const sweep = root => { if (root.nodeType !== 1) return; if (root.hasAttribute('title')) fix(root); root.querySelectorAll('[title]').forEach(fix); };
+  sweep(document.documentElement);
+  new MutationObserver(list => { for (const m of list) { if (m.type === 'attributes') { if (m.target.hasAttribute('title')) fix(m.target); } else m.addedNodes.forEach(sweep); } })
+    .observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['title'] }); }
 const flowLabel = () => S.settings.autoplay ? `${ic('list', 16)}Whole playlist` : `${ic('note', 16)}One song`;
 const sortedPls = () => S.playlists.slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (a.pinned && b.pinned ? a.pinned - b.pinned : a.created - b.created));
 async function togglePin(p){ p.pinned = p.pinned ? 0 : Date.now(); await savePl(p); renderPlaylistsPage(); toast(p.pinned ? `Pinned “${p.name}” to the top` : `Unpinned “${p.name}”`); }
@@ -2656,20 +2771,12 @@ async function setlistClick(act, id, ctx){
    Milestones (Home): things you have done in Wave, the days you logged in, and your streak. Kept on this device only.
    ===================================================================== */
 const MILES = [
-  ['song1', 'First song', 'Add a song to Wave', 'songs', 1],
-  ['pl1', 'First playlist', 'Make a playlist', 'pls', 1],
-  ['inpl', 'On the list', 'Add your first song to a playlist', 'inPl', 1],
-  ['play1', 'Press play', 'Play your first song', 'plays', 1],
-  ['play25', 'Warming up', 'Play 25 songs', 'plays', 25],
-  ['play100', 'Regular', 'Play 100 songs', 'plays', 100],
-  ['play500', 'Devoted', 'Play 500 songs', 'plays', 500],
-  ['play1000', 'Legend', 'Play 1,000 songs', 'plays', 1000],
-  ['hour1', 'First hour', 'Listen for 1 hour in total', 'hours', 1],
-  ['hour10', 'Ten hours in', 'Listen for 10 hours in total', 'hours', 10],
-  ['lib25', 'Collector', 'Have 25 songs in Wave', 'songs', 25],
-  ['streak3', 'Three in a row', 'Log in 3 days in a row', 'best', 3],
-  ['streak7', 'A full week', 'Log in 7 days in a row', 'best', 7],
-  ['streak30', 'A whole month', 'Log in 30 days in a row', 'best', 30]
+  ['song1', 'Add your first song', 'songs', 1],
+  ['inpl', 'Put a song in a playlist', 'inPl', 1],
+  ['play10', 'Play 10 songs', 'plays', 10],
+  ['play100', 'Play 100 songs', 'plays', 100],
+  ['streak7', '7-day login streak', 'best', 7],
+  ['streak30', '30-day login streak', 'best', 30]
 ];
 function dayUsed(d){ return !!d && (d.app > 0 || d.listen > 0 || d.opens > 0); }
 function mileNumbers(saved){
@@ -2686,18 +2793,17 @@ function mileNumbers(saved){
 function renderMilestones(){
   const box = $('#mileBox'); if (!box || !S.user || !Stats.data) return;
   const saved = store.get('miles.' + S.user), n = mileNumbers(saved), got = { ...(saved?.got || {}) }, fresh = [];
-  for (const [id, name, , key, need] of MILES) if (n[key] >= need && !got[id]) { got[id] = Date.now(); fresh.push(name); }
+  for (const [id, name, key, need] of MILES) if (n[key] >= need && !got[id]) { got[id] = Date.now(); fresh.push(name); }
   const peak = { plays: n.plays, hours: n.hours, best: n.best, logged: n.logged };
   if (!saved || fresh.length || JSON.stringify(peak) !== JSON.stringify(saved.peak)) store.set('miles.' + S.user, { got, peak });
   if (saved && fresh.length) setTimeout(() => toast(fresh.length === 1 ? `Milestone reached: ${fresh[0]}` : `${fresh.length} milestones reached`, 3200), 1400);   // (after any "added…" message)
   if (!$('#page-home').classList.contains('on')) return;
-  const days = Stats.data.days, cells = [];
-  for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const on = dayUsed(days[dayKey(d)]); cells.push(`<i class="${on ? 'on' : ''}${i === 0 ? ' today' : ''}" title="${esc(d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }))}${on ? ' — logged in' : ''}">${d.getDate()}</i>`); }
-  const done = MILES.filter(m => got[m[0]]).length;
-  box.innerHTML = `<div class="q-head" style="margin-bottom:0"><div><h2>Milestones</h2><p class="sub">${done} of ${MILES.length} reached</p></div></div>
-    <div class="streak"><div class="num">${n.streak}</div><div class="txt"><b>${n.streak === 1 ? 'day' : 'days'} login streak</b><span>Best streak: ${plural(n.best, 'day')} · Logged in on ${plural(n.logged, 'day')}</span></div></div>
-    <p class="sub" style="margin:14px 0 8px">Days you logged in — last two weeks</p><div class="days14">${cells.join('')}</div>
-    <div class="miles">${MILES.map(([id, name, what, key, need]) => { const ok = !!got[id], v = Math.min(need, Math.floor(n[key])); return `<div class="mile${ok ? ' done' : ''}"><span class="ck">${ic('check', 15)}</span><b>${name}</b><small>${what}${need > 1 && !ok ? ` · ${v} of ${need.toLocaleString()}` : ''}</small>${ok || need === 1 ? '' : `<span class="bar"><u style="width:${Math.round(Math.min(1, n[key] / need) * 100)}%"></u></span>`}</div>`; }).join('')}</div>`;
+  // only days you actually logged in are shown: today, then each new day as you keep coming back (the last seven)
+  const days = Stats.data.days, today = dayKey(new Date()), keys = [...new Set([...Object.keys(days).filter(k => dayUsed(days[k])), today])].sort().slice(-7);
+  const chips = keys.map(k => { const d = new Date(k + 'T12:00:00'); return `<i class="${k === today ? 'today' : ''}">${d.toLocaleDateString(undefined, { weekday: 'short' })} ${d.getDate()}</i>`; }).join('');
+  box.innerHTML = `<div class="m-head"><h2>Milestones</h2><span>${MILES.filter(m => got[m[0]]).length} of ${MILES.length}</span></div>
+    <div class="m-line"><span class="m-streak"><b>${n.streak}</b>day login streak</span><div class="m-days">${chips}</div></div>
+    <div class="m-pills">${MILES.map(([id, name, key, need]) => { const ok = !!got[id]; return `<span class="mp${ok ? ' done' : ''}">${ic('check', 13)}${name}${need > 1 && !ok ? ` · ${Math.min(need, Math.floor(n[key]))}/${need}` : ''}</span>`; }).join('')}</div>`;
 }
 
 /* =====================================================================
@@ -2948,43 +3054,108 @@ function openEditSong(m){
     <div class="edit-top"><div id="eIconWrap"></div><div class="links"><button class="linkbtn" id="eIconChange">Change picture</button><button class="linkbtn muted" id="eIconReset">Remove picture</button></div></div>
     <label class="f"><span>Name</span><input class="field" id="eName" maxlength="120"></label>
     <label class="f"><span>Artist</span><input class="field" id="eArtist" maxlength="120"></label>
-    <details class="trim" id="eTrim"${m.trim ? ' open' : ''}><summary><span>Trim — play only part of this song</span><small>${m.trim ? 'On' : 'Off'}</small></summary>
-      <audio id="ePrev" controls preload="metadata" src="${mediaURL(m)}"></audio>
-      <p class="note">Play the song here to find the spots, then tap <b>Now</b> to fill in the time (or type it, like 1:30). Leave a box empty if you don't need it. The file itself is never changed.</p>
-      <div class="trimgrid">
-        <label>Start at<div><input class="field" id="tA" inputmode="decimal" placeholder="0:00" autocomplete="off"><button type="button" class="btn sm ghost" data-now="tA">Now</button></div></label>
-        <label>Stop at<div><input class="field" id="tB" inputmode="decimal" placeholder="${m.duration ? fmtTime(m.duration) : 'end'}" autocomplete="off"><button type="button" class="btn sm ghost" data-now="tB">Now</button></div></label>
-        <label>Skip from<div><input class="field" id="tC1" inputmode="decimal" placeholder="—" autocomplete="off"><button type="button" class="btn sm ghost" data-now="tC1">Now</button></div></label>
-        <label>Skip to<div><input class="field" id="tC2" inputmode="decimal" placeholder="—" autocomplete="off"><button type="button" class="btn sm ghost" data-now="tC2">Now</button></div></label>
-      </div>
-      <div class="err" id="tErr"></div>
-      <button type="button" class="linkbtn muted" id="tClear">Remove the trim</button>
+    <details class="trim" id="eTrim"${m.trim ? ' open' : ''}><summary><span>Trim</span><small id="trState">${m.trim ? 'On' : 'Off'}</small></summary>
+      <div class="tr-top"><button type="button" class="tr-play" id="trPlay" aria-label="Listen">${ic('play', 18)}</button><span id="trTime">0:00</span><span class="tr-keep" id="trKeep"></span></div>
+      <div class="tr-strip" id="trStrip"><canvas id="trWave"></canvas><div class="tr-dim l" id="trDimL"></div><div class="tr-dim r" id="trDimR"></div><div id="trCuts"></div><div class="tr-ph" id="trPh"></div><div class="tr-h" id="trA" data-h="a"><i></i></div><div class="tr-h" id="trB" data-h="b"><i></i></div></div>
+      <div class="tr-btns"><button type="button" class="btn sm ghost" id="trCut">${ic('x', 15)}Cut out a part</button><button type="button" class="btn sm ghost" id="trReset">Reset</button></div>
+      <p class="note">Drag the two ends of the line to choose where the song starts and stops. <b>Cut out a part</b> drops a red block on the line — drag its edges over what you want gone. Tap the line to listen from there. The file itself is never changed.</p>
     </details>
     <p class="filemeta">${esc(m.fileName)} · ${fmtBytes(m.size)}${m.kind === 'video' ? ' · video file, plays as audio' : ''}</p>
     <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="eSave">Save</button></div>`);
-  const showT = t => !(t > 0) ? '' : Number.isInteger(t) ? fmtTime(t) : `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
-  const readT = v => { v = String(v || '').trim().replace(',', '.'); if (!v) return 0; const a = v.split(':').map(Number); return a.some(x => !isFinite(x) || x < 0) || a.length > 3 ? NaN : a.reduce((x, y) => x * 60 + y, 0); };
-  { const t = m.trim || {}, pv = $('#ePrev'); $('#tA').value = showT(t.a); $('#tB').value = showT(t.b); $('#tC1').value = showT(t.c?.[0]); $('#tC2').value = showT(t.c?.[1]);
-    pv.addEventListener('play', () => { if (Player.isPlaying()) Player.pause(); });
-    $$('#eTrim [data-now]').forEach(b => b.onclick = () => { $('#' + b.dataset.now).value = showT(Math.max(.1, Math.round((pv.currentTime || 0) * 10) / 10)); $('#tErr').textContent = ''; });
-    $('#tClear').onclick = () => { ['#tA', '#tB', '#tC1', '#tC2'].forEach(x => $(x).value = ''); $('#tErr').textContent = ''; }; }
+  /* ----- trim: a line with two end handles and red "cut" blocks, plus a preview player ----- */
+  const pv = new Audio(); pv.preload = 'metadata'; pv.src = mediaURL(m); $('#eTrim').appendChild(pv); pv.hidden = true;
+  const TR = { d: m.duration > 0 ? m.duration : 0, a: m.trim?.a || 0, b: m.trim?.b || 0, x: cutsOf(m.trim).map(c => [c[0], c[1]]) };
+  const r1 = v => Math.round(v * 10) / 10, tfmt = v => fmtTime(Math.max(0, v));
+  const paintTrim = () => {
+    const d = TR.d; if (!d) { $('#trKeep').textContent = 'Reading the song…'; return; }
+    if (!(TR.b > 0) || TR.b > d) TR.b = d;
+    const pc = v => clamp(v / d * 100, 0, 100) + '%';
+    $('#trDimL').style.width = pc(TR.a); $('#trDimR').style.left = pc(TR.b); $('#trDimR').style.width = clamp(100 - TR.b / d * 100, 0, 100) + '%';
+    $('#trA').style.left = pc(TR.a); $('#trB').style.left = pc(TR.b); $('#trPh').style.left = pc(pv.currentTime || 0);
+    $('#trCuts').innerHTML = TR.x.map((c, i) => `<div class="tr-cut" data-cut="${i}" style="left:${pc(c[0])};width:${clamp((c[1] - c[0]) / d * 100, 0, 100)}%"><div class="tr-ch" data-edge="${i}:0"></div><button type="button" class="tr-x" data-x="${i}" aria-label="Put this part back">×</button><div class="tr-ch r" data-edge="${i}:1"></div></div>`).join('');
+    const len = effLen({ duration: d, trim: { a: TR.a, b: TR.b < d ? TR.b : 0, x: TR.x } }), on = TR.a > .05 || TR.b < d - .05 || TR.x.length;
+    $('#trTime').textContent = `${tfmt(pv.currentTime || 0)} / ${tfmt(d)}`;
+    $('#trKeep').innerHTML = on ? `Starts ${tfmt(TR.a)} · stops ${tfmt(TR.b)}${TR.x.length ? ` · ${plural(TR.x.length, 'cut')}` : ''}<br>Plays for ${tfmt(len)}` : 'Whole song';
+    $('#trState').textContent = on ? 'On' : 'Off';
+  };
+  const drawWave = pk => {
+    const c = $('#trWave'); if (!c) return; const w = c.clientWidth || 300, h = c.clientHeight || 78, dpr = Math.min(2, devicePixelRatio || 1); c.width = w * dpr; c.height = h * dpr;
+    const g = c.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, w, h); g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#fff'; g.globalAlpha = .8;
+    const bars = Math.max(20, Math.floor(w / 3));
+    for (let i = 0; i < bars; i++) { const v = pk ? pk[Math.floor(i / bars * pk.length)] / 100 : .28 + .1 * Math.sin(i * .9), bh = Math.max(2, v * (h - 14)); g.fillRect(i * 3, (h - bh) / 2, 2, bh); }
+  };
+  const loadWave = async () => {   // the picture of the sound; skipped for very big files, where a plain line is drawn instead
+    if (Array.isArray(m.pk) && m.pk.length) return m.pk;
+    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC || m.size > 24e6 || m.kind === 'video') return null;
+    const buf = await m.blob.arrayBuffer(), ctx = new OC(1, 2, 44100);
+    const au = await new Promise((res, rej) => { try { const pr = ctx.decodeAudioData(buf, res, rej); if (pr && pr.catch) pr.catch(rej); } catch (e) { rej(e); } });
+    const ch = au.getChannelData(0), N = 240, step = Math.max(1, Math.floor(ch.length / N)), pk = []; let max = 0;
+    for (let i = 0; i < N; i++) { let v = 0; for (let j = i * step, e = Math.min(ch.length, j + step); j < e; j += 16) { const a = Math.abs(ch[j]); if (a > v) v = a; } pk.push(v); if (v > max) max = v; }
+    if (!TR.d && au.duration > 0) TR.d = au.duration;
+    return m.pk = pk.map(v => Math.round(v / (max || 1) * 100));
+  };
+  drawWave(m.pk || null); paintTrim();
+  $('#eTrim').addEventListener('toggle', () => { if ($('#eTrim').open) { drawWave(m.pk || null); paintTrim(); loadWave().then(pk => { if ($('#trWave')) { drawWave(pk); paintTrim(); } }).catch(() => {}); } });
+  if ($('#eTrim').open) loadWave().then(pk => { if ($('#trWave')) { drawWave(pk); paintTrim(); } }).catch(() => {});
+  pv.addEventListener('loadedmetadata', () => { if (isFinite(pv.duration) && pv.duration > 0) { TR.d = pv.duration; paintTrim(); } });
+  pv.addEventListener('play', () => { if (Player.isPlaying()) Player.pause(); $('#trPlay').innerHTML = ic('pause', 18); });
+  pv.addEventListener('pause', () => { const b = $('#trPlay'); if (b) b.innerHTML = ic('play', 18); });
+  pv.addEventListener('timeupdate', () => {
+    if (!$('#trPh')) return; const t = pv.currentTime;
+    if (!pv.paused && TR.d) {   // the preview plays exactly what the song will play
+      if (t >= TR.b - .05) { pv.pause(); try { pv.currentTime = TR.a; } catch (e) {} }
+      else if (t < TR.a - .2) { try { pv.currentTime = TR.a; } catch (e) {} }
+      else for (const c of TR.x) if (t >= c[0] && t < c[1] - .25) { try { pv.currentTime = c[1]; } catch (e) {} break; }
+    }
+    paintTrim();
+  });
+  $('#trPlay').onclick = () => { if (!pv.paused) return pv.pause(); const t = pv.currentTime || 0; if (TR.d && (t < TR.a || t >= TR.b - .3)) { try { pv.currentTime = TR.a; } catch (e) {} } pv.play().catch(() => {}); };
+  $('#trReset').onclick = () => { TR.a = 0; TR.b = TR.d; TR.x = []; paintTrim(); };
+  $('#trCut').onclick = () => {
+    const d = TR.d; if (!d) return; if (TR.x.length >= 6) return toast('Six cuts is the most a song can have');
+    const span = TR.b - TR.a, len = Math.max(1, Math.min(d * .12, span * .6)), mid = clamp(pv.currentTime > TR.a && pv.currentTime < TR.b ? pv.currentTime : TR.a + span / 2, TR.a + len / 2, TR.b - len / 2);
+    if (span < 3) return toast('The kept part is too short to cut');
+    TR.x.push([r1(mid - len / 2), r1(mid + len / 2)]); paintTrim();
+  };
+  $('#trCuts').addEventListener('click', e => { const x = e.target.closest('[data-x]'); if (x) { TR.x.splice(+x.dataset.x, 1); paintTrim(); } });
+  $('#trStrip').addEventListener('pointerdown', e => {
+    const d = TR.d; if (!d || e.target.closest('[data-x]')) return; e.preventDefault();
+    const strip = $('#trStrip'), rect = strip.getBoundingClientRect(), at = ev => clamp((ev.clientX - rect.left) / rect.width, 0, 1) * d;
+    // what is being grabbed is decided by where the finger is, not by which piece happens to be on top:
+    // the nearest end handle or cut edge within reach wins; otherwise a red block is moved as a whole; otherwise the line is tapped to listen
+    const X = e.clientX, px = v => rect.left + v / d * rect.width, cand = [{ m: 'a', x: px(TR.a), r: 16 }, { m: 'b', x: px(TR.b), r: 16 }];
+    TR.x.forEach((c, i) => { const r = Math.min(16, Math.max(6, (px(c[1]) - px(c[0])) / 3)); cand.push({ m: 'edge', i, side: 0, x: px(c[0]), r }, { m: 'edge', i, side: 1, x: px(c[1]), r }); });
+    cand.sort((p, q) => Math.abs(p.x - X) - Math.abs(q.x - X));
+    const near = Math.abs(cand[0].x - X) <= cand[0].r ? cand[0] : null, inCut = TR.x.findIndex(c => X >= px(c[0]) && X <= px(c[1]));
+    const mode = near ? near.m : inCut >= 0 ? 'move' : 'scrub', ci = near && near.m === 'edge' ? near.i : inCut, side = near ? near.side : 0;
+    const t0 = at(e), c0 = ci >= 0 ? TR.x[ci].slice() : null;
+    const move = ev => {
+      const t = at(ev);
+      if (mode === 'a') { TR.a = r1(clamp(t, 0, TR.b - 1)); if (TR.a < .15) TR.a = 0; }
+      else if (mode === 'b') { TR.b = r1(clamp(t, TR.a + 1, d)); if (TR.b > d - .15) TR.b = d; }
+      else if (mode === 'edge') { const c = TR.x[ci]; if (side === 0) c[0] = r1(clamp(t, TR.a, c[1] - .5)); else c[1] = r1(clamp(t, c[0] + .5, TR.b)); }
+      else if (mode === 'move') { const len = c0[1] - c0[0], s0 = clamp(c0[0] + (t - t0), TR.a, TR.b - len); TR.x[ci] = [r1(s0), r1(s0 + len)]; }
+      else { try { pv.currentTime = t; } catch (er) {} }
+      if (mode === 'a' || mode === 'b') TR.x = TR.x.map(c => [Math.max(c[0], TR.a), Math.min(c[1], TR.b)]).filter(c => c[1] - c[0] >= .3);   // cuts cannot stick out past the ends
+      paintTrim();
+    };
+    const up = () => { strip.removeEventListener('pointermove', move); strip.removeEventListener('pointerup', up); strip.removeEventListener('pointercancel', up); };
+    try { strip.setPointerCapture(e.pointerId); } catch (er) {}
+    strip.addEventListener('pointermove', move); strip.addEventListener('pointerup', up); strip.addEventListener('pointercancel', up);
+    if (mode === 'scrub') move(e);
+  });
   const readTrim = () => {
-    const a = readT($('#tA').value), b = readT($('#tB').value), c1 = readT($('#tC1').value), c2 = readT($('#tC2').value), d = m.duration > 0 ? m.duration : Infinity;
-    if ([a, b, c1, c2].some(x => isNaN(x))) return 'Type times like 1:30 (one minute thirty) or 90 (seconds).';
-    if (a >= d - 1) return 'Start is past the end of the song.';
-    if (b > 0 && b <= a + 1) return 'Stop has to be at least a second after Start.';
-    if ((c1 > 0 || c2 > 0) && !(c2 > c1)) return 'To skip a part, fill in both boxes, with “Skip to” later than “Skip from”.';
-    if (c2 > c1 && (c1 < a || (b > 0 && c2 > b))) return 'The part to skip has to be between Start and Stop.';
-    const t = { a, b: b > 0 && b < d ? b : 0, c: c2 > c1 ? [c1, Math.min(c2, d)] : null };
-    return { trim: t.a || t.b || t.c ? t : null };
+    const d = TR.d; if (!d) return { trim: m.trim || null };
+    const x = TR.x.map(c => [r1(c[0]), r1(c[1])]).filter(c => c[1] - c[0] >= .3).sort((p, q) => p[0] - q[0]).reduce((out, c) => { const l = out[out.length - 1]; if (l && c[0] <= l[1]) l[1] = Math.max(l[1], c[1]); else out.push(c); return out; }, []);
+    const t = { a: TR.a > .05 ? r1(TR.a) : 0, b: TR.b < d - .05 ? r1(TR.b) : 0, x };
+    return { trim: t.a || t.b || x.length ? t : null };
   };
   $('#eName').value = m.title; $('#eArtist').value = m.artist;
   const paint = () => { $('#eIconWrap').innerHTML = songIcon({ ...m, icon, title: $('#eName').value || m.title }).replace('class="qicon"', 'class="qicon" id="eIcon"'); $('#eIcon').onclick = change; $('#eIconReset').hidden = !icon; };
   const change = () => pickImage((data, err) => { if (err) return toast(err); icon = data; paint(); });
   paint(); $('#eIconChange').onclick = change; $('#eIconReset').onclick = () => { icon = null; paint(); };
   const save = async () => {
-    const tr = readTrim(); if (typeof tr === 'string') { $('#eTrim').open = true; $('#tErr').textContent = tr; return; }
-    if (tr.trim) m.trim = tr.trim; else delete m.trim;
+    const tr = readTrim(); if (tr.trim) m.trim = tr.trim; else delete m.trim;
     m.title = $('#eName').value.trim() || m.title; m.artist = $('#eArtist').value.trim() || 'Unknown artist'; m.icon = icon;
     await DB.put('media', m); closeModal();
     renderQueue(); if ($('#page-playlists').classList.contains('on')) renderPlaylistsPage(); Player.render(true);
@@ -3055,6 +3226,8 @@ const UI = [
     R('fontScale', 'Interface size', 80, 130, '%'),
     R('radius', 'Corner roundness', 0, 150, '%'),
     { k: 'songDensity', t: 'seg', l: 'Song list spacing', opts: [['comfy', 'Comfortable'], ['compact', 'Compact']] },
+    { t: 'sub', l: 'Layout — move things around' },
+    { t: 'layout' },
     { t: 'sub', l: 'Tabs' },
     T('tabCinema', 'Show the Cinema tab', 'Turn off to take it out of the tab bar. Your videos are kept'), T('tabUsage', 'Show the Usage tab', 'Turn off to take it out of the tab bar. The numbers are still counted'),
     { t: 'sub', l: 'Home screen' },
@@ -3072,6 +3245,7 @@ const UI = [
     T('removeFromQueue', 'Remove songs from the queue after adding them to a playlist'),
     { ...T('discordRpc', 'Show what I’m playing on Discord', 'Shows the song, artist and time on your Discord profile while Discord is open'), when: () => !!window.waveDesktop },
     { ...T('autoResume', 'Come back after other sounds', 'When a call, TikTok, Discord or another app plays sound, Wave pauses and lets it play. It starts again when the phone says that sound is over, or as soon as you open Wave. Off: it just stays paused.'), when: () => isIOS },
+    { ...T('lockHold', 'Keep lock-screen Play working after a pause', 'iPhones freeze a home-screen app a few seconds after its music is paused in the background, and Play on the lock screen then makes no sound. With this on, Wave stays awake silently for up to 10 minutes after you pause from the lock screen or leave right after pausing. During that time the lock screen can show Wave as playing — pressing the button there starts the music.'), when: () => isIOS },
     { t: 'sub', l: 'Sleep timer' },
     { ...R('sleepFade', 'Sleep timer fade-out', 5, 120, ' s', 'How long the music fades before it stops'), when: () => CAN_SET_VOLUME || !isIOS },
     { t: 'sub', l: 'Speed' },
@@ -3103,6 +3277,36 @@ const UI = [
   { id: 'reset', g: 'Reset', icon: 'reset', items: [{ t: 'reset' }] }
 ];
 const isTouchOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+/* ---------- layout: the order of the tabs, and the Home boxes (order, half width, hidden) ---------- */
+const TAB_IDS = ['home', 'playlists', 'cinema', 'wrapped', 'settings'], TAB_NAMES = { home: 'Home', playlists: 'Playlists', cinema: 'Cinema', wrapped: 'Usage', settings: 'Settings' };
+const HB_IDS = ['greet', 'queue', 'miles', 'ver'], HB_NAMES = { greet: 'Greeting and clock', queue: 'Queue', miles: 'Milestones', ver: 'Version' };
+const ordered = (saved, all) => { const a = (Array.isArray(saved) ? saved : []).filter((x, i, arr) => all.includes(x) && arr.indexOf(x) === i); return [...a, ...all.filter(x => !a.includes(x))]; };
+const tabOrder = () => ordered(S.settings.tabOrder, TAB_IDS), homeOrder = () => ordered(S.settings.homeOrder, HB_IDS);
+function applyLayout(){
+  const st = S.settings;
+  tabOrder().forEach((id, i) => { const b = document.querySelector(`.nav button[data-page="${id}"]`); if (b) b.style.order = i + 1; });
+  const box = $('#homeBoxes'); if (!box) return;
+  document.body.classList.toggle('arranging', !!S.arranging);
+  box.querySelectorAll('.hb-bar').forEach(x => x.remove()); $('#hbTop')?.remove();
+  const ord = homeOrder();
+  ord.forEach((id, i) => {
+    const el = box.querySelector(`.hb[data-hb="${id}"]`); if (!el) return; const off = !!(st.homeHide || {})[id], half = !!(st.homeHalf || {})[id];
+    el.style.order = i; el.classList.toggle('half', half); el.classList.toggle('off', off); el.hidden = off && !S.arranging;
+    if (S.arranging) el.insertAdjacentHTML('afterbegin', `<div class="hb-bar"><b>${HB_NAMES[id]}</b><button data-hbact="up:${id}" aria-label="Move up" ${i ? '' : 'disabled'}>${ic('up', 16)}</button><button data-hbact="down:${id}" aria-label="Move down" ${i < ord.length - 1 ? '' : 'disabled'}>${ic('down', 16)}</button><button data-hbact="size:${id}">${half ? 'Half width' : 'Full width'}</button><button data-hbact="hide:${id}">${off ? 'Hidden — show' : 'Hide'}</button></div>`);
+  });
+  if (S.arranging) box.insertAdjacentHTML('afterbegin', `<div id="hbTop"><span>Arranging your Home screen. Use the buttons on each box.</span><button data-hbact="reset:">Reset</button><button data-hbact="done:">Done</button></div>`);
+}
+$('#page-home').addEventListener('click', e => {
+  const b = e.target.closest('[data-hbact]'); if (!b) return; const [act, id] = b.dataset.hbact.split(':'), st = S.settings, ord = homeOrder(), i = ord.indexOf(id);
+  if (act === 'done') S.arranging = false;
+  else if (act === 'reset') { st.homeOrder = HB_IDS.slice(); st.homeHalf = {}; st.homeHide = {}; }
+  else if (act === 'up' && i > 0) { [ord[i - 1], ord[i]] = [ord[i], ord[i - 1]]; st.homeOrder = ord; }
+  else if (act === 'down' && i >= 0 && i < ord.length - 1) { [ord[i + 1], ord[i]] = [ord[i], ord[i + 1]]; st.homeOrder = ord; }
+  else if (act === 'size') st.homeHalf = { ...(st.homeHalf || {}), [id]: !(st.homeHalf || {})[id] };
+  else if (act === 'hide') st.homeHide = { ...(st.homeHide || {}), [id]: !(st.homeHide || {})[id] };
+  saveSettings(); applyLayout();
+});
+try { applyLayout(); } catch (e) {}
 const visibleUI = () => UI.filter(g => !(g.id === 'keys' && isTouchOnly));
 const allCtrls = UI.flatMap(g => g.items);
 const rangeP = (o, v) => ((v - o.min) / (o.max - o.min) * 100).toFixed(1) + '%';
@@ -3112,6 +3316,9 @@ function ctrlHTML(o){
   switch (o.t) {
     case 'sub': return `<div class="subhead">${esc(o.l)}</div>`;
     case 'info': return `<div class="stack"><p class="note" style="font-size:13px">${esc(o.l)}</p></div>`;
+    case 'layout': { const ord = tabOrder(); return `<div class="stack"><div class="top"><span>Home screen<small>Move the boxes up and down, make them half as wide (two fit side by side on a computer), or hide the ones you don't want</small></span></div><button class="btn sm primary full" data-act="arrangeHome">Arrange the Home screen</button></div>
+      <div class="stack"><div class="top"><span>Order of the tabs<small>Use the arrows to change which tab comes first</small></span></div><div class="tabsort">${ord.map((id, i) => `<div><span>${TAB_NAMES[id]}</span><button data-tabmove="${id}:-1" aria-label="Move ${TAB_NAMES[id]} earlier" ${i ? '' : 'disabled'}>${ic('up', 16)}</button><button data-tabmove="${id}:1" aria-label="Move ${TAB_NAMES[id]} later" ${i < ord.length - 1 ? '' : 'disabled'}>${ic('down', 16)}</button></div>`).join('')}</div>
+      <button class="btn sm ghost full" data-act="resetLayout" style="margin-top:10px">Put the layout back to normal</button><p class="note" style="margin-top:8px">The size of everything is the “Interface size” slider above.</p></div>`; }
     case 'toggle': return `<button class="item" data-tog="${o.k}"><span class="lbl">${esc(o.l)}${sub}</span><span class="tog${v ? ' on' : ''}"></span></button>`;
     case 'color': return `<label class="item"><span class="lbl">${esc(o.l)}${sub}</span><span class="colorpick"><span class="hex">${esc(v)}</span><input type="color" data-color="${o.k}" value="${esc(v)}"></span></label>`;
     case 'range': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span><span class="val" data-val="${o.k}">${v}${o.u}</span></div><input type="range" data-range="${o.k}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${v}" style="--p:${rangeP(o, v)}" aria-label="${esc(o.l)}"></div>`;
@@ -3159,6 +3366,7 @@ list.addEventListener('input', e => {
 });
 list.addEventListener('click', e => {
   const kb = e.target.closest('[data-kb]'); if (kb) { capturing = capturing === kb.dataset.kb ? null : kb.dataset.kb; paintKeys(); return; }
+  const tm = e.target.closest('[data-tabmove]'); if (tm) { const [id, d] = tm.dataset.tabmove.split(':'), ord = tabOrder(), i = ord.indexOf(id), j = i + +d; if (i >= 0 && j >= 0 && j < ord.length) { [ord[i], ord[j]] = [ord[j], ord[i]]; S.settings.tabOrder = ord; saveSettings(); applyLayout(); rerenderKeepScroll(); } return; }
   const t = e.target.closest('[data-tog]'); if (t) { const k = t.dataset.tog, o = allCtrls.find(x => x.k === k); setSetting(k, !S.settings[k]); t.querySelector('.tog').classList.toggle('on', S.settings[k]); if (o?.rerender) rerenderKeepScroll(); if (o?.reload) toast('Restart Wave.mp4 to apply this change', 3200); if (k === 'resume' && !S.settings.resume && S.user) store.del('resume.' + S.user); return; }
   const s = e.target.closest('[data-seg]'); if (s) { const k = s.dataset.seg, raw = s.dataset.v, o = allCtrls.find(x => x.k === k); setSetting(k, isNaN(+raw) ? raw : +raw); s.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === s)); if (o?.rerender) rerenderKeepScroll(); }
 });
@@ -3189,6 +3397,8 @@ document.addEventListener('click', async e => {
       $$('[data-exp]').forEach(b => b.onclick = () => exportPlaylist(plById(b.dataset.exp))); break;
     case 'expSet': exportSettings(); break;
     case 'imp': $('#importIn').click(); break;
+    case 'arrangeHome': S.arranging = true; setPage('home'); applyLayout(); break;
+    case 'resetLayout': S.settings.homeOrder = HB_IDS.slice(); S.settings.homeHalf = {}; S.settings.homeHide = {}; S.settings.tabOrder = TAB_IDS.slice(); saveSettings(); applySettings(); renderSettings(); toast('Layout is back to normal'); break;
     case 'undo': S.settings = { ...DEFAULTS, ...JSON.parse(S.snapshot) }; saveSettings(); applySettings(); rerenderKeepScroll(); renderPlaylistsPage(); Player.render(true); toast('Settings put back'); break;
     case 'defaults':
       if (!await confirmBox('Reset to default settings?', 'Every setting goes back to how Wave.mp4 came, including colors, playback, shortcuts and your custom background. Your account, queue and playlists are not touched.', 'Reset settings')) break;

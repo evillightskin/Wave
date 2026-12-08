@@ -1,6 +1,6 @@
 /* Wave.mp4 service worker — keeps the app working with no internet.
    Your songs are never sent anywhere; they live in the app's storage on your device. */
-const VERSION = 'wave-mp4-v18';
+const VERSION = 'wave-mp4-v19';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 // Extra files. If one is missing the app still installs and works (that part just isn't available).
 const EXTRA = ['./cinema.js'];
