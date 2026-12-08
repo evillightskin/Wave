@@ -25,6 +25,11 @@
 .cine-stage video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .cine-seek{display:flex;align-items:center;gap:10px;margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .cine-seek input{flex:1;min-width:0}
+.cine-vol{display:flex;align-items:center;gap:10px;max-width:420px;margin:0 auto 14px;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.cine-vol input{flex:1;min-width:0}
+.cine-vol button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--text);flex:none}
+.cine-vol span{min-width:44px;text-align:right}.cine-vol span.boost{color:var(--accent)}
+.cine-volnote{text-align:center;font-size:12.5px;color:var(--muted);margin:0 0 14px}
 .cine-ctl{display:flex;align-items:center;justify-content:center;gap:clamp(2px,2vw,16px);margin:8px 0 14px}
 .cine-ctl button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--text);position:relative;flex:none}
 .cine-ctl button.on{color:var(--accent)}
@@ -182,6 +187,7 @@
         <button data-c="next" title="Next video">${ic('next', 22)}</button>
         <button data-c="repeat" title="Repeat">${ic('repeat', 20)}</button>
       </div>
+      ${CAN_VOL ? `<div class="cine-vol"><button data-c="mute" title="Mute" aria-label="Mute">${ic('vol', 19)}</button><input type="range" id="cineVol" min="0" max="200" step="5" value="${volOf()}" aria-label="Volume (up to 200%)"><span id="cineVolPct">${volOf()}%</span></div>` : `<p class="cine-volnote">Use your phone's volume buttons to make it louder or quieter.</p>`}
       <div class="cine-extra">${pill('sleep', 'moon', 'Sleep')}${pill('cast', 'cast', 'Stream')}${pill('full', 'expand', 'Full screen')}</div>
       <div id="cineNote"></div>
     </div>`;
@@ -189,13 +195,16 @@
     const v = C.v = $('#cineVid'), want = C.prefs.pos[id] || 0;
     v.addEventListener('loadedmetadata', () => { if (want > 5 && isFinite(v.duration) && want < v.duration - 15) { try { v.currentTime = want; } catch (e) {} } paint(); }, { once: true });
     v.addEventListener('timeupdate', onTime);
-    v.addEventListener('play', () => { try { if (Player.isPlaying()) Player.pause(); } catch (e) {} paint(); status(); });
+    v.addEventListener('play', () => { try { if (Player.isPlaying()) Player.pause(); } catch (e) {} try { if (C.ac && C.ac.state === 'suspended') C.ac.resume(); } catch (e) {} paint(); status(); });
     v.addEventListener('pause', () => { savePos(); paint(); status(); });
     v.addEventListener('ended', onEnded);
     v.addEventListener('error', () => { if (v.getAttribute('src')) toast("This device can't play that video file", 3500); });
     v.addEventListener('click', toggle);
     const seek = $('#cineSeek');
-    seek.addEventListener('input', () => { C.drag = true; if (isFinite(v.duration)) { v.currentTime = seek.value / 1000 * v.duration; paintTime(); } });
+    seek.addEventListener('input', () => { C.drag = true; seek.style.setProperty('--p', seek.value / 10 + '%'); if (isFinite(v.duration)) { v.currentTime = seek.value / 1000 * v.duration; paintTime(); } });
+    const vr = $('#cineVol'); if (vr) vr.addEventListener('input', () => { C.prefs.vol = +vr.value; if (v.muted && +vr.value > 0) v.muted = false; savePrefs(); applyVol(); });
+    v.addEventListener('volumechange', paintVol);
+    applyVol();
     seek.addEventListener('change', () => { C.drag = false; });
     v.src = urlOf(m);
     Bus.video = api; session(m);
@@ -212,7 +221,31 @@
     const cur = page.querySelector('[data-ct=cur]'), dur = page.querySelector('[data-ct=dur]'), seek = $('#cineSeek');
     if (cur) cur.textContent = fmtTime(v.currentTime || 0);
     if (dur && isFinite(v.duration)) dur.textContent = fmtTime(v.duration);
-    if (seek && !C.drag && isFinite(v.duration) && v.duration > 0) seek.value = Math.round(v.currentTime / v.duration * 1000);
+    if (seek && !C.drag && isFinite(v.duration) && v.duration > 0) { const p = v.currentTime / v.duration; seek.value = Math.round(p * 1000); seek.style.setProperty('--p', p * 100 + '%'); }   // the filled line behind the dot
+  }
+  /* ---------- volume: 0–100% is the normal volume; above 100% the sound is amplified (up to double) ---------- */
+  const CAN_VOL = (() => { try { const a = document.createElement('video'); a.volume = .5; return Math.abs(a.volume - .5) < .01; } catch (e) { return false; } })();   // iPhones only allow the side buttons
+  const volOf = () => { const x = +C.prefs.vol; return isFinite(x) && C.prefs.vol != null ? Math.max(0, Math.min(200, x)) : 100; };
+  function boostFor(v){   // routes this video through an amplifier the first time more than 100% is asked for
+    if (v.__gain) return v.__gain;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      C.ac = C.ac || new AC(); const src = C.ac.createMediaElementSource(v), g = C.ac.createGain(); src.connect(g); g.connect(C.ac.destination);
+      if (C.ac.state === 'suspended') C.ac.resume().catch(() => {});
+      return v.__gain = g;
+    } catch (e) { return null; }
+  }
+  function applyVol(){
+    const v = C.v; if (!v || !CAN_VOL) return; const x = volOf();
+    const g = x > 100 ? boostFor(v) : v.__gain;
+    try { v.volume = Math.min(1, x / 100); if (g) g.gain.value = Math.max(1, x / 100); } catch (e) {}
+    paintVol();
+  }
+  function paintVol(){
+    const v = C.v, r = $('#cineVol'), l = $('#cineVolPct'); if (!v || !r) return; const x = volOf(), m = page.querySelector('[data-c=mute]');
+    if (document.activeElement !== r) r.value = x; r.style.setProperty('--p', x / 2 + '%');
+    if (l) { l.textContent = v.muted ? 'Muted' : x + '%'; l.classList.toggle('boost', x > 100 && !v.muted); }
+    if (m) m.innerHTML = ic(v.muted || !x ? 'mute' : 'vol', 19);
   }
   function paint(){
     const v = C.v; if (!v) return;
@@ -350,6 +383,7 @@
       case 'sleep': sleepMenu(); break;
       case 'cast': Player.castMenu(C.v); break;
       case 'full': full(); break;
+      case 'mute': if (C.v) { C.v.muted = !C.v.muted; paintVol(); } break;
     }
   });
   addEventListener('pagehide', savePos);

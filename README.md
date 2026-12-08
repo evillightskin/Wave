@@ -7,7 +7,6 @@ Play your own music anywhere — fully offline, no account service needed.
 - `index.html` — the app
 - `sw.js` — keeps it working offline
 - `cinema.js` — the Cinema tab (videos)
-- `config.js` — the bug-report relay address (optional, see the comment inside)
 - `manifest.webmanifest` — app name ("Wave") and icons
 - `apple-touch-icon.png` — iPhone/iPad home-screen icon
 - `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` — Android and computer icons
