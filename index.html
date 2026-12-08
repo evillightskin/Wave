@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#01020a">
 <meta name="description" content="Wave.mp4 — play your own music anywhere, fully offline.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
 <style>
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--accent:#5ee7ff;--accent2:#7b5cff;--on-accent:#061018;--bg:#01020a;--panel:rgba(18,22,34,.55);--panel2:rgba(30,36,54,.65);--field:rgba(0,0,0,.35);--line:rgba(255,255,255,.1);--hover:rgba(255,255,255,.06);--text:#eef2ff;--muted:rgba(238,242,255,.6);--danger:#ff3b3b;--ok:#3ddc84;--btn-a:1;--rk:1;--navh:66px;--launch:#1a56db}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);-webkit-font-smoothing:antialiased}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);-webkit-font-smoothing:antialiased;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .fontgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-top:8px}
 .fontgrid button{padding:10px 8px;border-radius:calc(14px*var(--rk));border:1px solid var(--line);background:var(--hover);text-align:center;line-height:1.2}
 .fontgrid button b{display:block;font-size:22px;font-weight:700}.fontgrid button small{font-size:12px;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -508,6 +508,7 @@ details.trim .note{font-size:12px;color:var(--muted);line-height:1.4;margin-bott
   #app{flex-direction:row}
   .nav{position:static;flex-direction:column;width:calc(232px + var(--sal));flex:none;padding:calc(28px + var(--sat)) 16px 28px calc(16px + var(--sal));gap:6px;border-right:1px solid var(--line)}
   .nav .side-brand{display:block;font-size:24px;padding:4px 12px 26px}
+  body.navclear .nav{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-right-color:transparent}
   .nav button{justify-content:flex-start;gap:14px;height:48px;padding:0 14px;border-radius:calc(14px*var(--rk));font-size:15px}
   .nav button:hover{background:var(--hover)}
   .nav button.on{background:var(--line)}
@@ -864,7 +865,7 @@ const DEFAULTS = {
   volume: 80, autoplay: true, crossfade: 0, smoothPause: true, prevRestarts: true, resume: true,
   speed: 100, keepPitch: true, eqPreset: 'flat', eqBass: 0, eqMid: 0, eqTreble: 0, shuffle: false, repeat: 'all',
   fxEngine: !isIOS, sleepFade: 30, keepReady: -1, autoResume: true, discordRpc: true, vizStyle: 'bars',
-  plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, lockHold: true, font: 'system', vocalsOnly: false,
+  plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, lockHold: true, font: 'system', vocalsOnly: false, bgOverNav: false,
   homeOrder: ['greet', 'queue', 'miles', 'ver'], homeHalf: {}, homeHide: {}, tabOrder: ['home', 'playlists', 'cinema', 'wrapped', 'settings'],
   keysOn: true, keys: { ...DEFAULT_KEYS },
   bhOn: true, bhColor: '#3a8bff', bhSize: 100, bhSpeed: 100, bhBright: 100, bhInteractive: true,
@@ -911,10 +912,15 @@ const FONTS = {
   chalk: ['Chalk', 'Chalkduster,"Segoe Print","Comic Sans MS",fantasy'],
   engraved: ['Engraved', 'Copperplate,"Copperplate Gothic Light","Copperplate Gothic Bold",Papyrus,serif']
 };
-if (isIOS) document.documentElement.style.setProperty('--topx', '24px');   // newer iPhones blur a strip just under the clock; keep headers and messages below it
+if (isIOS) document.documentElement.style.setProperty('--topx', '24px');
+/* Phones: Wave is an app, not a web page — no pinch-zoom and no double-tap zoom. (Scrolling with one finger is untouched.) */
+['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+if (window.waveDesktop && window.waveDesktop.onUpdate) window.waveDesktop.onUpdate(() => setTimeout(() => toast('A newer Wave was downloaded. Close Wave and open it again to use it.', 7000), 1500));   // newer iPhones blur a strip just under the clock; keep headers and messages below it
 function applySettings(){
   const st = S.settings, root = document.documentElement.style;
   root.setProperty('--font', (FONTS[st.font] || FONTS.system)[1]);
+  document.body.classList.toggle('navclear', !!st.bgOverNav);
   try { applyLayout(); } catch (e) {}
   [['cinema', 'tabCinema'], ['wrapped', 'tabUsage']].forEach(([pg, k]) => { const b = document.querySelector(`.nav button[data-page="${pg}"]`); if (b) b.hidden = st[k] === false; });
   const bgHex = st.oled ? '#000000' : st.bgColor, bg = hexRgb(bgHex), light = !st.oled && lum(bg) > .5, ac = hexRgb(st.accent);
@@ -1612,7 +1618,11 @@ const Player = (() => {
     saveResume(); refresh();
   }
   // the lock-screen button while Wave is holding silently: whatever the button looks like, a press means "play"
-  const lockPause = () => (SIMPLE && P.holdOn && Date.now() - P.holdAt > 1200) ? play() : pause();
+  const thawed = () => Date.now() - (P.thawAt || 0) < 2500;
+  const lockPause = () => {
+    if (SIMPLE && thawed()) { log('ignored a lock-screen "pause" that was pressed while the phone had Wave frozen'); return; }   // (a real log showed these arriving in a burst the moment the app is opened)
+    return (SIMPLE && P.holdOn && Date.now() - P.holdAt > 1200) ? play() : pause();
+  };
   // one polite attempt to carry on after the phone paused the music; if the phone says no, it stays paused
   function sBack(why){
     const e = els[0], now = Date.now(); if (!P.back || !cur() || now - P.backAt < 1500) return;
@@ -1664,7 +1674,9 @@ const Player = (() => {
   }
   // iPhone heartbeat: keeps the screen truthful and notices a song end that the phone never reported. It does not restart anything by itself.
   function sBeat(){
-    const now = Date.now(); if (now - P.tick < 400) return; P.tick = now;
+    const now = Date.now(); if (now - P.tick < 400) return;
+    if (P.tick && now - P.tick > 4000) P.thawAt = now;   // nothing ran for a while: the phone had Wave frozen
+    P.tick = now;
     if (P.sleep) tickSleep();
     const m = cur(); if (!m) return;
     if (P.holdOn) { sHoldTick(); return; }
@@ -1691,6 +1703,7 @@ const Player = (() => {
   }
   const sReturn = () => {
     if (!cur()) return; const e = els[0];
+    if (P.hidAt && Date.now() - P.hidAt > 4000 && !P.holdOn && (e.paused || e.ended)) P.thawAt = Date.now();   // coming back after being frozen
     if (P.holdOn) sHoldStop('Wave is on screen');
     if (e.ended && P.intent === 'play') { log('back on screen: the song had ended'); onEnded(e); }
     else if (P.back && e.paused) sBack('you opened Wave');
@@ -2014,7 +2027,7 @@ const Player = (() => {
   addEventListener('pagehide', () => saveResume());
   addEventListener('pageshow', resync); addEventListener('focus', resync);
   try { const ms = navigator.mediaSession;
-    const to = (music, vid) => (...a) => Bus.video ? Bus.video[vid](...a) : music(...a);
+    const to = (music, vid) => (...a) => { if (SIMPLE && P.tick && Date.now() - P.tick > 4000) P.thawAt = Date.now(); return Bus.video ? Bus.video[vid](...a) : music(...a); };
     ms.setActionHandler('play', to(play, 'play')); ms.setActionHandler('pause', to(lockPause, 'pause'));
     ms.setActionHandler('nexttrack', to(() => next(false), 'next')); ms.setActionHandler('previoustrack', to(prev, 'prev'));
     ms.setActionHandler('seekto', to(d => seekTo(d.seekTime), 'seekTo'));
@@ -2057,32 +2070,30 @@ async function findDesktop(){
 }
 const detectPlat = () => isIOS ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : /Mac/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'windows';
 function renderInstall(done){
-  const card = $('#instCard'), mine = detectPlat(); instPlat ||= mine;
-  const share = ic('iosShare', 18), dots = ic('dots', 18), inst = ic('install', 18);
-  const NAMES = { ios: 'iPhone', android: 'Android', windows: 'Windows', mac: 'Mac' };
-  const WHERE = { ios: 'Home Screen', android: 'home screen', windows: 'Start menu or desktop', mac: 'Dock' };
-  const STEPS = {
-    ios: ['Open this page in <b>Safari</b> on your iPhone or iPad', `Tap the <b>Share</b> button ${share}`, 'Scroll down and tap <b>Add to Home Screen</b>. If you see “Open as Web App”, leave it on', 'Tap <b>Add</b>, then open <b>Wave</b> from your Home Screen'],
-    android: ['Open this page in <b>Chrome</b>', `Tap the menu ${dots} in the top corner`, 'Tap <b>Add to Home screen</b>, then <b>Install</b>', 'Open <b>Wave</b> from your home screen'],
-    windows: ['Open this page in <b>Chrome</b> or <b>Edge</b>', `Click the <b>install icon</b> ${inst} at the right end of the address bar`, `No icon? Open the menu ${dots}. In Chrome choose <b>Cast, save and share</b> → <b>Install page as app</b>. In Edge choose <b>Apps</b> → <b>Install this site as an app</b>`, 'Open <b>Wave</b> from your Start menu or desktop'],
-    mac: ['In <b>Safari</b>: click <b>File</b> → <b>Add to Dock</b> in the menu bar, then <b>Add</b>', `In <b>Chrome</b> or <b>Edge</b>: click the <b>install icon</b> ${inst} at the right end of the address bar`, 'Open <b>Wave</b> from your Dock or Launchpad']
-  };
-  const firefox = /Firefox/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) && !isIOS;
-  const pc = instPlat === 'windows' || instPlat === 'mac'; if (pc && desktopDL === null) findDesktop();
-  const file = pc && desktopDL ? (instPlat === 'windows' ? desktopDL.exe : desktopDL.dmg) || desktopDL.page : '';
-  const dl = !pc ? '' : file
-    ? `<a class="btn primary full" id="instDL" href="${esc(file)}" ${desktopDL.page && file === desktopDL.page ? 'target="_blank" rel="noopener"' : ''}>${ic('download', 18)}Download Wave for ${NAMES[instPlat]}${instPlat === 'windows' ? ' (.exe)' : ''}</a>
-       <p class="inst-note" style="margin-top:8px">${instPlat === 'windows' ? 'Open the file you downloaded to install Wave, then start it from the Start menu. If Windows shows “Windows protected your PC”, click <b>More info</b> → <b>Run anyway</b>.' : 'Open the file you downloaded and drag Wave into Applications.'}</p><div class="divider">or install from the browser</div>`
-    : desktopDL === null ? `<p class="inst-note">Looking for the ${NAMES[instPlat]} installer…</p>` : '';
-  card.innerHTML = done
-    ? `<div class="step">Installed</div><h2>You’re all set</h2><p class="sub">Wave is installed. Open it from your ${WHERE[mine]} to get started — it works with no internet.</p>`
-    : `<div class="step">Required</div><h2>Add Wave to your device</h2><p class="sub">Wave only runs as an app, so your music plays anywhere — no Wi-Fi, data or account service needed. Pick your device and follow the steps.</p>
-      ${deferredPrompt ? `<button class="btn primary full" data-inst="prompt">${ic('install', 18)}Install app</button><div class="divider">or do it yourself</div>` : ''}
-      <div class="seg inst-tabs" role="tablist">${Object.keys(NAMES).map(k => `<button data-plat="${k}" role="tab" class="${k === instPlat ? 'on' : ''}">${NAMES[k]}</button>`).join('')}</div>
-      ${dl}
-      <ol class="steps">${STEPS[instPlat].map(x => `<li><span>${x}</span></li>`).join('')}</ol>
-      ${firefox && (instPlat === 'windows' || instPlat === 'mac') ? '<p class="inst-note">Firefox on computers can’t install web apps. Use Chrome, Edge or Safari instead.</p>' : ''}
-      <p class="inst-note">Already installed? Open <b>Wave</b> from your ${WHERE[mine]} instead of this browser tab.</p>`;
+  const card = $('#instCard'), mine = detectPlat(), phone = mine === 'ios' || mine === 'android', mac = mine === 'mac';
+  const dots = ic('dots', 18), inst = ic('install', 18);
+  if (done) { card.innerHTML = `<div class="step">Installed</div><h2>You’re all set</h2><p class="sub">Wave is installed. Open it from your ${mac ? 'Dock' : 'Start menu or desktop'} to get started — it works with no internet.</p>`; return; }
+  // Phones: adding Wave to a phone's home screen is switched off for now (iPhones stop a web app's sound in ways it cannot work around).
+  // The launch page offers the computer download only. Phones that already have Wave installed keep working.
+  if (phone) { card.innerHTML = `<div class="step">Computers only for now</div><h2>Wave is on PC right now</h2><p class="sub">The phone version is paused while it is being worked on. Open this page on a Windows computer to download Wave.</p>`; return; }
+  if (desktopDL === null) findDesktop();
+  const file = desktopDL ? (mac ? desktopDL.dmg : desktopDL.exe) || desktopDL.page : '';
+  const head = `<div class="step">Download</div><h2>Get Wave for your computer</h2><p class="sub">Wave runs as its own app, so your music plays with no Wi-Fi, data or account service — and it keeps itself up to date.</p>`;
+  if (file) {
+    card.innerHTML = head + `<a class="btn primary full" id="instDL" href="${esc(file)}" ${desktopDL.page && file === desktopDL.page ? 'target="_blank" rel="noopener"' : ''}>${ic('download', 18)}Download Wave for ${mac ? 'Mac' : 'Windows (.exe)'}</a>
+      <p class="inst-note" style="margin-top:10px">${mac ? 'Open the file you downloaded and drag Wave into Applications.' : 'Open the file you downloaded to install Wave, then start it from the Start menu. If Windows shows “Windows protected your PC”, click <b>More info</b> → <b>Run anyway</b>.'}</p>`;
+    return;
+  }
+  if (desktopDL === null) { card.innerHTML = head + `<p class="inst-note">Looking for the download…</p>`; return; }
+  // No installer has been published for this kind of computer (or GitHub could not be reached): the browser can still add Wave as an app.
+  const steps = mac
+    ? ['In <b>Safari</b>: click <b>File</b> → <b>Add to Dock</b> in the menu bar, then <b>Add</b>', `In <b>Chrome</b> or <b>Edge</b>: click the <b>install icon</b> ${inst} at the right end of the address bar`, 'Open <b>Wave</b> from your Dock or Launchpad']
+    : ['Open this page in <b>Chrome</b> or <b>Edge</b>', `Click the <b>install icon</b> ${inst} at the right end of the address bar`, `No icon? Open the menu ${dots}. In Chrome choose <b>Cast, save and share</b> → <b>Install page as app</b>. In Edge choose <b>Apps</b> → <b>Install this site as an app</b>`, 'Open <b>Wave</b> from your Start menu or desktop'];
+  const firefox = /Firefox/.test(navigator.userAgent);
+  card.innerHTML = head + `<p class="inst-note">The download ${mac ? 'for Mac ' : ''}is not available yet. Until it is, you can add Wave from your browser:</p>
+    ${deferredPrompt ? `<button class="btn primary full" data-inst="prompt">${ic('install', 18)}Install app</button><div class="divider">or do it yourself</div>` : ''}
+    <ol class="steps">${steps.map(x => `<li><span>${x}</span></li>`).join('')}</ol>
+    ${firefox ? '<p class="inst-note">Firefox on computers can’t install web apps. Use Chrome, Edge or Safari instead.</p>' : ''}`;
 }
 $('#instCard').addEventListener('click', async e => {
   const tab = e.target.closest('[data-plat]'); if (tab) { instPlat = tab.dataset.plat; renderInstall(); return; }
@@ -2231,7 +2242,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 20;
+const APP_VERSION = 1, BUILD = 22;
 const FEATURES = [
   'Your own music and videos, kept on your device — no internet needed after installing',
   'Playlists with pictures, pinning, drag to reorder, reverb, sleep timer and Stream to a TV or speaker',
@@ -2244,7 +2255,7 @@ const FEATURES = [
   'Milestones and a login streak on Home; time in the app and what you play on the Usage tab',
   'Sign in with just a username; back up and restore everything with one file',
   'Your colours, background, black hole and which tabs to show',
-  'Computer app with Discord status'
+  'Computer app with Discord status that updates itself'
 ];
 function renderVersion(){
   const box = $('#verBox'); if (!box) return;
@@ -3399,6 +3410,8 @@ const UI = [
     R('fontScale', 'Interface size', 80, 130, '%'),
     R('radius', 'Corner roundness', 0, 150, '%'),
     { k: 'songDensity', t: 'seg', l: 'Song list spacing', opts: [['comfy', 'Comfortable'], ['compact', 'Compact']] },
+    { t: 'sub', l: 'Background' },
+    T('bgOverNav', 'Extend the background behind the side panel', 'The side panel with the Wave.mp4 name becomes see-through, so your background runs across the whole window (computers and wide screens)'),
     { t: 'sub', l: 'Layout — move things around' },
     { t: 'layout' },
     { t: 'sub', l: 'Tabs' },
