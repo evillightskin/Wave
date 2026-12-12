@@ -6,7 +6,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const FILES = ['index.html', 'cinema.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+const FILES = ['index.html', 'cinema.js', 'widget.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+// The website can also list extra files in files.json (e.g. ["newpart.js"]), so a future Wave can add a file without a new installer.
+const safeName = n => typeof n === 'string' && /^[A-Za-z0-9][\w.-]{0,80}$/.test(n) && !n.includes('..');
 const buildOf = html => { const m = /const APP_VERSION = \d+, BUILD = (\d+);/.exec(String(html || '')); return m ? +m[1] : 0; };
 const readBuild = dir => { try { return buildOf(fs.readFileSync(path.join(dir, 'index.html'), 'utf8')); } catch (e) { return 0; } };
 
@@ -46,7 +48,9 @@ class WebUpdater {
       const name = 'web-' + build, part = path.join(this.store, name + '.part'), dir = path.join(this.store, name), from = this.root();
       fs.rmSync(part, { recursive: true, force: true }); fs.mkdirSync(part, { recursive: true });
       fs.writeFileSync(path.join(part, 'index.html'), html);
-      for (const f of FILES) {
+      let list = FILES.slice();
+      try { const extra = JSON.parse((await this.get('files.json', true)) || '[]'); if (Array.isArray(extra)) for (const f of extra.slice(0, 40)) if (safeName(f) && !list.includes(f)) list.push(f); } catch (e) {}
+      for (const f of list) {
         if (f === 'index.html') continue;
         let data = null; try { data = await this.get(f, false); } catch (e) {}
         if (data && data.length) fs.writeFileSync(path.join(part, f), data);

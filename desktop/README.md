@@ -20,6 +20,13 @@ Run step 3 again whenever you change Wave, so the desktop app gets the new versi
 In the Discord Developer Portal → your Wave application → Rich Presence → Art Assets, upload the Wave icon
 and name it exactly `wave`. Without it the status still works but has no picture.
 
+## What the desktop app adds
+
+- Discord status (above), automatic updates of Wave's files from the website (`updater.js`).
+- Widget mode: a frameless, always-on-top mini player (`widget.html` from the website, run by `main.js`).
+- Open when Windows starts (full, widget or minimized), panic keys that work system-wide.
+- Converting files the player can't play (`convert.js`, using the `ffmpeg-static` package that the build downloads).
+
 ## Notes
 
 - The installers aren't code-signed. Windows shows "Windows protected your PC" → More info → Run anyway.

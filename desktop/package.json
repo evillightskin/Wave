@@ -1,7 +1,7 @@
 {
   "name": "wave-desktop",
   "productName": "Wave",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Wave",
   "author": {
     "name": "Nightmare"
@@ -24,6 +24,7 @@
       "preload.js",
       "discord.js",
       "updater.js",
+      "convert.js",
       "web/**/*"
     ],
     "directories": {
@@ -53,6 +54,12 @@
         "AppImage"
       ],
       "category": "Audio"
-    }
+    },
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ]
+  },
+  "optionalDependencies": {
+    "ffmpeg-static": "^5.2.0"
   }
 }

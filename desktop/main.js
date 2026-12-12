@@ -1,50 +1,146 @@
-// Wave desktop app — the same Wave, in its own window, plus Discord status.
+// Wave desktop app — the same Wave, in its own window, plus Discord status, widget mode, auto start, panic keys and file converting.
 // Made by lightskinsuicide.
-const { app, BrowserWindow, protocol, net, ipcMain, shell, Menu } = require('electron');
+const { app, BrowserWindow, protocol, net, ipcMain, shell, Menu, screen, globalShortcut } = require('electron');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const fs = require('fs');
 const { DiscordPresence, activityFor } = require('./discord');
 const { WebUpdater } = require('./updater');
+const { Converter } = require('./convert');
 
 const DISCORD_APP_ID = '1579341388506734722';
 const CREDIT = 'made by lightskinsuicide';   // third line of the Discord status
 const WEB = path.join(__dirname, 'web');   // the copy of Wave that came with the installer
 // Where newer copies of Wave come from: the same website the phones use. Uploading new files to the repository updates every computer too.
 const UPDATE_FROM = 'https://evillightskin.github.io/Wave/';
+const WIDGET = { w: 360, h: 132, tall: 452, margin: 18 };
 
 // Wave's files are served from wave://app/ so its saved songs, playlists and settings always live in the same place.
 protocol.registerSchemesAsPrivileged([{ scheme: 'wave', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 
-// Music must never be slowed down or paused because the window is minimised, covered or in the background.
+// Music must never be slowed down or paused because the window is minimised, covered, hidden or in the background.
 for (const sw of ['disable-renderer-backgrounding', 'disable-background-timer-throttling', 'disable-backgrounding-occluded-windows']) app.commandLine.appendSwitch(sw);
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
-  let win = null, discord = null, updater = null, ROOT = WEB, startedAt = Date.now();
+  let win = null, widget = null, widgetMode = false, widgetTall = false, tallShift = 0, hiddenBy = null, discord = null, updater = null, conv = null, ROOT = WEB, startedAt = Date.now();
+  const startAs = process.argv.includes('--widget') ? 'widget' : process.argv.includes('--minimized') ? 'min' : 'full';
+  const dataFile = name => path.join(app.getPath('userData'), name);
+  const readJSON = name => { try { return JSON.parse(fs.readFileSync(dataFile(name), 'utf8')); } catch (e) { return null; } };
+  const writeJSON = (name, v) => { try { fs.writeFileSync(dataFile(name), JSON.stringify(v)); } catch (e) {} };
+  const fromMain = e => !!win && e.sender === win.webContents;
+  const fromWidget = e => !!widget && e.sender === widget.webContents;
+  const toPage = (ch, v) => { try { if (win) win.webContents.send(ch, v); } catch (e) {} };
 
   function createWindow() {
     win = new BrowserWindow({
-      width: 1180, height: 780, minWidth: 380, minHeight: 560,
+      width: 1180, height: 780, minWidth: 380, minHeight: 560, show: false,
       backgroundColor: '#01020a', title: 'Wave', autoHideMenuBar: true,
       icon: path.join(WEB, 'icon-512.png'),
       webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false }
     });
+    let shown = false;
+    const first = () => { if (shown || !win) return; shown = true; if (startAs === 'widget') openWidget(); else if (startAs === 'min') { win.showInactive(); win.minimize(); } else win.show(); };
+    win.once('ready-to-show', first); setTimeout(first, 4000);   // never stay invisible, even if the page is slow
     win.loadURL('wave://app/index.html');
     // links like Donate open in the normal browser, never inside the app
     win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
     win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('wave://app/')) { e.preventDefault(); if (/^https:\/\//.test(url)) shell.openExternal(url); } });
-    win.on('closed', () => { win = null; });
+    win.webContents.on('did-finish-load', () => { if (widgetMode) toPage('wave:widget-mode', true); });   // after an update reload the page must know the widget is still up
+    win.on('closed', () => { win = null; if (widget) { try { widget.destroy(); } catch (e) {} } });
   }
 
-  app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+  /* ---------- widget mode: a small player that floats on the desktop; the full window is hidden but keeps playing ---------- */
+  function widgetBounds(h) {
+    const saved = readJSON('widget.json') || {}, wa = (saved.x != null ? screen.getDisplayMatching({ x: saved.x, y: saved.y, width: WIDGET.w, height: h }) : screen.getPrimaryDisplay()).workArea;
+    let x = saved.x != null ? saved.x : wa.x + wa.width - WIDGET.w - WIDGET.margin, y = saved.y != null ? saved.y : wa.y + wa.height - WIDGET.h - WIDGET.margin;
+    x = Math.min(Math.max(x, wa.x), wa.x + wa.width - WIDGET.w); y = Math.min(Math.max(y, wa.y), wa.y + wa.height - h);
+    return { x: Math.round(x), y: Math.round(y), width: WIDGET.w, height: h };
+  }
+  function openWidget() {
+    widgetMode = true;
+    if (!widget) {
+      widgetTall = false; tallShift = 0;
+      const opts = readJSON('widget-opts.json') || {};
+      widget = new BrowserWindow({
+        ...widgetBounds(WIDGET.h), frame: false, transparent: true, resizable: false, maximizable: false, fullscreenable: false, show: false,
+        alwaysOnTop: opts.top !== false, skipTaskbar: false, title: 'Wave', backgroundColor: '#00000000', hasShadow: false, icon: path.join(WEB, 'icon-512.png'),
+        webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false }
+      });
+      if (opts.top !== false) widget.setAlwaysOnTop(true, 'floating');
+      widget.loadURL('wave://app/widget.html');
+      widget.once('ready-to-show', () => { if (widget && widgetMode && !hiddenBy) widget.show(); });
+      widget.on('moved', () => { if (!widget) return; const b = widget.getBounds(); writeJSON('widget.json', { x: b.x, y: widgetTall ? b.y + tallShift : b.y }); });
+      widget.on('closed', () => { widget = null; if (widgetMode) closeWidget(); });
+      widget.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+      widget.webContents.on('will-navigate', e => e.preventDefault());
+    } else if (!hiddenBy) widget.show();
+    if (win) win.hide();
+    toPage('wave:widget-mode', true);
+  }
+  function closeWidget() {
+    widgetMode = false;
+    if (widget) { const w = widget; widget = null; try { w.destroy(); } catch (e) {} }
+    if (win && !hiddenBy) { win.show(); win.focus(); }
+    toPage('wave:widget-mode', false);
+  }
+  function sizeWidget(tall) {
+    if (!widget) return;
+    if (!!tall === widgetTall) return;
+    const b = widget.getBounds(), h = tall ? WIDGET.tall : WIDGET.h, wa = screen.getDisplayMatching(b).workArea;
+    // the list opens downwards (or upwards when there is no room below); closing it puts the widget back where it was
+    let y = tall ? b.y : b.y + tallShift;
+    if (y + h > wa.y + wa.height) y = wa.y + wa.height - h; if (y < wa.y) y = wa.y;
+    if (tall) tallShift = b.y - y; else tallShift = 0;
+    widgetTall = !!tall;
+    widget.setResizable(true); widget.setBounds({ x: b.x, y: Math.round(y), width: WIDGET.w, height: h }); widget.setResizable(false);
+  }
+
+  /* ---------- open when the computer starts ---------- */
+  const loginArgs = as => as === 'widget' ? ['--widget'] : as === 'min' ? ['--minimized'] : [];
+  function autoStartGet() {
+    const saved = readJSON('autostart.json') || { on: false, as: 'full' };
+    let on = !!saved.on;
+    try { const s = app.getLoginItemSettings({ path: process.execPath, args: loginArgs(saved.as) }); on = !!s.openAtLogin; } catch (e) {}
+    return { on, as: saved.as || 'full', supported: process.platform === 'win32' || process.platform === 'darwin' };
+  }
+  function autoStartSet(on, as) {
+    as = ['full', 'widget', 'min'].includes(as) ? as : 'full';
+    const old = readJSON('autostart.json');
+    try { if (old && old.on && old.as !== as) app.setLoginItemSettings({ openAtLogin: false, path: process.execPath, args: loginArgs(old.as) }); } catch (e) {}
+    try { app.setLoginItemSettings({ openAtLogin: !!on, path: process.execPath, args: loginArgs(as) }); } catch (e) { return { ...autoStartGet(), error: e.message }; }
+    writeJSON('autostart.json', { on: !!on, as });
+    return autoStartGet();
+  }
+
+  /* ---------- panic: hide every Wave window at once; the same key brings them back ---------- */
+  function panic(want) {
+    const hide = want === undefined || want === null ? !hiddenBy : !!want;
+    if (hide && !hiddenBy) {
+      hiddenBy = { main: win && win.isVisible() ? (win.isMinimized() ? 'min' : 'shown') : 'hidden', widget: !!(widget && widget.isVisible()) };
+      if (widget) widget.hide(); if (win) win.hide();
+    } else if (!hide && hiddenBy) {
+      const h = hiddenBy; hiddenBy = null;
+      if (widget && (h.widget || widgetMode)) widget.showInactive();
+      if (win && !widgetMode) { if (h.main === 'min') { win.showInactive(); win.minimize(); } else { win.show(); win.focus(); } }
+    }
+    return !!hiddenBy;
+  }
+  function bringBack() {
+    if (hiddenBy) { panic(false); toPage('wave:panic', false); return; }
+    if (widgetMode && widget) { widget.show(); return; }
+    if (win) { if (!win.isVisible()) win.show(); if (win.isMinimized()) win.restore(); win.focus(); }
+  }
+  app.on('second-instance', bringBack);
 
   app.whenReady().then(() => {
     // Use the newest copy of Wave that has been downloaded, or the one from the installer if there is none (or it is broken).
     try { updater = new WebUpdater({ bundled: WEB, store: path.join(app.getPath('userData'), 'wave-updates'), base: UPDATE_FROM, fetchImpl: (u, o) => net.fetch(u, o) }); ROOT = updater.root(); } catch (e) { updater = null; ROOT = WEB; }
+    try { conv = new Converter({ tempDir: path.join(app.getPath('temp'), 'wave-convert') }); } catch (e) { conv = null; }
     protocol.handle('wave', request => {
       let p = decodeURIComponent(new URL(request.url).pathname);
+      if (p.startsWith('/__media/')) { const f = conv && conv.fileFor(p.slice(9)); return f ? net.fetch(pathToFileURL(f).toString()) : new Response('Not found', { status: 404 }); }   // a converted copy, on its way into Wave's storage
       if (p === '/' || p === '') p = '/index.html';
       let file = path.normalize(path.join(ROOT, p));
       if (!file.startsWith(ROOT)) return new Response('Not allowed', { status: 403 });
@@ -55,6 +151,55 @@ else {
     if (process.platform !== 'darwin') Menu.setApplicationMenu(null);
     discord = new DiscordPresence(DISCORD_APP_ID);
     ipcMain.on('wave:presence', (event, info) => { try { discord.set(activityFor(info, CREDIT)); } catch (e) {} });
+
+    // widget
+    ipcMain.handle('wave:widget', (e, on) => { if (!fromMain(e) && !fromWidget(e)) return widgetMode; if (on) openWidget(); else closeWidget(); return widgetMode; });
+    ipcMain.handle('wave:widget-visible', (e, want) => {   // the "hide the widget" key
+      if (!widget || !widgetMode) return null;
+      const show = want === undefined || want === null ? !widget.isVisible() : !!want;
+      if (show) { if (hiddenBy) panic(false); widget.showInactive(); } else widget.hide();
+      return widget.isVisible();
+    });
+    ipcMain.on('wave:widget-state', (e, s) => { if (fromMain(e) && widget) { try { widget.webContents.send('wave:widget-state', s); } catch (er) {} } });
+    ipcMain.on('wave:widget-cmd', (e, c) => {
+      if (!fromWidget(e) || !c || typeof c !== 'object') return;
+      if (c.c === 'full') closeWidget();
+      else if (c.c === 'size') sizeWidget(!!c.v);
+      else toPage('wave:widget-cmd', c);
+    });
+    ipcMain.handle('wave:widget-opts', (e, o) => {
+      if (!fromMain(e) || !o) return;
+      const top = o.top !== false; writeJSON('widget-opts.json', { top });
+      if (widget) widget.setAlwaysOnTop(top, 'floating');
+    });
+    // auto start, panic, keys that work everywhere
+    ipcMain.handle('wave:autostart-get', () => autoStartGet());
+    ipcMain.handle('wave:autostart-set', (e, on, as) => fromMain(e) ? autoStartSet(on, as) : autoStartGet());
+    ipcMain.handle('wave:panic', (e, want) => fromMain(e) ? panic(want) : !!hiddenBy);
+    ipcMain.handle('wave:keys-set', (e, list) => {
+      if (!fromMain(e)) return {};
+      globalShortcut.unregisterAll(); const res = {};
+      for (const k of Array.isArray(list) ? list.slice(0, 12) : []) {
+        const action = String(k && k.action || ''), accel = String(k && k.accel || '');
+        if (!action || !/^(?=.*\b(Control|Alt|Super)\b)[\w+`\-=\[\];',./\\]+$/.test(accel)) { res[action] = false; continue; }   // needs Ctrl, Alt or Windows, or ordinary typing would break
+        try { res[action] = globalShortcut.register(accel, () => toPage('wave:key', action)); } catch (er) { res[action] = false; }
+      }
+      return res;
+    });
+    // converting files Wave can't play as they are
+    const okFile = f => { try { return typeof f === 'string' && path.isAbsolute(f) && fs.statSync(f).isFile(); } catch (e) { return false; } };
+    ipcMain.handle('wave:media-available', () => !!(conv && conv.available));
+    ipcMain.handle('wave:media-check', (e, f, kind, o) => !conv ? { available: false } : okFile(f) ? conv.check(f, kind === 'video' ? 'video' : 'audio', o || {}) : { available: conv.available, error: 'File not found' });
+    ipcMain.handle('wave:media-convert', (e, f, kind, o, id) => {
+      if (!conv || !fromMain(e)) return { ok: false, error: 'Not available' };
+      if (!okFile(f)) return { ok: false, error: 'File not found' };
+      return conv.convert(f, kind === 'video' ? 'video' : 'audio', o || {}, pct => { try { e.sender.send('wave:media-progress', { id, pct }); } catch (er) {} }, id);
+    });
+    ipcMain.handle('wave:media-temp', (e, bytes, name) => conv && fromMain(e) ? conv.saveTemp(bytes, name) : null);
+    ipcMain.handle('wave:media-drop', (e, f) => { if (conv) conv.dropTemp(f); });
+    ipcMain.handle('wave:media-done', (e, name) => { if (conv) conv.done(name); });
+    ipcMain.handle('wave:media-stop', (e, id) => { if (conv) conv.stop(id); });
+
     createWindow();
     app.on('activate', () => { if (!win) createWindow(); });
     // Look for a newer Wave shortly after starting, then every few hours. Right after start-up it is switched to at once;
@@ -63,13 +208,14 @@ else {
       if (!updater) return;
       try {
         const r = await updater.check(); if (!r || !r.updated) return;
-        if (Date.now() - startedAt < 15000 && win) { ROOT = updater.root(); win.webContents.reloadIgnoringCache(); }
+        if (Date.now() - startedAt < 15000 && win) { ROOT = updater.root(); win.webContents.reloadIgnoringCache(); if (widget) widget.webContents.reloadIgnoringCache(); }
         else if (win) win.webContents.send('wave:update', r.build);
       } catch (e) {}
     };
     setTimeout(look, 1500); setInterval(look, 4 * 60 * 60 * 1000);
   });
 
+  app.on('will-quit', () => { try { globalShortcut.unregisterAll(); } catch (e) {} });
   app.on('before-quit', () => { if (discord) discord.destroy(); });
   app.on('window-all-closed', () => { if (discord) discord.set(null); app.quit(); });
 }

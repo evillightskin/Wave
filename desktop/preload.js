@@ -1,7 +1,35 @@
-// The only bridge between the Wave page and the desktop app: the page tells us what is playing.
-const { contextBridge, ipcRenderer } = require('electron');
+// The only bridge between the Wave pages and the desktop app.
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+const on = (ch, fn) => ipcRenderer.on(ch, (event, v) => { try { fn(v); } catch (e) {} });
 contextBridge.exposeInMainWorld('waveDesktop', {
   isDesktop: true,
-  presence: info => ipcRenderer.send('wave:presence', info),
-  onUpdate: fn => ipcRenderer.on('wave:update', (event, build) => { try { fn(build); } catch (e) {} })   // "a newer Wave was downloaded"
+  api: 2,   // 2 = widget mode, auto start, panic keys and file converting are here
+  presence: info => ipcRenderer.send('wave:presence', info),   // what is playing, for Discord
+  onUpdate: fn => on('wave:update', fn),   // "a newer Wave was downloaded"
+  pathOf: file => { try { return (webUtils && webUtils.getPathForFile(file)) || ''; } catch (e) { return ''; } },
+  widget: {
+    open: () => ipcRenderer.invoke('wave:widget', true),
+    close: () => ipcRenderer.invoke('wave:widget', false),
+    visible: want => ipcRenderer.invoke('wave:widget-visible', want),
+    options: o => ipcRenderer.invoke('wave:widget-opts', o),
+    state: s => ipcRenderer.send('wave:widget-state', s),   // full window → widget
+    onState: fn => on('wave:widget-state', fn),
+    cmd: c => ipcRenderer.send('wave:widget-cmd', c),   // widget → full window
+    onCmd: fn => on('wave:widget-cmd', fn),
+    onMode: fn => on('wave:widget-mode', fn)
+  },
+  autoStart: { get: () => ipcRenderer.invoke('wave:autostart-get'), set: (onOff, as) => ipcRenderer.invoke('wave:autostart-set', onOff, as) },
+  keys: { set: list => ipcRenderer.invoke('wave:keys-set', list), onKey: fn => on('wave:key', fn) },
+  panic: want => ipcRenderer.invoke('wave:panic', want),
+  onPanic: fn => on('wave:panic', fn),
+  media: {
+    available: () => ipcRenderer.invoke('wave:media-available'),
+    check: (file, kind, o) => ipcRenderer.invoke('wave:media-check', file, kind, o),
+    convert: (file, kind, o, id) => ipcRenderer.invoke('wave:media-convert', file, kind, o, id),
+    temp: (bytes, name) => ipcRenderer.invoke('wave:media-temp', bytes, name),
+    dropTemp: file => ipcRenderer.invoke('wave:media-drop', file),
+    done: name => ipcRenderer.invoke('wave:media-done', name),
+    stop: id => ipcRenderer.invoke('wave:media-stop', id),
+    onProgress: fn => on('wave:media-progress', fn)
+  }
 });
