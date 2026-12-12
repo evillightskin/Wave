@@ -47,7 +47,7 @@
 .cine-name{width:100%;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:calc(14px*var(--rk));padding:12px 14px;font:inherit;font-size:16px;margin-bottom:16px;user-select:text;-webkit-user-select:text}`;
   document.head.appendChild(css);
 
-  const pick = Object.assign(document.createElement('input'), { type: 'file', multiple: true, hidden: true, id: 'cineIn', accept: 'video/*,.mp4,.m4v,.mov,.webm,.mkv,.avi' });
+  const pick = Object.assign(document.createElement('input'), { type: 'file', multiple: true, hidden: true, id: 'cineIn', accept: 'video/*,.mp4,.m4v,.mov,.qt,.webm,.mkv,.avi,.divx,.wmv,.asf,.3gp,.3g2,.flv,.f4v,.ts,.mts,.m2ts,.mpg,.mpeg,.mpe,.vob,.ogv,.rm,.rmvb,.dv,.mxf' });
   document.body.appendChild(pick);
 
   const C = { user: null, items: [], cur: null, v: null, urls: new Map(), prefs: { pos: {}, shuffle: false, repeat: 'off', audio: {} }, sleep: null, since: 0, saved: 0, drag: false };
@@ -55,7 +55,8 @@
   const savePrefs = () => { try { store.set(key(), C.prefs); } catch (e) {} };
   const byId = id => C.items.find(x => x.id === id);
   const urlOf = m => { if (!C.urls.has(m.id)) C.urls.set(m.id, URL.createObjectURL(m.blob)); return C.urls.get(m.id); };
-  const isVideo = f => /^video\//.test(f.type) || /\.(mp4|m4v|mov|webm|mkv|avi)$/i.test(f.name);
+  const VEXT = A.VIDEO_EXT || ['mp4', 'm4v', 'mov', 'webm', 'mkv', 'avi'];
+  const isVideo = f => /^video\//.test(f.type) || VEXT.includes((String(f.name).match(/\.([^.]+)$/) || [, ''])[1].toLowerCase());
 
   async function load(){
     C.user = S.user;
@@ -135,8 +136,10 @@
     });
   }
   async function add(files){
-    const vids = [...files].filter(isVideo);
-    if (!vids.length) { toast("Those aren't video files"); return; }
+    const picked = [...files].filter(isVideo);
+    if (!picked.length) { toast("Those aren't video files"); return; }
+    const vids = A.prepareFiles ? await A.prepareFiles(picked, 'video') : picked;   // the desktop app makes a playable copy of other formats (AVI, WMV, MKV, Dolby/DTS sound…)
+    if (!vids.length) return;
     let n = 0, failed = 0;
     for (const f of vids) {
       toast(`Adding video ${++n} of ${vids.length}…`, 60000);
@@ -236,7 +239,7 @@
     } catch (e) { return null; }
   }
   function applyVol(){
-    const v = C.v; if (!v || !CAN_VOL) return; const x = volOf();
+    const v = C.v; if (!v || !CAN_VOL) return; const x = Bus.pmute ? 0 : volOf();   // panic mute silences videos too
     const g = x > 100 ? boostFor(v) : v.__gain;
     try { v.volume = Math.min(1, x / 100); if (g) g.gain.value = Math.max(1, x / 100); } catch (e) {}
     paintVol();
@@ -334,6 +337,7 @@
   const api = {
     play(){ const v = C.v; if (v) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } },
     pause(){ if (C.v) C.v.pause(); },
+    applyVol(){ applyVol(); if (C.v && !CAN_VOL) C.v.muted = !!Bus.pmute; },
     next(){ step(1); }, prev(){ step(-1); },
     seekTo(d){ if (C.v && d && isFinite(d.seekTime)) C.v.currentTime = d.seekTime; },
     now(){ const m = C.cur && byId(C.cur); return m && C.v && !C.v.paused && !C.v.ended ? { title: m.title, since: C.since } : null; },

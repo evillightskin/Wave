@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wave</title>
+<style>
+:root{--accent:#5ee7ff;--accent2:#7b5cff;--on:#061018;--text:#eef2ff;--bgc:1,2,10;--alpha:.92;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
+:focus,:focus-visible{outline:none!important}
+html,body{height:100%;background:transparent;overflow:hidden;font-family:var(--font);color:var(--text);-webkit-font-smoothing:antialiased}
+.card{position:absolute;inset:0;border-radius:18px;background:rgba(var(--bgc),var(--alpha));border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;overflow:hidden;-webkit-app-region:drag}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%);pointer-events:none}
+.top{position:relative;display:flex;gap:12px;padding:12px 12px 0;align-items:center;height:96px;flex:none}
+.art{width:72px;height:72px;border-radius:12px;flex:none;overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:28px;color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.info{min-width:0;flex:1;padding-right:56px}
+.t{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r{font-size:12.5px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ctl{display:flex;align-items:center;gap:4px;margin-top:8px}
+button{-webkit-app-region:no-drag;border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:grid;place-items:center;border-radius:50%;width:32px;height:32px;opacity:.85}
+button:hover{opacity:1;background:rgba(255,255,255,.08)}
+button svg{width:18px;height:18px;fill:currentColor}
+button.main{width:38px;height:38px;background:var(--accent);color:var(--on);opacity:1}
+button.main:hover{background:var(--accent);filter:brightness(1.08)}
+button.main svg{width:20px;height:20px}
+button.on{color:var(--accent)}
+button:disabled{opacity:.3;cursor:default}
+.corner{position:absolute;top:8px;right:8px;display:flex;gap:2px}
+.corner button{width:28px;height:28px}.corner svg{width:16px;height:16px}
+.bar{position:relative;height:14px;margin:6px 14px 0;-webkit-app-region:no-drag;cursor:pointer;flex:none}
+.bar::before{content:"";position:absolute;left:0;right:0;top:5px;height:4px;border-radius:3px;background:rgba(255,255,255,.16)}
+.bar i{position:absolute;left:0;top:5px;height:4px;border-radius:3px;background:var(--accent);width:0}
+.times{display:flex;justify-content:space-between;font-size:10.5px;opacity:.6;padding:0 14px;font-variant-numeric:tabular-nums;flex:none}
+.more{display:none;flex:1;min-height:0;flex-direction:column;margin-top:8px;border-top:1px solid rgba(255,255,255,.08);-webkit-app-region:no-drag}
+body.tall .more{display:flex}
+.tabs{display:flex;gap:6px;padding:8px 12px}
+.tabs button{width:auto;height:28px;border-radius:14px;padding:0 12px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.06)}
+.tabs button.on{background:var(--accent);color:var(--on)}
+.list{flex:1;overflow:auto;padding:0 6px 8px;scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.row{display:flex;align-items:center;gap:10px;width:100%;height:auto;border-radius:10px;padding:7px 8px;text-align:left;opacity:1}
+.row:hover{background:rgba(255,255,255,.07)}
+.row .n{width:20px;font-size:11.5px;opacity:.55;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.row .m{min-width:0;flex:1}
+.row .m b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m small{display:block;font-size:11.5px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.cur b{color:var(--accent)}
+.empty{padding:18px 12px;font-size:12.5px;opacity:.6;text-align:center}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="top">
+    <div class="art" id="art">W</div>
+    <div class="info">
+      <div class="t" id="title">Nothing playing</div>
+      <div class="r" id="artist">Pick a song from the list</div>
+      <div class="ctl">
+        <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+        <button id="play" class="main" aria-label="Play"><svg viewBox="0 0 24 24"><path id="playIc" d="M8 5v14l11-7z"/></svg></button>
+        <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+      </div>
+    </div>
+    <div class="corner">
+      <button id="listBtn" aria-label="Show the list"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></button>
+      <button id="fullBtn" aria-label="Open the full Wave"><svg viewBox="0 0 24 24"><path d="M5 5h6v2H8.4l3.3 3.3-1.4 1.4L7 8.4V11H5zm14 14h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V13h2z"/></svg></button>
+    </div>
+  </div>
+  <div class="bar" id="bar"><i id="fill"></i></div>
+  <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+  <div class="more">
+    <div class="tabs"><button data-tab="next" class="on">Up next</button><button data-tab="pls">Playlists</button></div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+<script>
+(() => {
+  const D = window.waveDesktop && window.waveDesktop.widget; if (!D) return;
+  const $ = id => document.getElementById(id);
+  const S = { title: '', artist: '', art: null, initial: 'W', playing: false, t: 0, d: 0, vol: 80, list: [], cur: null, playlists: [], tab: 'next', has: false, volShow: 0 };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+  const send = (c, v) => D.cmd(v === undefined ? { c } : { c, v });
+  let lastList = '', lastPls = '', lastArt = undefined;
+  function theme(th){
+    if (!th) return; const r = document.documentElement.style;
+    if (th.accent) r.setProperty('--accent', th.accent); if (th.accent2) r.setProperty('--accent2', th.accent2);
+    if (th.on) r.setProperty('--on', th.on); if (th.text) r.setProperty('--text', th.text); if (th.font) r.setProperty('--font', th.font);
+    if (th.bg) { const m = /^#?([0-9a-f]{6})$/i.exec(th.bg); if (m) { const n = parseInt(m[1], 16); r.setProperty('--bgc', [n >> 16 & 255, n >> 8 & 255, n & 255].join(',')); } }
+    if (th.alpha != null) r.setProperty('--alpha', Math.max(.35, Math.min(1, th.alpha)));
+  }
+  function paintTime(){
+    const p = S.d > 0 ? Math.min(100, S.t / S.d * 100) : 0; $('fill').style.width = p.toFixed(2) + '%';
+    $('tCur').textContent = Date.now() < S.volShow ? `Volume ${S.vol}%` : fmt(S.t); $('tDur').textContent = fmt(S.d);
+  }
+  function paint(){
+    $('title').textContent = S.has ? S.title : 'Nothing playing'; $('artist').textContent = S.has ? (S.artist || '') : 'Pick a song from the list';
+    if (lastArt !== S.art + '|' + S.initial) { lastArt = S.art + '|' + S.initial; $('art').innerHTML = S.art ? `<img src="${esc(S.art)}" alt="">` : esc(S.initial || 'W'); }
+    $('playIc').setAttribute('d', S.playing ? 'M7 5h3.5v14H7zm6.5 0H17v14h-3.5z' : 'M8 5v14l11-7z'); $('play').setAttribute('aria-label', S.playing ? 'Pause' : 'Play');
+    ['prev', 'next'].forEach(id => $(id).disabled = !S.has);
+    paintTime(); paintList();
+  }
+  function paintList(){
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab));
+    const key = S.tab + JSON.stringify(S.tab === 'next' ? [S.list, S.cur] : S.playlists); if (key === lastList) return; lastList = key;
+    const L = $('list');
+    if (S.tab === 'next') L.innerHTML = S.list.length ? S.list.map((x, i) => `<button class="row${x.id === S.cur ? ' cur' : ''}" data-id="${esc(x.id)}"><span class="n">${i + 1}</span><span class="m"><b>${esc(x.t)}</b><small>${esc(x.a)}</small></span></button>`).join('') : `<div class="empty">Nothing is lined up. Pick a playlist to start one.</div>`;
+    else L.innerHTML = S.playlists.length ? S.playlists.map(p => `<button class="row" data-pl="${esc(p.id)}"><span class="m"><b>${esc(p.n)}</b><small>${p.c} song${p.c === 1 ? '' : 's'}</small></span></button>`).join('') : `<div class="empty">No playlists yet. Make one in the full Wave.</div>`;
+    const cur = L.querySelector('.row.cur'); if (cur) cur.scrollIntoView({ block: 'nearest' });
+  }
+  D.onState(s => {
+    if (!s) return;
+    if (s.theme) theme(s.theme);
+    for (const k of ['title', 'artist', 'art', 'initial', 'playing', 't', 'd', 'vol', 'list', 'cur', 'playlists', 'has']) if (s[k] !== undefined) S[k] = s[k];
+    if (s.kind === 'full' && !S.has && S.tab === 'next' && !S.list.length) S.tab = 'pls';
+    paint();
+  });
+  $('play').onclick = () => send('toggle');
+  $('prev').onclick = () => send('prev');
+  $('next').onclick = () => send('next');
+  $('fullBtn').onclick = () => send('full');
+  $('listBtn').onclick = () => { const tall = !document.body.classList.contains('tall'); document.body.classList.toggle('tall', tall); $('listBtn').classList.toggle('on', tall); send('size', tall); lastList = ''; paintList(); };
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; paintList(); });
+  $('list').addEventListener('click', e => { const r = e.target.closest('[data-id]'), p = e.target.closest('[data-pl]'); if (r) send('play', r.dataset.id); else if (p) { send('playPl', p.dataset.pl); S.tab = 'next'; lastList = ''; } });
+  $('bar').addEventListener('click', e => { if (!S.d) return; const b = $('bar').getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)); S.t = f * S.d; paintTime(); send('seek', f); });
+  addEventListener('wheel', e => { if (e.target.closest('.list')) return; e.preventDefault(); const dv = e.deltaY < 0 ? 5 : -5; S.vol = Math.max(0, Math.min(100, S.vol + dv)); S.volShow = Date.now() + 1200; paintTime(); send('vol', dv); }, { passive: false });
+  // the full Wave's keyboard shortcuts (and their sounds) work here too
+  const comboOf = e => [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', e.metaKey && 'Meta', e.code].filter(Boolean).join('+');
+  document.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.blur(); }, true);
+  addEventListener('keydown', e => { if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key) || e.repeat) return; e.preventDefault(); send('key', comboOf(e)); });
+  setInterval(() => { if (S.playing && S.d) { S.t = Math.min(S.d, S.t + .25); paintTime(); } else if (S.volShow && Date.now() > S.volShow) { S.volShow = 0; paintTime(); } }, 250);
+  paint(); send('hello');
+})();
+</script>
+</body>
+</html>

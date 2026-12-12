@@ -282,7 +282,7 @@ details.trim .note{font-size:12px;color:var(--muted);line-height:1.4;margin-bott
 .qicon{position:relative;width:46px;height:46px;border-radius:calc(12px*var(--rk));flex:none;display:grid;place-items:center;font-weight:800;font-size:18px;color:rgba(255,255,255,.93);overflow:hidden;text-shadow:0 2px 8px rgba(0,0,0,.25)}
 .qicon img,.qicon video{width:100%;height:100%;object-fit:cover}
 .eqm{position:absolute;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;gap:3px}
-.song.playing .eqm{display:flex}
+body.is-playing .song.playing .eqm{display:flex}
 .eqm i{width:3px;height:30%;background:#fff;border-radius:2px;animation:eqm .9s ease-in-out infinite;animation-play-state:paused}
 .is-playing .eqm i{animation-play-state:running}
 .eqm i:nth-child(2){animation-delay:-.3s}.eqm i:nth-child(3){animation-delay:-.6s}
@@ -515,6 +515,133 @@ details.trim .note{font-size:12px;color:var(--muted);line-height:1.4;margin-bott
   .topbar .brand.mob{visibility:hidden}
 }
 @media (max-width:480px){.logout{display:none}}
+
+/* no yellow/blue focus boxes around buttons and icons */
+:focus,:focus-visible{outline:none!important}
+button::-moz-focus-inner{border:0}
+#panicCover{position:fixed;inset:0;z-index:2147483600;background:#fff}
+#convBox{position:fixed;right:18px;bottom:18px;z-index:9000;width:min(340px,calc(100vw - 36px));padding:14px 16px;border-radius:calc(16px*var(--rk))}
+#convBox .cv-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#convBox .cv-top b{font-size:14.5px}
+#convBox .cv-name{font-size:13px;color:var(--muted);margin:6px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#convBox .cv-bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden}
+#convBox .cv-bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+#convBox small{display:block;margin-top:8px;font-size:12px;color:var(--muted);line-height:1.4}
+.animgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:8px}
+.animgrid button{padding:12px 8px;border-radius:calc(14px*var(--rk));border:1px solid var(--line);background:var(--hover);font-weight:600;font-size:13.5px;color:var(--text);opacity:var(--btn-a)}
+.animgrid button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;color:var(--accent)}
+.kb{flex-wrap:wrap}
+.kb .kbl{flex:1;min-width:150px;font-size:15px}
+.kb .kbl small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;font-weight:400}
+.ksnd{height:36px;max-width:150px;padding:0 12px;border-radius:10px;border:1px dashed var(--line);background:none;color:var(--muted);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:var(--btn-a)}
+.ksnd.set{border-style:solid;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.sndbox{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:calc(14px*var(--rk));background:var(--field);border:1px solid var(--line);margin-bottom:10px}
+.sndbox .sn{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sndbox .sn small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.deskcard{display:flex;align-items:center;gap:14px;padding:4px 0}
+.deskcard .dc-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--hover);color:var(--accent);flex:none}
+.nav .navw{order:99}
+@media (max-width:899px){.nav .navw{display:none!important}}
+@media (min-width:900px){.nav .navw{margin-top:auto}}
+body.pmuted .side-brand::after{content:"muted";font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-left:10px;padding:2px 8px;border-radius:8px;background:var(--accent);color:var(--on-accent);vertical-align:middle}
+/* ---------- start-up animation (plays once each time Wave opens; picked in Settings → Start-up) ---------- */
+#boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:var(--bt-bg,#01020a);color:var(--bt-fg,#fff);pointer-events:none;overflow:hidden;opacity:1;transition:opacity .45s ease;--bd:1;--a1:#5ee7ff;--a2:#7b5cff;font-family:var(--font,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif)}
+#boot[hidden]{display:none}#boot.out{opacity:0}
+#boot .bt-stage{position:relative;display:grid;place-items:center;gap:18px}
+#boot .bt-logo{position:relative;font-size:clamp(46px,9vw,98px);font-weight:800;letter-spacing:-.02em;display:flex;align-items:baseline;line-height:1;white-space:nowrap}
+#boot .bt-logo span{display:inline-block}
+#boot .bt-logo b{font-size:.36em;font-weight:700;margin-left:.08em;color:var(--a1)}
+#boot canvas{position:absolute;inset:0;width:100%;height:100%}
+@keyframes btIn{from{opacity:0}to{opacity:1}}
+@keyframes btUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* wave */
+#boot[data-a=wave] .bt-logo span{animation:btRise calc(var(--bd)*.8s) cubic-bezier(.2,.9,.3,1.25) both,btBob calc(var(--bd)*1.1s) ease-in-out calc(var(--bd)*.9s + var(--i)*.12s) infinite alternate;animation-delay:calc(var(--bd)*var(--i)*.09s),calc(var(--bd)*.9s + var(--i)*.12s)}
+#boot[data-a=wave] .bt-logo b{animation:btIn calc(var(--bd)*.5s) ease calc(var(--bd)*.5s) both}
+@keyframes btRise{from{opacity:0;transform:translateY(70%)}to{opacity:1;transform:none}}
+@keyframes btBob{to{transform:translateY(-9%)}}
+#boot .bt-sine{width:min(340px,70vw);height:44px;overflow:visible}
+#boot .bt-sine path{fill:none;stroke:url(#btG);stroke-width:4;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:btDraw calc(var(--bd)*1.2s) ease calc(var(--bd)*.3s) forwards}
+@keyframes btDraw{to{stroke-dashoffset:0}}
+/* fade */
+#boot[data-a=fade] .bt-logo{animation:btFade calc(var(--bd)*1.3s) ease both}
+@keyframes btFade{from{opacity:0;transform:scale(.97);letter-spacing:.06em}to{opacity:1;transform:none}}
+/* zoom */
+#boot[data-a=zoom] .bt-logo{animation:btZoom calc(var(--bd)*.95s) cubic-bezier(.16,1,.3,1) both}
+@keyframes btZoom{from{opacity:0;transform:scale(2.8);filter:blur(16px)}to{opacity:1;transform:none;filter:none}}
+/* equalizer */
+#boot .bt-bars{display:flex;align-items:center;gap:7px;height:84px}
+#boot .bt-bars i{width:9px;border-radius:5px;background:linear-gradient(var(--a1),var(--a2));height:20%;animation:btBar calc(var(--bd)*.62s) ease-in-out calc(var(--i)*-.13s) infinite alternate}
+@keyframes btBar{to{height:100%}}
+#boot[data-a=bars] .bt-logo{animation:btUp calc(var(--bd)*.6s) ease calc(var(--bd)*.75s) both}
+/* vinyl */
+#boot .bt-row{display:flex;align-items:center;gap:26px}
+#boot .bt-vinyl{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,#0b0b10 0 4%,var(--a1) 5% 17%,#0b0b10 18% 20%,transparent 21%),conic-gradient(from 30deg,transparent 0 10%,rgba(255,255,255,.13) 14%,transparent 20% 60%,rgba(255,255,255,.1) 64%,transparent 70%),repeating-radial-gradient(circle,#1c1c25 0 1.5px,#09090d 1.5px 3.5px);box-shadow:0 0 0 2px rgba(255,255,255,.06);animation:btSpinIn calc(var(--bd)*.9s) cubic-bezier(.2,.8,.2,1) both,btSpin calc(var(--bd)*1s) linear infinite}
+@keyframes btSpinIn{from{translate:-60px 0;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes btSpin{to{rotate:360deg}}
+#boot[data-a=vinyl] .bt-logo{animation:btUp calc(var(--bd)*.6s) ease calc(var(--bd)*.45s) both}
+/* glitch */
+#boot .bt-glitch{position:relative}
+#boot .bt-glitch::before,#boot .bt-glitch::after{content:attr(data-t);position:absolute;inset:0;font:inherit;letter-spacing:inherit}
+#boot .bt-glitch::before{color:var(--a1);animation:btG1 calc(var(--bd)*.9s) steps(2) infinite;mix-blend-mode:screen}
+#boot .bt-glitch::after{color:#ff3d7f;animation:btG2 calc(var(--bd)*.7s) steps(2) infinite;mix-blend-mode:screen}
+#boot[data-a=glitch] .bt-logo{animation:btGl calc(var(--bd)*1.6s) steps(1) both}
+@keyframes btG1{0%{clip-path:inset(10% 0 70% 0);transform:translate(-4px,1px)}50%{clip-path:inset(60% 0 12% 0);transform:translate(3px,-1px)}100%{clip-path:inset(35% 0 40% 0);transform:translate(-2px)}}
+@keyframes btG2{0%{clip-path:inset(70% 0 8% 0);transform:translate(4px)}50%{clip-path:inset(5% 0 75% 0);transform:translate(-3px,1px)}100%{clip-path:inset(45% 0 30% 0);transform:translate(2px,-1px)}}
+@keyframes btGl{0%{opacity:0}8%{opacity:1;transform:skewX(-12deg)}14%{transform:none}30%{transform:translateX(5px)}34%{transform:none}62%{transform:skewX(8deg)}66%{transform:none}}
+/* typewriter */
+#boot .bt-type{font:700 clamp(40px,7.5vw,84px)/1.1 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;white-space:nowrap;overflow:hidden;width:0;border-right:.08em solid var(--a1);animation:btType calc(var(--bd)*1.3s) steps(8) calc(var(--bd)*.2s) forwards,btCaret .55s step-end infinite}
+#boot .bt-type b{color:var(--a1);font-weight:700}
+@keyframes btType{to{width:8.1ch}}
+@keyframes btCaret{50%{border-color:transparent}}
+/* ripple */
+#boot .bt-ring{position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;border:2px solid var(--a1);opacity:0;animation:btRing calc(var(--bd)*1.5s) cubic-bezier(.2,.6,.3,1) calc(var(--i)*var(--bd)*.32s) infinite}
+@keyframes btRing{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(4.2)}}
+#boot[data-a=ripple] .bt-logo{animation:btPop calc(var(--bd)*.7s) cubic-bezier(.3,1.6,.5,1) calc(var(--bd)*.25s) both}
+@keyframes btPop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+/* neon */
+#boot[data-a=neon] .bt-logo{color:var(--a1);text-shadow:0 0 6px var(--a1),0 0 22px var(--a1),0 0 54px var(--a2);animation:btNeon calc(var(--bd)*1.5s) linear both}
+#boot[data-a=neon] .bt-logo b{color:var(--a2)}
+@keyframes btNeon{0%,8%,13%,22%,30%{opacity:0}10%,16%,26%,34%,100%{opacity:1}}
+/* curtain */
+#boot[data-a=split]{background:transparent}
+#boot .bt-half{position:absolute;top:0;bottom:0;width:50.5%;background:var(--bt-bg)}
+#boot .bt-half.l{left:0;animation:btOpenL calc(var(--bd)*.8s) cubic-bezier(.7,0,.2,1) calc(var(--bd)*1.3s) forwards}
+#boot .bt-half.r{right:0;animation:btOpenR calc(var(--bd)*.8s) cubic-bezier(.7,0,.2,1) calc(var(--bd)*1.3s) forwards}
+#boot .bt-half.r::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(transparent,var(--a1),transparent)}
+@keyframes btOpenL{to{transform:translateX(-101%)}}@keyframes btOpenR{to{transform:translateX(101%)}}
+#boot[data-a=split] .bt-logo{animation:btUp calc(var(--bd)*.5s) ease both,btGone calc(var(--bd)*.4s) ease calc(var(--bd)*1.2s) forwards}
+@keyframes btGone{to{opacity:0;transform:scale(1.15)}}
+/* heartbeat */
+#boot[data-a=pulse] .bt-logo{animation:btIn .3s ease both,btBeat calc(var(--bd)*1s) ease-in-out calc(var(--bd)*.2s) 2}
+@keyframes btBeat{0%,40%,100%{transform:scale(1)}14%{transform:scale(1.13)}28%{transform:scale(1.04)}}
+#boot .bt-glow{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;border:3px solid var(--a2);opacity:0;animation:btRing calc(var(--bd)*1s) ease-out calc(var(--bd)*.2s) 2}
+/* black hole */
+#boot .bt-hole{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--a1),var(--a2),transparent 55%,var(--a1),transparent);-webkit-mask:radial-gradient(circle,transparent 31%,#000 33%,#000 52%,transparent 70%);mask:radial-gradient(circle,transparent 31%,#000 33%,#000 52%,transparent 70%);animation:btSpin calc(var(--bd)*.9s) linear infinite,btSuck calc(var(--bd)*1.3s) cubic-bezier(.6,0,.8,.4) forwards}
+@keyframes btSuck{0%{scale:1.6;opacity:0}25%{opacity:1}100%{scale:0;opacity:.6}}
+#boot[data-a=hole] .bt-logo{animation:btBurst calc(var(--bd)*.8s) cubic-bezier(.16,1,.3,1) calc(var(--bd)*1.15s) both}
+@keyframes btBurst{from{opacity:0;transform:scale(.05);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+/* slide */
+#boot[data-a=slide] .bt-logo{animation:btSlide calc(var(--bd)*.8s) cubic-bezier(.16,1,.3,1) both}
+@keyframes btSlide{from{opacity:0;transform:translateX(-38vw) skewX(-18deg)}70%{transform:translateX(2vw) skewX(4deg)}to{opacity:1;transform:none}}
+#boot .bt-sweep{width:min(380px,72vw);height:4px;border-radius:2px;background:linear-gradient(90deg,var(--a1),var(--a2));transform-origin:left;transform:scaleX(0);animation:btSweep calc(var(--bd)*.7s) cubic-bezier(.7,0,.2,1) calc(var(--bd)*.5s) forwards}
+@keyframes btSweep{to{transform:none}}
+/* drop */
+#boot[data-a=drop] .bt-logo span,#boot[data-a=drop] .bt-logo b{animation:btDrop calc(var(--bd)*.75s) cubic-bezier(.3,1.5,.6,1) calc(var(--i)*var(--bd)*.1s) both}
+#boot[data-a=drop] .bt-logo b{--i:4}
+@keyframes btDrop{from{opacity:0;transform:translateY(-70vh)}60%{opacity:1}to{transform:none}}
+/* flip */
+#boot[data-a=flip] .bt-logo{perspective:600px}
+#boot[data-a=flip] .bt-logo span,#boot[data-a=flip] .bt-logo b{animation:btFlip calc(var(--bd)*.7s) cubic-bezier(.2,.8,.3,1.2) calc(var(--i)*var(--bd)*.1s) both;transform-origin:50% 100%}
+#boot[data-a=flip] .bt-logo b{--i:4}
+@keyframes btFlip{from{opacity:0;transform:rotateX(-100deg)}to{opacity:1;transform:none}}
+/* minimal */
+#boot .bt-dots{display:flex;gap:10px}
+#boot .bt-dots i{width:12px;height:12px;border-radius:50%;background:var(--a1);animation:btDot calc(var(--bd)*.6s) ease-in-out calc(var(--i)*var(--bd)*.15s) infinite alternate}
+@keyframes btDot{from{transform:translateY(6px);opacity:.35}to{transform:translateY(-6px);opacity:1}}
+#boot[data-a=dots] .bt-logo{font-size:clamp(28px,4vw,40px);animation:btUp calc(var(--bd)*.5s) ease calc(var(--bd)*.9s) both}
+/* stardust + soundwave: drawn on a canvas, the logo comes in on top */
+#boot[data-a=stars] .bt-logo{animation:btBurst calc(var(--bd)*.7s) cubic-bezier(.16,1,.3,1) calc(var(--bd)*1.2s) both}
+#boot[data-a=scope] .bt-logo{animation:btUp calc(var(--bd)*.6s) ease calc(var(--bd)*.9s) both;margin-bottom:120px}
 </style>
 <script>
 /* Runs before the page is drawn: on iPhone/iPad home-screen apps, stretch the page to the real screen right away
@@ -535,6 +662,101 @@ details.trim .note{font-size:12px;color:var(--muted);line-height:1.4;margin-bott
 <style id="dyn"></style>
 </head>
 <body>
+<div id="boot" aria-hidden="true" hidden></div>
+<script>
+/* Start-up animation. It runs before the rest of Wave so it shows straight away. Settings → Start-up picks which one (or none). */
+window.WaveBoot = (() => {
+  const NAMES = { wave: 'Wave', fade: 'Fade', zoom: 'Zoom', bars: 'Equalizer', vinyl: 'Vinyl', glitch: 'Glitch', type: 'Typewriter', ripple: 'Ripple', neon: 'Neon', split: 'Curtain', pulse: 'Heartbeat', stars: 'Stardust', scope: 'Soundwave', hole: 'Black hole', slide: 'Slide', drop: 'Drop', flip: 'Flip', dots: 'Minimal', random: 'Surprise me', none: 'Off' };
+  const LIST = Object.keys(NAMES).filter(k => k !== 'random' && k !== 'none');
+  const LEN = { short: .6, normal: 1, long: 1.6 };
+  const TOTAL = { wave: 2.3, fade: 2, zoom: 1.9, bars: 2.2, vinyl: 2.3, glitch: 2.1, type: 2.5, ripple: 2.2, neon: 2.2, split: 2.2, pulse: 2.4, stars: 2.4, scope: 2.4, hole: 2.4, slide: 2, drop: 2.2, flip: 2, dots: 2 };
+  let timer = 0, raf = 0, skipOn = null, b = null, playing = false;
+  const letters = () => 'Wave'.split('').map((c, i) => `<span style="--i:${i}">${c}</span>`).join('') + '<b>.mp4</b>';
+  const logo = (extra = '') => `<div class="bt-logo"${extra}>${letters()}</div>`;
+  const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  function markup(a){
+    switch (a) {
+      case 'wave': return `<div class="bt-stage">${logo()}<svg class="bt-sine" viewBox="0 0 300 40"><defs><linearGradient id="btG"><stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs><path d="M2 20 Q 20.5 0 39 20 T 76 20 T 113 20 T 150 20 T 187 20 T 224 20 T 261 20 T 298 20"/></svg></div>`;
+      case 'bars': return `<div class="bt-stage"><div class="bt-bars">${rep(9, i => `<i style="--i:${i}"></i>`)}</div>${logo()}</div>`;
+      case 'vinyl': return `<div class="bt-row"><div class="bt-vinyl"></div>${logo()}</div>`;
+      case 'glitch': return `<div class="bt-logo bt-glitch" data-t="Wave.mp4">Wave<b>.mp4</b></div>`;
+      case 'type': return `<div class="bt-type">Wave<b>.mp4</b></div>`;
+      case 'ripple': return `${rep(3, i => `<div class="bt-ring" style="--i:${i}"></div>`)}${logo()}`;
+      case 'split': return `<div class="bt-half l"></div><div class="bt-half r"></div>${logo()}`;
+      case 'pulse': return `<div class="bt-glow"></div>${logo()}`;
+      case 'hole': return `<div class="bt-hole"></div>${logo()}`;
+      case 'slide': return `<div class="bt-stage">${logo()}<div class="bt-sweep"></div></div>`;
+      case 'dots': return `<div class="bt-stage"><div class="bt-dots">${rep(3, i => `<i style="--i:${i}"></i>`)}</div>${logo()}</div>`;
+      case 'stars': case 'scope': return `<canvas></canvas>${logo()}`;
+      default: return logo();
+    }
+  }
+  const hex = (h, d) => /^#[0-9a-f]{6}$/i.test(h || '') ? h : d;
+  const lumOf = h => { const n = parseInt(h.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  function canvasAnim(a, cv, secs, c1, c2){
+    const g = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), t0 = performance.now();
+    const W = () => cv.clientWidth, H = () => cv.clientHeight;
+    const fit = () => { cv.width = W() * dpr; cv.height = H() * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }; fit();
+    const pts = a === 'stars' ? Array.from({ length: 170 }, () => { const ang = Math.random() * Math.PI * 2, r = .55 + Math.random() * .6; return { ang, r, s: .6 + Math.random() * 1.8, c: Math.random() < .5 ? c1 : c2, sp: .7 + Math.random() * .6 }; }) : null;
+    const frame = now => {
+      if (!playing) return;
+      const t = (now - t0) / 1000 / secs, w = W(), h = H(), cx = w / 2, cy = h / 2, R = Math.hypot(w, h) / 2;
+      g.clearRect(0, 0, w, h);
+      if (a === 'stars') {
+        const k = Math.min(1, t / .5), e = 1 - Math.pow(1 - k, 3);
+        for (const p of pts) {
+          const r = p.r * R * (1 - e * p.sp > 0 ? 1 - e * p.sp : 0) + 4, ang = p.ang + e * 1.6;
+          g.globalAlpha = .25 + .75 * Math.min(1, k * 2); g.fillStyle = p.c; g.beginPath(); g.arc(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r, p.s, 0, 7); g.fill();
+        }
+        if (k >= .9) { const f = Math.max(0, 1 - (t - .45) / .25); g.globalAlpha = f * .55; const gr = g.createRadialGradient(cx, cy, 0, cx, cy, R * .5); gr.addColorStop(0, c1); gr.addColorStop(1, 'transparent'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+      } else {
+        const amp = Math.min(1, t * 2.2) * (1 - Math.max(0, t - .55) * .9), y0 = cy + 60;
+        g.globalAlpha = 1; g.lineWidth = 3; g.lineCap = 'round';
+        const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.strokeStyle = gr; g.beginPath();
+        for (let x = 0; x <= w; x += 3) { const u = x / w, env = Math.sin(Math.PI * u), y = y0 + Math.sin(u * 22 - t * 18) * 38 * amp * env * (0.6 + 0.4 * Math.sin(u * 5 + t * 7)); x ? g.lineTo(x, y) : g.moveTo(x, y); }
+        g.stroke();
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+  }
+  function stop(fast){
+    if (!b || !playing) return;
+    playing = false; clearTimeout(timer); if (skipOn) { removeEventListener('pointerdown', skipOn, true); removeEventListener('keydown', skipOn, true); skipOn = null; }
+    b.style.transitionDuration = fast ? '.18s' : ''; b.classList.add('out');
+    timer = setTimeout(() => { cancelAnimationFrame(raf); b.hidden = true; b.innerHTML = ''; b.classList.remove('out'); b.removeAttribute('data-a'); }, fast ? 200 : 480);
+  }
+  // st: the saved settings (colours, length). Returns the animation that played, or '' for none.
+  function play(a, st){
+    b = b || document.getElementById('boot'); if (!b) return '';
+    st = st || {};
+    if (a === 'random') a = LIST[Math.floor(Math.random() * LIST.length)];
+    if (!a || a === 'none' || !NAMES[a]) return '';
+    playing = false; clearTimeout(timer); cancelAnimationFrame(raf);   // also cancels a fade-out still on its way from the last one
+    const bg = st.oled ? '#000000' : hex(st.bgColor, '#01020a'), a1 = hex(st.accent, '#5ee7ff'), a2 = hex(st.accent2, '#7b5cff');
+    const m = (LEN[st.bootLen] || 1) * (st.reduceMotion ? .8 : 1), secs = (TOTAL[a] || 2.2) * m;
+    b.style.cssText = `--bt-bg:${bg};--bt-fg:${lumOf(bg) > .5 ? '#0b0f1a' : '#ffffff'};--a1:${a1};--a2:${a2};--bd:${m}`;
+    b.dataset.a = a; b.innerHTML = markup(a); b.classList.remove('out'); b.hidden = false; playing = true;
+    const cv = b.querySelector('canvas'); if (cv) canvasAnim(a, cv, secs, a1, a2);
+    timer = setTimeout(() => stop(false), secs * 1000);
+    // a click or a key skips it (the click still goes through to Wave)
+    setTimeout(() => { if (!playing || skipOn) return; skipOn = () => stop(true); addEventListener('pointerdown', skipOn, true); addEventListener('keydown', skipOn, true); }, 350);
+    return a;
+  }
+  return { play, stop, NAMES, LIST, get playing(){ return playing; } };
+})();
+(() => {
+  try {
+    const ua = navigator.userAgent, phone = /iPhone|iPad|iPod|Android|Mobile/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (phone || /widget\.html/.test(location.pathname)) return;
+    let st = {}; try { st = JSON.parse(localStorage.getItem('wave.settings') || '{}') || {}; } catch (e) {}
+    let first = true; try { first = !sessionStorage.getItem('wave.booted'); sessionStorage.setItem('wave.booted', '1'); } catch (e) {}
+    window.__waveFirstOpen = first;   // also decides whether the start-up sound plays
+    if (first) window.__waveBootAnim = WaveBoot.play(st.bootAnim || 'wave', st);
+  } catch (e) {}
+})();
+</script>
+<div id="panicCover" hidden></div>
 <div id="bgImg"></div>
 <canvas id="bh" aria-hidden="true"></canvas>
 <div id="fps" hidden></div>
@@ -613,6 +835,7 @@ details.trim .note{font-size:12px;color:var(--muted);line-height:1.4;margin-bott
     <button data-page="cinema"><span data-ic="film"></span>Cinema</button>
     <button data-page="wrapped"><span data-ic="chart"></span>Usage</button>
     <button data-page="settings"><span data-ic="gear"></span>Settings</button>
+    <button class="navw" data-act="widgetOn" hidden><span data-ic="mini"></span>Widget mode</button>
   </nav>
   <div class="main-col">
     <main class="content" id="content">
@@ -670,7 +893,7 @@ details.trim .note{font-size:12px;color:var(--muted);line-height:1.4;margin-bott
 <div id="modal"></div>
 <div id="toast"></div>
 <div id="dropAll">Drop songs or folders to add them to your queue</div>
-<input type="file" id="fileIn" multiple hidden accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.oga,.opus,.wma,.aif,.aiff,.alac,.amr,.mp4,.m4v,.mov,.webm,.mkv,.avi,.wmv,.3gp,.flv,.ts">
+<input type="file" id="fileIn" multiple hidden accept="audio/*,video/*,.mp3,.m4a,.m4b,.aac,.wav,.wave,.flac,.ogg,.oga,.opus,.spx,.wma,.aif,.aiff,.aifc,.alac,.amr,.awb,.ape,.wv,.tta,.ac3,.eac3,.dts,.mp2,.mpa,.caf,.au,.snd,.ra,.mka,.weba,.dsf,.mp4,.m4v,.mov,.qt,.webm,.mkv,.avi,.divx,.wmv,.asf,.3gp,.3g2,.flv,.f4v,.ts,.mts,.m2ts,.mpg,.mpeg,.mpe,.vob,.ogv,.rm,.rmvb,.dv,.mxf">
 <input type="file" id="folderIn" multiple hidden webkitdirectory>
 <input type="file" id="imgIn" hidden>
 <input type="file" id="importIn" hidden accept=".wave,application/octet-stream">
@@ -711,6 +934,8 @@ const I = {
   orbit:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-20 12 12)"/>',
   image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
   bolt:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+  pc:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  mini:'<rect x="3" y="4" width="18" height="16" rx="2"/><rect x="11" y="11" width="7" height="6" rx="1"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
   sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
@@ -786,7 +1011,7 @@ const Log = {
   lines: (() => { try { return JSON.parse(localStorage.getItem('wave.log') || '[]'); } catch (e) { return []; } })(),
   add(s){ const d = new Date(), z = (n, l = 2) => String(n).padStart(l, '0'); this.lines.push(`${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}.${z(d.getMilliseconds(), 3)} ${s}`); if (this.lines.length > 600) this.lines.splice(0, 150); },
   save(){ try { localStorage.setItem('wave.log', JSON.stringify(this.lines.slice(-350))); } catch (e) {} },
-  text(){ return `Wave.mp4 playback log · version ${typeof APP_VERSION === 'number' ? APP_VERSION + ' (build ' + BUILD + ')' : '?'} · ${new Date().toString()}\n${navigator.userAgent}\ninstalled:${isInstalled()} audioSession:${!!navigator.audioSession} worker:${typeof Worker}\n\n` + this.lines.join('\n'); }
+  text(){ return `Wave.mp4 playback log · release ${typeof RELEASE === 'string' ? RELEASE + ' (build ' + BUILD + ')' : '?'} · ${new Date().toString()}\n${navigator.userAgent}\ninstalled:${isInstalled()} audioSession:${!!navigator.audioSession} worker:${typeof Worker}\n\n` + this.lines.join('\n'); }
 };
 addEventListener('pagehide', () => Log.save());
 document.addEventListener('visibilitychange', () => { Log.add(document.hidden ? '— app in background —' : '— app opened —'); if (document.hidden) Log.save(); });
@@ -851,8 +1076,11 @@ const KEY_ACTIONS = [
   ['toggle', 'Play / pause', 'Space'], ['next', 'Next song', 'Shift+ArrowRight'], ['prev', 'Previous song', 'Shift+ArrowLeft'],
   ['fwd', 'Skip ahead 10 seconds', 'ArrowRight'], ['back', 'Go back 10 seconds', 'ArrowLeft'],
   ['volUp', 'Volume up', 'ArrowUp'], ['volDown', 'Volume down', 'ArrowDown'], ['mute', 'Mute', 'KeyM'],
-  ['shuffle', 'Shuffle', 'KeyS'], ['repeat', 'Repeat', 'KeyR'], ['big', 'Open big view', 'KeyF'], ['sleep', 'Sleep timer', 'KeyT']
+  ['shuffle', 'Shuffle', 'KeyS'], ['repeat', 'Repeat', 'KeyR'], ['big', 'Open big view', 'KeyF'], ['sleep', 'Sleep timer', 'KeyT'],
+  ['panic', 'Panic — pause and hide Wave', 'Ctrl+Alt+KeyP'], ['panicMute', 'Panic mute — silence everything', 'Ctrl+Alt+KeyM'],
+  ['widget', 'Widget mode on / off', 'Ctrl+Alt+KeyW'], ['widgetHide', 'Hide / show the widget', 'Ctrl+Alt+KeyH']
 ];
+const SPECIAL_KEYS = ['panic', 'panicMute', 'widget', 'widgetHide'];   // these work with no song on, during a video, and (desktop app) even when Wave is hidden
 const DEFAULT_KEYS = Object.fromEntries(KEY_ACTIONS.map(([k, , d]) => [k, d]));
 const DEFAULTS = {
   v: 7,
@@ -866,6 +1094,9 @@ const DEFAULTS = {
   speed: 100, keepPitch: true, eqPreset: 'flat', eqBass: 0, eqMid: 0, eqTreble: 0, shuffle: false, repeat: 'all',
   fxEngine: !isIOS, sleepFade: 30, keepReady: -1, autoResume: true, vizStyle: 'bars',
   plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, lockHold: true, font: 'system', bgOverNav: false,
+  bootAnim: 'wave', bootLen: 'normal', bootSound: null, bootVol: 80, myFont: null,
+  keySoundsOn: true, keySoundVol: 70, keySounds: {}, soundLib: [], globalKeys: true, panicResume: false,
+  widgetTop: true, widgetAlpha: 92, autoStart: false, autoStartAs: 'full',
   homeOrder: ['greet', 'queue', 'miles', 'ver'], homeHalf: {}, homeHide: {}, tabOrder: ['home', 'playlists', 'cinema', 'wrapped', 'settings'],
   keysOn: true, keys: { ...DEFAULT_KEYS },
   bhOn: true, bhColor: '#3a8bff', bhSize: 100, bhSpeed: 100, bhBright: 100, bhInteractive: true,
@@ -912,6 +1143,36 @@ const FONTS = {
   chalk: ['Chalk', 'Chalkduster,"Segoe Print","Comic Sans MS",fantasy'],
   engraved: ['Engraved', 'Copperplate,"Copperplate Gothic Light","Copperplate Gothic Bold",Papyrus,serif']
 };
+
+/* More fonts. Most come with Windows; a few come with Microsoft Office or a Mac. Only the ones this computer has are shown. */
+Object.assign(FONTS, {
+  segoe: ['Segoe UI', '"Segoe UI Variable Text","Segoe UI",sans-serif', 'Segoe UI'], calibri: ['Calibri', 'Calibri,Carlito,sans-serif', 'Calibri'],
+  bahn: ['Bahnschrift', 'Bahnschrift,"DIN Alternate",sans-serif', 'Bahnschrift'], trebuchet: ['Trebuchet', '"Trebuchet MS",sans-serif', 'Trebuchet MS'],
+  franklin: ['Franklin', '"Franklin Gothic Medium","Franklin Gothic",sans-serif', 'Franklin Gothic Medium'], lucida: ['Lucida', '"Lucida Sans Unicode","Lucida Grande",sans-serif', 'Lucida Sans Unicode'],
+  arialblack: ['Arial Black', '"Arial Black",sans-serif', 'Arial Black'], tahoma: ['Tahoma', 'Tahoma,sans-serif', 'Tahoma'],
+  century: ['Century Gothic', '"Century Gothic",sans-serif', 'Century Gothic'], yugothic: ['Yu Gothic', '"Yu Gothic UI","Yu Gothic",sans-serif', 'Yu Gothic'],
+  nirmala: ['Nirmala', '"Nirmala UI",sans-serif', 'Nirmala UI'], leelawadee: ['Leelawadee', '"Leelawadee UI",sans-serif', 'Leelawadee UI'],
+  ebrima: ['Ebrima', 'Ebrima,sans-serif', 'Ebrima'], gadugi: ['Gadugi', 'Gadugi,sans-serif', 'Gadugi'],
+  constantia: ['Constantia', 'Constantia,serif', 'Constantia'], sitka: ['Sitka', '"Sitka Text",Sitka,serif', 'Sitka Text'],
+  garamond: ['Garamond', 'Garamond,"EB Garamond",serif', 'Garamond'], times: ['Times', '"Times New Roman",Times,serif', 'Times New Roman'],
+  palatino: ['Palatino', '"Palatino Linotype",Palatino,serif', 'Palatino Linotype'], cascadia: ['Cascadia', '"Cascadia Code","Cascadia Mono",monospace', 'Cascadia Code'],
+  console: ['Console', '"Lucida Console",monospace', 'Lucida Console'], courier: ['Courier', '"Courier New",Courier,monospace', 'Courier New'],
+  comic: ['Comic', '"Comic Sans MS","Comic Sans",cursive', 'Comic Sans MS'], inkfree: ['Ink Free', '"Ink Free",cursive', 'Ink Free'],
+  mvboli: ['MV Boli', '"MV Boli",cursive', 'MV Boli'], segoeprint: ['Segoe Print', '"Segoe Print",cursive', 'Segoe Print'],
+  segoescript: ['Segoe Script', '"Segoe Script",cursive', 'Segoe Script'], gabriola: ['Gabriola', 'Gabriola,serif', 'Gabriola'],
+  stencil: ['Stencil', 'Stencil,fantasy', 'Stencil'], chiller: ['Chiller', 'Chiller,fantasy', 'Chiller'], jokerman: ['Jokerman', 'Jokerman,fantasy', 'Jokerman'],
+  showcard: ['Showcard', '"Showcard Gothic",fantasy', 'Showcard Gothic'], oldeng: ['Old English', '"Old English Text MT",fantasy', 'Old English Text MT'],
+  broadway: ['Broadway', 'Broadway,fantasy', 'Broadway'], papyrus: ['Papyrus', 'Papyrus,fantasy', 'Papyrus'], brush: ['Brush Script', '"Brush Script MT","Brush Script Std",cursive', 'Brush Script MT'],
+  algerian: ['Algerian', 'Algerian,fantasy', 'Algerian'], bauhaus: ['Bauhaus', '"Bauhaus 93",fantasy', 'Bauhaus 93'], forte: ['Forte', 'Forte,cursive', 'Forte'],
+  ravie: ['Ravie', 'Ravie,fantasy', 'Ravie'], snap: ['Snap', '"Snap ITC",fantasy', 'Snap ITC'], kristen: ['Kristen', '"Kristen ITC",cursive', 'Kristen ITC'],
+  harrington: ['Harrington', 'Harrington,fantasy', 'Harrington'], magneto: ['Magneto', 'Magneto,fantasy', 'Magneto'], vivaldi: ['Vivaldi', 'Vivaldi,cursive', 'Vivaldi']
+});
+// is a font installed on this computer? (draws some text with it and compares the width with the built-in fonts)
+const fontHere = (() => { const cache = {}; let g = null; const txt = 'mmmmmmmmmmlliWW@#0123QqgÉ'; return name => {
+  if (name in cache) return cache[name];
+  try { g = g || document.createElement('canvas').getContext('2d'); cache[name] = ['monospace', 'serif', 'sans-serif'].some(f => { g.font = `72px ${f}`; const a = g.measureText(txt).width; g.font = `72px "${name}",${f}`; return g.measureText(txt).width !== a; }); } catch (e) { cache[name] = false; }
+  return cache[name]; }; })();
+const fontStack = id => id === 'mine' && S.settings.myFont ? `"WaveMyFont",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif` : (FONTS[id] || FONTS.system)[1];
 if (isIOS) document.documentElement.style.setProperty('--topx', '24px');
 /* Phones: Wave is an app, not a web page — no pinch-zoom and no double-tap zoom. (Scrolling with one finger is untouched.) */
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
@@ -919,7 +1180,7 @@ document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preven
 if (window.waveDesktop && window.waveDesktop.onUpdate) window.waveDesktop.onUpdate(() => setTimeout(() => toast('A newer Wave was downloaded. Close Wave and open it again to use it.', 7000), 1500));   // newer iPhones blur a strip just under the clock; keep headers and messages below it
 function applySettings(){
   const st = S.settings, root = document.documentElement.style;
-  root.setProperty('--font', (FONTS[st.font] || FONTS.system)[1]);
+  root.setProperty('--font', fontStack(st.font));
   document.body.classList.toggle('navclear', !!st.bgOverNav);
   try { applyLayout(); } catch (e) {}
   [['cinema', 'tabCinema'], ['wrapped', 'tabUsage']].forEach(([pg, k]) => { const b = document.querySelector(`.nav button[data-page="${pg}"]`); if (b) b.hidden = st[k] === false; });
@@ -1223,7 +1484,7 @@ const Player = (() => {
   }
   function fxFor(){ const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; return p?.fx || { reverb: 0, room: 'hall' }; }
   const canFade = () => !!P.master || CAN_SET_VOLUME;
-  const vol01 = () => PHONE_VOLUME ? 1 : st().volume / 100;
+  const vol01 = () => S.pmute ? 0 : PHONE_VOLUME ? 1 : st().volume / 100;
   function applyAudio(){
     const s = st(), v = vol01();
     if (P.master) {
@@ -2016,7 +2277,8 @@ const Player = (() => {
     // no seekforward/seekbackward handlers: on iPhone they replace the lock screen's next/previous buttons with ±10s
   } catch (e) {}
 
-  return { start, toggle, play, pause, next: () => next(false), prev, seekBy, stop, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
+  return { start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop,
+    pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
     get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
     syncSet(ids){   // the setlist was reordered or changed while it is playing
       if (P.src?.type !== 'setlist' || !P.order.length) return; const c = P.order[P.i], was = P.i;
@@ -2233,8 +2495,16 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 23;
+const APP_VERSION = 1, BUILD = 24;
+const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 const FEATURES = [
+  'Start-up animations to pick from, and your own start-up sound',
+  'Widget mode: a small player that floats on your desktop (computer app)',
+  'Panic keys: hide Wave or mute everything in one press, from anywhere',
+  'Your own sounds for keyboard shortcuts — one for each key or the same for all',
+  'More fonts, or use your own font file',
+  'Plays almost any audio or video file — the computer app converts the rest',
+  'Opens by itself when your computer starts, if you want',
   'Your own music and videos, kept on your device — no internet needed after installing',
   'Playlists with pictures, pinning, drag to reorder, reverb, sleep timer and Stream to a TV or speaker',
   'Play a whole playlist or one song at a time, and trim songs (start later, stop earlier, skip a part)',
@@ -2249,7 +2519,7 @@ const FEATURES = [
 ];
 function renderVersion(){
   const box = $('#verBox'); if (!box) return;
-  box.innerHTML = `<div class="v-top"><div><h2>Wave.mp4</h2><p class="sub">You are on version ${APP_VERSION}</p></div><span class="v-tag">VERSION ${APP_VERSION}</span></div><ul>${FEATURES.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  box.innerHTML = `<div class="v-top"><div><h2>Wave.mp4</h2><p class="sub">You are on release ${RELEASE}</p></div><span class="v-tag">RELEASE ${RELEASE}</span></div><ul>${FEATURES.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 }
 const deviceName = () => { const u = navigator.userAgent; return (window.waveDesktop ? 'Computer app' : isIOS ? 'iPhone/iPad' : /Android/i.test(u) ? 'Android' : /Mac/i.test(u) ? 'Mac browser' : /Windows/i.test(u) ? 'Windows browser' : 'Browser') + (isInstalled() && !window.waveDesktop ? ' (installed)' : ''); };
 function openHow(){
@@ -2351,8 +2621,8 @@ function logout(){
 /* =====================================================================
    Library: media files + playlists
    ===================================================================== */
-const AUDIO_EXT = 'mp3 m4a aac wav flac ogg oga opus wma aif aiff alac amr mka weba'.split(' ');
-const VIDEO_EXT = 'mp4 m4v mov webm mkv avi wmv 3gp 3g2 flv ts mts mpg mpeg ogv'.split(' ');
+const AUDIO_EXT = 'mp3 m4a m4b aac wav wave flac ogg oga opus spx wma aif aiff aifc alac amr awb ape wv tta ac3 eac3 dts mp2 mpa caf au snd ra mka weba dsf'.split(' ');
+const VIDEO_EXT = 'mp4 m4v mov qt webm mkv avi divx wmv asf 3gp 3g2 flv f4v ts mts m2ts mpg mpeg mpe vob ogv rm rmvb dv mxf'.split(' ');
 const MIME = { mp3:'audio/mpeg', m4a:'audio/mp4', aac:'audio/aac', wav:'audio/wav', flac:'audio/flac', ogg:'audio/ogg', oga:'audio/ogg', opus:'audio/ogg; codecs=opus', wma:'audio/x-ms-wma', aif:'audio/aiff', aiff:'audio/aiff', mp4:'video/mp4', m4v:'video/mp4', mov:'video/quicktime', webm:'video/webm', mkv:'video/x-matroska', avi:'video/x-msvideo', wmv:'video/x-ms-wmv', '3gp':'video/3gpp', flv:'video/x-flv', ts:'video/mp2t', ogv:'video/ogg', mka:'audio/x-matroska', weba:'audio/webm' };
 const extOf = n => (String(n).match(/\.([^.\/]+)$/) || [, ''])[1].toLowerCase();
 const isMedia = f => /^(audio|video)\//.test(f.type || '') || AUDIO_EXT.includes(extOf(f.name)) || VIDEO_EXT.includes(extOf(f.name));
@@ -2503,9 +2773,11 @@ document.addEventListener('click', e => {
 /* ---------- queue ---------- */
 async function addFiles(fileList){
   if (!S.user) return;
-  const all = [...fileList], files = all.filter(isMedia).sort((a, b) => (a.webkitRelativePath || a.name).localeCompare(b.webkitRelativePath || b.name, undefined, { numeric: true }));
-  const skipped = all.length - files.length;
-  if (!files.length) { toast(skipped ? 'No audio or video files found there' : 'Nothing to add'); return; }
+  const all = [...fileList], picked = all.filter(isMedia).sort((a, b) => (a.webkitRelativePath || a.name).localeCompare(b.webkitRelativePath || b.name, undefined, { numeric: true }));
+  const skipped = all.length - picked.length;
+  if (!picked.length) { toast(skipped ? 'No audio or video files found there' : 'Nothing to add'); return; }
+  const files = await prepareFiles(picked, 'audio');   // the desktop app converts files that can't play as they are
+  if (!files.length || !S.user) return;
   let order = S.media.reduce((m, q) => Math.max(m, q.order || 0), 0);
   const added = files.map(f => {
     const ext = extOf(f.name), { title, artist } = parseName(f.name);
@@ -2970,7 +3242,7 @@ $('#restoreIn').addEventListener('change', async e => {
 // the last things the player did, small enough to fit one screenshot
 function viewLog(){
   const rows = Log.lines.slice(-140).map(l => esc(l.replace(/ \| /, '\n   '))).join('\n');
-  openModal(`<h3>Playback log</h3><p class="sub">Version ${APP_VERSION} (build ${BUILD}) · ${esc(deviceName())}. Take a screenshot of this right after something goes wrong.</p><pre style="max-height:56vh;overflow:auto;white-space:pre-wrap;word-break:break-word;font:10.5px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 14px;color:var(--text)">${rows || 'Nothing has been played yet.'}</pre><div class="m-row"><button class="btn ghost" data-act="copyLog">Copy all</button><button class="btn primary" data-m="close">Done</button></div>`);
+  openModal(`<h3>Playback log</h3><p class="sub">Release ${RELEASE} (build ${BUILD}) · ${esc(deviceName())}. Take a screenshot of this right after something goes wrong.</p><pre style="max-height:56vh;overflow:auto;white-space:pre-wrap;word-break:break-word;font:10.5px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 14px;color:var(--text)">${rows || 'Nothing has been played yet.'}</pre><div class="m-row"><button class="btn ghost" data-act="copyLog">Copy all</button><button class="btn primary" data-m="close">Done</button></div>`);
   const pre = $('#modal pre'); if (pre) pre.scrollTop = pre.scrollHeight;
 }
 async function copyLog(){
@@ -3260,6 +3532,11 @@ const comboOf = e => [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shi
 const KEY_NAMES = { Space: 'Space', ArrowRight: '→', ArrowLeft: '←', ArrowUp: '↑', ArrowDown: '↓', Enter: 'Enter', Backquote: '`', Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', Backslash: '\\' };
 const prettyKey = c => !c ? 'Not set' : c.split('+').map(p => KEY_NAMES[p] || p.replace(/^Key/, '').replace(/^Digit/, '').replace(/^Numpad/, 'Num ')).join(' + ');
 addEventListener('keydown', e => {
+  if (!capturing && S.settings.keysOn && !e.repeat) {   // panic / widget keys: any screen, even with no song on or a video open
+    const t = document.activeElement, typing = t && (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable) && !['range', 'checkbox', 'color', 'file'].includes(t.type);
+    const c = comboOf(e), sp = !typing && SPECIAL_KEYS.find(a => S.settings.keys[a] && S.settings.keys[a] === c);
+    if (sp) { e.preventDefault(); e.stopPropagation(); runAction(sp); return; }
+  }
   if (!capturing && Bus.video) { Bus.video.key(e); return; }   // while a video is open the keys belong to the video, not to the music shortcuts
   if (capturing) {
     e.preventDefault(); e.stopPropagation();
@@ -3270,7 +3547,7 @@ addEventListener('keydown', e => {
       if (combo) for (const [a, c] of Object.entries(S.settings.keys)) if (c === combo && a !== k) S.settings.keys[a] = '';
       S.settings.keys[k] = combo; saveSettings();
     }
-    paintKeys(); return;
+    paintKeys(); syncGlobalKeys(); return;
   }
   if (e.key === 'Escape') { closeModal(); Player.closeBig(); return; }
   const tag = document.activeElement?.tagName || '';
@@ -3280,11 +3557,15 @@ addEventListener('keydown', e => {
   if (!Player.cur() && action !== 'big') return;
   e.preventDefault();
   if (tag === 'BUTTON') document.activeElement.blur();   // stop Space from also clicking the focused button
-  ({ toggle: Player.toggle, next: Player.next, prev: Player.prev, fwd: () => Player.seekBy(10), back: () => Player.seekBy(-10),
-     volUp: () => { Player.setVolume(S.settings.volume + 5); toast(`Volume ${S.settings.volume}%`, 900); }, volDown: () => { Player.setVolume(S.settings.volume - 5); toast(`Volume ${S.settings.volume}%`, 900); },
-     mute: Player.toggleMute, shuffle: Player.toggleShuffle, repeat: Player.cycleRepeat, big: () => $('#big').classList.contains('open') ? Player.closeBig() : Player.openBig(), sleep: Player.sleepMenu })[action]?.();
+  runAction(action);
 }, true);
-function paintKeys(){ $$('[data-kb]').forEach(b => { const c = S.settings.keys[b.dataset.kb]; b.classList.toggle('wait', capturing === b.dataset.kb); b.classList.toggle('none', !c); b.textContent = capturing === b.dataset.kb ? 'Press a key…' : prettyKey(c); }); }
+// a mouse click leaves no focus behind, so no box is drawn around the button and Space can't click it again
+document.addEventListener('pointerup', e => { const b = e.target.closest && e.target.closest('button, [role="button"], a, .seg button'); if (b && b === document.activeElement && e.pointerType !== '') setTimeout(() => { if (document.activeElement === b) b.blur(); }, 0); }, true);
+function paintKeys(){
+  $$('[data-kb]').forEach(b => { const c = S.settings.keys[b.dataset.kb]; b.classList.toggle('wait', capturing === b.dataset.kb); b.classList.toggle('none', !c); b.textContent = capturing === b.dataset.kb ? 'Press a key…' : prettyKey(c); });
+  $$('[data-ksnd]').forEach(b => { const id = (S.settings.keySounds || {})[b.dataset.ksnd], n = id && soundName(id); b.classList.toggle('set', !!n); b.innerHTML = n ? ic('music', 14) + esc(n) : '+ Sound'; b.setAttribute('aria-label', n ? 'Change the sound for this key' : 'Add a sound for this key'); });
+  $$('[data-kbnote]').forEach(s => { s.textContent = keyNote(s.dataset.kbnote); });
+}
 
 /* =====================================================================
    Settings page
@@ -3295,7 +3576,8 @@ const UI = [
   { id: 'account', g: 'Account', icon: 'user', items: [{ t: 'account' }] },
   { id: 'appearance', g: 'Appearance', icon: 'palette', items: [
     { t: 'sub', l: 'Font' },
-    { k: 'font', t: 'font', l: 'Text font', s: 'Changes the lettering everywhere in Wave. Tap one to try it' },
+    { k: 'font', t: 'font', l: 'Text font', s: 'Changes the lettering everywhere in Wave. Tap one to try it. Only fonts this device has are shown' },
+    { t: 'myfont' },
     { t: 'sub', l: 'Colors' },
     { k: 'accent', t: 'color', l: 'Accent color', s: 'Buttons, highlights and links' },
     { k: 'accent2', t: 'color', l: 'Second accent', s: 'Used in gradients like the greeting' },
@@ -3323,6 +3605,13 @@ const UI = [
     T('tabCinema', 'Show the Cinema tab', 'Turn off to take it out of the tab bar. Your videos are kept'), T('tabUsage', 'Show the Usage tab', 'Turn off to take it out of the tab bar. The numbers are still counted'),
     { t: 'sub', l: 'Home screen' },
     T('greetCaps', 'Greeting in capitals'), T('showDate', 'Show date'), T('showTime', 'Show time'), T('clock24', '24-hour clock'), T('showSeconds', 'Show seconds')]},
+  { id: 'startup', g: 'Start-up', icon: 'spark', items: [
+    { t: 'sub', l: 'Animation' },
+    { k: 'bootAnim', t: 'anims', l: 'Start-up animation', s: 'Plays each time Wave opens. Tap one to see it' },
+    { k: 'bootLen', t: 'seg', l: 'How long it plays', opts: [['short', 'Short'], ['normal', 'Normal'], ['long', 'Long']], when: st => st.bootAnim !== 'none' },
+    { t: 'sub', l: 'Sound' },
+    { t: 'bootsound' },
+    { ...R('bootVol', 'Start-up sound volume', 0, 100, '%'), when: st => !!st.bootSound }]},
   { id: 'playback', g: 'Playback', icon: 'sliders', items: [
     { t: 'sub', l: 'Volume & flow' },
     { ...R('volume', 'Volume', 0, 100, '%'), when: () => !PHONE_VOLUME },
@@ -3346,7 +3635,22 @@ const UI = [
     { ...T('fxEngine', 'Sound effects engine', 'Needed for the equalizer and reverb', { reload: true }), when: () => !isIOS },
     { k: 'eqPreset', t: 'seg', l: 'Equalizer preset', opts: [['flat', 'Flat'], ['bass', 'Bass'], ['vocal', 'Vocal'], ['treble', 'Treble']], rerender: true, when: () => !isIOS },
     { ...R('eqBass', 'Bass', -12, 12, ' dB'), when: () => !isIOS }, { ...R('eqMid', 'Mids', -12, 12, ' dB'), when: () => !isIOS }, { ...R('eqTreble', 'Treble', -12, 12, ' dB'), when: () => !isIOS }]},
-  { id: 'keys', g: 'Keyboard shortcuts', icon: 'key', items: [T('keysOn', 'Use keyboard shortcuts', 'For computers. Click a shortcut, then press the keys you want'), { t: 'keys' }] },
+  { id: 'keys', g: 'Keyboard shortcuts', icon: 'key', items: [T('keysOn', 'Use keyboard shortcuts', 'For computers. Click a shortcut, then press the keys you want. Click the sound next to it to give that key its own sound'), { t: 'keys' },
+    { t: 'sub', l: 'Key sounds' },
+    T('keySoundsOn', 'Play the sounds when I press a shortcut', 'Upload any short sound: a click, a beat, a voice'),
+    { ...R('keySoundVol', 'Key sound volume', 0, 100, '%'), when: st => st.keySoundsOn },
+    { t: 'keysounds' },
+    { t: 'sub', l: 'Panic keys' },
+    { ...T('globalKeys', 'Panic and widget keys work everywhere', 'Even when another window is in front or Wave is hidden. They need Ctrl, Alt or the Windows key', { rerender: true }), when: () => !!DESK2 },
+    T('panicResume', 'After a panic, start the music again when Wave comes back')] },
+  { id: 'desktop', g: 'Widget & PC', icon: 'pc', items: [
+    { t: 'desk' },
+    { t: 'sub', l: 'Widget', when: () => !!DESK2 },
+    { ...T('widgetTop', 'Keep the widget on top of other windows'), when: () => !!DESK2 },
+    { ...R('widgetAlpha', 'Widget background', 35, 100, '%', 'Lower lets your desktop show through'), when: () => !!DESK2 },
+    { t: 'sub', l: 'Start with your PC', when: () => !!DESK2 },
+    { ...T('autoStart', 'Open Wave when the computer starts', 'Wave opens by itself after you sign in to Windows', { rerender: true }), when: () => !!DESK2 },
+    { k: 'autoStartAs', t: 'seg', l: 'Open as', opts: [['full', 'Full window'], ['widget', 'Widget'], ['min', 'Minimized']], when: st => !!DESK2 && st.autoStart }] },
   { id: 'blackhole', g: 'Black hole', icon: 'orbit', items: [
     T('bhOn', 'Show black hole'),
     { k: 'bhColor', t: 'color', l: 'Black hole color', s: 'Pick any color you want' },
@@ -3391,7 +3695,14 @@ function ctrlHTML(o){
   switch (o.t) {
     case 'sub': return `<div class="subhead">${esc(o.l)}</div>`;
     case 'info': return `<div class="stack"><p class="note" style="font-size:13px">${esc(o.l)}</p></div>`;
-    case 'font': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="fontgrid">${Object.entries(FONTS).map(([id, [name, stack]]) => `<button data-seg="font" data-v="${id}" class="${(S.settings.font || 'system') === id ? 'on' : ''}" style="font-family:${stack.replace(/"/g, "'")}"><b>Aa</b><small>${name}</small></button>`).join('')}</div></div>`;
+    case 'font': { const fonts = [...(S.settings.myFont ? [['mine', [S.settings.myFont.name, fontStack('mine')]]] : []), ...Object.entries(FONTS).filter(([, f]) => !f[2] || fontHere(f[2]))];
+      return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="fontgrid">${fonts.map(([id, [name, stack]]) => `<button data-seg="font" data-v="${id}" class="${(S.settings.font || 'system') === id ? 'on' : ''}" style="font-family:${stack.replace(/"/g, "'")}"><b>Aa</b><small>${esc(name)}</small></button>`).join('')}</div></div>`; }
+    case 'myfont': { const f = S.settings.myFont; return `<div class="stack"><div class="top"><span>Your own font<small>Use a font file you have: TTF, OTF, WOFF or WOFF2. It stays on this device</small></span></div>${f ? `<div class="sndbox"><span class="sn">${esc(f.name)}<small>Your font</small></span></div>` : ''}<div class="btnrow"><button class="btn sm ghost" data-act="fontUpload">${ic('upload', 16)}${f ? 'Use a different font file' : 'Upload a font file'}</button>${f ? '<button class="btn sm ghost" data-act="fontRemove">Remove it</button>' : ''}</div></div>`; }
+    case 'anims': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="animgrid">${Object.entries(WaveBoot.NAMES).map(([id, name]) => `<button data-boot="${id}" class="${(S.settings.bootAnim || 'wave') === id ? 'on' : ''}">${esc(name)}</button>`).join('')}</div></div>`;
+    case 'bootsound': { const b = S.settings.bootSound; return `<div class="stack"><div class="top"><span>Start-up sound<small>Your own sound plays as Wave opens. It fades out when your music starts</small></span></div>${b ? `<div class="sndbox"><span class="sn">${esc(b.name)}<small>Start-up sound</small></span><button class="btn sm ghost" data-act="bootPlay">${ic('play', 15)}Play</button></div>` : ''}<div class="btnrow"><button class="btn sm ${b ? 'ghost' : 'primary'}" data-act="bootUpload">${ic('upload', 16)}${b ? 'Use a different sound' : 'Upload a sound'}</button>${b ? '<button class="btn sm ghost" data-act="bootRemove">Remove it</button>' : ''}</div></div>`; }
+    case 'keysounds': { const n = Object.values(S.settings.keySounds || {}).filter(Boolean).length; return `<div class="stack"><div class="top"><span>Same sound for every key<small>${n ? `${plural(n, 'shortcut')} ${n === 1 ? 'has' : 'have'} a sound` : 'No shortcut has a sound yet'}</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="ksndAll">${ic('upload', 16)}Upload one sound for all keys</button><button class="btn sm ghost" data-act="ksndClear" ${n ? '' : 'disabled'}>Remove all key sounds</button></div></div>`; }
+    case 'desk': return DESK2 ? `<div class="stack"><div class="deskcard"><span class="dc-ic">${ic('mini', 24)}</span><span style="flex:1"><b>Widget mode</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">Wave turns into a small player on your desktop. Drag it anywhere. The list button shows what's up next and your playlists; the arrows button brings the full Wave back.</small></span></div><button class="btn sm primary full" data-act="widgetOn" style="margin-top:10px">${ic('mini', 16)}Switch to widget mode</button></div>`
+      : `<div class="stack"><p class="note" style="font-size:13px">${DESKTOP ? 'Widget mode, opening with your PC and panic keys that work everywhere need the newest Wave for Windows. Download it from the Wave website and install it over this one — your music and settings stay.' : 'Widget mode and opening with your PC are part of the Wave app for Windows. Get it from the Wave website.'}</p></div>`;
     case 'layout': { const ord = tabOrder(), hb = homeOrder(), st = S.settings, arrow = (attr, id, i, len, names) => `<button ${attr}="${id}:-1" aria-label="Move ${names[id]} up" ${i ? '' : 'disabled'}>${ic('up', 16)}</button><button ${attr}="${id}:1" aria-label="Move ${names[id]} down" ${i < len - 1 ? '' : 'disabled'}>${ic('down', 16)}</button>`;
       return `<div class="stack"><div class="top"><span>Home screen<small>The boxes on Home, top to bottom. Use the arrows to move one, make it half as wide (two halves sit side by side on a computer), or hide it</small></span></div>
         <div class="tabsort">${hb.map((id, i) => { const off = !!(st.homeHide || {})[id], half = !!(st.homeHalf || {})[id]; return `<div class="${off ? 'off' : ''}"><span>${HB_NAMES[id]}</span>${arrow('data-hbmove', id, i, hb.length, HB_NAMES)}<button class="txt" data-hbset="size:${id}">${half ? 'Half' : 'Full'}</button><button class="txt" data-hbset="hide:${id}">${off ? 'Hidden' : 'Shown'}</button></div>`; }).join('')}</div></div>
@@ -3401,7 +3712,7 @@ function ctrlHTML(o){
     case 'color': return `<label class="item"><span class="lbl">${esc(o.l)}${sub}</span><span class="colorpick"><span class="hex">${esc(v)}</span><input type="color" data-color="${o.k}" value="${esc(v)}"></span></label>`;
     case 'range': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span><span class="val" data-val="${o.k}">${v}${o.u}</span></div><input type="range" data-range="${o.k}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${v}" style="--p:${rangeP(o, v)}" aria-label="${esc(o.l)}"></div>`;
     case 'seg': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="seg">${o.opts.map(([val, lab]) => `<button data-seg="${o.k}" data-v="${val}" class="${String(v) === String(val) ? 'on' : ''}">${lab}</button>`).join('')}</div></div>`;
-    case 'keys': return KEY_ACTIONS.map(([k, l]) => `<div class="kb"><span>${esc(l)}</span><button class="kbd" data-kb="${k}"></button></div>`).join('') + `<div class="stack"><button class="btn sm ghost full" data-act="resetKeys">Reset shortcuts</button><p class="note" style="margin-top:8px">Press Backspace while setting a shortcut to clear it, or Esc to cancel.</p></div>`;
+    case 'keys': return KEY_ACTIONS.map(([k, l]) => `<div class="kb"><span class="kbl">${esc(l)}<small data-kbnote="${k}"></small></span><button class="ksnd" data-ksnd="${k}"></button><button class="kbd" data-kb="${k}"></button></div>`).join('') + `<div class="stack"><button class="btn sm ghost full" data-act="resetKeys">Reset shortcuts</button><p class="note" style="margin-top:8px">Press Backspace while setting a shortcut to clear it, or Esc to cancel.</p></div>`;
     case 'bg': return `<div class="stack"><div class="bgprev" id="bgPrev"></div><div class="btnrow"><button class="btn sm primary" data-act="bgUpload">${ic('upload', 16)}Upload background</button><button class="btn sm ghost" data-act="bgRemove" id="bgRemoveBtn">Remove</button></div><p class="note" style="margin-top:10px">JPG, PNG, GIF or WEBP. It stays on this device. The black hole is hidden while a custom background is on.</p></div>`;
     case 'presets': return `<div class="stack"><div class="top"><span>Quick presets<small>Set several options at once</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="presetSaver">Battery saver</button><button class="btn sm ghost" data-act="presetBest">Best looking</button></div></div>`;
     case 'backup': return `<div class="stack"><div class="top"><span>Everything<small>Saves your profile, every song, your playlists, settings and usage into one file. Keep it in Files or iCloud Drive. On a phone, deleting the app deletes its music — this file is how you get it all back.${accounts()[S.user]?.lastBackup ? ' Last backup: ' + new Date(accounts()[S.user].lastBackup).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) + '.' : ' You have not made a backup yet.'}</small></span></div><div class="btnrow"><button class="btn sm primary" data-act="backupAll">${ic('upload', 16)}Back up everything</button><button class="btn sm ghost" data-act="restoreAll">${ic('download', 16)}Restore a backup</button></div></div><div class="stack"><div class="top"><span>Playback log<small>If music misbehaves, copy this and send it to the developer. It records what the player did (starts, pauses, times) — no song names.</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="viewLog">View playback log</button><button class="btn sm ghost" data-act="copyLog">Copy playback log</button></div></div><div class="stack"><div class="top"><span>Playlists<small>Export a playlist with its songs, icon and reverb. Send the file to anyone — they import it and get the whole thing.</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="expPl">${ic('upload', 16)}Export a playlist</button><button class="btn sm ghost" data-act="imp">${ic('download', 16)}Import</button></div></div>
@@ -3433,6 +3744,9 @@ function setSetting(k, v){
   saveSettings(); applySettings(); updateUndo();
   if (k === 'volume') Player.setVolume(v);
   if (['songDensity', 'nowPlayingBanner'].includes(k)) renderPlaylistsPage();
+  if (k === 'autoStart' || k === 'autoStartAs') syncAutoStart();
+  if (k === 'globalKeys' || k === 'keysOn') syncGlobalKeys();
+  if (k === 'widgetTop' || k === 'widgetAlpha' || k === 'font') Widget.sync();
 }
 $('#setNav').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (b) $('#set-' + b.dataset.jump).scrollIntoView({ behavior: S.settings.reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
 const list = $('#setList');
@@ -3449,6 +3763,24 @@ list.addEventListener('click', e => {
   const t = e.target.closest('[data-tog]'); if (t) { const k = t.dataset.tog, o = allCtrls.find(x => x.k === k); setSetting(k, !S.settings[k]); t.querySelector('.tog').classList.toggle('on', S.settings[k]); if (o?.rerender) rerenderKeepScroll(); if (o?.reload) toast('Restart Wave.mp4 to apply this change', 3200); if (k === 'resume' && !S.settings.resume && S.user) store.del('resume.' + S.user); return; }
   const s = e.target.closest('[data-seg]'); if (s) { const k = s.dataset.seg, raw = s.dataset.v, o = allCtrls.find(x => x.k === k); setSetting(k, isNaN(+raw) ? raw : +raw); s.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === s)); if (o?.rerender) rerenderKeepScroll(); }
 });
+
+list.addEventListener('click', e => {
+  const bt = e.target.closest('[data-boot]');
+  if (bt) { setSetting('bootAnim', bt.dataset.boot); $$('[data-boot]').forEach(b => b.classList.toggle('on', b === bt)); rerenderKeepScroll(); if (bt.dataset.boot !== 'none') WaveBoot.play(bt.dataset.boot, S.settings); return; }
+  const ks = e.target.closest('[data-ksnd]'); if (ks) keySoundMenu(ks.dataset.ksnd);
+});
+function keySoundMenu(action){
+  const label = (KEY_ACTIONS.find(([k]) => k === action) || [, 'this key'])[1], cur = (S.settings.keySounds || {})[action], lib = S.settings.soundLib || [];
+  openModal(`<h3>Sound for “${esc(label)}”</h3><p class="sub">Plays when you press ${esc(prettyKey(S.settings.keys[action]))}.</p>
+    ${lib.length ? `<div class="pick-list">${lib.map(m => `<button class="pick-row" data-pick="${m.id}"><span class="meta"><span class="t">${esc(m.name)}</span></span>${m.id === cur ? ic('check', 18) : ''}</button>`).join('')}</div>` : ''}
+    <div class="btnrow" style="margin-bottom:10px"><button class="btn sm primary" id="ksUp">${ic('upload', 16)}Upload a sound</button>${cur ? '<button class="btn sm ghost" id="ksAll">Use it for every key</button><button class="btn sm ghost" id="ksNone">No sound</button>' : ''}</div>
+    <div class="m-row"><button class="btn ghost" data-m="close">Done</button></div>`);
+  const set = async id => { S.settings.keySounds = { ...(S.settings.keySounds || {}), [action]: id || undefined }; if (!id) delete S.settings.keySounds[action]; else S.settings.keySoundsOn = true; saveSettings(); await Snd.gc(); paintKeys(); rerenderKeepScroll(); };
+  $$('[data-pick]').forEach(b => b.onclick = async () => { await set(b.dataset.pick); Snd.play(b.dataset.pick, S.settings.keySoundVol / 100); closeModal(); });
+  $('#ksUp').onclick = () => pickFile('audio/*,.mp3,.m4a,.wav,.ogg,.opus,.flac,.aac', async f => { try { const m = await Snd.add(f); await set(m.id); Snd.play(m.id, S.settings.keySoundVol / 100); closeModal(); toast('Sound set for “' + label + '”'); } catch (er) { toast(String(er)); } });
+  if ($('#ksAll')) $('#ksAll').onclick = async () => { S.settings.keySounds = Object.fromEntries(KEY_ACTIONS.map(([k]) => [k, cur])); saveSettings(); await Snd.gc(); paintKeys(); rerenderKeepScroll(); closeModal(); toast('Every shortcut now plays this sound'); };
+  if ($('#ksNone')) $('#ksNone').onclick = async () => { await set(null); closeModal(); };
+}
 document.addEventListener('click', async e => {
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
   const gp = e.target.closest('[data-gopage]'); if (gp) { setPage(gp.dataset.gopage); return; }
@@ -3468,7 +3800,25 @@ document.addEventListener('click', async e => {
     case 'bgRemove': await DB.del('kv', 'bg'); if (bgURL) URL.revokeObjectURL(bgURL); bgURL = null; setSetting('bgImage', false); paintBgPreview(); toast('Background removed'); break;
     case 'presetSaver': Object.assign(S.settings, { quality: 'low', fps: 30, blur: false, starDensity: 50, pauseIdle: true, lensing: false }); saveSettings(); applySettings(); rerenderKeepScroll(); toast('Battery saver on'); break;
     case 'presetBest': Object.assign(S.settings, { quality: 'ultra', fps: 0, blur: true, starDensity: 150, pauseIdle: false, lensing: true, stars: true, bhOn: true }); saveSettings(); applySettings(); rerenderKeepScroll(); toast('Best looking settings on'); break;
-    case 'resetKeys': S.settings.keys = { ...DEFAULT_KEYS }; saveSettings(); paintKeys(); toast('Shortcuts reset'); break;
+    case 'resetKeys': S.settings.keys = { ...DEFAULT_KEYS }; saveSettings(); paintKeys(); syncGlobalKeys(); toast('Shortcuts reset'); break;
+    case 'widgetOn': Widget.toggle(); break;
+    case 'convStop': convStopped = true; if (ConvBox.id && DESK2) DESK2.media.stop(ConvBox.id); break;
+    case 'bootPlay': playBootSound(true); break;
+    case 'bootRemove': stopBootSound(true); await DB.del('kv', 'bootsnd'); S.settings.bootSound = null; saveSettings(); rerenderKeepScroll(); toast('Start-up sound removed'); break;
+    case 'bootUpload': pickFile('audio/*,.mp3,.m4a,.wav,.ogg,.opus,.flac,.aac', async f => {
+      try { const blob = await Snd.check(f, 15); if (!await DB.put('kv', blob, 'bootsnd')) throw "Couldn't save it — this device may be out of space"; S.settings.bootSound = { name: baseName(f.name) }; saveSettings(); rerenderKeepScroll(); toast('Start-up sound set'); playBootSound(true); } catch (er) { toast(String(er)); }
+    }); break;
+    case 'fontUpload': pickFile('.ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2', async f => {
+      if (f.size > 15 * 1048576) return toast('That font file is too big (15 MB at most)');
+      if (!await loadMyFont(f)) return toast("That file isn't a font Wave can use");
+      if (!await DB.put('kv', new Blob([await f.arrayBuffer()], { type: f.type || 'font/ttf' }), 'myfont')) return toast("Couldn't save it — this device may be out of space");
+      S.settings.myFont = { name: baseName(f.name) }; setSetting('font', 'mine'); rerenderKeepScroll(); toast('Your font is on');
+    }); break;
+    case 'fontRemove': await DB.del('kv', 'myfont'); S.settings.myFont = null; if (S.settings.font === 'mine') S.settings.font = 'system'; saveSettings(); applySettings(); rerenderKeepScroll(); toast('Your font was removed'); break;
+    case 'ksndAll': pickFile('audio/*,.mp3,.m4a,.wav,.ogg,.opus,.flac,.aac', async f => {
+      try { const m = await Snd.add(f); S.settings.keySounds = Object.fromEntries(KEY_ACTIONS.map(([k]) => [k, m.id])); S.settings.keySoundsOn = true; saveSettings(); await Snd.gc(); rerenderKeepScroll(); toast('Every shortcut now plays “' + m.name + '”'); Snd.play(m.id, S.settings.keySoundVol / 100); } catch (er) { toast(String(er)); }
+    }); break;
+    case 'ksndClear': S.settings.keySounds = {}; saveSettings(); await Snd.gc(); rerenderKeepScroll(); toast('Key sounds removed'); break;
     case 'changePic': pickImage((data, err) => { if (err) return toast(err); const all = accounts(); all[S.user].avatar = data; saveAccounts(all); paintAvatar(); toast('Profile picture updated'); }); break;
     case 'expPl':
       if (!S.playlists.length) { toast('Make a playlist first'); break; }
@@ -3481,7 +3831,7 @@ document.addEventListener('click', async e => {
     case 'defaults':
       if (!await confirmBox('Reset to default settings?', 'Every setting goes back to how Wave.mp4 came, including colors, playback, shortcuts and your custom background. Your account, queue and playlists are not touched.', 'Reset settings')) break;
       await DB.del('kv', 'bg'); if (bgURL) URL.revokeObjectURL(bgURL); bgURL = null;
-      S.settings = { ...DEFAULTS, keys: { ...DEFAULT_KEYS } }; saveSettings(); applySettings(); rerenderKeepScroll(); renderPlaylistsPage(); Player.render(true); toast('Settings reset to default'); break;
+      S.settings = { ...DEFAULTS, keys: { ...DEFAULT_KEYS } }; saveSettings(); applySettings(); rerenderKeepScroll(); renderPlaylistsPage(); Player.render(true); syncGlobalKeys(); syncAutoStart(); toast('Settings reset to default'); break;
     case 'factory':
       if (!await confirmBox('Factory reset Wave.mp4?', 'This permanently deletes everything on this device: every account, every queue and playlist, your stats, backgrounds and all settings. This cannot be undone.', 'Delete everything', true)) break;
       await factoryReset(); break;
@@ -3550,6 +3900,248 @@ const Fit = (() => {
 /* =====================================================================
    Start
    ===================================================================== */
+/* =====================================================================
+   Release 1.0 extras: start-up sound, shortcut sounds, panic keys, widget mode, auto start, your own font, converting files
+   ===================================================================== */
+const DESK2 = DESKTOP && DESKTOP.api >= 2 ? DESKTOP : null;   // the desktop app from installer 1.4 on (widget, auto start, panic keys, converting)
+function pickFile(accept, cb){
+  const i = Object.assign(document.createElement('input'), { type: 'file', accept, hidden: true });
+  i.onchange = () => { const f = i.files && i.files[0]; i.remove(); if (f) cb(f); };
+  document.body.appendChild(i); i.click();
+}
+const baseName = n => String(n || '').replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').trim().slice(0, 60) || 'Sound';
+
+/* ---------- sounds: the start-up sound and a sound for each shortcut. Kept on this device (IndexedDB), not in the settings file ---------- */
+const Snd = (() => {
+  let ac = null; const bufs = new Map();
+  const ctx = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } } if (ac && ac.state === 'suspended') ac.resume().catch(() => {}); return ac; };
+  function buffer(id){
+    if (!bufs.has(id)) bufs.set(id, (async () => { const blob = await DB.get('kv', 'snd:' + id); const c = ctx(); if (!(blob instanceof Blob) || !c) return null; try { return await c.decodeAudioData(await blob.arrayBuffer()); } catch (e) { return null; } })());
+    return bufs.get(id);
+  }
+  async function play(id, vol){
+    if (!id || S.pmute) return; const c = ctx(); if (!c) return; const b = await buffer(id); if (!b || S.pmute) return;
+    const src = c.createBufferSource(), g = c.createGain(); g.gain.value = Math.pow(clamp(vol, 0, 1), 2); src.buffer = b; src.connect(g); g.connect(c.destination); src.start();
+  }
+  async function check(file, maxMB){
+    if (!file) throw 'No file';
+    if (file.size > maxMB * 1048576) throw `That file is too big (${maxMB} MB at most)`;
+    const c = ctx(); if (!c) throw "This device can't play sounds";
+    try { await c.decodeAudioData(await file.arrayBuffer()); } catch (e) { throw "That file isn't a sound Wave can play"; }
+    return new Blob([await file.arrayBuffer()], { type: file.type || 'audio/mpeg' });
+  }
+  async function add(file){
+    const blob = await check(file, 10), id = uid();
+    if (!await DB.put('kv', blob, 'snd:' + id)) throw "Couldn't save it — this device may be out of space";
+    const meta = { id, name: baseName(file.name) }; S.settings.soundLib = [...(S.settings.soundLib || []), meta]; saveSettings(); return meta;
+  }
+  async function gc(){   // forget sounds no key uses any more
+    const used = new Set(Object.values(S.settings.keySounds || {})), lib = S.settings.soundLib || [];
+    for (const m of lib) if (!used.has(m.id)) { bufs.delete(m.id); await DB.del('kv', 'snd:' + m.id); }
+    S.settings.soundLib = lib.filter(m => used.has(m.id)); saveSettings();
+  }
+  return { play, check, add, gc, ctx };
+})();
+const soundName = id => (S.settings.soundLib || []).find(m => m.id === id)?.name || '';
+function keySound(action){ const id = (S.settings.keySounds || {})[action]; if (S.settings.keySoundsOn && id) Snd.play(id, S.settings.keySoundVol / 100); }
+
+let bootSnd = null;
+async function playBootSound(preview){
+  if (!preview && (!window.__waveFirstOpen || PHONE_BLOCK)) return;
+  if (!S.settings.bootSound) return;
+  const blob = await DB.get('kv', 'bootsnd'); if (!(blob instanceof Blob)) return;
+  stopBootSound(true);
+  const a = new Audio(URL.createObjectURL(blob)); a.volume = clamp(S.settings.bootVol / 100, 0, 1); a.muted = !!S.pmute; bootSnd = a;
+  try { await a.play(); } catch (e) { if (preview) toast("Couldn't play it here"); stopBootSound(true); return; }
+  const iv = setInterval(() => {   // it steps aside as soon as your music starts
+    if (bootSnd !== a || a.ended || a.paused) { clearInterval(iv); if (bootSnd === a) stopBootSound(true); return; }
+    if (!preview && (Player.isPlaying() || (Bus.video && Bus.video.now && Bus.video.now()))) { clearInterval(iv); stopBootSound(false); }
+  }, 250);
+}
+function stopBootSound(now){
+  const a = bootSnd; if (!a) return; bootSnd = null;
+  const done = () => { try { a.pause(); URL.revokeObjectURL(a.src); } catch (e) {} };
+  if (now) return done();
+  const v0 = a.volume, t0 = Date.now(), iv = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / 600); try { a.volume = v0 * (1 - p); } catch (e) {} if (p >= 1) { clearInterval(iv); done(); } }, 40);
+}
+
+/* ---------- your own font file ---------- */
+const MYFONT = 'WaveMyFont';
+async function loadMyFont(blob){
+  try { const ff = new FontFace(MYFONT, await blob.arrayBuffer()); await ff.load(); [...document.fonts].filter(f => f.family === MYFONT || f.family === `"${MYFONT}"`).forEach(f => document.fonts.delete(f)); document.fonts.add(ff); return true; } catch (e) { return false; }
+}
+async function restoreMyFont(){ if (!S.settings.myFont) return; const b = await DB.get('kv', 'myfont'); if (b instanceof Blob) await loadMyFont(b); }
+
+/* ---------- panic: one key hides Wave (and pauses it); the same key brings it back. Panic mute silences everything ---------- */
+const Panic = { on: false, was: null };
+async function doPanic(){
+  if (!Panic.on) {
+    Panic.was = { music: Player.isPlaying(), video: !!(Bus.video && Bus.video.now && Bus.video.now()) };
+    Panic.on = true;
+    if (Panic.was.music) Player.pause(); if (Bus.video) Bus.video.pause(); stopBootSound(true); WaveBoot.stop(true); closeModal();
+    if (DESK2) { try { await DESK2.panic(true); } catch (e) {} } else $('#panicCover').hidden = false;
+  } else {
+    Panic.on = false;
+    if (DESK2) { try { await DESK2.panic(false); } catch (e) {} }
+    $('#panicCover').hidden = true;
+    if (S.settings.panicResume && Panic.was) { if (Panic.was.music) Player.play(); else if (Panic.was.video && Bus.video) Bus.video.play(); }
+  }
+}
+function setPanicMute(on){
+  S.pmute = !!on; document.body.classList.toggle('pmuted', S.pmute);
+  Player.applyAudio(); Bus.pmute = S.pmute; if (Bus.video && Bus.video.applyVol) Bus.video.applyVol();
+  if (bootSnd) bootSnd.muted = S.pmute;
+  toast(S.pmute ? 'Everything is muted — press the key again for sound' : 'Sound is back on', 1600);
+}
+
+/* ---------- widget mode (desktop app): a small player that floats on the desktop ---------- */
+const Widget = (() => {
+  const W = DESK2 && DESK2.widget; let on = false, iv = 0, lastKey = '';
+  const off = { available: false, get on(){ return false; }, toggle(){ toast(DESKTOP ? 'Widget mode needs the newest Wave for Windows — download it from the Wave website' : 'Widget mode is in the Wave app for Windows'); }, hideShow(){}, sync(){} };
+  if (!W) return off;
+  const theme = () => { const st = S.settings, cs = getComputedStyle(document.documentElement); return { accent: st.accent, accent2: st.accent2, on: cs.getPropertyValue('--on-accent').trim(), text: cs.getPropertyValue('--text').trim(), font: cs.getPropertyValue('--font').trim(), bg: st.oled ? '#000000' : st.bgColor, alpha: (st.widgetAlpha ?? 92) / 100 }; };
+  const order = () => (Player.order || []).slice(0, 400);
+  function full(){
+    const m = Player.cur(), p = Player.pos();
+    return { kind: 'full', theme: theme(), has: !!m, title: m ? m.title : '', artist: m ? m.artist : '', art: m && m.icon || null, initial: m ? initial(m.title) : 'W', playing: Player.isPlaying(), t: p.t, d: p.d, vol: S.settings.volume, cur: m ? m.id : null,
+      list: order().map(mediaById).filter(Boolean).map(x => ({ id: x.id, t: x.title, a: x.artist })), playlists: sortedPls().map(pl => ({ id: pl.id, n: pl.name, c: pl.songs.length })) };
+  }
+  const keyOf = () => { const m = Player.cur(), o = order(), st = S.settings; return [m && m.id, o.length, o[0], o[o.length - 1], S.playlists.map(p => p.id + p.songs.length + p.name).join(), st.accent, st.accent2, st.bgColor, st.oled, st.widgetAlpha, st.font, m && m.title, m && m.artist, m && m.icon && m.icon.length].join('|'); };
+  function send(){ if (!on) return; const k = keyOf(); if (k !== lastKey) { lastKey = k; W.state(full()); } else { const p = Player.pos(); W.state({ kind: 'tick', playing: Player.isPlaying(), t: p.t, d: p.d, vol: S.settings.volume }); } }
+  W.onMode(v => { on = !!v; lastKey = ''; clearInterval(iv); if (on) { send(); iv = setInterval(send, 500); } paintWidgetBtns(); });
+  W.onCmd(c => {
+    if (!c) return;
+    switch (c.c) {
+      case 'hello': lastKey = ''; break;
+      case 'toggle': if (Player.cur()) Player.toggle(); break;
+      case 'next': if (Player.cur()) Player.next(); break;
+      case 'prev': if (Player.cur()) Player.prev(); break;
+      case 'seek': { const p = Player.pos(); if (p.d && isFinite(+c.v)) Player.seekTo(clamp(+c.v, 0, 1) * p.d); break; }
+      case 'play': { const src = Player.src; if (!src) break; const ids = src.type === 'setlist' ? Setlist.ids() : (plById(src.id)?.songs || []); if (Player.cur()?.id === c.v) Player.toggle(); else if (ids.includes(c.v)) Player.start(ids, src, c.v); break; }
+      case 'playPl': { const pl = plById(c.v); if (pl && pl.songs.length) Player.start(pl.songs, { type: 'playlist', id: pl.id }); else toast('That playlist is empty'); break; }
+      case 'vol': Player.setVolume(S.settings.volume + (+c.v || 0)); break;
+      case 'key': handleCombo(String(c.v || '')); break;
+    }
+    setTimeout(send, 150);
+  });
+  return {
+    available: true, get on(){ return on; },
+    async toggle(){ try { if (on) await W.close(); else await W.open(); } catch (e) {} },
+    async hideShow(){ let r = null; try { r = await W.visible(); } catch (e) {} if (r === null && !Panic.on) toast('Widget mode is off — turn it on first'); },
+    sync(){ lastKey = ''; send(); try { W.options({ top: S.settings.widgetTop !== false }); } catch (e) {} }
+  };
+})();
+function paintWidgetBtns(){ $$('[data-act="widgetOn"]').forEach(b => { b.hidden = !Widget.available; }); }
+
+/* ---------- shortcuts: the actions, plus the keys that work everywhere (desktop app) ---------- */
+const ACTIONS = {
+  toggle: () => Player.toggle(), next: () => Player.next(), prev: () => Player.prev(), fwd: () => Player.seekBy(10), back: () => Player.seekBy(-10),
+  volUp: () => { Player.setVolume(S.settings.volume + 5); toast(`Volume ${S.settings.volume}%`, 900); }, volDown: () => { Player.setVolume(S.settings.volume - 5); toast(`Volume ${S.settings.volume}%`, 900); },
+  mute: () => Player.toggleMute(), shuffle: () => Player.toggleShuffle(), repeat: () => Player.cycleRepeat(), big: () => $('#big').classList.contains('open') ? Player.closeBig() : Player.openBig(), sleep: () => Player.sleepMenu(),
+  panic: doPanic, panicMute: () => setPanicMute(!S.pmute), widget: () => Widget.toggle(), widgetHide: () => Widget.hideShow()
+};
+const lastSeen = {};
+function runAction(a){
+  if (!ACTIONS[a]) return;
+  if (SPECIAL_KEYS.includes(a)) {   // one press counts once: it can arrive twice (window + system-wide), and holding the key down repeats it
+    const now = Date.now(), prev = lastSeen[a] || 0; lastSeen[a] = now; if (now - prev < 250) return;
+  }
+  const muting = a === 'panicMute' && !S.pmute;
+  if (muting) keySound(a);
+  ACTIONS[a]();
+  if (!muting) keySound(a);
+}
+// a key pressed in the widget
+function handleCombo(combo){
+  if (!S.settings.keysOn || !combo) return;
+  const a = Object.entries(S.settings.keys).find(([, c]) => c && c === combo)?.[0];
+  if (!a || a === 'big' || a === 'sleep') return;
+  if (!SPECIAL_KEYS.includes(a) && !Player.cur()) return;
+  runAction(a);
+}
+const ACCEL = { Space: 'Space', ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left', ArrowRight: 'Right', Enter: 'Return', Escape: 'Escape', Backspace: 'Backspace', Delete: 'Delete', Insert: 'Insert', Home: 'Home', End: 'End', PageUp: 'PageUp', PageDown: 'PageDown', Tab: 'Tab', Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', Backslash: '\\', Backquote: '`' };
+function toAccel(combo){
+  const parts = String(combo || '').split('+'), code = parts.pop() || '';
+  const k = /^Key[A-Z]$/.test(code) ? code.slice(3) : /^Digit\d$/.test(code) ? code.slice(5) : /^F\d{1,2}$/.test(code) ? code : /^Numpad\d$/.test(code) ? 'num' + code.slice(6) : ACCEL[code] || '';
+  const mods = parts.map(p => ({ Ctrl: 'Control', Alt: 'Alt', Shift: 'Shift', Meta: 'Super' })[p]).filter(Boolean);
+  return k && mods.some(m => m !== 'Shift') ? [...mods, k].join('+') : '';   // needs Ctrl, Alt or the Windows key, or normal typing would stop working
+}
+let globalKeys = {};
+async function syncGlobalKeys(){
+  if (!DESK2) return;
+  const list = S.settings.keysOn && S.settings.globalKeys ? SPECIAL_KEYS.map(a => ({ action: a, accel: toAccel(S.settings.keys[a]) })).filter(x => x.accel) : [];
+  try { globalKeys = (await DESK2.keys.set(list)) || {}; } catch (e) { globalKeys = {}; }
+  paintKeys();
+}
+function keyNote(a){
+  if (!SPECIAL_KEYS.includes(a)) return '';
+  const c = S.settings.keys[a]; if (!c) return '';
+  if (!DESK2 || !S.settings.globalKeys) return 'Works while Wave is the window in front';
+  if (!toAccel(c)) return 'Works only while Wave is in front — add Ctrl or Alt to make it work everywhere';
+  if (globalKeys[a] === false) return 'Another app already uses this key, so it only works while Wave is in front';
+  return 'Works everywhere, even when Wave is hidden';
+}
+
+/* ---------- auto start (desktop app) ---------- */
+async function syncAutoStart(){
+  if (!DESK2) return;
+  try { const r = await DESK2.autoStart.set(!!S.settings.autoStart, S.settings.autoStartAs || 'full'); if (r && r.error) toast("Windows didn't allow it: " + r.error, 4000); } catch (e) {}
+}
+
+/* ---------- any audio or video file: the desktop app converts what this player can't play; elsewhere such files are left out ---------- */
+const PLAYS_AS_IS = new Set(['mp3', 'm4a', 'aac', 'wav', 'flac', 'ogg', 'oga', 'opus']);
+const ConvBox = {
+  id: null,
+  show(name, i, n, slow){ let b = $('#convBox'); if (!b) { b = document.createElement('div'); b.id = 'convBox'; b.className = 'glass'; document.body.appendChild(b); }
+    b.innerHTML = `<div class="cv-top"><b>Converting ${n > 1 ? `${i} of ${n}` : 'a file'}</b><button class="btn sm ghost" data-act="convStop">Stop</button></div><div class="cv-name">${esc(name)}</div><div class="cv-bar"><i style="width:0%"></i></div><small>${slow ? 'Making a copy this player can show. Long videos can take several minutes — you can keep using Wave.' : 'Making a copy Wave can play. Your file is not changed.'}</small>`; b.hidden = false; },
+  pct(p){ const i = $('#convBox .cv-bar i'); if (i) i.style.width = clamp(p, 0, 100) + '%'; },
+  hide(){ const b = $('#convBox'); if (b) b.hidden = true; ConvBox.id = null; }
+};
+if (DESK2) DESK2.media.onProgress(d => { if (d && d.id === ConvBox.id) ConvBox.pct(d.pct); });
+let convStopped = false;
+function browserCanPlay(f, kind){
+  return new Promise(res => {
+    const el = document.createElement(kind === 'video' ? 'video' : 'audio'), u = URL.createObjectURL(f); let done = false;
+    const fin = ok => { if (done) return; done = true; clearTimeout(t); try { el.removeAttribute('src'); el.load(); } catch (e) {} URL.revokeObjectURL(u); res(ok); };
+    const t = setTimeout(() => fin(true), 8000);
+    el.preload = 'metadata'; el.muted = true; el.onloadedmetadata = () => fin(true); el.onerror = () => fin(false); el.src = u;
+  });
+}
+// files: what was picked or dropped. kind: 'audio' (songs) or 'video' (Cinema). Resolves to the files that will play (converted copies where needed).
+async function prepareFiles(files, kind){
+  const out = [], bad = []; files = [...files]; convStopped = false;
+  const conv = DESK2 ? await DESK2.media.available().catch(() => false) : false;
+  const hevc = !!document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"');
+  let n = 0;
+  for (const f of files) {
+    n++;
+    const ext = extOf(f.name);
+    if (convStopped) { bad.push(f.name); continue; }
+    if (kind === 'audio' && PLAYS_AS_IS.has(ext)) { out.push(f); continue; }   // common music files: nothing to check
+    if (!conv) { if ((kind === 'audio' && canPlay(f.type, ext) && !VIDEO_EXT.includes(ext)) || await browserCanPlay(f, kind)) out.push(f); else bad.push(f.name); continue; }
+    let path = DESK2.pathOf(f), temp = null;
+    try {
+      if (!path) { if (f.size > 1024 * 1048576) { bad.push(f.name); continue; } temp = path = await DESK2.media.temp(await f.arrayBuffer(), f.name); }
+      const chk = await DESK2.media.check(path, kind, { hevc });
+      if (!chk || chk.error) { bad.push(f.name); continue; }
+      if (!chk.need) { out.push(f); continue; }
+      const id = 'cv' + uid(); ConvBox.id = id; ConvBox.show(f.name, n, files.length, chk.slow);
+      const r = await DESK2.media.convert(path, kind, { hevc }, id);
+      if (!r || !r.ok) { bad.push(f.name); continue; }
+      if (r.same) { out.push(f); continue; }
+      try {
+        const blob = await (await fetch('/__media/' + encodeURIComponent(r.token))).blob();
+        out.push(new File([blob], (f.name.replace(/\.[^.]+$/, '') || 'file') + '.' + extOf(r.name), { type: r.type, lastModified: f.lastModified || Date.now() }));
+      } catch (e) { bad.push(f.name); }
+      DESK2.media.done(r.token);
+    } catch (e) { bad.push(f.name); }
+    finally { if (temp) DESK2.media.dropTemp(temp); }
+  }
+  ConvBox.hide();
+  if (bad.length) toast(`${bad.length === 1 ? `“${bad[0]}” can't` : `${bad.length} files can't`} be played here${conv ? '' : DESKTOP ? ' — get the newest Wave for Windows from the website to convert them' : ' — the Wave app for Windows can convert them'}`, 5200);
+  return out;
+}
+
 function startAuth(){
   const id = store.get('session') || ss.get();
   if (id && accounts()[id]) resume(id); else go('login');
@@ -3560,11 +4152,18 @@ function startAuth(){
   await openDB();
   const bg = await DB.get('kv', 'bg');
   if (bg instanceof Blob) { bgURL = URL.createObjectURL(bg); applySettings(); }
+  restoreMyFont(); playBootSound(false); paintWidgetBtns();
+  if (DESK2) {
+    DESK2.keys.onKey(a => { if (SPECIAL_KEYS.includes(a)) runAction(a); });
+    DESK2.onPanic(v => { if (!v) { Panic.on = false; $('#panicCover').hidden = true; } });   // brought back by opening Wave again
+    syncGlobalKeys(); Widget.sync();
+    DESK2.autoStart.get().then(r => { if (r && (r.on !== !!S.settings.autoStart || (r.on && r.as !== S.settings.autoStartAs))) { S.settings.autoStart = !!r.on; if (r.on) S.settings.autoStartAs = r.as; saveSettings(); } }).catch(() => {});
+  }
   if (PHONE_BLOCK) { renderInstall(); show('install'); }   // phones: nothing but the "PC only" page, however Wave was opened
   else if (isInstalled()) startAuth();
   else { renderInstall(); show('install'); }
 })();
-window.WaveAPI = { $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, build: BUILD };
+window.WaveAPI = { $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT };
 })();
 </script>
 <script src="cinema.js" defer></script>
