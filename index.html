@@ -66,7 +66,9 @@ body.rm *{transition:none!important;animation:none!important}
 .btn{height:52px;padding:0 22px;border-radius:calc(999px*var(--rk));font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,background .2s,filter .2s;opacity:var(--btn-a);white-space:nowrap}
 .btn.full{width:100%}
 .btn:active{transform:scale(.98)}
-.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary{background:var(--btn,var(--accent));color:var(--on-btn,var(--on-accent))}
+html.mybtn .playbtn,html.mybtn .tr-play,html.mybtn .ve-play,html.mybtn .song.playing .rowplay{background:var(--btn);color:var(--on-btn)}
+html.mybtn .cine-ctl .main{background:var(--btn);color:var(--on-btn)}
 .btn.ghost{background:var(--hover);border:1px solid var(--line)}
 .btn.ghost:hover{background:var(--line)}
 .btn.solid-danger{background:var(--danger);color:#fff}
@@ -1116,7 +1118,7 @@ const SPECIAL_KEYS = ['panic', 'panicMute', 'widget', 'widgetHide'];   // these 
 const DEFAULT_KEYS = Object.fromEntries(KEY_ACTIONS.map(([k, , d]) => [k, d]));
 const DEFAULTS = {
   v: 7,
-  accent: '#5ee7ff', accent2: '#7b5cff', bgColor: '#01020a', autoText: true, textColor: '#eef2ff',
+  accent: '#5ee7ff', accent2: '#7b5cff', btnColorOn: false, btnColor: '#ffffff', bgColor: '#01020a', autoText: true, textColor: '#eef2ff',
   textTransp: 0, btnTransp: 0, boxTransp: 55, panelBlur: 20, blur: true,
   oled: false, noGlow: false,
   fontScale: 100, radius: 100,
@@ -1228,6 +1230,9 @@ function applySettings(){
   root.setProperty('--accent', st.accent);
   root.setProperty('--accent2', st.accent2);
   root.setProperty('--on-accent', lum(ac) > .6 ? '#061018' : '#ffffff');
+  const bc = st.btnColorOn && /^#[0-9a-f]{6}$/i.test(st.btnColor || '') ? st.btnColor : null;   // your own button color
+  root.setProperty('--btn', bc || st.accent); root.setProperty('--on-btn', lum(hexRgb(bc || st.accent)) > .6 ? '#061018' : '#ffffff');
+  document.documentElement.classList.toggle('mybtn', !!bc);
   root.setProperty('--text', rgba(tc, ta));
   root.setProperty('--muted', rgba(tc, ta * .62));
   root.setProperty('--bg', bgHex);
@@ -1282,7 +1287,7 @@ const BH = (() => {
   addEventListener('pointermove', e => { ptr.tx = e.clientX / W; ptr.ty = e.clientY / H; ptr.moved = clock; wake(); }, { passive: true });
   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, wake, { passive: true }));
   function target(){
-    for (const [scr, spot] of [['#install', '#holeSpotI'], ['#auth', '#holeSpot']]) if ($(scr).classList.contains('on')) { const b = $(spot).getBoundingClientRect(); if (!b.width) return { cx: W / 2, cy: -H * .35, R: pos.R || 40 }; return { cx: b.left + b.width / 2, cy: b.top + b.height / 2, R: b.width * .15 }; }
+    for (const [scr, spot] of [['#install', '#holeSpotI'], ['#auth', '#holeSpot']]) if ($(scr).classList.contains('on')) { let b = $(spot).getBoundingClientRect(); if (!b.width && scr === '#install') { const o = [...document.querySelectorAll('#install .hole')].find(h => h.getBoundingClientRect().width); if (o) b = o.getBoundingClientRect(); } if (!b.width) return { cx: W / 2, cy: -H * .35, R: pos.R || 40 }; return { cx: b.left + b.width / 2, cy: b.top + b.height / 2, R: b.width * .15 }; }
     if ($('#tos').classList.contains('on')) return { cx: W / 2, cy: -H * .35, R: pos.R || 40 };   // the Terms card fills the screen: the hole slides away instead of sitting behind the glass as a smudge
     if ($('#app').classList.contains('on') && $('#page-cinema').classList.contains('on') && document.getElementById('cineVid')) return { cx: W / 2, cy: -H * .35, R: pos.R || 40 };   // watching a video: the hole stays out of the way
     if ($('#app').classList.contains('on')) { const m = $('#content').getBoundingClientRect(); return { cx: m.left + m.width * .5, cy: m.top + m.height * .5, R: Math.min(m.width, m.height) * .085 }; }
@@ -2515,7 +2520,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 27;
+const APP_VERSION = 1, BUILD = 28;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 const FEATURES = [
   'A black hole start-up animation — or your own video, trimmed in Wave — and your own start-up sound',
@@ -2525,6 +2530,7 @@ const FEATURES = [
   'More fonts, or use your own font file',
   'Plays almost any audio or video file — the computer app converts the rest',
   'Your own mouse pointer, with sparkles or your own picture trailing behind it',
+  'Your own button color for the play buttons and main buttons',
   'Change your name any time in Settings → Account',
   'Opens by itself when your computer starts, if you want',
   'Your own music and videos, kept on your device — no internet needed after installing',
@@ -3613,6 +3619,8 @@ const UI = [
     { t: 'sub', l: 'Colors' },
     { k: 'accent', t: 'color', l: 'Accent color', s: 'Buttons, highlights and links' },
     { k: 'accent2', t: 'color', l: 'Second accent', s: 'Used in gradients like the greeting' },
+    T('btnColorOn', 'My own button color', 'Play buttons and main buttons get their own color instead of the accent', { rerender: true }),
+    { k: 'btnColor', t: 'color', l: 'Button color', when: st => st.btnColorOn },
     { k: 'bgColor', t: 'color', l: 'Background color', when: st => !st.oled },
     T('autoText', 'Automatic text color', 'Picks light or dark text to match the background', { rerender: true }),
     { k: 'textColor', t: 'color', l: 'Text color', when: st => !st.autoText },
@@ -4167,7 +4175,7 @@ const Widget = (() => {
   const W = DESK2 && DESK2.widget; let on = false, iv = 0, lastKey = '';
   const off = { available: false, get on(){ return false; }, toggle(){ toast(DESKTOP ? 'Widget mode needs the newest Wave for Windows — download it from the Wave website' : 'Widget mode is in the Wave app for Windows'); }, hideShow(){}, sync(){} };
   if (!W) return off;
-  const theme = () => { const st = S.settings, cs = getComputedStyle(document.documentElement); return { accent: st.accent, accent2: st.accent2, on: cs.getPropertyValue('--on-accent').trim(), text: cs.getPropertyValue('--text').trim(), font: cs.getPropertyValue('--font').trim(), bg: st.oled ? '#000000' : st.bgColor, alpha: (st.widgetAlpha ?? 92) / 100, cursor: curCss }; };
+  const theme = () => { const st = S.settings, cs = getComputedStyle(document.documentElement); return { accent: st.accent, accent2: st.accent2, on: cs.getPropertyValue('--on-accent').trim(), btn: st.btnColorOn && /^#[0-9a-f]{6}$/i.test(st.btnColor || '') ? st.btnColor : '', onBtn: cs.getPropertyValue('--on-btn').trim(), text: cs.getPropertyValue('--text').trim(), font: cs.getPropertyValue('--font').trim(), bg: st.oled ? '#000000' : st.bgColor, alpha: (st.widgetAlpha ?? 92) / 100, cursor: curCss }; };
   const order = () => (Player.order || []).slice(0, 400);
   function full(){
     const m = Player.cur(), p = Player.pos();

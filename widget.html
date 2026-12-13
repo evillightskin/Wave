@@ -22,8 +22,8 @@ button{-webkit-app-region:no-drag;border:0;background:none;color:inherit;font:in
 button:hover{opacity:1;background:rgba(255,255,255,.08)}
 button svg{width:17px;height:17px;fill:currentColor}
 button.sm svg{width:15px;height:15px}
-button.main{width:34px;height:34px;background:var(--accent);color:var(--on);opacity:1;margin:0 1px}
-button.main:hover{background:var(--accent);filter:brightness(1.08)}
+button.main{width:34px;height:34px;background:var(--btn,var(--accent));color:var(--on-btn,var(--on));opacity:1;margin:0 1px}
+button.main:hover{background:var(--btn,var(--accent));filter:brightness(1.08)}
 button.main svg{width:19px;height:19px}
 button.on{color:var(--accent);opacity:1}
 button:disabled{opacity:.3;cursor:default;background:none}
@@ -100,6 +100,7 @@ body.tall .more{display:flex}
   function theme(th){
     if (!th) return; const r = document.documentElement.style;
     if (th.accent) r.setProperty('--accent', th.accent); if (th.accent2) r.setProperty('--accent2', th.accent2);
+    if ('btn' in th) { const ok = /^#[0-9a-f]{6}$/i.test(th.btn || ''); r.setProperty('--btn', ok ? th.btn : 'var(--accent)'); r.setProperty('--on-btn', ok && /^#[0-9a-f]{6}$/i.test(th.onBtn || '') ? th.onBtn : 'var(--on)'); }
     if (th.on) r.setProperty('--on', th.on); if (th.text) r.setProperty('--text', th.text); if (th.font) r.setProperty('--font', th.font);
     if (th.bg) { const m = /^#?([0-9a-f]{6})$/i.exec(th.bg); if (m) { const n = parseInt(m[1], 16); r.setProperty('--bgc', [n >> 16 & 255, n >> 8 & 255, n & 255].join(',')); } }
     if (th.alpha != null) r.setProperty('--alpha', Math.max(.35, Math.min(1, th.alpha)));

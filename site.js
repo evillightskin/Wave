@@ -39,6 +39,9 @@ const CSS = `
 #install.site{overflow-y:auto;overflow-x:hidden;--sa:var(--accent);--sa2:var(--accent2)}
 #install.site *{-webkit-user-select:none;user-select:none}
 #siteHome{overflow-x:clip}
+html.siteon,html.siteon body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.siteon #big{display:none}
+#install.site{overscroll-behavior:none;-webkit-overflow-scrolling:touch}
 .s-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);transition:background .35s,box-shadow .35s}
 .s-nav.solid{background:rgba(3,6,18,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px -20px #000}
 .s-logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--text);cursor:pointer;padding:0}
@@ -185,26 +188,22 @@ const CSS = `
 .dm-sw{display:flex;gap:8px}.dm-sw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .2s}.dm-sw button:hover{transform:scale(1.12)}.dm-sw button.on{border-color:#fff}
 .dm-seg{display:flex;gap:6px;flex-wrap:wrap}.dm-seg button{border:0;border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.06);color:#eef2ff;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.dm-seg button.on{background:var(--a);color:#061018}
 .dm-bar{grid-column:2;display:flex;align-items:center;gap:14px;padding:10px 16px;border-top:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.25)}
-.dm-bar .who{display:flex;align-items:center;gap:10px;width:200px;min-width:0}.dm-bar .who .m{min-width:0}.dm-bar .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dm-bar .who small{color:rgba(238,242,255,.55);white-space:nowrap}
+.dm-bar .who{display:flex;align-items:center;gap:10px;width:220px;min-width:0}.dm-bar .who .m{min-width:0}.dm-bar .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dm-bar .who small{color:rgba(238,242,255,.55);white-space:nowrap}
 .dm-bar .mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 .dm-bar .ctl{display:flex;align-items:center;gap:6px}
 .dm-bar .tl{display:flex;align-items:center;gap:10px;width:100%;font-size:11px;color:rgba(238,242,255,.55);font-variant-numeric:tabular-nums}
 .dm-bar .vol{display:flex;align-items:center;gap:6px;width:150px}
+.dm-pv{display:block;font-size:10.5px;font-weight:700;color:var(--a);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+a.dm-pv:hover{text-decoration:underline}
+.dm-wrap.mybtn .wm-ib.big,.dm-wrap.mybtn .wg .ctl .wm-ib.big,.dm-wrap.mybtn .wm-btn.pri{background:var(--btnc);color:var(--onbtn)}
+.dm-sw button.auto{background:conic-gradient(var(--a),#fff,var(--a))}
 .dm-toast{position:absolute;left:50%;bottom:86px;transform:translate(-50%,20px);opacity:0;background:#141a2e;border:1px solid rgba(255,255,255,.12);padding:10px 16px;border-radius:12px;font-weight:600;font-size:13px;transition:opacity .3s,transform .35s;pointer-events:none;white-space:nowrap;z-index:5}
 .dm-toast.on{opacity:1;transform:translate(-50%,0)}
-.dm-boot{position:absolute;inset:0;z-index:6;background:#01020a;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .8s}
+.dm-boot{position:absolute;inset:0;z-index:6;background:#01020a;opacity:0;pointer-events:none;transition:opacity .6s}
 .dm-boot.on{opacity:1;pointer-events:auto}
-.dm-boot .lg{position:absolute;top:62%;font-size:34px;font-weight:800;letter-spacing:-.02em;opacity:0;transform:translateY(-10px);transition:opacity 1s .6s,transform 1s .6s}
-.dm-boot.on .lg{opacity:1;transform:none}.dm-boot .lg i{font-style:normal;font-size:.4em;color:var(--a)}
-.bh{--c:var(--a,var(--sa));position:relative;width:110px;height:110px;display:block}
-.bh i{position:absolute;display:block;pointer-events:none}
-.bh .d,.bh .f{left:-95%;right:-95%;top:50%;aspect-ratio:1;transform:translateY(-50%) scaleY(.2)}
-.bh .d::before,.bh .f::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#fff4e6,var(--c),color-mix(in srgb,var(--c) 30%,#000),#ffd9a8,var(--c),#fff4e6,color-mix(in srgb,var(--c) 40%,#000),#fff4e6);-webkit-mask:radial-gradient(closest-side,transparent 31%,#000 36%,#000 58%,rgba(0,0,0,.35) 75%,transparent 100%);mask:radial-gradient(closest-side,transparent 31%,#000 36%,#000 58%,rgba(0,0,0,.35) 75%,transparent 100%);animation:bhSpin 3.2s linear infinite;filter:blur(.6px) brightness(1.15)}
-.bh .f{clip-path:inset(50% 0 0 0);z-index:3}
-.bh .lz{inset:-17%;border-radius:50%;background:radial-gradient(closest-side,transparent 70%,#fff3e2 76%,var(--c) 82%,transparent 100%);clip-path:inset(0 0 52% 0);filter:blur(1px);opacity:.95}
-.bh .lz.b{clip-path:inset(56% 0 0 0);opacity:.45;inset:-10%}
-.bh .h{inset:0;border-radius:50%;background:#000;z-index:2;box-shadow:0 0 0 1.5px rgba(255,240,220,.85),0 0 16px 4px color-mix(in srgb,var(--c) 55%,transparent),0 0 60px 18px color-mix(in srgb,var(--c) 18%,transparent)}
-@keyframes bhSpin{to{transform:rotate(360deg)}}
+.dm-boot .lg{position:absolute;left:0;right:0;text-align:center;font-size:34px;font-weight:800;letter-spacing:-.02em;opacity:0;line-height:1}
+.dm-boot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dm-boot .lg i,.su-logo i{font-style:normal;font-size:.4em;color:var(--a,var(--sa))}
 .dm-wg{display:grid;justify-items:center;gap:14px;position:absolute;left:50%;top:50%;transform:translate(-50%,-40%) scale(.8);opacity:0;pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .dm-wrap.widget .dm{transform:scale(.7);opacity:0;filter:blur(6px);pointer-events:none}
 .dm-wrap.widget .dm-wg{transform:translate(-50%,-50%) scale(1.1);opacity:1;pointer-events:auto}
@@ -237,14 +236,100 @@ const CSS = `
 .ft-screen .wm-np{position:absolute;inset:12px;transition:opacity .25s,transform .3s}
 .ft-screen.hidden{background:#fff}.ft-screen.hidden .wm-np{opacity:0;transform:scale(.95)}
 .ft-screen .msg{position:absolute;inset:0;display:grid;place-items:center;color:#334;font-weight:700;font-size:13px;opacity:0;transition:opacity .3s}.ft-screen.hidden .msg{opacity:1}
-.ft-cine{width:min(380px,100%);aspect-ratio:16/9;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1d2b64,#f8cdda)}
-.ft-cine .bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;color:#fff;font-size:12px;font-weight:700}
-.ft-cine .boost{position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:800}
-.ft-cine .play{position:absolute;inset:0;display:grid;place-items:center}.ft-cine .play span{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:#111}
-.ft-vid{display:flex;gap:10px;align-items:center;margin-top:18px;justify-content:center;color:var(--muted);font-size:13px}
-.ft-big .bh{width:120px;height:120px}
-.ft-big .lg{margin-top:44px;font-size:34px;font-weight:800;letter-spacing:-.02em}.ft-big .lg i{font-style:normal;font-size:.4em;color:var(--sa)}
-.s-extra{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+/* start-up: tabs with the real black hole, your own video, your own sound and the settings */
+.ft-vis.su{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;min-height:420px}
+.su-tabs{display:flex;gap:4px;padding:10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.su-tabs::-webkit-scrollbar{display:none}
+.su-tabs button{flex:none;border:0;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:13.5px;padding:8px 12px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.su-tabs button:hover{color:var(--text)}.su-tabs button.on{background:color-mix(in srgb,var(--sa) 18%,transparent);color:var(--sa)}
+.su-body{position:relative;flex:1;min-height:360px}
+.su-pane{position:absolute;inset:0;padding:18px;opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none;display:flex;flex-direction:column}
+.su-pane.on{opacity:1;transform:none;pointer-events:auto}
+.su-pane[data-sp=hole]{padding:0;background:#01020a;border-radius:0 0 24px 24px;overflow:hidden}
+#suCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.su-logo{position:absolute;left:0;right:0;text-align:center;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;pointer-events:none}
+.su-watch{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap}
+.su-stage{position:relative;height:150px;border-radius:12px;overflow:hidden;background:#000}
+.su-film{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#000 0 18%,transparent 19%),repeating-radial-gradient(circle at 50% 50%,var(--sa) 0 3px,transparent 3px 22px),linear-gradient(135deg,#2b1055,#7597de);animation:suZoom 3s linear infinite;transition:transform .5s}
+.su-stage.fit .su-film{inset:14px 22%;border-radius:6px}
+@keyframes suZoom{from{background-size:100% 100%,100% 100%,100% 100%}to{background-size:100% 100%,160% 160%,100% 100%}}
+.su-name{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700}
+.su-tl{position:relative;height:46px;margin:14px 0 6px;border-radius:8px;background:repeating-linear-gradient(90deg,#2b2350 0 34px,#3b2c6b 34px 68px);touch-action:none}
+.su-sel{position:absolute;top:-3px;bottom:-3px;border:3px solid var(--sa);border-radius:8px;box-shadow:0 0 0 9999px rgba(0,0,0,.45)}
+.su-tl{overflow:hidden}
+.su-sel i{position:absolute;top:0;bottom:0;width:16px;background:var(--sa);cursor:ew-resize;display:grid;place-items:center}
+.su-sel i::after{content:"";width:3px;height:16px;border-radius:2px;background:rgba(0,0,0,.45)}
+.su-sel i[data-h=a]{left:-3px;border-radius:5px 0 0 5px}.su-sel i[data-h=b]{right:-3px;border-radius:0 5px 5px 0}
+.su-info{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.su-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.su-row:first-of-type{border-top:0}
+.su-row small{display:block;color:var(--muted);font-size:12px}
+.su-seg{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--hover)}
+.su-seg button{border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer}
+.su-seg button.on{background:var(--sa);color:#061018}
+.su-tog{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:none;color:var(--text);font:inherit;font-size:14px;text-align:left;cursor:pointer;padding:0}
+.su-sw{flex:none;width:42px;height:24px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;transition:background .25s}
+.su-sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .25s}
+.su-sw.on{background:var(--sa)}.su-sw.on::after{transform:translateX(18px)}
+.su-snd{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--hover)}
+.su-snd b{display:block}.su-snd small{color:var(--muted);font-size:12.5px}
+.su-pbtn{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--sa);color:#061018;display:grid;place-items:center;cursor:pointer}
+.su-wave{position:relative;display:flex;align-items:center;gap:3px;height:70px;margin:16px 0 6px}
+.su-wave i{flex:1;border-radius:3px;background:color-mix(in srgb,var(--sa) 45%,transparent);height:var(--h)}
+.su-wave::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;opacity:0}
+.su-wave.play::after{opacity:1;animation:suRun 4.2s linear forwards}
+.su-wave.play i{animation:suBar .5s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.07s)}
+@keyframes suRun{to{left:100%}}@keyframes suBar{to{transform:scaleY(.55)}}
+.su-note{font-size:13px;color:var(--muted);line-height:1.5}
+.su-cols{display:flex;gap:6px}.su-cols button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer}.su-cols button.on{border-color:#fff}
+/* Cinema: a movie that really plays */
+.ft-vis.cv{padding:12px;min-height:0}
+.cine{position:relative;width:100%;max-width:560px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;color:#fff;user-select:none;box-shadow:0 30px 60px -25px #000}
+.cine:fullscreen{max-width:none;border-radius:0}
+.cine-scene{position:absolute;inset:0;cursor:pointer}
+.cine-scene svg{width:100%;height:100%;display:block}
+.cine .cine-scene *{animation-play-state:paused}
+.cine.run:not(.paused) .cine-scene *{animation-play-state:running}
+.cs-sun{animation:csSun 40s ease-in-out infinite alternate}@keyframes csSun{to{transform:translateY(16px)}}
+.cs-waves{animation:csWave 16s linear infinite}@keyframes csWave{to{transform:translateX(-320px)}}
+.cs-waves.b{animation-duration:24s;opacity:.6}
+.cs-glint rect{transform-box:fill-box;transform-origin:center;animation:csGlint 2.4s ease-in-out infinite alternate}
+.cs-glint rect:nth-child(2n){animation-delay:-1.1s}.cs-glint rect:nth-child(3n){animation-delay:-.6s}
+@keyframes csGlint{from{opacity:.25;transform:scaleX(.6)}to{opacity:.95;transform:scaleX(1.1)}}
+.cs-clouds{animation:csCloud 70s linear infinite alternate}@keyframes csCloud{to{transform:translateX(-90px)}}
+.cs-birds{animation:csBirds 26s linear infinite}@keyframes csBirds{from{transform:translate(-120px,0)}to{transform:translate(760px,-30px)}}
+.cs-birds path{transform-box:fill-box;transform-origin:center;animation:csFlap .5s ease-in-out infinite alternate}@keyframes csFlap{to{transform:scaleY(.4)}}
+.cs-stars circle{animation:csTw 3s ease-in-out infinite alternate}.cs-stars circle:nth-child(2n){animation-delay:-1.4s}@keyframes csTw{to{opacity:.2}}
+.cs-boat{animation:csBoat 50s ease-in-out infinite alternate}@keyframes csBoat{to{transform:translateX(60px)}}
+.cs-palm{transform-box:fill-box;transform-origin:50% 100%;animation:csPalm 5s ease-in-out infinite alternate}@keyframes csPalm{to{transform:rotate(-2.5deg)}}
+.cine-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 24px;background:linear-gradient(rgba(0,0,0,.55),transparent);font-size:13px;font-weight:700;pointer-events:none}
+.cine-top span{display:flex;align-items:center;gap:6px}.cine-top em{font-style:normal;font-size:10.5px;letter-spacing:.14em;opacity:.75}
+.cine-ui{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7));display:grid;gap:6px}
+.cine-tl{display:flex;align-items:center;gap:10px;font-size:11.5px;font-variant-numeric:tabular-nums}
+.cine-tl .wm-sl::before{background:rgba(255,255,255,.28)}.cine .wm-sl .f{background:#fff}
+.cine-row{display:flex;align-items:center;gap:4px}
+.cine-row button{border:0;background:none;color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font:inherit;font-size:11.5px;font-weight:800;transition:background .2s}
+.cine-row button:hover{background:rgba(255,255,255,.14)}
+.cine-row .main{width:40px;height:40px;background:#fff;color:#05070f}.cine-row .main:hover{background:#fff}
+.cine-vol{display:flex;align-items:center;gap:6px;margin-left:6px;flex:1;max-width:170px}
+.cine-vol .wm-sl{flex:1}
+.cine-vol b{min-width:44px;font-size:11.5px;text-align:right}.cine-vol b.boost{color:var(--sa)}
+.cine-pill{margin-left:auto;display:flex;gap:4px}
+.cine-pill button{width:auto;height:30px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);display:flex;gap:5px;font-size:11.5px}
+.cine-pill button.ico{width:30px;padding:0;justify-content:center}
+.cine-pill button{white-space:nowrap;align-items:center}
+.cine-pill button.on{background:var(--sa);color:#061018;border-color:transparent}
+.cine-flash{position:absolute;left:50%;top:45%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;opacity:0;pointer-events:none}
+.cine-flash.go{animation:cFlash .7s ease-out}
+@keyframes cFlash{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.3)}}
+@media (max-width:520px){.cine-pill button span{display:none}.cine-pill button{padding:0 8px}.cine-vol{max-width:110px}.cine-row [data-c=rew],.cine-row [data-c=fwd]{display:none}}
+.s-extra{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.s-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-18px 0 26px}
+.s-chips button{border:1px solid var(--line);background:var(--hover);color:var(--text);font:inherit;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.s-chips button.on{background:var(--sa);color:#061018;border-color:transparent}
+.s-card.pop{animation:sPop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes sPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.s-card .tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .s-card{padding:22px;border-radius:calc(18px*var(--rk));transition:transform .3s,border-color .3s}.s-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--sa) 40%,var(--line))}
 .s-card .ci{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--sa) 14%,transparent);color:var(--sa);margin-bottom:14px}
 .s-card h3{font-size:17px;margin-bottom:6px}.s-card p{font-size:14.5px;line-height:1.55}
@@ -253,7 +338,8 @@ const CSS = `
 .s-foot-brand{display:flex;align-items:center;gap:10px}.s-foot-brand img{width:30px;height:30px;border-radius:8px}.s-foot-brand .brand{font-size:19px}
 .s-foot p{color:var(--muted);font-size:13.5px}.s-foot a{color:var(--sa);font-weight:700}
 /* download page */
-.s-dl{max-width:1000px;margin:0 auto;padding:34px clamp(18px,4vw,40px) 90px;animation:sUp .7s cubic-bezier(.2,.8,.2,1) both}
+.s-dl{position:relative;max-width:1000px;margin:0 auto;padding:34px clamp(18px,4vw,40px) 90px;animation:sUp .7s cubic-bezier(.2,.8,.2,1) both}
+.s-dlhole{position:absolute;right:clamp(0px,4vw,40px);top:30px;width:clamp(150px,24vw,260px);aspect-ratio:2/1;pointer-events:none}
 .s-back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--muted);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;padding:6px 0;margin-bottom:18px}
 .s-back:hover{color:var(--text)}.s-back svg{width:18px;height:18px}
 .s-dl h1{font-size:clamp(38px,6vw,62px);font-weight:800;letter-spacing:-.02em}
@@ -264,8 +350,10 @@ const CSS = `
 .s-plat.main{grid-column:1/-1;min-height:0;padding:26px}.s-plat.main .pi{background:color-mix(in srgb,var(--sa) 16%,transparent);color:var(--sa)}
 .s-plat h3{font-size:19px}.s-plat.main h3{font-size:22px}
 .s-plat small{color:var(--muted);font-size:13px;line-height:1.5}
-.s-plat .btn{margin-top:auto;width:100%;white-space:nowrap}
-.s-plat.main .btn{width:auto;align-self:flex-start;min-width:260px;margin-top:14px}
+.s-pbody{margin-top:auto;display:grid;gap:8px}
+.s-plat .btn{width:100%;white-space:nowrap}
+.s-plat.main .s-pbody{margin-top:14px;justify-items:start}
+.s-plat.main .btn{width:auto;min-width:260px}
 .s-plat.off{filter:saturate(.4)}.s-plat.off .btn{opacity:.55;pointer-events:none}
 .s-plat .inst-note{text-align:left;margin-top:8px;max-width:560px}
 .s-dl-dc{margin-top:22px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;flex-wrap:wrap}
@@ -338,7 +426,7 @@ function markup(){
     </section>
 
     <section class="s-sec" id="s-demo">
-      <div class="s-center rv"><p class="s-kicker">Try it</p><h2>Click around. It's live.</h2><p>This is Wave, running right here. Open playlists, play songs, change the colours, switch to widget mode. (Adding your own songs needs the app.)</p></div>
+      <div class="s-center rv"><p class="s-kicker">Try it</p><h2>Click around. It's live.</h2><p>This is Wave, running right here. Open playlists, press play to hear a 30-second preview, change the colours and buttons, switch to widget mode.</p></div>
       <div class="dm-wrap rv" id="dmWrap">
         <div class="dm-bg"></div>
         <div class="wm dm" id="dm">
@@ -354,18 +442,44 @@ function markup(){
           </div>
           <div class="dm-bar" id="dmBar"></div>
           <div class="dm-toast" id="dmToast"></div>
-          <div class="dm-boot" id="dmBoot"><span class="bh"><i class="lz"></i><i class="lz b"></i><i class="d"></i><i class="h"></i><i class="f"></i></span><span class="lg">Wave<i>.mp4</i></span></div>
+          <div class="dm-boot" id="dmBoot"><canvas id="dmBootCv"></canvas><span class="lg">Wave<i>.mp4</i></span></div>
         </div>
         <div class="dm-wg"><div id="dmWg"></div><button class="wm-btn dm-wgback" data-dm="full">${ic('expand', 14)}Back to the full player</button></div>
       </div>
-      <p class="dm-note rv">Nothing here plays sound or uploads anything — it's a preview of the real app.</p>
+      <p class="dm-note rv">Songs play 30-second previews from Apple Music. Nothing is uploaded — adding your own music needs the app.</p>
     </section>
 
     <section class="s-sec" id="s-features">
       <div class="s-center rv"><p class="s-kicker">Why Wave</p><h2>The stuff you won't find anywhere else</h2></div>
       <div class="ft">
-        <div class="rv fl"><p class="s-kicker">Start-up</p><h2>A black hole every time it opens</h2><p>Wave opens with its own black hole animation — or yours. Upload any video, trim it inside Wave, and add your own start-up sound.</p><ul>${tick('Your video, any length, cut in a built-in editor')}${tick('Your own sound, and Wave opens when it ends')}${tick('Plays even when Wave starts with your PC')}</ul></div>
-        <div class="ft-vis rv fr ft-big"><div style="display:grid;place-items:center"><span class="bh"><i class="lz"></i><i class="lz b"></i><i class="d"></i><i class="h"></i><i class="f"></i></span><span class="lg">Wave<i>.mp4</i></span></div></div>
+        <div class="rv fl"><p class="s-kicker">Start-up</p><h2>A black hole every time it opens</h2><p>Every time Wave opens, a black hole forms, spins and pulls the Wave logo out of the dark — then everything falls in and your music is there.</p><p style="margin-top:10px">Don’t want the black hole? Make the intro yours: upload any video or animation, cut out the part you want right inside Wave, and add your own start-up sound. Try the tabs.</p><ul>${tick('Your own intro video or animation, any length')}${tick('A built-in editor: drag the edges to pick the part that plays')}${tick('Fill the screen or show all of it, with or without its sound')}${tick('Your own start-up sound — Wave opens when it ends (up to 10 seconds)')}${tick('Pick the black hole’s colour, or turn the start-up off')}</ul></div>
+        <div class="ft-vis su rv fr" id="ftSu">
+          <div class="su-tabs" role="tablist"><button data-su="hole" class="on">Black hole</button><button data-su="video">Your own video</button><button data-su="sound">Start-up sound</button><button data-su="set">Settings</button></div>
+          <div class="su-body">
+            <div class="su-pane on" data-sp="hole"><canvas id="suCv"></canvas><span class="su-logo" id="suLogo">Wave<i>.mp4</i></span><button class="btn sm primary su-watch" data-suwatch>${ic('play', 15)}Watch the real start-up</button></div>
+            <div class="su-pane" data-sp="video">
+              <div class="su-stage" id="suStage"><div class="su-film"></div><span class="su-name">my-intro.mp4 · 12 seconds</span></div>
+              <div class="su-tl" id="suTl"><div class="su-sel" id="suSel"><i data-h="a"></i><i data-h="b"></i></div></div>
+              <div class="su-info" id="suInfo"></div>
+              <div class="su-row"><span>How it fits</span><span class="su-seg"><button data-sufit="cover" class="on">Fill the screen</button><button data-sufit="contain">Show all of it</button></span></div>
+              <div class="su-row"><button class="su-tog" data-sutog="snd" role="switch" aria-checked="true"><span>Play the video’s own sound</span><span class="su-sw on"></span></button></div>
+            </div>
+            <div class="su-pane" data-sp="sound">
+              <div class="su-snd"><button class="su-pbtn" data-suplay aria-label="Play it">${ic('play', 18)}</button><span><b>intro-sound.mp3</b><small>Start-up sound · 4.2 seconds</small></span></div>
+              <div class="su-wave" id="suWave">${Array.from({ length: 48 }, (_, i) => `<i style="--h:${(18 + Math.abs(Math.sin(i * .7) * 50 + Math.sin(i * 2.3) * 20)).toFixed(0)}%;--i:${i}"></i>`).join('')}</div>
+              <p class="su-note">It plays as Wave opens, and Wave only opens once it ends — up to 10 seconds of it. Any sound file works: a voice, a beat, a song.</p>
+              <div class="su-row"><span>Start-up sound volume</span><b>80%</b></div>
+            </div>
+            <div class="su-pane" data-sp="set">
+              <div class="su-row"><button class="su-tog" data-sutog="anim" role="switch" aria-checked="true"><span>Play the start-up animation<small>Plays each time Wave opens</small></span><span class="su-sw on"></span></button></div>
+              <p class="su-note" id="suOff" hidden>Off: Wave opens straight away (your start-up sound still plays if you set one).</p>
+              <div class="su-row"><span>Animation</span><span class="su-seg"><button data-sustyle="hole" class="on">Black hole</button><button data-sustyle="video">My own video</button></span></div>
+              <div class="su-row"><span>Black hole colour</span><span class="su-cols">${['#3a8bff', '#ff5fa2', '#3ddc84', '#ffb547', '#b48cff'].map((c, i) => `<button data-sucol="${c}" class="${i ? '' : 'on'}" style="background:${c}" aria-label="Black hole colour"></button>`).join('')}</span></div>
+              <div class="su-row"><span>Start-up sound<small>Upload any sound</small></span><span class="su-seg"><button class="on" style="pointer-events:none">intro-sound.mp3</button></span></div>
+              <div class="su-row"><span>See it</span><button class="btn sm primary" data-suwatch>${ic('play', 15)}Watch it</button></div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="ft flip">
         <div class="rv fr"><p class="s-kicker">Widget mode</p><h2>A player that floats over everything</h2><p>Press one key and Wave shrinks into a small player that stays on top — perfect while gaming. Shuffle, repeat, volume, the song bar, your playlists: all there.</p><ul>${tick('Drag it anywhere, it remembers the spot')}${tick('Keyboard shortcuts work in it too')}${tick('Can open as a widget when your PC starts')}</ul></div>
@@ -376,7 +490,7 @@ function markup(){
         <div class="ft-vis rv fr"><div class="ft-files" id="ftFiles">${[['Old mix.wma', 'WMA'], ['Studio take.aiff', 'AIFF'], ['Concert.mkv', 'MKV · Dolby'], ['Home video.avi', 'AVI'], ['Lossless.flac', 'FLAC']].map(([n, x]) => `<div class="ft-file">${ic('music', 18)}<span>${n}</span><span class="x" data-x="${x}">${x}</span></div>`).join('')}</div></div>
       </div>
       <div class="ft flip">
-        <div class="rv fr"><p class="s-kicker">Make it yours</p><h2>Change literally everything</h2><p>Colours, the background, dozens of fonts or your own font file, your own mouse pointer with sparkles — or your own picture trailing behind it. Rename the tabs, move things around, give every shortcut its own sound.</p><p style="margin-top:10px">Go on, try it — it changes this page.</p></div>
+        <div class="rv fr"><p class="s-kicker">Make it yours</p><h2>Change literally everything</h2><p>Colours — even the button colours — the background, dozens of fonts or your own font file, your own mouse pointer with sparkles, or your own picture trailing behind it. Rename the tabs, move things around, give every shortcut its own sound.</p><p style="margin-top:10px">Go on, try it — it changes this page.</p></div>
         <div class="ft-vis rv fl" id="ftOwn"><canvas class="ft-spark" id="ftSpark"></canvas><div class="ft-own"><h3>Pick a colour</h3><p>Move your mouse around in here too.</p>
           <div class="ft-sw">${[['#5ee7ff', '#7b5cff'], ['#ff5fa2', '#ffb35c'], ['#3ddc84', '#16a3ff'], ['#ffd34d', '#ff6b4a'], ['#b48cff', '#5ee7ff'], ['#ffffff', '#9aa4c2']].map(([a, b], i) => `<button data-acc="${a}" data-acc2="${b}" class="${i ? '' : 'on'}" style="background:linear-gradient(135deg,${a},${b})" aria-label="Use this colour"></button>`).join('')}</div>
           <div class="ft-fonts">${[['Standard', ''], ['Rounded', '"Arial Rounded MT Bold","Nunito","Varela Round",sans-serif'], ['Serif', 'Georgia,"Times New Roman",serif'], ['Mono', 'ui-monospace,Consolas,Menlo,monospace']].map(([n, f], i) => `<button data-font="${esc(f)}" class="${i ? '' : 'on'}" style="font-family:${f ? f.replace(/"/g, "'") : 'inherit'}">${n}</button>`).join('')}</div></div></div>
@@ -387,18 +501,67 @@ function markup(){
           <div class="ft-screen" id="ftScreen"><div class="wm-np"><div class="top">${art(SONGS[2], 40)}<span class="m"><span class="now">NOW PLAYING</span><b>${esc(SONGS[2].t)}</b><small>${esc(SONGS[2].a)}</small></span></div><div class="tl"><span>1:02</span><span class="wm-sl"><i class="f" style="width:28%"></i><i class="k" style="left:28%"></i></span><span>${fmt(SONGS[2].d)}</span></div></div><span class="msg">Hidden. Press it again to come back.</span></div></div></div>
       </div>
       <div class="ft flip">
-        <div class="rv fr"><p class="s-kicker">Cinema</p><h2>Your movies, with the sound turned up</h2><p>Drop in your own videos and watch them right in Wave — with a progress bar, repeat, a sleep timer, and a volume boost up to 200% for quiet movies.</p></div>
-        <div class="ft-vis rv fl"><div class="ft-cine"><span class="boost">${ic('vol', 13)} 200%</span><span class="play"><span>${ic('play', 26)}</span></span><div class="bar"><span>48:10</span><span class="wm-sl" style="pointer-events:none"><i class="f" style="width:42%;background:#fff"></i><i class="k" style="left:42%"></i></span><span>1:54:00</span></div></div></div>
+        <div class="rv fr"><p class="s-kicker">Cinema</p><h2>Your movies, with the sound turned up</h2><p>Drop in your own videos and watch them right in Wave. Quiet movie? Turn the volume past 100% — all the way to 200%.</p><ul>${tick('Volume up to 200% for quiet videos')}${tick('Jump back or forward 10 seconds, scrub anywhere')}${tick('A sleep timer that stops after a time or at the end of the video')}${tick('Full screen, repeat and shuffle')}</ul><p style="margin-top:10px">Try it: click the movie to pause, drag the bars.</p></div>
+        <div class="ft-vis cv rv fl">
+          <div class="cine" id="cine">
+            <div class="cine-scene">
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="csSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0b2b"/><stop offset=".4" stop-color="#3b1d5c"/><stop offset=".68" stop-color="#c2456b"/><stop offset=".88" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffc977"/></linearGradient>
+                  <linearGradient id="csSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a62"/><stop offset=".22" stop-color="#8a3462"/><stop offset=".6" stop-color="#3a1747"/><stop offset="1" stop-color="#120a24"/></linearGradient>
+                  <radialGradient id="csGlow"><stop offset="0" stop-color="#fff1c2" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb36b" stop-opacity=".5"/><stop offset="1" stop-color="#ff6a5c" stop-opacity="0"/></radialGradient>
+                  <clipPath id="csTop"><rect width="640" height="226"/></clipPath>
+                </defs>
+                <rect width="640" height="226" fill="url(#csSky)"/>
+                <g class="cs-stars" fill="#fff">${[[40, 30], [110, 62], [180, 22], [260, 48], [350, 18], [430, 55], [500, 28], [590, 44], [620, 12], [80, 90], [560, 85]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1 : 1.4}"/>`).join('')}</g>
+                <g class="cs-clouds" fill="#ffb8a8" opacity=".22"><ellipse cx="140" cy="120" rx="90" ry="9"/><ellipse cx="190" cy="132" rx="60" ry="6"/><ellipse cx="480" cy="104" rx="110" ry="8"/><ellipse cx="560" cy="150" rx="70" ry="6"/></g>
+                <g clip-path="url(#csTop)"><g class="cs-sun"><circle cx="320" cy="206" r="130" fill="url(#csGlow)"/><circle cx="320" cy="206" r="42" fill="#ffe2a0"/></g></g>
+                <path d="M0 226 L36 215 L80 221 L130 207 L190 219 L240 212 L290 226Z" fill="#2a1240"/>
+                <path d="M370 226 L420 211 L470 219 L530 201 L590 216 L640 207 L640 226Z" fill="#2a1240"/>
+                <rect y="226" width="640" height="134" fill="url(#csSea)"/>
+                <g class="cs-glint" fill="#ffe2a0">${[[232, 60], [244, 46], [256, 70], [268, 36], [280, 54], [292, 28], [304, 40], [316, 22]].map(([y, w]) => `<rect x="${320 - w / 2}" y="${y}" width="${w}" height="2.4" rx="1.2"/>`).join('')}</g>
+                <g class="cs-waves" fill="none" stroke="#ffc6a8" stroke-opacity=".28" stroke-width="1.4">${[262, 290, 322].map(y => `<path d="M0 ${y} ${Array.from({ length: 24 }, () => 'q 20 -5 40 0').join(' ')}"/>`).join('')}</g>
+                <g class="cs-waves b" fill="none" stroke="#ffc6a8" stroke-opacity=".18" stroke-width="1">${[276, 306, 342].map(y => `<path d="M0 ${y} ${Array.from({ length: 24 }, () => 'q 20 4 40 0').join(' ')}"/>`).join('')}</g>
+                <g class="cs-boat" fill="#1c0f2c"><path d="M120 231 h30 l-5 6 h-20z"/><path d="M135 230 v-20 l12 18z"/></g>
+                <g class="cs-birds" fill="none" stroke="#1a0d26" stroke-width="2" stroke-linecap="round"><path d="M0 70 q6 -6 12 0 q6 -6 12 0"/><path d="M30 84 q5 -5 10 0 q5 -5 10 0"/><path d="M-20 92 q4 -4 8 0 q4 -4 8 0"/></g>
+                <g class="cs-palm"><path d="M572 360 C 568 318 560 290 546 262" stroke="#0e0718" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#0e0718"><path d="M546 262 C 520 246 496 250 480 266 C 504 258 524 260 546 266Z"/><path d="M546 262 C 548 236 566 222 590 222 C 572 232 560 246 550 266Z"/><path d="M546 262 C 572 250 600 258 614 276 C 590 266 568 266 548 268Z"/><path d="M546 262 C 530 240 512 234 494 238 C 514 246 528 256 544 268Z"/><path d="M546 262 C 556 274 560 292 556 310 C 552 292 546 280 540 268Z"/></g></g>
+              </svg>
+            </div>
+            <div class="cine-top"><span>${ic('back', 15)}Summer trip.mp4</span><em>CINEMA</em></div>
+            <div class="cine-flash" id="cineFlash"></div>
+            <div class="cine-ui">
+              <div class="cine-tl"><span id="cineT">48:10</span><span class="wm-sl" data-s="cseek" id="cineSeek"><i class="f"></i><i class="k"></i></span><span>1:54:00</span></div>
+              <div class="cine-row">
+                <button data-c="rew" title="Back 10 seconds">−10</button><button class="main" data-c="play" id="cinePlay" aria-label="Play or pause"></button><button data-c="fwd" title="Forward 10 seconds">+10</button>
+                <span class="cine-vol"><button data-c="mute" id="cineMute" aria-label="Mute"></button><span class="wm-sl" data-s="cvol" id="cineVol"><i class="f"></i><i class="k"></i></span><b id="cineVolT">150%</b></span>
+                <span class="cine-pill"><button data-c="sleep" id="cineSleep">${ic('moon', 14)}<span>Sleep</span></button><button data-c="full" class="ico" title="Full screen" aria-label="Full screen">${ic('expand', 14)}</button></span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="s-center rv" style="margin-top:20px"><h2 style="font-size:clamp(26px,3vw,36px)">And a lot more</h2></div>
+      <div class="s-center rv" style="margin-top:20px"><h2 style="font-size:clamp(26px,3vw,36px)">And a lot more</h2><p>Pick a group, or look through all of it.</p></div>
+      <div class="s-chips rv" id="sChips">${[['all', 'Everything'], ['listen', 'Listening'], ['look', 'Make it yours'], ['pc', 'PC app'], ['you', 'Your stuff']].map(([g, n], i) => `<button data-g="${g}" class="${i ? '' : 'on'}">${n}</button>`).join('')}</div>
       <div class="s-extra" id="sGrid">${[
-        ['rows', 'Setlist mode', 'Line songs up in any order for tonight without touching your playlists.'],
-        ['edit', 'Trim like an editor', 'Cut the intro, the outro or any part in the middle of a song.'],
-        ['key', 'Your own key sounds', 'Give every keyboard shortcut its own sound — a click, a beat, a voice.'],
-        ['chart', 'Usage & streaks', 'See how much you listen and keep your login streak going.'],
-        ['grid', 'Your layout', 'Move and resize things on Home, reorder and rename the tabs.'],
-        ['download', 'Updates itself', 'New features arrive on their own — no reinstalling.']
-      ].map(([i, t, p], n) => `<div class="s-card glass rv" style="--d:${(n % 3) * .08}s"><span class="ci">${ic(i, 22)}</span><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>
+        ['listen', 'rows', 'Setlist mode', 'Line songs up in any order for tonight without touching your playlists.'],
+        ['listen', 'edit', 'Trim like an editor', 'Start a song later, stop it earlier, or cut a part out of the middle.'],
+        ['listen', 'moon', 'Sleep timer', 'The music fades out slowly and stops when you want it to.'],
+        ['listen', 'sliders', 'Equalizer & speed', 'Bass, mids and treble presets, and 50–200% speed that can keep the pitch.'],
+        ['listen', 'wave', 'Crossfade', 'Blend the end of one song into the next — up to 12 seconds.'],
+        ['listen', 'reset', 'Picks up where you left off', 'Open Wave again and it’s on the same song, at the same spot.'],
+        ['look', 'palette', 'Colours & buttons', 'Accent, background, text — and the colour of the buttons too.'],
+        ['look', 'image', 'Your own background', 'Any picture behind Wave, darkened or blurred the way you like.'],
+        ['look', 'edit', 'Dozens of fonts', 'Pick one from the list, or upload your own font file.'],
+        ['look', 'orbit', 'Black hole your way', 'Its colour, size, spin and stars — it can even follow your mouse.'],
+        ['look', 'grid', 'Your layout', 'Move and resize the boxes on Home, rename and reorder the tabs.'],
+        ['look', 'key', 'Your own key sounds', 'Give every keyboard shortcut its own sound — a click, a beat, a voice.'],
+        ['pc', 'download', 'Updates itself', 'New features arrive on their own — no reinstalling.'],
+        ['pc', 'pc', 'Opens with your PC', 'As the full window, as the widget, or minimized — your choice.'],
+        ['pc', 'mute', 'Panic mute', 'Silence everything in one press, even from inside a game.'],
+        ['you', 'chart', 'Usage & streaks', 'Milestones, a login streak and how much you listen.'],
+        ['you', 'user', 'Just a username', 'No email and no password — everything stays on your computer.'],
+        ['you', 'box', 'One-file backup', 'Save everything to one file and bring it all back any time.']
+      ].map(([g, i, t, p], n) => `<div class="s-card glass rv" data-g="${g}" style="--d:${(n % 3) * .08}s"><span class="ci">${ic(i, 22)}</span><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>
     </section>
 
     <section class="s-sec s-final">
@@ -412,6 +575,7 @@ function markup(){
   </div>
   <div id="siteDL" hidden>
     <section class="s-dl">
+      <div class="hole s-dlhole" aria-hidden="true"></div>
       <button class="s-back" data-sgo="home">${ic('back', 18)}Back</button>
       <h1>Download Wave</h1>
       <p class="s-lead">Pick your device. More are on the way.</p>
@@ -426,10 +590,11 @@ let built = false;
 function build(){
   built = true;
   const st = document.createElement('style'); st.id = 'siteCss'; st.textContent = CSS; document.head.appendChild(st);
+  document.documentElement.classList.add('siteon');   // the page itself never scrolls: only the website does, and it stops at the bottom
   const hole = document.getElementById('holeSpotI'); if (hole) hole.remove();
   root.classList.add('site'); root.innerHTML = markup();
   const slot = $('#sHoleSlot'); const h = hole || document.createElement('div'); h.id = 'holeSpotI'; h.className = 'hole s-hole'; slot.replaceWith(h);
-  reveal(); story(); demo(); toys();
+  reveal(); story(); demo(); toys(); startup(); cinema(); extras();
   root.addEventListener('scroll', onScroll, { passive: true });
   root.addEventListener('click', onClick);
   addEventListener('hashchange', route); addEventListener('popstate', route);
@@ -439,7 +604,7 @@ function build(){
 let io = null;
 function reveal(){
   if (!('IntersectionObserver' in window)) { $$('.rv', root).forEach(e => e.classList.add('in')); return; }
-  io = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('in', en.isIntersecting)), { root, threshold: .16 });
+  io = new IntersectionObserver(es => es.forEach(en => { en.target.classList.toggle('in', en.isIntersecting); en.target.dispatchEvent(new CustomEvent('seen', { detail: en.isIntersecting })); }), { root, threshold: .16 });
   $$('.rv', root).forEach(e => io.observe(e));
 }
 let ticking = false;
@@ -447,32 +612,38 @@ function onScroll(){ if (ticking) return; ticking = true; requestAnimationFrame(
 function onClick(e){
   if (e.target.closest('[data-sdl]')) { e.preventDefault(); if (location.hash !== '#download') location.hash = 'download'; else view('download'); return; }
   const g = e.target.closest('[data-sgo]'); if (!g) return; const t = g.dataset.sgo;
-  if (t === 'home') { home(); view('home'); root.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (t === 'home') { const was = curView; home(); view('home'); if (was === 'home') root.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (!$('#siteDL').hidden) { home(); view('home'); }
   const el = document.getElementById(t); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 const home = () => { if (location.hash) history.pushState(null, '', location.pathname + location.search); };
 function route(){ if (root.classList.contains('on')) view(location.hash === '#download' ? 'download' : 'home'); }
+// switching pages happens once (the back button, the link and the address can all ask for the same page at the same moment)
+let curView = '';
 function view(v, quiet){
+  if (v === curView) return; curView = v;
   const dl = v === 'download';
   $('#siteHome').hidden = dl; $('#siteDL').hidden = !dl;
-  if (dl) plats();
+  if (dl) { plats(); stopAudio(); }
   if (!quiet || dl) root.scrollTop = 0;
   onScroll();
 }
 function plats(){
   const ph = A.phone(), d = A.desktop();
-  if (d === null) A.findDesktop(() => { if (!$('#siteDL').hidden) plats(); });
-  const exe = d ? d.exe || d.page : '';
-  const win = ph ? `<p class="inst-note">Open this page on a Windows computer to download it.</p>`
-    : exe ? `<a class="btn primary" id="instDL" href="${esc(exe)}" ${d.page && exe === d.page ? 'target="_blank" rel="noopener"' : ''}>${ic('download', 18)}Download for Windows</a><p class="inst-note">Open the file you downloaded to install Wave. If Windows shows “Windows protected your PC”, click <b>More info</b> → <b>Run anyway</b>.</p>`
-    : d === null ? `<button class="btn primary" disabled>Looking for the download…</button>`
-    : `<a class="btn primary" href="https://github.com/${A.REPO}/releases/tag/desktop" target="_blank" rel="noopener">${ic('download', 18)}Open the download page</a>`;
-  const card = (cls, icn, name, sub, body, dl) => `<div class="s-plat glass ${cls}" style="--d:${dl}s"><span class="pi">${icn}</span><h3>${name}</h3><small>${sub}</small>${body}</div>`;
+  const card = (cls, icn, name, sub, body, dl, id) => `<div class="s-plat glass ${cls}" style="--d:${dl}s"><span class="pi">${icn}</span><h3>${name}</h3><small>${sub}</small><div class="s-pbody"${id ? ` id="${id}"` : ''}>${body}</div></div>`;
   const soon = '<button class="btn ghost" disabled>Coming soon</button>';
-  $('#sPlats').innerHTML = card('main', ic('pc', 26), 'Windows', `Windows 10 and 11 · Release ${A.RELEASE}`, win, 0)
+  if (!$('#sWinBody')) $('#sPlats').innerHTML = card('main', ic('pc', 26), 'Windows', `Windows 10 and 11 · Release ${A.RELEASE}`, '', 0, 'sWinBody')
     + card('off', ic('pc', 26), 'Mac', 'Coming soon', soon, .08) + card('off', ic('pc', 26), 'Linux', 'Coming soon', soon, .16)
     + card('off', ic('phone', 26), 'iPhone & Android', 'Not yet — Wave is on PC only right now', '<button class="btn ghost" disabled>Not available</button>', .24);
+  const fill = () => {   // only the Windows button changes once the download is found — the cards don't flash again
+    const d = A.desktop(), exe = d ? d.exe || d.page : '';
+    $('#sWinBody').innerHTML = ph ? `<p class="inst-note">Open this page on a Windows computer to download it.</p>`
+      : exe ? `<a class="btn primary" id="instDL" href="${esc(exe)}" ${d.page && exe === d.page ? 'target="_blank" rel="noopener"' : ''}>${ic('download', 18)}Download for Windows</a><p class="inst-note">Open the file you downloaded to install Wave. If Windows shows “Windows protected your PC”, click <b>More info</b> → <b>Run anyway</b>. If Wave is open, the installer closes it for you.</p>`
+      : d === null ? `<button class="btn primary" disabled>Looking for the download…</button>`
+      : `<a class="btn primary" href="https://github.com/${A.REPO}/releases/tag/desktop" target="_blank" rel="noopener">${ic('download', 18)}Open the download page</a>`;
+  };
+  fill();
+  if (d === null) A.findDesktop(() => { if ($('#sWinBody')) fill(); });
 }
 
 /* ---------- the story: Wave does it as you scroll ---------- */
@@ -533,18 +704,156 @@ function sparkler(cv){
   };
 }
 
+/* ---------- the black hole, drawn the same way as Wave's start-up ---------- */
+const rgbOf = h => { const n = parseInt(String(h).replace('#', ''), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+function holeView(cv, opt = {}){
+  const g = cv.getContext('2d'), hot = [255, 236, 210], white = [255, 255, 255];
+  const mix = (a, c, k) => a.map((v, i) => Math.round(v + (c[i] - v) * k)), css = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  const ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3), easeIn = x => Math.pow(clamp(x, 0, 1), 3);
+  let C1 = rgbOf(opt.c1 || '#3a8bff'), C2 = rgbOf(opt.c2 || '#7b5cff'), W = 0, H = 0, disk = null, diskR = 0, raf = 0, running = false, last = 0, t = 0, once = null;
+  const stars = Array.from({ length: opt.stars || 260 }, () => ({ r: Math.random(), a: Math.random() * Math.PI * 2, s: .5 + Math.random() * 1.5, tw: Math.random() * 6, c: Math.random() }));
+  function makeDisk(R){   // the glowing ring, worked out pixel by pixel once, then spun
+    const S = Math.ceil(R * 3.6) * 2, c = document.createElement('canvas'); c.width = c.height = S;
+    const d = c.getContext('2d'), img = d.createImageData(S, S), px = img.data, m = S / 2, r0 = R * 1.4, r1 = R * 3.55;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const dx = x - m, dy = y - m, r = Math.sqrt(dx * dx + dy * dy); if (r < r0 || r > r1) continue;
+      const k = (r - r0) / (r1 - r0), a = Math.atan2(dy, dx);
+      const edge = Math.min(1, (r - r0) / (R * .12)) * Math.pow(1 - k, 1.8);
+      const n = .62 + .22 * Math.sin(a * 3 + r * .045) * Math.sin(a * 5 - r * .09) + .16 * Math.sin(a * 11 + r * .21) + .1 * Math.sin(r * .9 + a * 2);
+      const v = Math.max(0, edge * n), col = mix(mix(hot, C1, Math.min(1, k * 2.4)), C2, Math.max(0, k * 1.6 - .5)), i = (y * S + x) * 4;
+      px[i] = col[0]; px[i + 1] = col[1]; px[i + 2] = col[2]; px[i + 3] = Math.min(255, v * 300);
+    }
+    d.putImageData(img, 0, 0); return c;
+  }
+  function fit(){
+    const b = cv.getBoundingClientRect(); if (!b.width || !b.height) return false;
+    if (disk && Math.abs(W - b.width) < .5 && Math.abs(H - b.height) < .5) return true;
+    const dpr = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const R = Math.min(W * .125, H * (opt.k || .16)); if (!disk || Math.abs(R - diskR) > 2) { diskR = R; disk = makeDisk(R); }
+    return true;
+  }
+  function draw(dt){
+    let inK = 1, outK = 0;
+    if (once) { inK = ease(t / 1.5); outK = easeIn((t - (once.len - .95)) / .76); }
+    const R = diskR * inK * (1 - outK), cx = W / 2, cy = H * (opt.cy || .44), far = Math.hypot(W, H) * .55, spin = t * .55 + outK * 3;
+    g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
+    g.globalCompositeOperation = 'lighter';
+    for (const s of stars) {   // stars spiralling in
+      const pull = .035 + .16 * (1 - s.r) + outK * 2.4;
+      s.r -= s.r * pull * dt; s.a += (.04 + .25 * Math.pow(1 - s.r, 2)) * dt * 2;
+      if (s.r < .03) { s.r = .9 + Math.random() * .2; s.a = Math.random() * Math.PI * 2; }
+      const r = s.r * far, x = cx + Math.cos(s.a) * r, y = cy + Math.sin(s.a) * r * .62;
+      if (Math.hypot(x - cx, y - cy) < diskR * 1.1 * inK) continue;
+      const al = Math.min(1, t / 1.2 + (once ? 0 : 1)) * (.35 + .65 * Math.abs(Math.sin(t * 1.3 + s.tw))) * (1 - outK * .6);
+      g.fillStyle = css(s.c < .7 ? white : mix(white, C1, .6), al); g.fillRect(x, y, s.s, s.s);
+    }
+    if (R > 1) {
+      let gr = g.createRadialGradient(cx, cy, R * .8, cx, cy, R * 5.5); gr.addColorStop(0, css(C1, .22 * inK)); gr.addColorStop(1, css(C1, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      const sc = R / diskR, Sz = disk.width;
+      const drawDisk = top => { g.save(); g.beginPath(); top ? g.rect(0, 0, W, cy) : g.rect(0, cy, W, H - cy); g.clip(); g.translate(cx, cy); g.scale(sc, sc * .27); g.rotate(spin); g.drawImage(disk, -Sz / 2, -Sz / 2); g.restore(); };
+      drawDisk(true);   // the far side, behind the hole
+      g.save(); g.beginPath(); g.rect(0, 0, W, cy); g.clip();   // the far side bent over the top by gravity
+      gr = g.createRadialGradient(cx, cy, R * 1.08, cx, cy, R * 2.15); gr.addColorStop(0, css(hot, .55)); gr.addColorStop(.25, css(C1, .32)); gr.addColorStop(1, css(C1, 0));
+      g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * 2.15, 0, Math.PI * 2); g.moveTo(cx + R * 1.08, cy); g.arc(cx, cy, R * 1.08, 0, Math.PI * 2, true); g.fill();
+      g.restore();
+      g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();   // the event horizon
+      g.globalCompositeOperation = 'lighter';
+      gr = g.createRadialGradient(cx, cy, R * .98, cx, cy, R * 1.22); gr.addColorStop(0, css(hot, 0)); gr.addColorStop(.12, css(hot, .9)); gr.addColorStop(.3, css(C1, .45)); gr.addColorStop(1, css(C1, 0));
+      g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * 1.22, 0, Math.PI * 2); g.moveTo(cx + R * .98, cy); g.arc(cx, cy, R * .98, 0, Math.PI * 2, true); g.fill();   // the thin photon ring
+      drawDisk(false);   // the near side, in front of the hole
+    }
+    if (once) {   // the flash as everything falls in
+      const fl = Math.max(0, 1 - Math.abs(t - (once.len - .22)) / .22);
+      if (fl > 0) { const gr = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .6); gr.addColorStop(0, css(white, .9 * fl)); gr.addColorStop(.25, css(C1, .5 * fl)); gr.addColorStop(1, css(C1, 0)); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+    }
+    const lg = opt.logo;
+    if (lg) {
+      lg.style.top = (cy + diskR * 1.85) + 'px';
+      if (once) { const k = ease((t - 1.1) / 1.3), o = k * (1 - easeIn((t - (once.len - .95)) / .66)); lg.style.opacity = o.toFixed(3); lg.style.transform = `translateY(${(1 - k) * -diskR * 1.4}px) scale(${(.7 + .3 * k) * (1 - outK * .5)})`; lg.style.filter = `blur(${((1 - k) * 10).toFixed(1)}px)`; }
+      else { lg.style.opacity = 1; lg.style.transform = ''; lg.style.filter = ''; }
+    }
+  }
+  function frame(T){
+    raf = 0; if (!running) return;
+    const now = T / 1000, dt = Math.min(.05, now - (last || now)); last = now; t += dt;
+    if (fit()) draw(dt);
+    if (once && t >= once.len) { const d = once.done; once = null; running = false; if (d) d(); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  const start = () => { if (running) return; running = true; last = 0; raf = requestAnimationFrame(frame); };
+  return {
+    start, stop(){ running = false; cancelAnimationFrame(raf); raf = 0; },
+    get running(){ return running; },
+    colors(c1, c2){ C1 = rgbOf(c1); if (c2) C2 = rgbOf(c2); disk = null; },
+    playOnce(len, done){ once = { len, done }; t = 0; stars.forEach(s => { s.r = .2 + Math.random() * .9; }); start(); },
+    cancel(){ once = null; running = false; cancelAnimationFrame(raf); }
+  };
+}
+// a black hole that only spins while you can see it
+function liveHole(cv, host, opt){ const hv = holeView(cv, opt); host.addEventListener('seen', e => { if (e.detail && !host.closest('[hidden]')) hv.start(); else hv.stop(); }); return hv; }
+
+/* ---------- 30-second previews: the official ones from Apple Music, played straight from Apple (nothing is stored here) ---------- */
+const PREV = {}, PEND = {};
+const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
+let jsonpN = 0;
+function previewOf(n){
+  if (n in PREV) return Promise.resolve(PREV[n]);
+  if (PEND[n]) return PEND[n];
+  const s = SONGS[n];
+  return PEND[n] = new Promise(res => {
+    const cb = '__wavePreview' + (++jsonpN), sc = document.createElement('script');
+    let to = 0;
+    const done = v => { if (n in PREV) return; PREV[n] = v; delete PEND[n]; clearTimeout(to); window[cb] = () => {}; sc.remove(); res(v); };
+    window[cb] = j => {
+      const t = norm(s.t), a = norm(s.a), list = ((j && j.results) || []).filter(r => r && r.previewUrl && /^https:\/\//.test(r.previewUrl) && norm(r.trackName).startsWith(t) && norm(r.artistName).includes(a));
+      const pick = list.find(r => r.trackExplicitness !== 'explicit') || list[0];
+      done(pick ? { url: pick.previewUrl, link: /^https:\/\//.test(pick.trackViewUrl || '') ? pick.trackViewUrl : '' } : false);
+    };
+    to = setTimeout(() => done(false), 8000);
+    sc.onerror = () => done(false);
+    sc.src = `https://itunes.apple.com/search?term=${encodeURIComponent(s.t + ' ' + s.a)}&media=music&entity=song&limit=15&callback=${cb}`;
+    document.head.appendChild(sc);
+  });
+}
+const SILENT = (() => { const n = 400, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, s) => { for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i); }; w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44); let s = ''; b.forEach(x => s += String.fromCharCode(x)); return 'data:audio/wav;base64,' + btoa(s); })();
+const au = new Audio(); au.preload = 'auto';
+let unlocked = false, warned = false;
+function unlock(){ if (unlocked) return; unlocked = true; try { au.src = SILENT; au.play().catch(() => {}); } catch (e) {} }   // phones only allow sound that starts from a tap
+function stopAudio(){ if (D.playing) { D.playing = false; try { au.pause(); } catch (e) {} paintAll(); } }
+
 /* ---------- the demo: a Wave you can click around in ---------- */
-const D = { list: PLS[0].s.slice(), i: 0, playing: false, t: 0, vol: 70, shuffle: false, repeat: 'all', view: 'home', pl: null, timer: 0, wg: false };
+const D = { list: PLS[0].s.slice(), i: 0, playing: false, t: 0, dur: 30, src: 'none', link: '', loadN: 0, vol: 70, shuffle: false, repeat: 'all', view: 'home', pl: null };
 const cur = () => SONGS[D.list[D.i]];
 function demo(){
   const w = $('#dmWrap');
   w.addEventListener('click', demoClick);
-  slider($('#dmBar'), 'seek', f => { D.t = f * cur().d; paintBar(true); });
-  slider($('#dmBar'), 'vol', f => { D.vol = Math.round(f * 100); paintBar(true); });
-  slider($('#dmWg'), 'seek', f => { D.t = f * cur().d; paintBar(true); });
-  slider($('#dmWg'), 'vol', f => { D.vol = Math.round(f * 100); paintBar(true); });
+  const seek = f => { D.t = f * D.dur; if (D.src === 'prev' && isFinite(au.duration)) { try { au.currentTime = f * au.duration; } catch (e) {} } paintBar(true); };
+  const vol = f => { D.vol = Math.round(f * 100); applyVol(); paintBar(true); };
+  slider($('#dmBar'), 'seek', seek); slider($('#dmBar'), 'vol', vol);
+  slider($('#dmWg'), 'seek', seek); slider($('#dmWg'), 'vol', vol);
+  au.addEventListener('ended', () => { if (D.src === 'prev') ended(); });
+  au.addEventListener('error', () => { if (D.src === 'prev' && au.src !== SILENT) { D.src = 'none'; if (D.playing && !warned) { warned = true; toast('That preview could not play — carrying on without sound'); } } });
   views(); paintBar(); setInterval(tickDemo, 250);
 }
+function applyVol(){ try { au.volume = clamp(D.vol / 100, 0, 1); } catch (e) {} }
+async function load(){
+  const n = D.list[D.i], my = ++D.loadN;
+  D.t = 0; D.dur = 30; D.src = 'load'; D.link = ''; try { au.pause(); } catch (e) {}
+  paintBar();
+  const p = await previewOf(n); if (my !== D.loadN) return;
+  if (!p) { D.src = 'none'; if (D.playing && !warned) { warned = true; toast('Couldn’t load the preview — it plays without sound'); } paintBar(); return; }
+  D.src = 'prev'; D.link = p.link; au.src = p.url; applyVol();
+  if (D.playing) au.play().catch(() => { if (my === D.loadN && D.playing) { D.src = 'none'; paintBar(); } });
+  paintBar();
+  const nx = D.list[(D.i + 1) % D.list.length]; if (!(nx in PREV)) previewOf(nx);   // get the next one ready
+}
+function setPlaying(on){
+  D.playing = on;
+  if (on) { unlock(); if (D.src === 'prev') au.play().catch(() => {}); else if (D.src !== 'load') load(); }
+  else { try { au.pause(); } catch (e) {} }
+  paintAll();
+}
+function ended(){ if (D.repeat === 'one') { D.t = 0; if (D.src === 'prev') { au.currentTime = 0; au.play().catch(() => {}); } } else if (D.i < D.list.length - 1 || D.repeat === 'all') next(); else { D.playing = false; paintAll(); } }
 function slider(host, name, set){
   let drag = false;
   const at = (el, e) => { const b = el.getBoundingClientRect(); return clamp((e.clientX - b.left) / b.width, 0, 1); };
@@ -554,28 +863,30 @@ function slider(host, name, set){
 }
 function tickDemo(){
   if (!D.playing) return;
-  D.t += .25;
-  if (D.t >= cur().d) { if (D.repeat === 'one') D.t = 0; else if (D.i < D.list.length - 1 || D.repeat === 'all') next(); else { D.playing = false; D.t = cur().d; } }
+  if (D.src === 'prev') { D.t = au.currentTime || 0; if (isFinite(au.duration) && au.duration > 0) D.dur = au.duration; }
+  else if (D.src === 'none') { D.t += .25; if (D.t >= D.dur) return ended(); }
   paintBar(true);
 }
-function next(){ D.i = D.shuffle ? (D.i + 1 + Math.floor(Math.random() * (D.list.length - 1))) % D.list.length : (D.i + 1) % D.list.length; D.t = 0; paintAll(); }
-function prev(){ if (D.t > 3) D.t = 0; else D.i = (D.i - 1 + D.list.length) % D.list.length, D.t = 0; paintAll(); }
-function play(list, i){ D.list = list.slice(); D.i = i; D.t = 0; D.playing = true; paintAll(); }
+function next(){ D.i = D.shuffle ? (D.i + 1 + Math.floor(Math.random() * (D.list.length - 1))) % D.list.length : (D.i + 1) % D.list.length; load(); paintAll(); }
+function prev(){ if (D.t > 3) { D.t = 0; if (D.src === 'prev') au.currentTime = 0; paintBar(true); } else { D.i = (D.i - 1 + D.list.length) % D.list.length; load(); paintAll(); } }
+function play(list, i){ D.list = list.slice(); D.i = i; unlock(); D.playing = true; load(); paintAll(); }
 function paintAll(){ paintBar(); paintLists(); }
 let toastT = 0;
 function toast(msg){ const t = $('#dmToast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
 function greet(){ const h = new Date().getHours(); return h >= 22 || h < 4 ? 'Up late?' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
 function rowsHTML(list, ctx){ return list.map((n, i) => { const s = SONGS[n]; const isCur = SONGS[D.list[D.i]] === s && D.list.join() === list.join(); return `<div class="wm-row${isCur ? ' cur' : ''}${isCur && D.playing ? ' playing' : ''}" data-play="${ctx}:${i}">${art(s)}<span class="m"><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span>${eq}<span class="tm">${fmt(s.d)}</span></div>`; }).join(''); }
 const ALL = SONGS.map((s, i) => i);
+const BTNS = [['', 'Same as accent'], ['#ffffff', 'White'], ['#ff5fa2', 'Pink'], ['#3ddc84', 'Green'], ['#ffd34d', 'Yellow'], ['#ff6b4a', 'Orange']];
 function views(){
   const v = $$('#dm .dm-view');
   v[0].innerHTML = `<div class="dm-greet">${greet()}</div><p class="dm-sub">${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
     <div class="dm-grid2"><div class="dm-card"><h5>Your songs <button class="wm-btn" data-dm="add">${ic('upload', 14)}Add songs</button></h5><div class="dm-list" data-list="all">${rowsHTML(ALL.slice(0, 6), 'all')}</div></div>
     <div style="display:grid;gap:12px;align-content:start"><div class="dm-card"><h5>Milestones</h5><div class="dm-pills"><span class="on">3-day streak</span><span>50 songs played</span><span class="on">10 hours</span><span>First playlist</span></div></div>
-    <div class="dm-card"><h5>Release ${esc(A.RELEASE)}</h5><p style="color:rgba(238,242,255,.6);font-size:12.5px;line-height:1.5">Widget mode, panic keys, your own start-up, pointer and fonts.</p></div></div></div>`;
+    <div class="dm-card"><h5>Release ${esc(A.RELEASE)}</h5><p style="color:rgba(238,242,255,.6);font-size:12.5px;line-height:1.5">Widget mode, panic keys, your own start-up, pointer, fonts and button colours.</p></div></div></div>`;
   v[2].innerHTML = `<h4 style="font-size:24px;margin-bottom:12px">Cinema</h4><div class="dm-movies">${[['Summer trip.mp4', '#ff9966,#ff5e62'], ['Concert.mkv', '#4568dc,#b06ab3'], ['Movie night.mp4', '#0f2027,#2c5364'], ['Birthday.mov', '#f7971e,#ffd200']].map(([n, g]) => `<button class="dm-movie" data-dm="movie" style="background:linear-gradient(135deg,${g})"><span>${n}</span></button>`).join('')}</div>`;
   v[3].innerHTML = `<h4 style="font-size:24px;margin-bottom:12px">Settings</h4><div class="dm-set">
     <div class="dm-card row"><span><b>Accent colour</b></span><span class="dm-sw">${['#5ee7ff', '#ff5fa2', '#3ddc84', '#ffd34d', '#b48cff'].map((c, i) => `<button data-dacc="${c}" class="${i ? '' : 'on'}" style="background:${c}" aria-label="Accent colour"></button>`).join('')}</span></div>
+    <div class="dm-card row"><span><b>Button colour</b><br><small style="color:rgba(238,242,255,.55)">Play buttons and main buttons</small></span><span class="dm-sw">${BTNS.map(([c, n], i) => `<button data-dbtn="${c}" class="${i ? '' : 'on'}${c ? '' : ' auto'}" style="${c ? `background:${c}` : ''}" aria-label="${n}" title="${n}"></button>`).join('')}</span></div>
     <div class="dm-card row"><span><b>Font</b></span><span class="dm-seg">${[['Standard', ''], ['Rounded', '"Arial Rounded MT Bold","Nunito",sans-serif'], ['Serif', 'Georgia,serif'], ['Mono', 'ui-monospace,Consolas,monospace']].map(([n, f], i) => `<button data-dfont="${esc(f)}" class="${i ? '' : 'on'}">${n}</button>`).join('')}</span></div>
     <div class="dm-card row"><span><b>Start-up animation</b><br><small style="color:rgba(238,242,255,.55)">The black hole, or your own video</small></span><button class="wm-btn pri" data-dm="boot">${ic('play', 14)}Watch it</button></div>
     <div class="dm-card row"><span><b>Widget mode</b><br><small style="color:rgba(238,242,255,.55)">A small player on top of everything</small></span><button class="wm-btn pri" data-dm="widget">${ic('mini', 14)}Switch</button></div>
@@ -595,44 +906,146 @@ function paintLists(){
   if ($$('#dm .dm-view')[1].classList.contains('on')) plsView();
 }
 function paintBar(fromTick){
-  const s = cur(), f = clamp(D.t / s.d, 0, 1), bar = $('#dmBar');
-  if (!fromTick || !bar.firstChild) bar.innerHTML = `<div class="who">${art(s, 40)}<span class="m"><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span></div>
-    <div class="mid"><div class="ctl"><button class="wm-ib${D.shuffle ? ' on' : ''}" data-dm="shuf">${ic('shuffle', 17)}</button><button class="wm-ib" data-dm="prev">${ic('prev', 18)}</button><button class="wm-ib big" data-dm="toggle">${ic(D.playing ? 'pause' : 'play', 20)}</button><button class="wm-ib" data-dm="next">${ic('next', 18)}</button><button class="wm-ib${D.repeat !== 'off' ? ' on' : ''}" data-dm="rep" style="position:relative">${ic('repeat', 17)}${D.repeat === 'one' ? '<b style="position:absolute;right:5px;bottom:4px;font-size:8px">1</b>' : ''}</button></div>
-    <div class="tl"><span data-v="tc">${fmt(D.t)}</span><span class="wm-sl" data-s="seek"><i class="f"></i><i class="k"></i></span><span>${fmt(s.d)}</span></div></div>
-    <div class="vol"><button class="wm-ib" data-dm="mute">${ic(D.vol ? 'vol' : 'mute', 17)}</button><span class="wm-sl" data-s="vol"><i class="f"></i><i class="k"></i></span><button class="wm-ib" data-dm="widget">${ic('mini', 17)}</button></div>`;
+  const s = cur(), f = clamp(D.t / D.dur, 0, 1), bar = $('#dmBar');
+  const note = D.src === 'load' ? '<span class="dm-pv">Loading preview…</span>' : D.link ? `<a class="dm-pv" href="${esc(D.link)}" target="_blank" rel="noopener noreferrer">30-sec preview · Apple Music ↗</a>` : '<span class="dm-pv">30-sec preview</span>';
+  if (!fromTick || !bar.firstChild) bar.innerHTML = `<div class="who">${art(s, 40)}<span class="m"><b>${esc(s.t)}</b><small>${esc(s.a)}</small>${note}</span></div>
+    <div class="mid"><div class="ctl"><button class="wm-ib${D.shuffle ? ' on' : ''}" data-dm="shuf" aria-label="Shuffle">${ic('shuffle', 17)}</button><button class="wm-ib" data-dm="prev" aria-label="Previous">${ic('prev', 18)}</button><button class="wm-ib big" data-dm="toggle" aria-label="Play or pause">${ic(D.playing ? 'pause' : 'play', 20)}</button><button class="wm-ib" data-dm="next" aria-label="Next">${ic('next', 18)}</button><button class="wm-ib${D.repeat !== 'off' ? ' on' : ''}" data-dm="rep" style="position:relative" aria-label="Repeat">${ic('repeat', 17)}${D.repeat === 'one' ? '<b style="position:absolute;right:5px;bottom:4px;font-size:8px">1</b>' : ''}</button></div>
+    <div class="tl"><span data-v="tc">${fmt(D.t)}</span><span class="wm-sl" data-s="seek"><i class="f"></i><i class="k"></i></span><span data-v="td">${fmt(D.dur)}</span></div></div>
+    <div class="vol"><button class="wm-ib" data-dm="mute" aria-label="Mute">${ic(D.vol ? 'vol' : 'mute', 17)}</button><span class="wm-sl" data-s="vol"><i class="f"></i><i class="k"></i></span><button class="wm-ib" data-dm="widget" aria-label="Widget mode">${ic('mini', 17)}</button></div>`;
   const put = (el, v) => { if (!el) return; el.querySelector('.f').style.width = v * 100 + '%'; el.querySelector('.k').style.left = v * 100 + '%'; };
-  put(bar.querySelector('[data-s="seek"]'), f); put(bar.querySelector('[data-s="vol"]'), D.vol / 100); const tc = bar.querySelector('[data-v="tc"]'); if (tc) tc.textContent = fmt(D.t);
+  put(bar.querySelector('[data-s="seek"]'), f); put(bar.querySelector('[data-s="vol"]'), D.vol / 100);
+  const tc = bar.querySelector('[data-v="tc"]'); if (tc) tc.textContent = fmt(D.t); const td = bar.querySelector('[data-v="td"]'); if (td) td.textContent = fmt(D.dur);
   // the widget copy
   const wg = $('#dmWg');
-  if (!fromTick || !wg.firstChild) { wg.innerHTML = widgetHTML('', s, D.playing); const sh = wg.querySelector('[data-w="shuf"]'); sh.classList.toggle('on', D.shuffle); wg.querySelector('[data-w="rep"]').classList.toggle('on', D.repeat !== 'off'); }
-  put(wg.querySelector('[data-w="seek"]'), f); put(wg.querySelector('[data-w="vol"]'), D.vol / 100); wg.querySelector('[data-w="tc"]').textContent = fmt(D.t);
+  if (!fromTick || !wg.firstChild) { wg.innerHTML = widgetHTML('', s, D.playing); wg.querySelector('[data-w="shuf"]').classList.toggle('on', D.shuffle); wg.querySelector('[data-w="rep"]').classList.toggle('on', D.repeat !== 'off'); }
+  put(wg.querySelector('[data-w="seek"]'), f); put(wg.querySelector('[data-w="vol"]'), D.vol / 100); wg.querySelector('[data-w="tc"]').textContent = fmt(D.t); wg.querySelector('[data-w="td"]').textContent = fmt(D.dur);
 }
+let dmHole = null;
+function demoBoot(){
+  const bt = $('#dmBoot'); if (bt.classList.contains('on')) return;
+  if (!dmHole) dmHole = holeView($('#dmBootCv'), { logo: $('#dmBoot .lg'), c1: getComputedStyle($('#dm')).getPropertyValue('--a').trim() || '#3a8bff' });
+  dmHole.colors(getComputedStyle($('#dm')).getPropertyValue('--a').trim() || '#3a8bff', '#7b5cff');
+  bt.classList.add('on'); dmHole.playOnce(5, () => bt.classList.remove('on'));
+}
+const lumOf = h => { const [r, g, b] = rgbOf(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
 function demoClick(e){
   const r = e.target.closest('[data-play]');
-  if (r) { const [ctx, i] = r.dataset.play.split(':'), list = ctx === 'all' ? ALL.slice(0, 6) : PLS[+ctx.slice(2)].s; if (D.list.join() === list.join() && D.i === +i) { D.playing = !D.playing; paintAll(); } else play(list, +i); return; }
+  if (r) { const [ctx, i] = r.dataset.play.split(':'), list = ctx === 'all' ? ALL.slice(0, 6) : PLS[+ctx.slice(2)].s; if (D.list.join() === list.join() && D.i === +i) setPlaying(!D.playing); else play(list, +i); return; }
   const t = e.target.closest('[data-dt]');
   if (t) { D.view = t.dataset.dt; $$('#dm [data-dt]').forEach(b => { b.classList.toggle('on', b.dataset.dt === D.view); if (b.classList.contains('wm-btn')) b.classList.toggle('pri', b.dataset.dt === D.view); }); $$('#dm .dm-view').forEach(v => v.classList.toggle('on', v.dataset.dv === D.view)); if (D.view === 'pls') plsView(); return; }
   const ac = e.target.closest('[data-dacc]'); if (ac) { $('#dmWrap').style.setProperty('--sa', ac.dataset.dacc); $$('#dm [data-dacc]').forEach(b => b.classList.toggle('on', b === ac)); return; }
+  const bc = e.target.closest('[data-dbtn]');
+  if (bc) { const c = bc.dataset.dbtn, w = $('#dmWrap'); w.classList.toggle('mybtn', !!c); if (c) { w.style.setProperty('--btnc', c); w.style.setProperty('--onbtn', lumOf(c) > .6 ? '#061018' : '#ffffff'); } else { w.style.removeProperty('--btnc'); w.style.removeProperty('--onbtn'); } $$('#dm [data-dbtn]').forEach(b => b.classList.toggle('on', b === bc)); return; }
   const fo = e.target.closest('[data-dfont]'); if (fo) { $('#dmWrap').style.fontFamily = fo.dataset.dfont || ''; $$('#dm [data-dfont]').forEach(b => b.classList.toggle('on', b === fo)); return; }
   const w = e.target.closest('[data-w]');
-  if (w) { const k = w.dataset.w; if (k === 'play') { D.playing = !D.playing; paintAll(); } else if (k === 'next') next(); else if (k === 'prev') prev(); else if (k === 'shuf') { D.shuffle = !D.shuffle; paintAll(); } else if (k === 'rep') { D.repeat = { all: 'one', one: 'off', off: 'all' }[D.repeat]; paintAll(); } else if (k === 'full' || k === 'list') { $('#dmWrap').classList.remove('widget'); } return; }
+  if (w) { const k = w.dataset.w; if (k === 'play') setPlaying(!D.playing); else if (k === 'next') next(); else if (k === 'prev') prev(); else if (k === 'shuf') { D.shuffle = !D.shuffle; paintAll(); } else if (k === 'rep') { D.repeat = { all: 'one', one: 'off', off: 'all' }[D.repeat]; paintAll(); } else if (k === 'full' || k === 'list') { $('#dmWrap').classList.remove('widget'); } return; }
   const b = e.target.closest('[data-dm]'); if (!b) return;
   switch (b.dataset.dm) {
-    case 'toggle': D.playing = !D.playing; paintAll(); break;
+    case 'toggle': setPlaying(!D.playing); break;
     case 'next': next(); break;
     case 'prev': prev(); break;
     case 'shuf': D.shuffle = !D.shuffle; paintAll(); break;
     case 'rep': D.repeat = { all: 'one', one: 'off', off: 'all' }[D.repeat]; paintAll(); toast(D.repeat === 'one' ? 'Repeat this song' : D.repeat === 'all' ? 'Repeat the playlist' : 'Repeat off'); break;
-    case 'mute': D.vol = D.vol ? 0 : 70; paintBar(); break;
+    case 'mute': D.vol = D.vol ? 0 : 70; applyVol(); paintBar(); break;
     case 'add': toast('In the app, drop your songs here — the demo can’t add any'); break;
     case 'movie': toast('In the app, your video plays right here'); break;
     case 'pl': D.pl = +b.dataset.i; plsView(); break;
     case 'back': D.pl = null; plsView(); break;
-    case 'plplay': { const p = PLS[D.pl]; if (D.list.join() === p.s.join()) { D.playing = !D.playing; paintAll(); } else play(p.s, 0); break; }
+    case 'plplay': { const p = PLS[D.pl]; if (D.list.join() === p.s.join()) setPlaying(!D.playing); else play(p.s, 0); break; }
     case 'widget': $('#dmWrap').classList.add('widget'); break;
     case 'full': $('#dmWrap').classList.remove('widget'); break;
-    case 'boot': { const bt = $('#dmBoot'); bt.classList.add('on'); setTimeout(() => bt.classList.remove('on'), 3200); break; }
+    case 'boot': demoBoot(); break;
   }
+}
+
+/* ---------- the start-up: the real black hole, your own video, your own sound and the settings ---------- */
+let suHole = null, suColor = '#3a8bff';
+function realStartup(){
+  if (!window.WaveBoot || WaveBoot.playing) return;
+  const acc = getComputedStyle(root).getPropertyValue('--sa').trim() || '#5ee7ff';
+  WaveBoot.play('hole', { accent: acc, bhColor: suColor, accent2: '#7b5cff' }, { preview: true });
+}
+function startup(){
+  const box = $('#ftSu'); if (!box) return;
+  const vis = box.closest('.rv');
+  suHole = holeView($('#suCv'), { logo: $('#suLogo'), k: .15, cy: .42 });
+  const tab = id => {
+    $$('[data-su]', box).forEach(b => b.classList.toggle('on', b.dataset.su === id));
+    $$('.su-pane', box).forEach(p => p.classList.toggle('on', p.dataset.sp === id));
+    if (id === 'hole' && vis.classList.contains('in')) suHole.start(); else suHole.stop();
+  };
+  vis.addEventListener('seen', e => { if (e.detail && $('.su-pane.on', box).dataset.sp === 'hole') suHole.start(); else suHole.stop(); });
+  // your own video: drag the edges to pick the part that plays
+  const tl = $('#suTl'), LEN = 12;
+  let a = 1.5, b = 7, drag = null;
+  const paintCut = () => { $('#suSel').style.left = a / LEN * 100 + '%'; $('#suSel').style.width = (b - a) / LEN * 100 + '%'; $('#suInfo').textContent = `Plays ${a.toFixed(1)}s → ${b.toFixed(1)}s · ${(b - a).toFixed(1)} seconds`; };
+  tl.addEventListener('pointerdown', e => { const h = e.target.closest('[data-h]'); if (!h) return; drag = h.dataset.h; h.setPointerCapture(e.pointerId); e.preventDefault(); });
+  tl.addEventListener('pointermove', e => { if (!drag) return; const r = tl.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width, 0, 1) * LEN; if (drag === 'a') a = clamp(x, 0, b - .5); else b = clamp(x, a + .5, LEN); paintCut(); });
+  tl.addEventListener('pointerup', () => { drag = null; });
+  paintCut();
+  // the start-up sound
+  let sndT = 0;
+  box.addEventListener('click', e => {
+    const t = e.target.closest('[data-su]'); if (t) return tab(t.dataset.su);
+    const f = e.target.closest('[data-sufit]'); if (f) { $$('[data-sufit]', box).forEach(x => x.classList.toggle('on', x === f)); $('#suStage').classList.toggle('fit', f.dataset.sufit === 'contain'); return; }
+    const tg = e.target.closest('[data-sutog]'); if (tg) { const on = !tg.querySelector('.su-sw').classList.contains('on'); tg.querySelector('.su-sw').classList.toggle('on', on); tg.setAttribute('aria-checked', on); if (tg.dataset.sutog === 'anim') $('#suOff').hidden = on; return; }
+    const sty = e.target.closest('[data-sustyle]'); if (sty) { $$('[data-sustyle]', box).forEach(x => x.classList.toggle('on', x === sty)); return; }
+    const c = e.target.closest('[data-sucol]'); if (c) { suColor = c.dataset.sucol; suHole.colors(suColor); $$('[data-sucol]', box).forEach(x => x.classList.toggle('on', x === c)); return; }
+    if (e.target.closest('[data-suplay]')) { const w = $('#suWave'); clearTimeout(sndT); w.classList.remove('play'); void w.offsetWidth; w.classList.add('play'); sndT = setTimeout(() => w.classList.remove('play'), 4300); return; }
+    if (e.target.closest('[data-suwatch]')) realStartup();
+  });
+}
+
+/* ---------- Cinema: a movie you can pause, scrub and turn up to 200% ---------- */
+function cinema(){
+  const c = $('#cine'); if (!c) return;
+  const host = c.closest('.rv'), LEN = 6840;
+  let t = 2890, playing = true, vol = 150, sleep = 0;
+  const SL = ['Sleep', '15 min', '30 min', 'End of video'];
+  const paint = () => {
+    $('#cineT').textContent = hms(t);
+    const f = t / LEN; $('#cineSeek .f').style.width = f * 100 + '%'; $('#cineSeek .k').style.left = f * 100 + '%';
+    $('#cineVol .f').style.width = vol / 2 + '%'; $('#cineVol .k').style.left = vol / 2 + '%';
+    const lb = $('#cineVolT'); lb.textContent = vol ? vol + '%' : 'Muted'; lb.classList.toggle('boost', vol > 100);
+    $('#cinePlay').innerHTML = ic(playing ? 'pause' : 'play', 22); c.classList.toggle('paused', !playing);
+    $('#cineSleep span').textContent = SL[sleep]; $('#cineSleep').classList.toggle('on', !!sleep);
+    $('#cineMute').innerHTML = ic(vol ? 'vol' : 'mute', 18);
+  };
+  const hms = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+  const flash = () => { const f = $('#cineFlash'); f.innerHTML = ic(playing ? 'play' : 'pause', 30); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
+  slider(c, 'cseek', f => { t = f * LEN; paint(); });
+  slider(c, 'cvol', f => { vol = Math.round(f * 40) * 5; paint(); });
+  c.addEventListener('click', e => {
+    const b = e.target.closest('[data-c]');
+    if (!b) { if (e.target.closest('.cine-scene')) { playing = !playing; flash(); paint(); } return; }
+    switch (b.dataset.c) {
+      case 'play': playing = !playing; flash(); break;
+      case 'rew': t = Math.max(0, t - 10); break;
+      case 'fwd': t = Math.min(LEN - 1, t + 10); break;
+      case 'mute': vol = vol ? 0 : 100; break;
+      case 'sleep': sleep = (sleep + 1) % SL.length; break;
+      case 'full': try { if (document.fullscreenElement) document.exitFullscreen(); else if (c.requestFullscreen) c.requestFullscreen().catch(() => {}); } catch (er) {} break;
+    }
+    paint();
+  });
+  host.addEventListener('seen', e => c.classList.toggle('run', !!e.detail));
+  setInterval(() => { if (playing && c.classList.contains('run')) { t = (t + 1) % LEN; paint(); } }, 1000);
+  paint();
+}
+
+/* ---------- “And a lot more”: pick a group ---------- */
+function extras(){
+  const chips = $('#sChips'), grid = $('#sGrid'); if (!chips) return;
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('[data-g]'); if (!b) return; const g = b.dataset.g;
+    $$('[data-g]', chips).forEach(x => x.classList.toggle('on', x === b));
+    let n = 0;
+    $$('.s-card', grid).forEach(card => {
+      const show = g === 'all' || card.dataset.g === g;
+      card.hidden = !show;
+      if (show) { card.style.setProperty('--d', (n++ % 8) * .045 + 's'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
+    });
+  });
 }
 
 /* ---------- the feature toys ---------- */
