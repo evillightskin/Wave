@@ -23,6 +23,8 @@ for (const sw of ['disable-renderer-backgrounding', 'disable-background-timer-th
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 if (!app.requestSingleInstanceLock()) app.quit();
+// Windows: tie the open window to the "Wave" shortcut, so the taskbar shows that name (not an old, long description)
+if (process.platform === 'win32') app.setAppUserModelId('com.lightskinsuicide.wave');
 else {
   let win = null, widget = null, widgetMode = false, widgetTall = false, tallShift = 0, hiddenBy = null, discord = null, updater = null, conv = null, ROOT = WEB;
   const startAs = process.argv.includes('--widget') ? 'widget' : process.argv.includes('--minimized') ? 'min' : 'full';
