@@ -8,6 +8,7 @@ Play your own music anywhere — fully offline, no account service needed.
 - `sw.js` — keeps it working offline
 - `cinema.js` — the Cinema tab (videos)
 - `widget.html` — the small player for widget mode (Windows app)
+- `site-player.jpg`, `site-widget.png` — pictures used on the website
 - `manifest.webmanifest` — app name ("Wave") and icons
 - `apple-touch-icon.png` — iPhone/iPad home-screen icon
 - `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` — Android and computer icons
@@ -23,7 +24,7 @@ Play your own music anywhere — fully offline, no account service needed.
 
 1. Upload the new files over the old ones (same names).
 2. Each time you change anything, bump `VERSION` at the top of `sw.js` (e.g. `wave-mp4-v11` → `wave-mp4-v12`).
-3. In `index.html`, raise `BUILD` by one (the line `const APP_VERSION = 1, BUILD = 25;`). The Windows app looks at this number to know an update is out, so keep the line written exactly like that.
+3. In `index.html`, raise `BUILD` by one (the line `const APP_VERSION = 1, BUILD = 26;`). The Windows app looks at this number to know an update is out, so keep the line written exactly like that.
 4. The version people see is the line below it: `const RELEASE = '1.0';` — change it to `'1.1'`, `'1.2'`… when you want the Home screen to say "Release 1.1".
 5. Computers with the Wave app get the update by themselves within a few minutes of opening Wave.
 
@@ -52,3 +53,8 @@ The launch page shows a "Download Wave for Windows (.exe)" button once the deskt
 - **Any audio or video file**: files the player can't play as they are (WMA, AIFF, APE, AVI, WMV, MKV, FLV, MPG, movies with Dolby or DTS sound…) are converted with FFmpeg, which comes inside the installer. The original file is never changed.
 
 These need the new installer once; after that, updates arrive by themselves again.
+
+## The website
+
+Opening the site in a browser shows the Wave website (what it is, features, and a Download page at `…/#download`).
+Only the Windows download is offered; Mac, Linux and phones show "coming soon". The app itself still only runs as the Windows app.

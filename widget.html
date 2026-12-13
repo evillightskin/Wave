@@ -103,6 +103,11 @@ body.tall .more{display:flex}
     if (th.on) r.setProperty('--on', th.on); if (th.text) r.setProperty('--text', th.text); if (th.font) r.setProperty('--font', th.font);
     if (th.bg) { const m = /^#?([0-9a-f]{6})$/i.exec(th.bg); if (m) { const n = parseInt(m[1], 16); r.setProperty('--bgc', [n >> 16 & 255, n >> 8 & 255, n & 255].join(',')); } }
     if (th.alpha != null) r.setProperty('--alpha', Math.max(.35, Math.min(1, th.alpha)));
+    if ('cursor' in th) {   // your own mouse pointer, as in the full Wave
+      let el = document.getElementById('curStyle'); if (!el) { el = document.createElement('style'); el.id = 'curStyle'; document.head.appendChild(el); }
+      const c = th.cursor, ok = c && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.url || '');
+      el.textContent = ok ? `html,html *{cursor:url("${c.url}") ${Math.round(+c.x || 0)} ${Math.round(+c.y || 0)}, auto!important}` : '';
+    }
   }
   // a slider with a round handle. onMove while dragging (local only), onSet when let go
   function slider(el, onMove, onSet){
