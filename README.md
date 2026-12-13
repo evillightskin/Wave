@@ -24,7 +24,7 @@ Play your own music anywhere — fully offline, no account service needed.
 
 1. Upload the new files over the old ones (same names).
 2. Each time you change anything, bump `VERSION` at the top of `sw.js` (e.g. `wave-mp4-v11` → `wave-mp4-v12`).
-3. In `index.html`, raise `BUILD` by one (the line `const APP_VERSION = 1, BUILD = 28;`). The Windows app looks at this number to know an update is out, so keep the line written exactly like that.
+3. In `index.html`, raise `BUILD` by one (the line `const APP_VERSION = 1, BUILD = 29;`). The Windows app looks at this number to know an update is out, so keep the line written exactly like that.
 4. The version people see is the line below it: `const RELEASE = '1.0';` — change it to `'1.1'`, `'1.2'`… when you want the Home screen to say "Release 1.1".
 5. Computers with the Wave app get the update by themselves within a few minutes of opening Wave.
 
@@ -56,7 +56,7 @@ These need the new installer once; after that, updates arrive by themselves agai
 
 ## The website
 
-Opening the site in a browser shows the Wave website (`site.js`): a scroll story that shows Wave adding songs, playing them and turning into the widget, a demo you can click around in (songs play the official 30-second previews from Apple Music, streamed from Apple — no song files are on the site, and nothing uploads), the best features with small toys to try, a Join the Discord button, and a Download page at `…/#download`. The website never plays the start-up animation — that is only in the app. The start-up section draws the same black hole as the app and has a button to watch the real start-up.
+Opening the site in a browser shows the Wave website (`site.js`): a scroll story that shows Wave adding songs, playing them and turning into the widget, a demo you can click around in (songs play the official 30-second previews from Apple Music, streamed from Apple — no song files are on the site, and nothing uploads), the best features with small toys to try, a Join the Discord button, and a Download page at `…/#download`. The website never plays the start-up animation — that is only in the app.
 
 When the link is pasted into Discord, iMessage and so on, the preview shows **Wave.mp4**, a short line about it, and the icon on the side. Apps remember previews for a while, so an old preview can take a day or so to change.
 Only the Windows download is offered; Mac, Linux and phones show "coming soon". The app itself still only runs as the Windows app.

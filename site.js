@@ -193,8 +193,6 @@ html.siteon #big{display:none}
 .dm-bar .ctl{display:flex;align-items:center;gap:6px}
 .dm-bar .tl{display:flex;align-items:center;gap:10px;width:100%;font-size:11px;color:rgba(238,242,255,.55);font-variant-numeric:tabular-nums}
 .dm-bar .vol{display:flex;align-items:center;gap:6px;width:150px}
-.dm-pv{display:block;font-size:10.5px;font-weight:700;color:var(--a);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
-a.dm-pv:hover{text-decoration:underline}
 .dm-wrap.mybtn .wm-ib.big,.dm-wrap.mybtn .wg .ctl .wm-ib.big,.dm-wrap.mybtn .wm-btn.pri{background:var(--btnc);color:var(--onbtn)}
 .dm-sw button.auto{background:conic-gradient(var(--a),#fff,var(--a))}
 .dm-toast{position:absolute;left:50%;bottom:86px;transform:translate(-50%,20px);opacity:0;background:#141a2e;border:1px solid rgba(255,255,255,.12);padding:10px 16px;border-radius:12px;font-weight:600;font-size:13px;transition:opacity .3s,transform .35s;pointer-events:none;white-space:nowrap;z-index:5}
@@ -203,7 +201,7 @@ a.dm-pv:hover{text-decoration:underline}
 .dm-boot.on{opacity:1;pointer-events:auto}
 .dm-boot .lg{position:absolute;left:0;right:0;text-align:center;font-size:34px;font-weight:800;letter-spacing:-.02em;opacity:0;line-height:1}
 .dm-boot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.dm-boot .lg i,.su-logo i{font-style:normal;font-size:.4em;color:var(--a,var(--sa))}
+.dm-boot .lg i{font-style:normal;font-size:.4em;color:var(--a,var(--sa))}
 .dm-wg{display:grid;justify-items:center;gap:14px;position:absolute;left:50%;top:50%;transform:translate(-50%,-40%) scale(.8);opacity:0;pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .dm-wrap.widget .dm{transform:scale(.7);opacity:0;filter:blur(6px);pointer-events:none}
 .dm-wrap.widget .dm-wg{transform:translate(-50%,-50%) scale(1.1);opacity:1;pointer-events:auto}
@@ -236,52 +234,6 @@ a.dm-pv:hover{text-decoration:underline}
 .ft-screen .wm-np{position:absolute;inset:12px;transition:opacity .25s,transform .3s}
 .ft-screen.hidden{background:#fff}.ft-screen.hidden .wm-np{opacity:0;transform:scale(.95)}
 .ft-screen .msg{position:absolute;inset:0;display:grid;place-items:center;color:#334;font-weight:700;font-size:13px;opacity:0;transition:opacity .3s}.ft-screen.hidden .msg{opacity:1}
-/* start-up: tabs with the real black hole, your own video, your own sound and the settings */
-.ft-vis.su{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;min-height:420px}
-.su-tabs{display:flex;gap:4px;padding:10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-.su-tabs::-webkit-scrollbar{display:none}
-.su-tabs button{flex:none;border:0;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:13.5px;padding:8px 12px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
-.su-tabs button:hover{color:var(--text)}.su-tabs button.on{background:color-mix(in srgb,var(--sa) 18%,transparent);color:var(--sa)}
-.su-body{position:relative;flex:1;min-height:360px}
-.su-pane{position:absolute;inset:0;padding:18px;opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none;display:flex;flex-direction:column}
-.su-pane.on{opacity:1;transform:none;pointer-events:auto}
-.su-pane[data-sp=hole]{padding:0;background:#01020a;border-radius:0 0 24px 24px;overflow:hidden}
-#suCv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.su-logo{position:absolute;left:0;right:0;text-align:center;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;pointer-events:none}
-.su-watch{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap}
-.su-stage{position:relative;height:150px;border-radius:12px;overflow:hidden;background:#000}
-.su-film{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#000 0 18%,transparent 19%),repeating-radial-gradient(circle at 50% 50%,var(--sa) 0 3px,transparent 3px 22px),linear-gradient(135deg,#2b1055,#7597de);animation:suZoom 3s linear infinite;transition:transform .5s}
-.su-stage.fit .su-film{inset:14px 22%;border-radius:6px}
-@keyframes suZoom{from{background-size:100% 100%,100% 100%,100% 100%}to{background-size:100% 100%,160% 160%,100% 100%}}
-.su-name{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700}
-.su-tl{position:relative;height:46px;margin:14px 0 6px;border-radius:8px;background:repeating-linear-gradient(90deg,#2b2350 0 34px,#3b2c6b 34px 68px);touch-action:none}
-.su-sel{position:absolute;top:-3px;bottom:-3px;border:3px solid var(--sa);border-radius:8px;box-shadow:0 0 0 9999px rgba(0,0,0,.45)}
-.su-tl{overflow:hidden}
-.su-sel i{position:absolute;top:0;bottom:0;width:16px;background:var(--sa);cursor:ew-resize;display:grid;place-items:center}
-.su-sel i::after{content:"";width:3px;height:16px;border-radius:2px;background:rgba(0,0,0,.45)}
-.su-sel i[data-h=a]{left:-3px;border-radius:5px 0 0 5px}.su-sel i[data-h=b]{right:-3px;border-radius:0 5px 5px 0}
-.su-info{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.su-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
-.su-row:first-of-type{border-top:0}
-.su-row small{display:block;color:var(--muted);font-size:12px}
-.su-seg{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--hover)}
-.su-seg button{border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer}
-.su-seg button.on{background:var(--sa);color:#061018}
-.su-tog{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:none;color:var(--text);font:inherit;font-size:14px;text-align:left;cursor:pointer;padding:0}
-.su-sw{flex:none;width:42px;height:24px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;transition:background .25s}
-.su-sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .25s}
-.su-sw.on{background:var(--sa)}.su-sw.on::after{transform:translateX(18px)}
-.su-snd{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--hover)}
-.su-snd b{display:block}.su-snd small{color:var(--muted);font-size:12.5px}
-.su-pbtn{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--sa);color:#061018;display:grid;place-items:center;cursor:pointer}
-.su-wave{position:relative;display:flex;align-items:center;gap:3px;height:70px;margin:16px 0 6px}
-.su-wave i{flex:1;border-radius:3px;background:color-mix(in srgb,var(--sa) 45%,transparent);height:var(--h)}
-.su-wave::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;opacity:0}
-.su-wave.play::after{opacity:1;animation:suRun 4.2s linear forwards}
-.su-wave.play i{animation:suBar .5s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.07s)}
-@keyframes suRun{to{left:100%}}@keyframes suBar{to{transform:scaleY(.55)}}
-.su-note{font-size:13px;color:var(--muted);line-height:1.5}
-.su-cols{display:flex;gap:6px}.su-cols button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer}.su-cols button.on{border-color:#fff}
 /* Cinema: a movie that really plays */
 .ft-vis.cv{padding:12px;min-height:0}
 .cine{position:relative;width:100%;max-width:560px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;color:#fff;user-select:none;box-shadow:0 30px 60px -25px #000}
@@ -446,41 +398,11 @@ function markup(){
         </div>
         <div class="dm-wg"><div id="dmWg"></div><button class="wm-btn dm-wgback" data-dm="full">${ic('expand', 14)}Back to the full player</button></div>
       </div>
-      <p class="dm-note rv">Songs play 30-second previews from Apple Music. Nothing is uploaded — adding your own music needs the app.</p>
+      <p class="dm-note rv">Song previews: Apple Music. Nothing is uploaded — adding your own music needs the app.</p>
     </section>
 
     <section class="s-sec" id="s-features">
       <div class="s-center rv"><p class="s-kicker">Why Wave</p><h2>The stuff you won't find anywhere else</h2></div>
-      <div class="ft">
-        <div class="rv fl"><p class="s-kicker">Start-up</p><h2>A black hole every time it opens</h2><p>Every time Wave opens, a black hole forms, spins and pulls the Wave logo out of the dark — then everything falls in and your music is there.</p><p style="margin-top:10px">Don’t want the black hole? Make the intro yours: upload any video or animation, cut out the part you want right inside Wave, and add your own start-up sound. Try the tabs.</p><ul>${tick('Your own intro video or animation, any length')}${tick('A built-in editor: drag the edges to pick the part that plays')}${tick('Fill the screen or show all of it, with or without its sound')}${tick('Your own start-up sound — Wave opens when it ends (up to 10 seconds)')}${tick('Pick the black hole’s colour, or turn the start-up off')}</ul></div>
-        <div class="ft-vis su rv fr" id="ftSu">
-          <div class="su-tabs" role="tablist"><button data-su="hole" class="on">Black hole</button><button data-su="video">Your own video</button><button data-su="sound">Start-up sound</button><button data-su="set">Settings</button></div>
-          <div class="su-body">
-            <div class="su-pane on" data-sp="hole"><canvas id="suCv"></canvas><span class="su-logo" id="suLogo">Wave<i>.mp4</i></span><button class="btn sm primary su-watch" data-suwatch>${ic('play', 15)}Watch the real start-up</button></div>
-            <div class="su-pane" data-sp="video">
-              <div class="su-stage" id="suStage"><div class="su-film"></div><span class="su-name">my-intro.mp4 · 12 seconds</span></div>
-              <div class="su-tl" id="suTl"><div class="su-sel" id="suSel"><i data-h="a"></i><i data-h="b"></i></div></div>
-              <div class="su-info" id="suInfo"></div>
-              <div class="su-row"><span>How it fits</span><span class="su-seg"><button data-sufit="cover" class="on">Fill the screen</button><button data-sufit="contain">Show all of it</button></span></div>
-              <div class="su-row"><button class="su-tog" data-sutog="snd" role="switch" aria-checked="true"><span>Play the video’s own sound</span><span class="su-sw on"></span></button></div>
-            </div>
-            <div class="su-pane" data-sp="sound">
-              <div class="su-snd"><button class="su-pbtn" data-suplay aria-label="Play it">${ic('play', 18)}</button><span><b>intro-sound.mp3</b><small>Start-up sound · 4.2 seconds</small></span></div>
-              <div class="su-wave" id="suWave">${Array.from({ length: 48 }, (_, i) => `<i style="--h:${(18 + Math.abs(Math.sin(i * .7) * 50 + Math.sin(i * 2.3) * 20)).toFixed(0)}%;--i:${i}"></i>`).join('')}</div>
-              <p class="su-note">It plays as Wave opens, and Wave only opens once it ends — up to 10 seconds of it. Any sound file works: a voice, a beat, a song.</p>
-              <div class="su-row"><span>Start-up sound volume</span><b>80%</b></div>
-            </div>
-            <div class="su-pane" data-sp="set">
-              <div class="su-row"><button class="su-tog" data-sutog="anim" role="switch" aria-checked="true"><span>Play the start-up animation<small>Plays each time Wave opens</small></span><span class="su-sw on"></span></button></div>
-              <p class="su-note" id="suOff" hidden>Off: Wave opens straight away (your start-up sound still plays if you set one).</p>
-              <div class="su-row"><span>Animation</span><span class="su-seg"><button data-sustyle="hole" class="on">Black hole</button><button data-sustyle="video">My own video</button></span></div>
-              <div class="su-row"><span>Black hole colour</span><span class="su-cols">${['#3a8bff', '#ff5fa2', '#3ddc84', '#ffb547', '#b48cff'].map((c, i) => `<button data-sucol="${c}" class="${i ? '' : 'on'}" style="background:${c}" aria-label="Black hole colour"></button>`).join('')}</span></div>
-              <div class="su-row"><span>Start-up sound<small>Upload any sound</small></span><span class="su-seg"><button class="on" style="pointer-events:none">intro-sound.mp3</button></span></div>
-              <div class="su-row"><span>See it</span><button class="btn sm primary" data-suwatch>${ic('play', 15)}Watch it</button></div>
-            </div>
-          </div>
-        </div>
-      </div>
       <div class="ft flip">
         <div class="rv fr"><p class="s-kicker">Widget mode</p><h2>A player that floats over everything</h2><p>Press one key and Wave shrinks into a small player that stays on top — perfect while gaming. Shuffle, repeat, volume, the song bar, your playlists: all there.</p><ul>${tick('Drag it anywhere, it remembers the spot')}${tick('Keyboard shortcuts work in it too')}${tick('Can open as a widget when your PC starts')}</ul></div>
         <div class="ft-vis rv fl">${widgetHTML('ftWg', SONGS[0], true)}</div>
@@ -594,7 +516,7 @@ function build(){
   const hole = document.getElementById('holeSpotI'); if (hole) hole.remove();
   root.classList.add('site'); root.innerHTML = markup();
   const slot = $('#sHoleSlot'); const h = hole || document.createElement('div'); h.id = 'holeSpotI'; h.className = 'hole s-hole'; slot.replaceWith(h);
-  reveal(); story(); demo(); toys(); startup(); cinema(); extras();
+  reveal(); story(); demo(); toys(); cinema(); extras();
   root.addEventListener('scroll', onScroll, { passive: true });
   root.addEventListener('click', onClick);
   addEventListener('hashchange', route); addEventListener('popstate', route);
@@ -789,8 +711,6 @@ function holeView(cv, opt = {}){
     cancel(){ once = null; running = false; cancelAnimationFrame(raf); }
   };
 }
-// a black hole that only spins while you can see it
-function liveHole(cv, host, opt){ const hv = holeView(cv, opt); host.addEventListener('seen', e => { if (e.detail && !host.closest('[hidden]')) hv.start(); else hv.stop(); }); return hv; }
 
 /* ---------- 30-second previews: the official ones from Apple Music, played straight from Apple (nothing is stored here) ---------- */
 const PREV = {}, PEND = {};
@@ -907,8 +827,7 @@ function paintLists(){
 }
 function paintBar(fromTick){
   const s = cur(), f = clamp(D.t / D.dur, 0, 1), bar = $('#dmBar');
-  const note = D.src === 'load' ? '<span class="dm-pv">Loading preview…</span>' : D.link ? `<a class="dm-pv" href="${esc(D.link)}" target="_blank" rel="noopener noreferrer">30-sec preview · Apple Music ↗</a>` : '<span class="dm-pv">30-sec preview</span>';
-  if (!fromTick || !bar.firstChild) bar.innerHTML = `<div class="who">${art(s, 40)}<span class="m"><b>${esc(s.t)}</b><small>${esc(s.a)}</small>${note}</span></div>
+  if (!fromTick || !bar.firstChild) bar.innerHTML = `<div class="who">${art(s, 40)}<span class="m"><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span></div>
     <div class="mid"><div class="ctl"><button class="wm-ib${D.shuffle ? ' on' : ''}" data-dm="shuf" aria-label="Shuffle">${ic('shuffle', 17)}</button><button class="wm-ib" data-dm="prev" aria-label="Previous">${ic('prev', 18)}</button><button class="wm-ib big" data-dm="toggle" aria-label="Play or pause">${ic(D.playing ? 'pause' : 'play', 20)}</button><button class="wm-ib" data-dm="next" aria-label="Next">${ic('next', 18)}</button><button class="wm-ib${D.repeat !== 'off' ? ' on' : ''}" data-dm="rep" style="position:relative" aria-label="Repeat">${ic('repeat', 17)}${D.repeat === 'one' ? '<b style="position:absolute;right:5px;bottom:4px;font-size:8px">1</b>' : ''}</button></div>
     <div class="tl"><span data-v="tc">${fmt(D.t)}</span><span class="wm-sl" data-s="seek"><i class="f"></i><i class="k"></i></span><span data-v="td">${fmt(D.dur)}</span></div></div>
     <div class="vol"><button class="wm-ib" data-dm="mute" aria-label="Mute">${ic(D.vol ? 'vol' : 'mute', 17)}</button><span class="wm-sl" data-s="vol"><i class="f"></i><i class="k"></i></span><button class="wm-ib" data-dm="widget" aria-label="Widget mode">${ic('mini', 17)}</button></div>`;
@@ -956,44 +875,6 @@ function demoClick(e){
     case 'full': $('#dmWrap').classList.remove('widget'); break;
     case 'boot': demoBoot(); break;
   }
-}
-
-/* ---------- the start-up: the real black hole, your own video, your own sound and the settings ---------- */
-let suHole = null, suColor = '#3a8bff';
-function realStartup(){
-  if (!window.WaveBoot || WaveBoot.playing) return;
-  const acc = getComputedStyle(root).getPropertyValue('--sa').trim() || '#5ee7ff';
-  WaveBoot.play('hole', { accent: acc, bhColor: suColor, accent2: '#7b5cff' }, { preview: true });
-}
-function startup(){
-  const box = $('#ftSu'); if (!box) return;
-  const vis = box.closest('.rv');
-  suHole = holeView($('#suCv'), { logo: $('#suLogo'), k: .15, cy: .42 });
-  const tab = id => {
-    $$('[data-su]', box).forEach(b => b.classList.toggle('on', b.dataset.su === id));
-    $$('.su-pane', box).forEach(p => p.classList.toggle('on', p.dataset.sp === id));
-    if (id === 'hole' && vis.classList.contains('in')) suHole.start(); else suHole.stop();
-  };
-  vis.addEventListener('seen', e => { if (e.detail && $('.su-pane.on', box).dataset.sp === 'hole') suHole.start(); else suHole.stop(); });
-  // your own video: drag the edges to pick the part that plays
-  const tl = $('#suTl'), LEN = 12;
-  let a = 1.5, b = 7, drag = null;
-  const paintCut = () => { $('#suSel').style.left = a / LEN * 100 + '%'; $('#suSel').style.width = (b - a) / LEN * 100 + '%'; $('#suInfo').textContent = `Plays ${a.toFixed(1)}s → ${b.toFixed(1)}s · ${(b - a).toFixed(1)} seconds`; };
-  tl.addEventListener('pointerdown', e => { const h = e.target.closest('[data-h]'); if (!h) return; drag = h.dataset.h; h.setPointerCapture(e.pointerId); e.preventDefault(); });
-  tl.addEventListener('pointermove', e => { if (!drag) return; const r = tl.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width, 0, 1) * LEN; if (drag === 'a') a = clamp(x, 0, b - .5); else b = clamp(x, a + .5, LEN); paintCut(); });
-  tl.addEventListener('pointerup', () => { drag = null; });
-  paintCut();
-  // the start-up sound
-  let sndT = 0;
-  box.addEventListener('click', e => {
-    const t = e.target.closest('[data-su]'); if (t) return tab(t.dataset.su);
-    const f = e.target.closest('[data-sufit]'); if (f) { $$('[data-sufit]', box).forEach(x => x.classList.toggle('on', x === f)); $('#suStage').classList.toggle('fit', f.dataset.sufit === 'contain'); return; }
-    const tg = e.target.closest('[data-sutog]'); if (tg) { const on = !tg.querySelector('.su-sw').classList.contains('on'); tg.querySelector('.su-sw').classList.toggle('on', on); tg.setAttribute('aria-checked', on); if (tg.dataset.sutog === 'anim') $('#suOff').hidden = on; return; }
-    const sty = e.target.closest('[data-sustyle]'); if (sty) { $$('[data-sustyle]', box).forEach(x => x.classList.toggle('on', x === sty)); return; }
-    const c = e.target.closest('[data-sucol]'); if (c) { suColor = c.dataset.sucol; suHole.colors(suColor); $$('[data-sucol]', box).forEach(x => x.classList.toggle('on', x === c)); return; }
-    if (e.target.closest('[data-suplay]')) { const w = $('#suWave'); clearTimeout(sndT); w.classList.remove('play'); void w.offsetWidth; w.classList.add('play'); sndT = setTimeout(() => w.classList.remove('play'), 4300); return; }
-    if (e.target.closest('[data-suwatch]')) realStartup();
-  });
 }
 
 /* ---------- Cinema: a movie you can pause, scrub and turn up to 200% ---------- */
