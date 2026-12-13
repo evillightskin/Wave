@@ -24,8 +24,11 @@ app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
-  let win = null, widget = null, widgetMode = false, widgetTall = false, tallShift = 0, hiddenBy = null, discord = null, updater = null, conv = null, ROOT = WEB, startedAt = Date.now();
+  let win = null, widget = null, widgetMode = false, widgetTall = false, tallShift = 0, hiddenBy = null, discord = null, updater = null, conv = null, ROOT = WEB;
   const startAs = process.argv.includes('--widget') ? 'widget' : process.argv.includes('--minimized') ? 'min' : 'full';
+  // Opened by Windows at start-up as a widget or minimized: the full window shows first so the start-up animation and sound play
+  // like any other time, and it turns into the widget (or minimizes) when they finish.
+  let pendingStart = startAs === 'full' ? null : startAs, bootPlaying = null;
   const dataFile = name => path.join(app.getPath('userData'), name);
   const readJSON = name => { try { return JSON.parse(fs.readFileSync(dataFile(name), 'utf8')); } catch (e) { return null; } };
   const writeJSON = (name, v) => { try { fs.writeFileSync(dataFile(name), JSON.stringify(v)); } catch (e) {} };
@@ -41,7 +44,12 @@ else {
       webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false }
     });
     let shown = false;
-    const first = () => { if (shown || !win) return; shown = true; if (startAs === 'widget') openWidget(); else if (startAs === 'min') { win.showInactive(); win.minimize(); } else win.show(); };
+    const first = () => {
+      if (shown || !win) return; shown = true;
+      if (!pendingStart) { win.show(); return; }
+      if (bootPlaying === false) { applyStart(); return; }   // no start-up animation: go straight to the widget / minimized
+      win.show(); setTimeout(() => { if (pendingStart) applyStart(); }, 25000);   // (in case the page never says it finished)
+    };
     win.once('ready-to-show', first); setTimeout(first, 4000);   // never stay invisible, even if the page is slow
     win.loadURL('wave://app/index.html');
     // links like Donate open in the normal browser, never inside the app
@@ -78,6 +86,10 @@ else {
     } else if (!hiddenBy) widget.show();
     if (win) win.hide();
     toPage('wave:widget-mode', true);
+  }
+  function applyStart() {
+    const as = pendingStart; pendingStart = null; if (!as || !win) return;
+    if (as === 'widget') openWidget(); else { if (!win.isVisible()) win.showInactive(); win.minimize(); }
   }
   function closeWidget() {
     widgetMode = false;
@@ -134,7 +146,7 @@ else {
   }
   app.on('second-instance', bringBack);
 
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
     // Use the newest copy of Wave that has been downloaded, or the one from the installer if there is none (or it is broken).
     try { updater = new WebUpdater({ bundled: WEB, store: path.join(app.getPath('userData'), 'wave-updates'), base: UPDATE_FROM, fetchImpl: (u, o) => net.fetch(u, o) }); ROOT = updater.root(); } catch (e) { updater = null; ROOT = WEB; }
     try { conv = new Converter({ tempDir: path.join(app.getPath('temp'), 'wave-convert') }); } catch (e) { conv = null; }
@@ -151,6 +163,8 @@ else {
     if (process.platform !== 'darwin') Menu.setApplicationMenu(null);
     discord = new DiscordPresence(DISCORD_APP_ID);
     ipcMain.on('wave:presence', (event, info) => { try { discord.set(activityFor(info, CREDIT)); } catch (e) {} });
+    ipcMain.on('wave:boot-state', (e, playing) => { if (fromMain(e)) bootPlaying = !!playing; });
+    ipcMain.on('wave:boot-done', e => { if (fromMain(e) && pendingStart && win && win.isVisible()) applyStart(); });
 
     // widget
     ipcMain.handle('wave:widget', (e, on) => { if (!fromMain(e) && !fromWidget(e)) return widgetMode; if (on) openWidget(); else closeWidget(); return widgetMode; });
@@ -200,19 +214,20 @@ else {
     ipcMain.handle('wave:media-done', (e, name) => { if (conv) conv.done(name); });
     ipcMain.handle('wave:media-stop', (e, id) => { if (conv) conv.stop(id); });
 
+    // Look for a newer Wave before the window opens (2.5 seconds at most), so a new version starts straight away and the
+    // start-up animation is never cut off by a reload. Anything found later is used the next time Wave opens.
+    let early = null;
+    if (updater) {
+      early = updater.check().catch(() => null);
+      const r = await Promise.race([early, new Promise(res => setTimeout(() => res('late'), 2500))]);
+      if (r && r !== 'late' && r.updated) ROOT = updater.root();
+      updater.inUse = ROOT;
+    }
     createWindow();
     app.on('activate', () => { if (!win) createWindow(); });
-    // Look for a newer Wave shortly after starting, then every few hours. Right after start-up it is switched to at once;
-    // later on the page is only told, and the new copy is used the next time Wave is opened (so music is never interrupted).
-    const look = async () => {
-      if (!updater) return;
-      try {
-        const r = await updater.check(); if (!r || !r.updated) return;
-        if (Date.now() - startedAt < 15000 && win) { ROOT = updater.root(); win.webContents.reloadIgnoringCache(); if (widget) widget.webContents.reloadIgnoringCache(); }
-        else if (win) win.webContents.send('wave:update', r.build);
-      } catch (e) {}
-    };
-    setTimeout(look, 1500); setInterval(look, 4 * 60 * 60 * 1000);
+    const told = r => { if (r && r.updated && win && updater.root() !== ROOT) win.webContents.send('wave:update', r.build); };
+    if (early) early.then(told);
+    setInterval(async () => { if (updater) { try { told(await updater.check()); } catch (e) {} } }, 4 * 60 * 60 * 1000);
   });
 
   app.on('will-quit', () => { try { globalShortcut.unregisterAll(); } catch (e) {} });

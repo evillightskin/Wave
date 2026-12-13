@@ -60,7 +60,8 @@ class WebUpdater {
       fs.rmSync(dir, { recursive: true, force: true }); fs.renameSync(part, dir);
       const tmp = path.join(this.store, 'current.json.tmp');
       fs.writeFileSync(tmp, JSON.stringify({ dir: name, build, at: new Date().toISOString() })); fs.renameSync(tmp, path.join(this.store, 'current.json'));
-      for (const d of fs.readdirSync(this.store)) if (/^web-\d+(\.part)?$/.test(d) && d !== name) { try { fs.rmSync(path.join(this.store, d), { recursive: true, force: true }); } catch (e) {} }   // older copies
+      for (const d of fs.readdirSync(this.store)) if (/^web-\d+(\.part)?$/.test(d) && d !== name && path.join(this.store, d) !== this.inUse) {   // (not the copy this session is running from)
+         try { fs.rmSync(path.join(this.store, d), { recursive: true, force: true }); } catch (e) {} }   // older copies
       this.log('Wave updated to build ' + build);
       return { updated: true, build };
     } catch (e) { this.log('update check failed: ' + (e && e.message)); return { updated: false, build: have }; }
