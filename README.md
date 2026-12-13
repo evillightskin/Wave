@@ -23,7 +23,7 @@ Play your own music anywhere — fully offline, no account service needed.
 
 1. Upload the new files over the old ones (same names).
 2. Each time you change anything, bump `VERSION` at the top of `sw.js` (e.g. `wave-mp4-v11` → `wave-mp4-v12`).
-3. In `index.html`, raise `BUILD` by one (the line `const APP_VERSION = 1, BUILD = 24;`). The Windows app looks at this number to know an update is out, so keep the line written exactly like that.
+3. In `index.html`, raise `BUILD` by one (the line `const APP_VERSION = 1, BUILD = 25;`). The Windows app looks at this number to know an update is out, so keep the line written exactly like that.
 4. The version people see is the line below it: `const RELEASE = '1.0';` — change it to `'1.1'`, `'1.2'`… when you want the Home screen to say "Release 1.1".
 5. Computers with the Wave app get the update by themselves within a few minutes of opening Wave.
 

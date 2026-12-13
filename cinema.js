@@ -166,7 +166,7 @@
     if (C.user !== S.user) { closePlayer(true); return load().then(render); }
     if (C.cur) return;   // the player is on screen
     const size = C.items.reduce((a, m) => a + (m.size || 0), 0);
-    page.innerHTML = `<div class="wr-head"><div><h1 class="page-title">Cinema</h1><p class="wr-period">${C.items.length ? plural(C.items.length, 'video') + ' · ' + fmtBytes(size) : 'Your own videos, offline'}</p></div>
+    page.innerHTML = `<div class="wr-head"><div><h1 class="page-title">${esc(A.tabName ? A.tabName('cinema') : 'Cinema')}</h1><p class="wr-period">${C.items.length ? plural(C.items.length, 'video') + ' · ' + fmtBytes(size) : 'Your own videos, offline'}</p></div>
       <button class="btn sm primary" data-c="add">${ic('plus', 16)}Add videos</button></div>
       ${C.items.length ? `<div class="cine-grid">${C.items.map(card).join('')}</div>` : `<div class="empty"><div class="big">${ic('film', 30)}</div><b>No videos yet</b>Add MP4 or other video files from this device. They are stored here and play with no internet.</div>`}`;
   }

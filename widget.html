@@ -4,46 +4,56 @@
 <meta charset="UTF-8">
 <title>Wave</title>
 <style>
+/* The window is 360 × 132 (and 360 × 452 with the list open). Every row has a fixed height so no font can push anything off the edge. */
 :root{--accent:#5ee7ff;--accent2:#7b5cff;--on:#061018;--text:#eef2ff;--bgc:1,2,10;--alpha:.92;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
 :focus,:focus-visible{outline:none!important}
 html,body{height:100%;background:transparent;overflow:hidden;font-family:var(--font);color:var(--text);-webkit-font-smoothing:antialiased}
-.card{position:absolute;inset:0;border-radius:18px;background:rgba(var(--bgc),var(--alpha));border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;overflow:hidden;-webkit-app-region:drag}
+.card{position:absolute;inset:0;border-radius:18px;background:rgba(var(--bgc),var(--alpha));border:1px solid rgba(255,255,255,.1);overflow:hidden;-webkit-app-region:drag}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%);pointer-events:none}
-.top{position:relative;display:flex;gap:12px;padding:12px 12px 0;align-items:center;height:96px;flex:none}
-.art{width:72px;height:72px;border-radius:12px;flex:none;overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:28px;color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.top{position:absolute;left:12px;right:12px;top:12px;height:72px;display:flex;gap:12px}
+.art{width:62px;height:62px;margin-top:5px;border-radius:12px;flex:none;overflow:hidden;display:grid;place-items:center;font:800 26px/1 var(--font);color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent))}
 .art img{width:100%;height:100%;object-fit:cover;display:block}
-.info{min-width:0;flex:1;padding-right:56px}
-.t{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.r{font-size:12.5px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.ctl{display:flex;align-items:center;gap:4px;margin-top:8px}
-button{-webkit-app-region:no-drag;border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:grid;place-items:center;border-radius:50%;width:32px;height:32px;opacity:.85}
+.info{min-width:0;flex:1;display:flex;flex-direction:column}
+.t{height:20px;font-size:14.5px;line-height:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:58px}
+.r{height:17px;font-size:12.5px;line-height:17px;opacity:.68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:58px}
+.ctl{height:34px;margin-top:1px;display:flex;align-items:center;gap:2px}
+button{-webkit-app-region:no-drag;border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:grid;place-items:center;border-radius:50%;width:28px;height:28px;flex:none;opacity:.85;position:relative}
 button:hover{opacity:1;background:rgba(255,255,255,.08)}
-button svg{width:18px;height:18px;fill:currentColor}
-button.main{width:38px;height:38px;background:var(--accent);color:var(--on);opacity:1}
+button svg{width:17px;height:17px;fill:currentColor}
+button.sm svg{width:15px;height:15px}
+button.main{width:34px;height:34px;background:var(--accent);color:var(--on);opacity:1;margin:0 1px}
 button.main:hover{background:var(--accent);filter:brightness(1.08)}
-button.main svg{width:20px;height:20px}
-button.on{color:var(--accent)}
-button:disabled{opacity:.3;cursor:default}
-.corner{position:absolute;top:8px;right:8px;display:flex;gap:2px}
-.corner button{width:28px;height:28px}.corner svg{width:16px;height:16px}
-.bar{position:relative;height:14px;margin:6px 14px 0;-webkit-app-region:no-drag;cursor:pointer;flex:none}
-.bar::before{content:"";position:absolute;left:0;right:0;top:5px;height:4px;border-radius:3px;background:rgba(255,255,255,.16)}
-.bar i{position:absolute;left:0;top:5px;height:4px;border-radius:3px;background:var(--accent);width:0}
-.times{display:flex;justify-content:space-between;font-size:10.5px;opacity:.6;padding:0 14px;font-variant-numeric:tabular-nums;flex:none}
-.more{display:none;flex:1;min-height:0;flex-direction:column;margin-top:8px;border-top:1px solid rgba(255,255,255,.08);-webkit-app-region:no-drag}
+button.main svg{width:19px;height:19px}
+button.on{color:var(--accent);opacity:1}
+button:disabled{opacity:.3;cursor:default;background:none}
+button .one{position:absolute;right:3px;bottom:3px;font:800 8px/1 system-ui,sans-serif;color:var(--accent)}
+.vol{display:flex;align-items:center;gap:2px;flex:1;min-width:0;margin-left:6px}
+.vol button{width:24px;height:24px}
+.corner{position:absolute;top:8px;right:8px;display:flex;gap:2px;z-index:2}
+.corner button{width:26px;height:26px}.corner svg{width:15px;height:15px}
+/* sliders with a round handle: drag it or click anywhere on the line */
+.sl{position:relative;height:20px;flex:1;min-width:0;cursor:pointer;-webkit-app-region:no-drag;touch-action:none}
+.sl::before{content:"";position:absolute;left:0;right:0;top:8px;height:4px;border-radius:3px;background:rgba(255,255,255,.18)}
+.sl .f{position:absolute;left:0;top:8px;height:4px;border-radius:3px;background:var(--accent);width:0}
+.sl .k{position:absolute;top:4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;left:0;box-shadow:0 1px 3px rgba(0,0,0,.45);transition:transform .12s}
+.sl:hover .k,.sl.drag .k{transform:scale(1.25)}
+.seek{position:absolute;left:12px;right:12px;top:94px;height:22px;display:flex;align-items:center;gap:8px}
+.seek span{flex:none;width:38px;font-size:11px;line-height:22px;opacity:.65;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.seek span:last-child{text-align:right}
+.more{display:none;position:absolute;left:0;right:0;top:128px;bottom:0;flex-direction:column;border-top:1px solid rgba(255,255,255,.08);-webkit-app-region:no-drag}
 body.tall .more{display:flex}
-.tabs{display:flex;gap:6px;padding:8px 12px}
-.tabs button{width:auto;height:28px;border-radius:14px;padding:0 12px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.06)}
+.tabs{display:flex;gap:6px;padding:8px 12px;flex:none}
+.tabs button{width:auto;height:28px;border-radius:14px;padding:0 12px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.06);opacity:1}
 .tabs button.on{background:var(--accent);color:var(--on)}
 .list{flex:1;overflow:auto;padding:0 6px 8px;scrollbar-width:none}
 .list::-webkit-scrollbar{display:none}
-.row{display:flex;align-items:center;gap:10px;width:100%;height:auto;border-radius:10px;padding:7px 8px;text-align:left;opacity:1}
+.row{display:flex;align-items:center;gap:10px;width:100%;height:46px;border-radius:10px;padding:0 8px;text-align:left;opacity:1}
 .row:hover{background:rgba(255,255,255,.07)}
 .row .n{width:20px;font-size:11.5px;opacity:.55;text-align:right;flex:none;font-variant-numeric:tabular-nums}
 .row .m{min-width:0;flex:1}
-.row .m b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .m small{display:block;font-size:11.5px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m b{display:block;height:18px;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m small{display:block;height:16px;font-size:11.5px;line-height:16px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.cur b{color:var(--accent)}
 .empty{padding:18px 12px;font-size:12.5px;opacity:.6;text-align:center}
 </style>
@@ -56,18 +66,23 @@ body.tall .more{display:flex}
       <div class="t" id="title">Nothing playing</div>
       <div class="r" id="artist">Pick a song from the list</div>
       <div class="ctl">
+        <button id="shuf" class="sm" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4V8h-2.6l-2.2 2.6-1.3-1.6L13.5 6H17zM3 6h4.5l9 11H17v-3l4 4-4 4v-3h-1.5l-9-11H3zm0 12h4.5l2.2-2.6 1.3 1.6L8.5 20H3z"/></svg></button>
         <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
         <button id="play" class="main" aria-label="Play"><svg viewBox="0 0 24 24"><path id="playIc" d="M8 5v14l11-7z"/></svg></button>
         <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+        <button id="rep" class="sm" aria-label="Repeat"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg><span class="one" id="repOne" hidden>1</span></button>
+        <div class="vol">
+          <button id="mute" class="sm" aria-label="Mute"><svg viewBox="0 0 24 24"><path id="volIc" d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+          <div class="sl" id="vol" aria-label="Volume"><i class="f"></i><i class="k"></i></div>
+        </div>
       </div>
     </div>
-    <div class="corner">
-      <button id="listBtn" aria-label="Show the list"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></button>
-      <button id="fullBtn" aria-label="Open the full Wave"><svg viewBox="0 0 24 24"><path d="M5 5h6v2H8.4l3.3 3.3-1.4 1.4L7 8.4V11H5zm14 14h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V13h2z"/></svg></button>
-    </div>
   </div>
-  <div class="bar" id="bar"><i id="fill"></i></div>
-  <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+  <div class="corner">
+    <button id="listBtn" aria-label="Show the list"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></button>
+    <button id="fullBtn" aria-label="Open the full Wave"><svg viewBox="0 0 24 24"><path d="M5 5h6v2H8.4l3.3 3.3-1.4 1.4L7 8.4V11H5zm14 14h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V13h2z"/></svg></button>
+  </div>
+  <div class="seek"><span id="tCur">0:00</span><div class="sl" id="bar" aria-label="Song position"><i class="f"></i><i class="k"></i></div><span id="tDur">0:00</span></div>
   <div class="more">
     <div class="tabs"><button data-tab="next" class="on">Up next</button><button data-tab="pls">Playlists</button></div>
     <div class="list" id="list"></div>
@@ -77,11 +92,11 @@ body.tall .more{display:flex}
 (() => {
   const D = window.waveDesktop && window.waveDesktop.widget; if (!D) return;
   const $ = id => document.getElementById(id);
-  const S = { title: '', artist: '', art: null, initial: 'W', playing: false, t: 0, d: 0, vol: 80, list: [], cur: null, playlists: [], tab: 'next', has: false, volShow: 0 };
+  const S = { title: '', artist: '', art: null, initial: 'W', playing: false, t: 0, d: 0, vol: 80, list: [], cur: null, playlists: [], tab: 'next', has: false, shuffle: false, repeat: 'all', volShow: 0, lastVol: 80 };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
   const send = (c, v) => D.cmd(v === undefined ? { c } : { c, v });
-  let lastList = '', lastPls = '', lastArt = undefined;
+  let lastList = '', lastArt;
   function theme(th){
     if (!th) return; const r = document.documentElement.style;
     if (th.accent) r.setProperty('--accent', th.accent); if (th.accent2) r.setProperty('--accent2', th.accent2);
@@ -89,46 +104,75 @@ body.tall .more{display:flex}
     if (th.bg) { const m = /^#?([0-9a-f]{6})$/i.exec(th.bg); if (m) { const n = parseInt(m[1], 16); r.setProperty('--bgc', [n >> 16 & 255, n >> 8 & 255, n & 255].join(',')); } }
     if (th.alpha != null) r.setProperty('--alpha', Math.max(.35, Math.min(1, th.alpha)));
   }
+  // a slider with a round handle. onMove while dragging (local only), onSet when let go
+  function slider(el, onMove, onSet){
+    const at = e => { const b = el.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)); };
+    let drag = false;
+    el.addEventListener('pointerdown', e => { if (el.dataset.off) return; drag = true; el.classList.add('drag'); el.setPointerCapture(e.pointerId); onMove(at(e)); e.preventDefault(); });
+    el.addEventListener('pointermove', e => { if (drag) onMove(at(e)); });
+    const up = e => { if (!drag) return; drag = false; el.classList.remove('drag'); onSet(at(e)); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', () => { drag = false; el.classList.remove('drag'); });
+    return { get dragging(){ return drag; }, show(f){ f = Math.min(1, Math.max(0, f || 0)) * 100; el.querySelector('.f').style.width = f + '%'; el.querySelector('.k').style.left = f + '%'; } };
+  }
+  const bar = slider($('bar'), f => { S.dragT = f * S.d; paintTime(); }, f => { S.t = f * S.d; S.dragT = null; paintTime(); if (S.d) send('seek', f); });
+  let volSent = 0;
+  const vol = slider($('vol'), f => { S.vol = Math.round(f * 100); paintVol(); if (Date.now() - volSent > 80) { volSent = Date.now(); send('volSet', S.vol); } }, f => { S.vol = Math.round(f * 100); paintVol(); send('volSet', S.vol); });
   function paintTime(){
-    const p = S.d > 0 ? Math.min(100, S.t / S.d * 100) : 0; $('fill').style.width = p.toFixed(2) + '%';
-    $('tCur').textContent = Date.now() < S.volShow ? `Volume ${S.vol}%` : fmt(S.t); $('tDur').textContent = fmt(S.d);
+    const t = S.dragT != null ? S.dragT : S.t;
+    bar.show(S.d > 0 ? t / S.d : 0); if (S.d > 0) delete $('bar').dataset.off; else $('bar').dataset.off = '1';
+    $('tCur').textContent = fmt(t); $('tDur').textContent = fmt(S.d);
+  }
+  function paintVol(){
+    vol.show(S.vol / 100);
+    $('volIc').setAttribute('d', S.vol === 0 ? 'M4 9v6h4l5 4V5L8 9zm12.6 3l2.2 2.2-1.4 1.4-2.2-2.2-2.2 2.2-1.4-1.4 2.2-2.2-2.2-2.2 1.4-1.4 2.2 2.2 2.2-2.2 1.4 1.4z' : 'M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z');
+    $('mute').setAttribute('aria-label', S.vol === 0 ? 'Unmute' : 'Mute');
   }
   function paint(){
-    $('title').textContent = S.has ? S.title : 'Nothing playing'; $('artist').textContent = S.has ? (S.artist || '') : 'Pick a song from the list';
+    $('title').textContent = S.has ? S.title : 'Nothing playing';
+    $('artist').textContent = S.has ? (S.artist ? 'by ' + S.artist : '') : 'Pick a song from the list';
     if (lastArt !== S.art + '|' + S.initial) { lastArt = S.art + '|' + S.initial; $('art').innerHTML = S.art ? `<img src="${esc(S.art)}" alt="">` : esc(S.initial || 'W'); }
     $('playIc').setAttribute('d', S.playing ? 'M7 5h3.5v14H7zm6.5 0H17v14h-3.5z' : 'M8 5v14l11-7z'); $('play').setAttribute('aria-label', S.playing ? 'Pause' : 'Play');
-    ['prev', 'next'].forEach(id => $(id).disabled = !S.has);
-    paintTime(); paintList();
+    ['prev', 'next', 'play'].forEach(id => $(id).disabled = !S.has);
+    $('shuf').classList.toggle('on', !!S.shuffle);
+    $('rep').classList.toggle('on', S.repeat === 'all' || S.repeat === 'one'); $('repOne').hidden = S.repeat !== 'one';
+    $('rep').setAttribute('aria-label', S.repeat === 'one' ? 'Repeat one song' : S.repeat === 'all' ? 'Repeat all' : 'Repeat off');
+    if (!vol.dragging) paintVol();
+    if (!bar.dragging) paintTime();
+    paintList();
   }
   function paintList(){
     document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab));
     const key = S.tab + JSON.stringify(S.tab === 'next' ? [S.list, S.cur] : S.playlists); if (key === lastList) return; lastList = key;
     const L = $('list');
-    if (S.tab === 'next') L.innerHTML = S.list.length ? S.list.map((x, i) => `<button class="row${x.id === S.cur ? ' cur' : ''}" data-id="${esc(x.id)}"><span class="n">${i + 1}</span><span class="m"><b>${esc(x.t)}</b><small>${esc(x.a)}</small></span></button>`).join('') : `<div class="empty">Nothing is lined up. Pick a playlist to start one.</div>`;
+    if (S.tab === 'next') L.innerHTML = S.list.length ? S.list.map((x, i) => `<button class="row${x.id === S.cur ? ' cur' : ''}" data-id="${esc(x.id)}"><span class="n">${i + 1}</span><span class="m"><b>${esc(x.t)}</b><small>${x.a ? 'by ' + esc(x.a) : ''}</small></span></button>`).join('') : `<div class="empty">Nothing is lined up. Pick a playlist to start one.</div>`;
     else L.innerHTML = S.playlists.length ? S.playlists.map(p => `<button class="row" data-pl="${esc(p.id)}"><span class="m"><b>${esc(p.n)}</b><small>${p.c} song${p.c === 1 ? '' : 's'}</small></span></button>`).join('') : `<div class="empty">No playlists yet. Make one in the full Wave.</div>`;
     const cur = L.querySelector('.row.cur'); if (cur) cur.scrollIntoView({ block: 'nearest' });
   }
   D.onState(s => {
     if (!s) return;
     if (s.theme) theme(s.theme);
-    for (const k of ['title', 'artist', 'art', 'initial', 'playing', 't', 'd', 'vol', 'list', 'cur', 'playlists', 'has']) if (s[k] !== undefined) S[k] = s[k];
+    for (const k of ['title', 'artist', 'art', 'initial', 'playing', 't', 'd', 'list', 'cur', 'playlists', 'has', 'shuffle', 'repeat']) if (s[k] !== undefined) S[k] = s[k];
+    if (s.vol !== undefined && !vol.dragging && Date.now() - volSent > 600) S.vol = s.vol;   // (not while you're moving it)
+    if (S.vol > 0) S.lastVol = S.vol;
     if (s.kind === 'full' && !S.has && S.tab === 'next' && !S.list.length) S.tab = 'pls';
     paint();
   });
   $('play').onclick = () => send('toggle');
   $('prev').onclick = () => send('prev');
   $('next').onclick = () => send('next');
+  $('shuf').onclick = () => { S.shuffle = !S.shuffle; paint(); send('shuffle'); };
+  $('rep').onclick = () => { S.repeat = { all: 'one', one: 'off', off: 'all' }[S.repeat] || 'all'; paint(); send('repeat'); };
+  $('mute').onclick = () => { const v = S.vol > 0 ? 0 : (S.lastVol || 60); if (S.vol > 0) S.lastVol = S.vol; S.vol = v; paintVol(); volSent = Date.now(); send('volSet', v); };
   $('fullBtn').onclick = () => send('full');
   $('listBtn').onclick = () => { const tall = !document.body.classList.contains('tall'); document.body.classList.toggle('tall', tall); $('listBtn').classList.toggle('on', tall); send('size', tall); lastList = ''; paintList(); };
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; paintList(); });
   $('list').addEventListener('click', e => { const r = e.target.closest('[data-id]'), p = e.target.closest('[data-pl]'); if (r) send('play', r.dataset.id); else if (p) { send('playPl', p.dataset.pl); S.tab = 'next'; lastList = ''; } });
-  $('bar').addEventListener('click', e => { if (!S.d) return; const b = $('bar').getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)); S.t = f * S.d; paintTime(); send('seek', f); });
-  addEventListener('wheel', e => { if (e.target.closest('.list')) return; e.preventDefault(); const dv = e.deltaY < 0 ? 5 : -5; S.vol = Math.max(0, Math.min(100, S.vol + dv)); S.volShow = Date.now() + 1200; paintTime(); send('vol', dv); }, { passive: false });
+  addEventListener('wheel', e => { if (e.target.closest('.list')) return; e.preventDefault(); const dv = e.deltaY < 0 ? 5 : -5; S.vol = Math.max(0, Math.min(100, S.vol + dv)); paintVol(); volSent = Date.now(); send('volSet', S.vol); }, { passive: false });
   // the full Wave's keyboard shortcuts (and their sounds) work here too
   const comboOf = e => [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', e.metaKey && 'Meta', e.code].filter(Boolean).join('+');
   document.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.blur(); }, true);
   addEventListener('keydown', e => { if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key) || e.repeat) return; e.preventDefault(); send('key', comboOf(e)); });
-  setInterval(() => { if (S.playing && S.d) { S.t = Math.min(S.d, S.t + .25); paintTime(); } else if (S.volShow && Date.now() > S.volShow) { S.volShow = 0; paintTime(); } }, 250);
+  setInterval(() => { if (S.playing && S.d && !bar.dragging) { S.t = Math.min(S.d, S.t + .25); paintTime(); } }, 250);
   paint(); send('hello');
 })();
 </script>
