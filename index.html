@@ -443,6 +443,25 @@ body.is-playing .song.playing .eqm{display:flex}
 .cm-list>.soon{position:absolute;inset:0;padding:20px;align-content:center}
 .soon p{color:var(--muted);max-width:390px;line-height:1.5;margin:0}
 .cm-back{margin:0 0 10px}
+/* your full profile: in the middle of the page (and the editor beside it while editing) */
+.cm-full{display:grid;justify-items:center;align-content:center;min-height:max(460px,calc(100vh - 190px));padding:0 0 30px}
+.cm-full .cm-top{margin-top:0;grid-template-columns:minmax(0,460px);width:100%;justify-content:center}
+.cm-full .cm-me{justify-items:center}
+.cm-full .cm-me>.btn{justify-self:center}
+.cm-full .pc{max-width:460px}
+.cm-full.editing{align-content:start;min-height:0}
+.cm-full .cm-top.editing{grid-template-columns:minmax(0,430px) minmax(0,1fr);max-width:1040px}
+.cm-full .cm-top.editing .cm-me{position:sticky;top:12px;align-self:start}
+@media (max-width:860px){.cm-full .cm-top.editing{grid-template-columns:minmax(0,1fr)}.cm-full .cm-top.editing .cm-me{position:static}}
+.cm-upload{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:18px 14px;border-radius:calc(14px*var(--rk));border:1.5px dashed var(--line);background:var(--field);color:var(--text);font-size:14px;font-weight:700;transition:border-color .2s,background .2s}
+.cm-upload:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--field))}
+.cm-upload svg{color:var(--accent)}
+.cm-bgpic{display:flex;align-items:center;gap:12px;margin-top:12px}
+.cm-bgpic .th{width:54px;height:72px;border-radius:10px;background:#000 center/cover no-repeat;flex:none;border:1px solid var(--line)}
+.cm-bgpic .cm-btns{margin-left:auto}
+.btn.is-on{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent)}
+.chip8d{display:inline-flex;align-items:center;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.04em;vertical-align:2px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.deskcard.upd .dc-ic{color:#ffb347;background:color-mix(in srgb,#ffb347 14%,transparent)}
 /* developer mode (the very bottom of Settings) */
 .dev-row{display:flex;align-items:center;gap:12px;margin:26px 2px 8px;padding:14px 16px;border-radius:calc(16px*var(--rk));border:1px dashed var(--line);color:var(--muted)}
 .dev-row .dev-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--field);flex:none}
@@ -1287,7 +1306,7 @@ const SPECIAL_KEYS = ['panic', 'panicMute', 'widget', 'widgetHide'];   // these 
 const DEFAULT_KEYS = Object.fromEntries(KEY_ACTIONS.map(([k, , d]) => [k, d]));
 const DEFAULTS = {
   v: 7,
-  accent: '#5ee7ff', accent2: '#7b5cff', btnColor: '', bgColor: '#01020a', autoText: true, textColor: '#eef2ff',
+  accent: '#5ee7ff', accent2: '#7b5cff', btnColor: '', discordCovers: true, bgColor: '#01020a', autoText: true, textColor: '#eef2ff',
   textTransp: 0, btnTransp: 0, boxTransp: 55, panelBlur: 20, blur: true,
   oled: false, noGlow: false,
   fontScale: 100, radius: 100,
@@ -1720,7 +1739,21 @@ const Player = (() => {
       dry.connect(master); wet.connect(master); master.connect(sleepGain); sleepGain.connect(analyser); analyser.connect(c.destination);
       const lim = c.createDynamicsCompressor(); lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .003; lim.release.value = .25; lim.connect(analyser);   // past 100%: keeps the loudest bits from crackling
       els.forEach((e, k) => { const s = c.createMediaElementSource(e), g = c.createGain(); s.connect(g); g.connect(low); P.fades[k] = g; g.gain.value = P.lvl[k]; e.volume = 1; });
-      Object.assign(P, { ctx: c, master, sleepGain, eq: [low, mid, high], dry, wet, conv, analyser, lim, boosted: false });
+      // 8D: the music slowly circles around your head (one full turn every 8 seconds). Two slow waves move a 3D sound source
+      // in a circle; it's only in the path while a playlist with 8D on is playing.
+      let pan = null;
+      try {
+        pan = c.createPanner(); pan.panningModel = 'HRTF'; pan.distanceModel = 'linear'; pan.rolloffFactor = 0; pan.channelCount = 1; pan.channelCountMode = 'explicit';
+        if (!pan.positionX) throw 0;
+        pan.positionX.value = 0; pan.positionY.value = 0; pan.positionZ.value = 0;
+        const ox = c.createOscillator(), oz = c.createOscillator(), gx = c.createGain(), gz = c.createGain();
+        oz.setPeriodicWave(c.createPeriodicWave(new Float32Array([0, 1]), new Float32Array([0, 0])));   // (a cosine: together with the sine it draws a circle)
+        ox.frequency.value = oz.frequency.value = 1 / 8; gx.gain.value = gz.gain.value = 1.6;
+        ox.connect(gx); gx.connect(pan.positionX); oz.connect(gz); gz.connect(pan.positionZ);
+        const t0 = c.currentTime + .05; ox.start(t0); oz.start(t0);
+        pan.connect(sleepGain);
+      } catch (e) { pan = null; }
+      Object.assign(P, { ctx: c, master, sleepGain, eq: [low, mid, high], dry, wet, conv, analyser, lim, boosted: false, pan, is8d: false });
     } catch (e) { P.failed = true; }
     applyAudio();
   }
@@ -1730,7 +1763,9 @@ const Player = (() => {
     for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, room === 'room' ? 3.2 : 2.4); }
     return P.irs[room] = buf;
   }
-  function fxFor(){ return { reverb: 0, room: 'hall' }; }   // reverb was removed; old playlist settings are ignored
+  const on8d = () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; return !!(p && p.fx && p.fx.e8d); };
+  function set8D(on){ if (!P.pan || P.is8d === on) return; try { P.master.disconnect(); P.master.connect(on ? P.pan : P.sleepGain); P.is8d = on; } catch (e) {} }
+  function fxFor(){ return on8d() ? { reverb: 14, room: 'hall' } : { reverb: 0, room: 'hall' }; }   // (reverb by itself was removed; 8D adds a little room)
   const canFade = () => !!P.master || CAN_SET_VOLUME;
   const vol01 = () => S.pmute ? 0 : PHONE_VOLUME ? 1 : st().volume / 100;
   // up to 200% when the sound engine is on (it can make the sound louder than the file); otherwise 100%
@@ -1743,7 +1778,7 @@ const Player = (() => {
       P.eq[0].gain.value = s.eqBass; P.eq[1].gain.value = s.eqMid; P.eq[2].gain.value = s.eqTreble;
       const fx = fxFor(), w = fx.reverb / 100;
       if (P.conv.buffer !== impulse(fx.room)) P.conv.buffer = impulse(fx.room);
-      P.wet.gain.value = w * 1.1; P.dry.gain.value = 1 - w * .45;
+      P.wet.gain.value = w * 1.1; P.dry.gain.value = 1 - w * .45; set8D(on8d());
     } else els.forEach((e, k) => e.volume = clamp(P.lvl[k] * v, 0, 1));
     els.forEach(e => { e.playbackRate = s.speed / 100; e.preservesPitch = e.mozPreservesPitch = e.webkitPreservesPitch = s.keepPitch; });
   }
@@ -1758,7 +1793,7 @@ const Player = (() => {
 
   function start(ids, src, startId){
     ids = ids.filter(id => mediaById(id)); if (!ids.length) return toast('Nothing to play here yet');
-    P.ids = ids.slice(); P.src = src;
+    P.ids = ids.slice(); P.src = src; applyAudio();
     if (st().shuffle && src?.type !== 'setlist') { P.order = shuffled(ids, startId || ids[Math.floor(Math.random() * ids.length)]); P.i = 0; }
     else { P.order = ids.slice(); P.i = Math.max(0, startId ? ids.indexOf(startId) : 0); }
     load(true);
@@ -2320,9 +2355,9 @@ const Player = (() => {
     const on = !!m && !!S.settings.playerBar && !!S.user;
     b.hidden = !on; document.body.classList.toggle('has-pbar', on);
     if (!on) { b.innerHTML = ''; b.dataset.id = ''; return; }
-    if (!force && b.dataset.id === m.id && b.innerHTML) return;
-    b.dataset.id = m.id; const s = st(), vol = s.volume;
-    b.innerHTML = `<div class="pb-who" data-pl-act="big" title="Open big view">${songIcon(m)}<div class="meta"><div class="t">${esc(m.title)}</div><div class="r">${esc(m.artist)}</div></div></div>
+    if (!force && b.dataset.id === m.id && b.dataset.e8 === String(!!P.is8d) && b.innerHTML) return;
+    b.dataset.id = m.id; b.dataset.e8 = String(!!P.is8d); const s = st(), vol = s.volume;
+    b.innerHTML = `<div class="pb-who" data-pl-act="big" title="Open big view">${songIcon(m)}<div class="meta"><div class="t">${esc(m.title)}${P.is8d ? '<span class="chip8d">8D</span>' : ''}</div><div class="r">${esc(m.artist)}</div></div></div>
       <div class="pb-mid"><div class="pb-ctl"><button class="iconbtn pb-x${s.shuffle ? ' on' : ''}" data-pl-act="shuffle" title="Shuffle">${ic('shuffle', 17)}</button><button class="iconbtn" data-pl-act="prev" title="Previous">${ic('prev', 19)}</button><button class="playbtn" data-pl-act="toggle" title="Play or pause">${ic(playing() ? 'pause' : 'play', 20)}</button><button class="iconbtn" data-pl-act="next" title="Next">${ic('next', 19)}</button>${repBtn(17).replace('class="iconbtn', 'class="iconbtn pb-x')}</div>
         <div class="seekrow"><span data-t="cur">0:00</span><div class="seekwrap"><input type="range" class="seek" min="0" max="1000" value="0" aria-label="Seek"></div><span data-t="dur">${fmtDur(m.duration)}</span></div></div>
       <div class="pb-right">${PHONE_VOLUME ? '' : `<button class="iconbtn" data-pl-act="mute" title="Mute">${ic(vol ? 'vol' : 'mute', 18)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume">`}<button class="iconbtn" data-pl-act="big" title="Open big view">${ic('expand', 18)}</button></div>`;
@@ -2517,7 +2552,10 @@ const Player = (() => {
       : !S.user ? { playing: false, idle: true, status: 'launcher', since: P.idleAt }
       : vid ? { playing: false, idle: true, status: 'cinema', title: vid.title, since: vid.since }
       : { playing: false, idle: true, since: P.idleAt };
-    const key = on ? [info.title, info.artist, info.playlist, Math.round((Date.now() / 1000 - info.position / info.rate) / 3), Math.round(info.duration), info.rate].join('|') : (info.idle ? (info.status || 'idle') + (info.title || '') + info.since : 'off');
+    info.buttons = PRESENCE_BUTTONS;   // "Download" and "Discord" under your status (other people see them; Discord hides your own)
+    const cover = on && st().discordCovers ? coverFor(m, () => { lastPresence = ''; desktopPresence(); }) : null;
+    if (cover) info.small = { image: cover, text: m.title };   // the little circle: the song's real cover, found online
+    const key = on ? [info.title, info.artist, info.playlist, Math.round((Date.now() / 1000 - info.position / info.rate) / 3), Math.round(info.duration), info.rate, cover || ''].join('|') : (info.idle ? (info.status || 'idle') + (info.title || '') + info.since : 'off');
     if (key === lastPresence) return; lastPresence = key;
     try { d.presence(info); } catch (er) {}
   }
@@ -2543,7 +2581,7 @@ const Player = (() => {
   } catch (e) {}
 
   return { start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop,
-    pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, boosted: !!P.boosted }), toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
+    pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, is8D: () => !!P.is8d, audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, boosted: !!P.boosted }), toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
     get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
     syncSet(ids){   // the setlist was reordered or changed while it is playing
       if (P.src?.type !== 'setlist' || !P.order.length) return; const c = P.order[P.i], was = P.i;
@@ -2743,7 +2781,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 33;
+const APP_VERSION = 1, BUILD = 34;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 const FEATURES = [
   'A black hole start-up animation — or your own video, trimmed in Wave — and your own start-up sound',
@@ -2764,6 +2802,8 @@ const FEATURES = [
   'The Community tab sits after Cinema (turn it on in Settings → Appearance)',
   'Community: your profile button at the top, and the people list (coming soon)',
   'Developer mode at the bottom of Settings (developers only)',
+  '8D audio for any playlist',
+  'Discord status: Download and Discord buttons, and the song’s cover in the little circle',
   'With everything hidden, the black hole drifts around the screen',
   'Change your name any time in Settings → Account',
   'Opens by itself when your computer starts, if you want',
@@ -3233,6 +3273,13 @@ function openFx(p){
   $$('[data-room]').forEach(b => b.onclick = () => { p.fx.room = b.dataset.room; $$('[data-room]').forEach(x => x.classList.toggle('on', x === b)); upd(); });
   $('#fxOff').onclick = () => { p.fx.reverb = 0; upd(); closeModal(); toast('Reverb off'); };
 }
+// 8D audio for a playlist: while it plays, the music circles around your head (best with headphones)
+async function toggle8D(p){
+  if (!S.settings.fxEngine || isIOS) return toast('8D needs “Sound effects engine” — turn it on in Settings → Playback');
+  p.fx = { ...(p.fx || { reverb: 0, room: 'hall' }), e8d: !(p.fx && p.fx.e8d) }; await savePl(p);
+  if (Player.src?.type === 'playlist' && Player.src.id === p.id) { Player.applyAudio(); Player.render(true); }
+  renderPlaylistsPage(); toast(p.fx.e8d ? '8D audio on for this playlist — use headphones' : '8D audio off');
+}
 async function deletePlaylist(p){
   if (!await confirmBox(`Delete “${p.name}”?`, 'The playlist is removed. Songs that aren’t in your queue or another playlist are deleted from this device.', 'Delete playlist', true)) return;
   S.playlists = S.playlists.filter(x => x.id !== p.id); await DB.del('playlists', p.id);
@@ -3279,6 +3326,7 @@ function renderPlaylistsPage(){
           <button class="btn sm primary" data-pp="play" ${songs.length ? '' : 'disabled'}>${ic('play', 16)}Play</button>
           <button class="btn sm ghost" data-pp="shuffle" ${songs.length ? '' : 'disabled'}>${ic('shuffle', 16)}Shuffle</button>
           <button class="btn sm ghost" data-pp="flow" title="Choose whether the music carries on to the next song by itself">${flowLabel()}</button>
+          <button class="btn sm ghost${p.fx && p.fx.e8d ? ' is-on' : ''}" data-pp="8d" aria-pressed="${!!(p.fx && p.fx.e8d)}">${ic('orbit', 16)}8D audio</button>
           <button class="btn sm ghost" data-pp="add">${ic('plus', 16)}Add songs</button>
           <button class="btn sm ghost" data-pp="select" ${songs.length ? '' : 'disabled'}>${ic('check', 16)}Select</button>
           <button class="btn sm ghost" data-pp="edit">${ic('edit', 16)}Rename</button>
@@ -3341,6 +3389,7 @@ $('#page-playlists').addEventListener('click', e => {
     case 'shuffle': S.settings.shuffle = true; saveSettings(); Player.start(p.songs, { type: 'playlist', id: p.id }); break;
     case 'add': addSongsToOpen(p); break;
     case 'fx': openFx(p); break;
+    case '8d': toggle8D(p); break;
     case 'edit': openPlaylistEditor(p); break;
     case 'pin': togglePin(p); break;
     case 'delete': deletePlaylist(p); break;
@@ -3997,6 +4046,9 @@ const UI = [
     { t: 'sub', l: 'Widget', when: () => !!DESK2 },
     { ...T('widgetTop', 'Keep the widget on top of other windows'), when: () => !!DESK2 },
     { ...R('widgetAlpha', 'Widget background', 35, 100, '%', 'Lower lets your desktop show through'), when: () => !!DESK2 },
+    { t: 'sub', l: 'Discord status', when: () => !!DESK2 },
+    { t: 'deskold', when: () => !!DESK2 && !(DESKTOP.api >= 4) },
+    { ...T('discordCovers', 'Show the song’s cover on Discord', 'The little circle on your status. Wave looks the song up online by name and artist to find its cover'), when: () => !!DESK2 },
     { t: 'sub', l: 'Start with your PC', when: () => !!DESK2 },
     { ...T('autoStart', 'Open Wave when the computer starts', 'Wave opens by itself after you sign in to Windows', { rerender: true }), when: () => !!DESK2 },
     { k: 'autoStartAs', t: 'seg', l: 'Open as', opts: [['full', 'Full window'], ['widget', 'Widget'], ['min', 'Minimized']], when: st => !!DESK2 && st.autoStart }] },
@@ -4056,6 +4108,7 @@ function ctrlHTML(o){
     case 'bootpreview': return `<div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="bootPreview">${ic('play', 15)}Watch the start-up${S.settings.bootSound ? ' with its sound' : ''}</button></div></div>`;
     case 'bootsound': { const b = S.settings.bootSound; return `<div class="stack"><div class="top"><span>Start-up sound<small>Plays as Wave opens, and Wave opens when it ends. Up to 10 seconds of it is played</small></span></div>${b ? `<div class="sndbox"><span class="sn">${esc(b.name)}<small>Start-up sound${b.dur ? ' · ' + Math.min(10, b.dur).toFixed(1) + ' seconds' : ''}</small></span><button class="btn sm ghost" data-act="bootPlay">${bootSnd ? ic('pause', 15) + 'Playing' : ic('play', 15) + 'Play'}</button></div>` : ''}<div class="btnrow"><button class="btn sm ${b ? 'ghost' : 'primary'}" data-act="bootUpload">${ic('upload', 16)}${b ? 'Use a different sound' : 'Upload a sound'}</button>${b ? '<button class="btn sm ghost" data-act="bootRemove">Remove it</button>' : ''}</div></div>`; }
     case 'keysounds': { const n = Object.values(S.settings.keySounds || {}).filter(Boolean).length; return `<div class="stack"><div class="top"><span>Same sound for every key<small>${n ? `${plural(n, 'shortcut')} ${n === 1 ? 'has' : 'have'} a sound` : 'No shortcut has a sound yet'}</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="ksndAll">${ic('upload', 16)}Upload one sound for all keys</button><button class="btn sm ghost" data-act="ksndClear" ${n ? '' : 'disabled'}>Remove all key sounds</button></div></div>`; }
+    case 'deskold': return `<div class="stack"><div class="deskcard upd"><span class="dc-ic">${ic('download', 22)}</span><span style="flex:1"><b>Get the new PC app</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">The Download and Discord buttons and the song’s cover on your Discord status need the newest installer. Download it and run it once — your songs and settings stay.</small></span><a class="btn sm primary" href="https://evillightskin.github.io/Wave/#download" target="_blank" rel="noopener noreferrer">${ic('download', 15)}Download</a></div></div>`;
     case 'desk': return DESK2 ? `<div class="stack"><div class="deskcard"><span class="dc-ic">${ic('mini', 24)}</span><span style="flex:1"><b>Widget mode</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">Wave turns into a small player on your desktop. Drag it anywhere. The list button shows what's up next and your playlists; the arrows button brings the full Wave back.</small></span></div><button class="btn sm primary full" data-act="widgetOn" style="margin-top:10px">${ic('mini', 16)}Switch to widget mode</button></div>`
       : `<div class="stack"><p class="note" style="font-size:13px">${DESKTOP ? 'Widget mode, opening with your PC and panic keys that work everywhere need the newest Wave for Windows. Download it from the Wave website and install it over this one — your music and settings stay.' : 'Widget mode and opening with your PC are part of the Wave app for Windows. Get it from the Wave website.'}</p></div>`;
     case 'layout': { const ord = tabOrder(), hb = homeOrder(), st = S.settings, arrow = (attr, id, i, len, names) => `<button ${attr}="${id}:-1" aria-label="Move ${names[id]} up" ${i ? '' : 'disabled'}>${ic('up', 16)}</button><button ${attr}="${id}:1" aria-label="Move ${names[id]} down" ${i < len - 1 ? '' : 'disabled'}>${ic('down', 16)}</button>`;
@@ -4730,7 +4783,7 @@ const BIO_MAX = 160, FAV_MAX = 5, PIC_TYPES = 'image/*,.png,.jpg,.jpeg,.webp,.gi
 // account, so they can't be copied in — for now the only way to get them is developer mode.
 const BADGES = {
   developer: { name: 'Developer', color: '#8b7bff', icon: '<path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/>' },
-  tester: { name: 'Tester', color: '#f5a524', icon: '<path d="M9.6 3.7 11.9 6 6 11.9 3.7 9.6z"/><path d="m9 9 10.5 10.5"/><path d="M20.07 7.06A3.6 3.6 0 1 1 16.94 3.93"/><path d="M13.95 10.05 4.5 19.5"/>' }   // a hammer and a wrench
+  tester: { name: 'Tester', color: '#f5a524', icon: '<rect x="2.4" y="6" width="8.6" height="4.4" rx="1.2" transform="rotate(-45 6.7 8.2)" fill="currentColor"/><path d="m9.6 11 9.6 9.6" stroke-width="2.6"/><path d="M20.5 7.7a4 4 0 1 1-3.9-4" stroke-width="2.3"/><path d="m14 10.4-9.8 9.8" stroke-width="2.6"/>' }   // a hammer and a wrench
 };
 // Developer mode (the very bottom of Settings) asks for the 20-digit developer key. Only a one-way fingerprint of the key
 // is in this file (PBKDF2), so the key can't be worked out from it. Turned on, it gives that account on this computer the
@@ -4751,7 +4804,7 @@ async function devLoad(){   // signing in: is developer mode on, on this compute
   const d = store.get('dev'); if (DEMO || !d || !/^\d{20}$/.test(d.key || '')) return;
   if (await devMatch(d.key)) { DEV.on = true; DEV.user = d.user; refreshProfile(); }
 }
-const devRowHTML = () => `<div class="dev-row${devOn() ? ' on' : ''}" id="devRow"><span class="dev-ic">${ic('code', 18)}</span><span class="lbl"><b>Developer mode</b><small>${devOn() ? 'On — the Developer and Tester badges are on your profile' : 'For Wave developers only'}</small></span>${devOn() ? '<button class="btn sm ghost" data-act="devOff">Turn off</button>' : `<button class="btn sm ghost" data-act="devKey">${ic('devkey', 15)}Enter key</button>`}</div>`;
+const devRowHTML = () => `<div class="dev-row${devOn() ? ' on' : ''}" id="devRow"><span class="dev-ic">${ic('code', 18)}</span><span class="lbl"><b>Developer mode</b><small>${devOn() ? 'On' : 'For Wave developers only'}</small></span>${devOn() ? '<button class="btn sm ghost" data-act="devOff">Turn off</button>' : `<button class="btn sm ghost" data-act="devKey">${ic('devkey', 15)}Enter key</button>`}</div>`;
 let devTries = 0, devWait = 0;
 function devKeyModal(){
   openModal(`<h3>Developer mode</h3><p class="sub">For Wave developers only. Enter your 20-digit developer key.</p>
@@ -4770,7 +4823,7 @@ function devKeyModal(){
     const ok = await devMatch(d);
     if (!ok) { if (++devTries >= 5) { devTries = 0; devWait = Date.now() + 30000; } go.disabled = false; go.innerHTML = `${ic('devkey', 16)}Unlock`; return no("That key isn't right"); }
     store.set('dev', { user: S.user, key: d }); DEV.on = true; DEV.user = S.user; devTries = 0;
-    closeModal(); rerenderKeepScroll(); toast('Developer mode is on — the Developer and Tester badges are on your profile');
+    closeModal(); rerenderKeepScroll(); toast('Developer mode is on');
   };
   setTimeout(() => inp.focus(), 60);
 }
@@ -4819,7 +4872,7 @@ function profEditorHTML(acc){
     ${row('Banner', 'A wide picture across the top', pickBtns(!!acc.banner, 'bannerUp', 'bannerDel'))}
     ${row('Background', 'Two colors that blend into each other, or a picture', '', `<div class="seg" id="pstyleSeg">${[['default', 'Default'], ['colors', 'Colors'], ['image', 'Picture']].map(([v, l]) => `<button data-pstyle="${v}" class="${mode === v ? 'on' : ''}">${l}</button>`).join('')}</div>`
       + (mode === 'colors' ? `<div class="cm-cols">${[['Top', c1], ['Bottom', c2]].map(([l, c], i) => `<label class="cm-col"><input type="color" data-pcol="${i}" value="${c}" aria-label="${l} color"><span>${l}<small data-pcolhex="${i}">${c}</small></span></label>`).join('')}</div>` : '')
-      + (mode === 'image' ? `<div style="margin-top:12px">${pickBtns(!!acc.pbg, 'pbgUp', 'pbgDel', 'picture')}</div>` : ''))}
+      + (mode === 'image' ? (acc.pbg && pbgURL ? `<div class="cm-bgpic"><span class="th" style="background-image:url('${pbgURL}')"></span><small style="color:var(--muted)">Your background picture</small>${pickBtns(true, 'pbgUp', 'pbgDel')}</div>` : `<button class="cm-upload" data-act="pbgUp">${ic('upload', 22)}Upload a picture</button>`) : ''))}
     ${row('Bio', 'A few words about you', '', `<div class="bio-box"><textarea id="profBio" maxlength="${BIO_MAX}" rows="3" placeholder="Say something about yourself">${esc(acc.bio || '')}</textarea><span class="cnt${n >= BIO_MAX ? ' full' : ''}" id="bioCount">${n}/${BIO_MAX}</span></div>`)}
     ${row('Favorite songs', `Up to ${FAV_MAX} songs from your playlists`, `<button class="btn sm ${favs.length ? 'ghost' : 'primary'}" data-act="favPick">${ic('music', 16)}${favs.length ? 'Change' : 'Choose'}</button>`,
       favs.length ? `<div class="cm-favs">${favs.map(m => `<div class="pc-fav">${songIcon(m)}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist)}</small></span><button class="iconbtn" data-favdel="${m.id}" aria-label="Take ${esc(m.title)} off">${ic('x', 16)}</button></div>`).join('')}</div>` : '')}
@@ -4832,8 +4885,7 @@ function renderCommunity(){
   if (S.cmView === 'me') {   // your full profile (later the same view shows anyone you tap in the list)
     const ed = !!S.profEdit && !DEMO;
     pg.innerHTML = `<button class="btn sm ghost cm-back" data-act="cmBack">${ic('back', 16)}${esc(tabName('community'))}</button>
-      <h1 class="page-title">Your profile</h1>
-      <div class="cm-top${ed ? ' editing' : ''}"><div class="cm-me">${profileCardHTML(acc)}${ed ? '' : `<button class="btn sm primary" data-act="profEdit">${ic('edit', 16)}Edit profile</button>`}</div>${ed ? profEditorHTML(acc) : ''}</div>`;
+      <div class="cm-full${ed ? ' editing' : ''}"><div class="cm-top${ed ? ' editing' : ''}"><div class="cm-me">${profileCardHTML(acc)}${ed ? '' : `<button class="btn sm primary" data-act="profEdit">${ic('edit', 16)}Edit profile</button>`}</div>${ed ? profEditorHTML(acc) : ''}</div></div>`;
     const t = $('#profBio'); if (t) fitBio(t);
     return;
   }
@@ -4935,8 +4987,7 @@ document.addEventListener('click', e => {
   const d = e.target.closest('[data-favdel]'); if (d) { setAcc({ favs: (curAcc()?.favs || []).filter(x => x !== d.dataset.favdel) }); refreshProfile(); return; }
   const ps = e.target.closest('[data-pstyle]'); if (ps) {
     const v = ps.dataset.pstyle, acc = curAcc() || {};
-    setAcc({ pstyle: v === 'default' ? '' : v, ...(v === 'colors' && !Array.isArray(acc.pcol) ? { pcol: profCols(acc) } : {}) }); refreshProfile();
-    if (v === 'image' && !acc.pbg) pickFile(PIC_TYPES, f => profPicture('pbg', f));   // no picture yet: pick one now
+    setAcc({ pstyle: v === 'default' ? '' : v, ...(v === 'colors' && !Array.isArray(acc.pcol) ? { pcol: profCols(acc) } : {}) }); refreshProfile();   // (Picture shows an upload button — your files open only when you click it)
   }
 });
 function startAuth(){
@@ -4966,6 +5017,45 @@ function startAuth(){
    a few days of listening — and settings, adding files and logging out are locked ----- */
 const DEMO_SONGS = [['Last Resort', 'Papa Roach'], ['Blinding Lights', 'The Weeknd'], ['Mr. Brightside', 'The Killers'], ['Numb', 'Linkin Park'], ['HUMBLE.', 'Kendrick Lamar'],
   ['Lose Yourself', 'Eminem'], ['SICKO MODE', 'Travis Scott'], ['Smells Like Teen Spirit', 'Nirvana'], ['Bohemian Rhapsody', 'Queen'], ['In the End', 'Linkin Park']];
+/* ----- Discord status extras ----- */
+const PRESENCE_BUTTONS = [{ label: 'Download', url: 'https://evillightskin.github.io/Wave/#download' }, { label: 'Discord', url: 'https://discord.gg/nFFr3zE9Dg' }];
+// A song's real cover, for the little circle on your Discord status. Discord can only show pictures that are online, so Wave
+// looks the song up by name and artist (Apple's music search) and uses the cover only when both clearly match.
+// Found covers are remembered on this device, so each song is only looked up once.
+const coverMem = new Map(), coverBusy = new Set(), coverFail = new Map();
+const songClean = t => String(t || '').replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').replace(/\s(ft|feat|featuring)\.?\s.*$/i, ' ').replace(/\b(official|music|lyrics?|video|audio|hd|hq|4k|visuali[sz]er|explicit|clean|dirty|version|remaster(ed)?)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+const songNorm = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
+function itunesSearch(term){
+  return new Promise(res => {
+    const cb = '__waveSearch' + Math.random().toString(36).slice(2), sc = document.createElement('script'); let done = false, to = 0;
+    const fin = v => { if (done) return; done = true; clearTimeout(to); window[cb] = () => {}; sc.remove(); res(v); };
+    window[cb] = j => fin((j && j.results) || []);
+    to = setTimeout(() => fin(null), 6000); sc.onerror = () => fin(null);   // (null = couldn't reach it; [] = nothing found)
+    sc.src = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=15&callback=${cb}`;
+    document.head.appendChild(sc);
+  });
+}
+async function coverLookup(title, artist){
+  const t = songNorm(songClean(title)), a = songNorm(String(artist || '').split(/,|&| x | and |\sfeat|\sft\.?\s/i)[0]);
+  if (t.length < 2 || !a || a === 'unknown artist') return null;
+  const list = await itunesSearch(songClean(title) + ' ' + String(artist || '').split(/,|&| x /i)[0]); if (list === null) return undefined;
+  const hit = list.find(r => { const rt = songNorm(songClean(r.trackName)), ra = songNorm(r.artistName); return rt && (rt === t || (t.length >= 4 && (t.includes(rt) || rt.includes(t)))) && (ra.includes(a) || (ra.length >= 3 && a.includes(ra))); });
+  return hit && /^https:\/\//.test(hit.artworkUrl100 || '') ? hit.artworkUrl100.replace(/\/\d+x\d+bb\./, '/512x512bb.') : null;
+}
+function coverFor(m, then){   // the cover if it's known; otherwise null for now, and `then` runs once it's found
+  const k = songNorm(m.title) + '|' + songNorm(m.artist);
+  if (coverMem.has(k)) return coverMem.get(k) || null;
+  const saved = store.get('covers') || {}; if (saved[k]) { coverMem.set(k, saved[k]); return saved[k]; }
+  if (coverBusy.has(k) || Date.now() - (coverFail.get(k) || 0) < 600000) return null;
+  coverBusy.add(k);
+  coverLookup(m.title, m.artist).then(u => {
+    coverBusy.delete(k);
+    if (u === undefined) { coverFail.set(k, Date.now()); return; }   // offline: try again in 10 minutes
+    coverMem.set(k, u || '');
+    if (u) { const all = store.get('covers') || {}; all[k] = u; const ks = Object.keys(all); if (ks.length > 500) delete all[ks[0]]; store.set('covers', all); if (then) then(); }
+  });
+  return null;
+}
 function demoLookup(t, a){
   return new Promise(res => {
     const norm = x => String(x || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -5021,7 +5111,7 @@ if (DEMO) {
     if (d.wave === 'demo-visible') demoHidden = !d.v;
   });
 }
-window.WaveAPI = { DEMO, get demoHidden(){ return demoHidden; }, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
+window.WaveAPI = { DEMO, get demoHidden(){ return demoHidden; }, coverLookup: (t, a) => coverLookup(t, a), $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
 })();
 </script>
 <script src="cinema.js" defer></script>
