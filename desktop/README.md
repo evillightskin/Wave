@@ -24,7 +24,7 @@ and name it exactly `wave`. Without it the status still works but has no picture
 
 - Discord status (above), automatic updates of Wave's files from the website (`updater.js`).
 - Widget mode: a frameless, always-on-top mini player (`widget.html` from the website, run by `main.js`).
-- Open when Windows starts (full, widget or minimized — the start-up animation and sound play first either way), panic keys that work system-wide.
+- Open when Windows starts (full, widget or minimized — the start-up animation and sound play first either way). If Windows starts Wave before you've signed in (behind the lock screen), Wave waits until you're in. Panic keys that work system-wide.
 - New versions of Wave's files are looked for before the window opens (up to 2.5 seconds), so an update never cuts the start-up animation short.
 - Converting files the player can't play (`convert.js`, using the `ffmpeg-static` package that the build downloads).
 - `installer.nsh` (copied into `build/` by `prepare.js` before each build, so it can sit right next to the other files): the installer closes Wave by itself if it is open (also when it runs without a window), carries on if the old version can't be removed first, and makes Windows forget the old, long name it remembered for Wave, so the taskbar menu and tooltip just say "Wave". If an old pinned taskbar icon still shows the long text, unpin it and pin Wave again.

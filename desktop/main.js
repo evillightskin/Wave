@@ -1,6 +1,6 @@
 // Wave desktop app — the same Wave, in its own window, plus Discord status, widget mode, auto start, panic keys and file converting.
 // Made by lightskinsuicide.
-const { app, BrowserWindow, protocol, net, ipcMain, shell, Menu, screen, globalShortcut } = require('electron');
+const { app, BrowserWindow, protocol, net, ipcMain, shell, Menu, screen, globalShortcut, powerMonitor } = require('electron');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const fs = require('fs');
@@ -141,6 +141,16 @@ else {
     }
     return !!hiddenBy;
   }
+  function untilSignedIn() {
+    const locked = () => { try { return powerMonitor.getSystemIdleState(1) === 'locked'; } catch (e) { return false; } };
+    if (!locked()) return Promise.resolve();
+    return new Promise(res => {
+      let done = false, t = null;
+      const go = () => { if (done) return; done = true; clearInterval(t); try { powerMonitor.removeListener('unlock-screen', go); } catch (e) {} setTimeout(res, 1500); };
+      try { powerMonitor.on('unlock-screen', go); } catch (e) {}
+      t = setInterval(() => { if (!locked()) go(); }, 2000);   // (in case the unlock message never comes)
+    });
+  }
   function bringBack() {
     if (hiddenBy) { panic(false); toPage('wave:panic', false); return; }
     if (widgetMode && widget) { widget.show(); return; }
@@ -225,6 +235,9 @@ else {
       if (r && r !== 'late' && r.updated) ROOT = updater.root();
       updater.inUse = ROOT;
     }
+    // Started by Windows while you're not signed in yet (the lock screen is still up — Windows can start apps behind it,
+    // for example after an update restart): wait until you're actually in, so the start-up animation and sound happen in front of you.
+    await untilSignedIn();
     createWindow();
     app.on('activate', () => { if (!win) createWindow(); });
     const told = r => { if (r && r.updated && win && updater.root() !== ROOT) win.webContents.send('wave:update', r.build); };
