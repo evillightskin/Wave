@@ -333,6 +333,8 @@ body.is-playing .song.playing .eqm{display:flex}
 .selbar{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 clamp(10px,2vw,24px) 10px;padding:10px 14px;border-radius:calc(16px*var(--rk));animation:pbIn .3s ease}
 .selbar[hidden]{display:none}
 .selbar #selCount{font-weight:800}.selbar .sp{flex:1}
+.selbar #selAll{display:inline-flex;align-items:center;height:32px;margin:0;padding:0 13px;border-radius:999px;background:var(--field);border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:700;text-decoration:none;opacity:1}
+.selbar #selAll:hover{background:var(--hover)}
 .songs.selecting .song{cursor:pointer}
 .songs.selecting .song .qbtns,.songs.selecting .song .rowplay,.songs.selecting .song .grip{display:none}
 .songs.selecting .song::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);margin-right:2px;transition:background .15s,border-color .15s}
@@ -343,15 +345,17 @@ body.is-playing .song.playing .eqm{display:flex}
 .pc{position:relative;width:100%;max-width:400px;border-radius:calc(18px*var(--rk));overflow:hidden;isolation:isolate;--pt:var(--text);--pm:var(--muted)}
 .pc.theme{background:linear-gradient(180deg,var(--c1),var(--c2))!important;border-color:transparent!important}
 .pc.pic{background-color:#05070d!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;border-color:transparent!important}
-.pc.theme,.pc.pic{--pt:#fff;--pm:rgba(255,255,255,.74)}
+.pc.theme,.pc.pic{--pt:#fff;--pm:rgba(255,255,255,.74);border:0!important;box-shadow:none!important}
 .pc-banner{height:128px;background:linear-gradient(120deg,var(--accent),var(--accent2)) center/cover no-repeat;-webkit-mask:radial-gradient(circle at 66px 128px,transparent 53px,#000 53.5px);mask:radial-gradient(circle at 66px 128px,transparent 53px,#000 53.5px)}
 .pc.theme .pc-banner{background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 80%,#fff),color-mix(in srgb,var(--c2) 80%,#fff)) center/cover no-repeat}
 .pc.pic .pc-banner{background:none center/cover no-repeat}
 .pc.pic::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.35));pointer-events:none;z-index:-1}
 .pc-av{position:absolute;left:20px;top:82px;width:92px;height:92px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:36px;font-weight:800;z-index:2}
 .pc-av img{width:100%;height:100%;object-fit:cover;display:block}
-.pc-in{position:relative;margin:56px 12px 12px;padding:14px 16px 14px;border-radius:calc(12px*var(--rk));color:var(--pt)}
-.pc.theme .pc-in,.pc.pic .pc-in{background:rgba(6,8,16,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pc-in{position:relative;margin:56px 0 0;padding:14px 20px 18px;color:var(--pt)}
+/* the darker part for the text reaches the edges (no frame of colour around it) */
+.pc.theme .pc-in,.pc.pic .pc-in{background:linear-gradient(180deg,rgba(6,8,16,0),rgba(6,8,16,.5) 16px,rgba(6,8,16,.62));padding-top:18px}
+.pc-in>.prof-badges{margin-top:8px}
 .pc-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:21px;font-weight:800;letter-spacing:-.01em;word-break:break-word}
 .pc-bio{margin-top:8px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 .pc-bio.none{color:var(--pm)}
@@ -414,6 +418,41 @@ body.is-playing .song.playing .eqm{display:flex}
 .crop-zoom{display:flex;align-items:center;gap:12px;margin:0 2px 16px;color:var(--muted)}
 .crop-zoom svg{flex:none}
 .volpct.boost{color:var(--accent)}
+/* Community: your profile button at the top, the list of people (coming soon) */
+.cm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cm-bar .page-title{margin:0}
+.cm-mebtn{display:flex;align-items:center;gap:12px;padding:6px 14px 6px 6px;border-radius:999px;text-align:left;transition:background .2s}
+.cm-mebtn:hover{background:var(--hover)}
+.cm-mebtn .av{width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;flex:none}
+.cm-mebtn .av img{width:100%;height:100%;object-fit:cover;display:block}
+.cm-mebtn b{display:block;font-size:15px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cm-mebtn small{display:block;color:var(--muted);font-size:12.5px}
+.cm-mebtn>svg{color:var(--muted);flex:none}
+.cm-people{margin-top:20px;border-radius:calc(20px*var(--rk));overflow:hidden}
+.cm-ptop{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 18px 12px}
+.cm-ptop b{font-size:17px}.cm-ptop small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.cm-search{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;background:var(--field);border:1px solid var(--line);color:var(--muted);font-size:14px;min-width:min(260px,100%);opacity:.6;cursor:default}
+.cm-tabs{display:flex;gap:6px;padding:0 18px 12px;border-bottom:1px solid var(--line)}
+.cm-tabs span{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted)}
+.cm-tabs span.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.cm-list{position:relative;min-height:380px}
+.cm-ghosts{display:grid;opacity:.55;pointer-events:none;-webkit-mask:linear-gradient(180deg,#000 10%,transparent 92%);mask:linear-gradient(180deg,#000 10%,transparent 92%)}
+.cm-ghost{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.cm-ghost .g-av{width:42px;height:42px;border-radius:50%;background:var(--field);flex:none}
+.cm-ghost .g-l{flex:1;display:grid;gap:7px}.cm-ghost i{display:block;height:10px;border-radius:6px;background:var(--field)}
+.cm-ghost .g-b{width:96px;height:30px;border-radius:999px;background:var(--field);flex:none}
+.cm-list>.soon{position:absolute;inset:0;padding:20px;align-content:center}
+.soon p{color:var(--muted);max-width:390px;line-height:1.5;margin:0}
+.cm-back{margin:0 0 10px}
+/* developer mode (the very bottom of Settings) */
+.dev-row{display:flex;align-items:center;gap:12px;margin:26px 2px 8px;padding:14px 16px;border-radius:calc(16px*var(--rk));border:1px dashed var(--line);color:var(--muted)}
+.dev-row .dev-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--field);flex:none}
+.dev-row .lbl{flex:1;min-width:0}.dev-row b{display:block;color:var(--text);font-size:14.5px}.dev-row small{font-size:12.5px}
+.dev-row.on{border-style:solid;border-color:color-mix(in srgb,#8b7bff 45%,transparent)}
+.dev-row.on .dev-ic{color:#8b7bff;background:color-mix(in srgb,#8b7bff 16%,transparent)}
+.dev-key{text-align:center;font-size:18px;font-weight:700;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.dev-err{min-height:20px;margin:8px 2px 6px;font-size:13px;color:#ff6b6b;text-align:center}
+.dev-shake{animation:devShake .35s}
+@keyframes devShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 /* the Community tab: the rest is coming soon */
 .soon{display:grid;justify-items:center;gap:14px;text-align:center;padding:clamp(60px,14vh,140px) 20px}
 .soon.small{padding:clamp(36px,8vh,80px) 20px 10px}
@@ -1108,6 +1147,8 @@ const I = {
   wave:'<path d="M2 12h2l3-7 4 14 4-10 3 5h4"/>', mic:'<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
   grip:'<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  devkey: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/>',
+  code: '<path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/>',
   key:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
   box:'<path d="M21 8V21H3V8M1 3h22v5H1zM10 12h4"/>',
   phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -2702,7 +2743,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 32;
+const APP_VERSION = 1, BUILD = 33;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 const FEATURES = [
   'A black hole start-up animation — or your own video, trimmed in Wave — and your own start-up sound',
@@ -2721,6 +2762,8 @@ const FEATURES = [
   'Crop and zoom your profile picture, banner and background',
   'Music volume up to 200% for quiet songs',
   'The Community tab sits after Cinema (turn it on in Settings → Appearance)',
+  'Community: your profile button at the top, and the people list (coming soon)',
+  'Developer mode at the bottom of Settings (developers only)',
   'With everything hidden, the black hole drifts around the screen',
   'Change your name any time in Settings → Account',
   'Opens by itself when your computer starts, if you want',
@@ -2788,7 +2831,7 @@ async function enterApp(id){
   S.user = id; S.openPl = null;
   const acc = curAcc();
   $('#greetName').textContent = acc.name;
-  paintAvatar(); Stats.load(); Stats.open(); renderVersion(); loadBanner();
+  paintAvatar(); Stats.load(); Stats.open(); renderVersion(); loadBanner(); devLoad();
   updateClock(); clearInterval(clockT); clockT = setInterval(updateClock, 1000);
   setPage('home'); show('app');
   try { navigator.storage?.persist?.(); } catch (e) {}
@@ -2830,7 +2873,7 @@ function setPage(p){
   if (p === 'cinema') { if (window.WaveCinema) WaveCinema.render(); else $('#page-cinema').innerHTML = `<h1 class="page-title">Cinema</h1><div class="empty"><div class="big">${ic('film', 30)}</div><b>Cinema isn\'t installed</b>The file cinema.js is missing next to index.html. Upload it and reopen Wave.</div>`; }
   else if (window.WaveCinema) WaveCinema.leave();
 }
-$$('.nav button[data-page]').forEach(b => b.addEventListener('click', () => { if (b.dataset.page === 'playlists') { S.openPl = null; S.setView = false; S.songSearch = ''; } setPage(b.dataset.page); }));
+$$('.nav button[data-page]').forEach(b => b.addEventListener('click', () => { if (b.dataset.page === 'playlists') { S.openPl = null; S.setView = false; S.songSearch = ''; } if (b.dataset.page === 'community') { S.cmView = 'home'; S.profEdit = false; } setPage(b.dataset.page); }));
 function logout(){
   if (window.WaveCinema) WaveCinema.leave(true);
   Player.stop(); Stats.save(); Stats.data = null;
@@ -4042,7 +4085,7 @@ function ctrlHTML(o){
 }
 function renderSettings(){
   $('#setNav').innerHTML = visibleUI().map(g => `<button data-jump="${g.id}">${ic(g.icon, 16)}${esc(g.g)}</button>`).join('');
-  $('#setList').innerHTML = visibleUI().map(g => `<section class="group glass" id="set-${g.id}"><h4>${ic(g.icon, 19)}${esc(g.g)}</h4>${g.items.map(ctrlHTML).join('')}</section>`).join('');
+  $('#setList').innerHTML = visibleUI().map(g => `<section class="group glass" id="set-${g.id}"><h4>${ic(g.icon, 19)}${esc(g.g)}</h4>${g.items.map(ctrlHTML).join('')}</section>`).join('') + (DEMO ? '' : devRowHTML());
   paintAvatar(); paintBgPreview(); updateUndo(); paintKeys();
 }
 function rerenderKeepScroll(){ const c = $('#content'), y = c.scrollTop; renderSettings(); c.scrollTop = y; }
@@ -4144,7 +4187,11 @@ document.addEventListener('click', async e => {
     case 'curFxRemove': await DB.del('kv', 'curfx'); curFxURL = null; CurFx.pic(null); S.settings.cursorFxPic = null; saveSettings(); CurFx.apply(); rerenderKeepScroll(); toast('Effect picture removed'); break;
     case 'hudOff': Hud.hide(); break;
     case 'btnColorReset': setSetting('btnColor', ''); rerenderKeepScroll(); break;
-    case 'editProfile': S.profEdit = true; setPage('community'); break;
+    case 'editProfile': S.profEdit = true; S.cmView = 'me'; setPage('community'); break;
+    case 'myProfile': S.cmView = 'me'; S.profEdit = false; refreshProfile(); $('#content').scrollTop = 0; break;
+    case 'cmBack': S.cmView = 'home'; S.profEdit = false; refreshProfile(); $('#content').scrollTop = 0; break;
+    case 'devKey': devKeyModal(); break;
+    case 'devOff': store.del('dev'); DEV.on = false; DEV.user = null; rerenderKeepScroll(); toast('Developer mode is off'); break;
     case 'profEdit': S.profEdit = true; refreshProfile(); break;
     case 'profDone': S.profEdit = false; refreshProfile(); break;
     case 'profPic': pickFile(PIC_TYPES, f => profPicture('avatar', f)); break;
@@ -4679,11 +4726,54 @@ list.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id ===
 /* ----- your profile (Community): picture, banner, background (two colours or a picture), bio, favorite songs, badges and how long
    you've been a member. Kept with the account on this device and in "Back up everything". It can only be changed in the Community tab. ----- */
 const BIO_MAX = 160, FAV_MAX = 5, PIC_TYPES = 'image/*,.png,.jpg,.jpeg,.webp,.gif,.avif,.bmp';
-// Badges. None are given out yet: when they are, each one gets an entry here, like
-//   tools: { name: 'Builder', color: '#f5a524', icon: '<path d="…"/>' }  (icon = the inside of a 24×24 line drawing)
-// and an account shows the ones listed in its "badges". Badges are never taken from backups, so they can't be copied in.
-const BADGES = {};
-const badgesOf = acc => (Array.isArray(acc?.badges) ? acc.badges : []).filter(id => BADGES[id]);
+// Badges (icon = the inside of a 24×24 line drawing). They're never taken from backups or from what's saved in an
+// account, so they can't be copied in — for now the only way to get them is developer mode.
+const BADGES = {
+  developer: { name: 'Developer', color: '#8b7bff', icon: '<path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/>' },
+  tester: { name: 'Tester', color: '#f5a524', icon: '<path d="M9.6 3.7 11.9 6 6 11.9 3.7 9.6z"/><path d="m9 9 10.5 10.5"/><path d="M20.07 7.06A3.6 3.6 0 1 1 16.94 3.93"/><path d="M13.95 10.05 4.5 19.5"/>' }   // a hammer and a wrench
+};
+// Developer mode (the very bottom of Settings) asks for the 20-digit developer key. Only a one-way fingerprint of the key
+// is in this file (PBKDF2), so the key can't be worked out from it. Turned on, it gives that account on this computer the
+// Developer and Tester badges — that's all it does for now.
+const DEV = { salt: 'a6033ecfdc1d5905fad07a148d31d29f', iter: 250000, hash: '28bf265e46228b5a07a7144fe1e3124ebebb3782a5d0c07d4849341ec9ad59bc', on: false, user: null, badges: ['developer', 'tester'] };
+const devOn = () => DEV.on && DEV.user === S.user;
+const badgesOf = id => (DEV.on && DEV.user === id ? DEV.badges : []).filter(b => BADGES[b]);
+async function devMatch(key){
+  try {
+    const bytes = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode('wave-dev:' + key), 'PBKDF2', false, ['deriveBits']);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(DEV.salt), iterations: DEV.iter }, base, 256));
+    return [...bits].map(b => b.toString(16).padStart(2, '0')).join('') === DEV.hash;
+  } catch (e) { return false; }
+}
+async function devLoad(){   // signing in: is developer mode on, on this computer, for this account?
+  DEV.on = false; DEV.user = null;
+  const d = store.get('dev'); if (DEMO || !d || !/^\d{20}$/.test(d.key || '')) return;
+  if (await devMatch(d.key)) { DEV.on = true; DEV.user = d.user; refreshProfile(); }
+}
+const devRowHTML = () => `<div class="dev-row${devOn() ? ' on' : ''}" id="devRow"><span class="dev-ic">${ic('code', 18)}</span><span class="lbl"><b>Developer mode</b><small>${devOn() ? 'On — the Developer and Tester badges are on your profile' : 'For Wave developers only'}</small></span>${devOn() ? '<button class="btn sm ghost" data-act="devOff">Turn off</button>' : `<button class="btn sm ghost" data-act="devKey">${ic('devkey', 15)}Enter key</button>`}</div>`;
+let devTries = 0, devWait = 0;
+function devKeyModal(){
+  openModal(`<h3>Developer mode</h3><p class="sub">For Wave developers only. Enter your 20-digit developer key.</p>
+    <input class="field dev-key" id="devKeyIn" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="23" placeholder="00000-00000-00000-00000" aria-label="Developer key">
+    <p class="dev-err" id="devErr"></p>
+    <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="devGo">${ic('devkey', 16)}Unlock</button></div>`);
+  const inp = $('#devKeyIn'), err = $('#devErr'), go = $('#devGo');
+  inp.addEventListener('input', () => { const d = inp.value.replace(/\D/g, '').slice(0, 20); inp.value = d.replace(/(\d{5})(?=\d)/g, '$1-'); err.textContent = ''; });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') go.click(); });
+  const no = msg => { err.textContent = msg; inp.classList.remove('dev-shake'); void inp.offsetWidth; inp.classList.add('dev-shake'); };
+  go.onclick = async () => {
+    const d = inp.value.replace(/\D/g, '');
+    if (Date.now() < devWait) return no(`Too many tries — wait ${Math.ceil((devWait - Date.now()) / 1000)} seconds`);
+    if (d.length !== 20) return no('The key is 20 digits');
+    go.disabled = true; go.textContent = 'Checking…';
+    const ok = await devMatch(d);
+    if (!ok) { if (++devTries >= 5) { devTries = 0; devWait = Date.now() + 30000; } go.disabled = false; go.innerHTML = `${ic('devkey', 16)}Unlock`; return no("That key isn't right"); }
+    store.set('dev', { user: S.user, key: d }); DEV.on = true; DEV.user = S.user; devTries = 0;
+    closeModal(); rerenderKeepScroll(); toast('Developer mode is on — the Developer and Tester badges are on your profile');
+  };
+  setTimeout(() => inp.focus(), 60);
+}
 const badgeHTML = id => { const b = BADGES[id]; return `<span class="prof-badge" style="--bc:${esc(b.color || '#5ee7ff')}"><svg viewBox="0 0 24 24" aria-hidden="true">${b.icon}</svg><span>${esc(b.name)}</span></span>`; };
 const favSongs = acc => (Array.isArray(acc?.favs) ? acc.favs : []).map(mediaById).filter(Boolean).slice(0, FAV_MAX);
 const isHex = c => /^#[0-9a-f]{6}$/i.test(c || '');
@@ -4707,20 +4797,20 @@ function memberSince(t){
   return `<b>${howLong}</b> · ${days < 1 ? date : 'since ' + date}`;
 }
 function profileCardHTML(acc){
-  const favs = favSongs(acc), bd = badgesOf(acc), mode = profMode(acc), [c1, c2] = profCols(acc), since = memberSince(acc.created);
+  const favs = favSongs(acc), bd = badgesOf(S.user), mode = profMode(acc), [c1, c2] = profCols(acc), since = memberSince(acc.created);
   const style = mode === 'theme' ? `--c1:${c1};--c2:${c2}` : mode === 'pic' ? `background-image:url('${pbgURL}')` : '';
   return `<div class="pc glass${mode ? ' ' + mode : ''}" id="profCard" style="${style}">
     <div class="pc-banner"${bannerURL ? ` style="background-image:url('${bannerURL}')"` : ''}></div>
     <div class="pc-av">${acc.avatar ? `<img src="${esc(acc.avatar)}" alt="">` : esc(initial(acc.name || '?'))}</div>
     <div class="pc-in">
-      <div class="pc-name"><span>${esc(acc.name || '')}</span>${bd.length ? `<span class="prof-badges">${bd.map(badgeHTML).join('')}</span>` : ''}</div>
+      <div class="pc-name"><span>${esc(acc.name || '')}</span></div>${bd.length ? `<div class="prof-badges big" id="profBadges">${bd.map(badgeHTML).join('')}</div>` : ''}
       <p class="pc-bio${acc.bio ? '' : ' none'}" id="profBioShow">${acc.bio ? esc(acc.bio) : 'No bio yet'}</p>
       ${favs.length ? `<div class="pc-sec"><small>Favorite songs</small><div class="pc-favs">${favs.map(m => `<div class="pc-fav">${songIcon(m)}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist)}</small></span></div>`).join('')}</div></div>` : ''}
       ${since ? `<div class="pc-sec pc-since">${ic('people', 16)}<span id="profSince">${since}</span></div>` : ''}
     </div></div>`;
 }
 function profEditorHTML(acc){
-  const mode = acc.pstyle === 'image' ? 'image' : acc.pstyle === 'colors' ? 'colors' : 'default', [c1, c2] = profCols(acc), favs = favSongs(acc), n = (acc.bio || '').length, bd = badgesOf(acc);
+  const mode = acc.pstyle === 'image' ? 'image' : acc.pstyle === 'colors' ? 'colors' : 'default', [c1, c2] = profCols(acc), favs = favSongs(acc), n = (acc.bio || '').length, bd = badgesOf(S.user);
   const row = (title, sub, right, body) => `<div class="cm-row"><div class="top"><span>${title}${sub ? `<small>${sub}</small>` : ''}</span>${right || ''}</div>${body || ''}</div>`;
   const pickBtns = (has, up, del, what) => `<div class="cm-btns">${has ? `<button class="btn sm ghost" data-act="${del}">Remove</button>` : ''}<button class="btn sm ${has ? 'ghost' : 'primary'}" data-act="${up}">${ic('image', 16)}${has ? 'Change' : 'Upload'}${what ? ' ' + what : ''}</button></div>`;
   return `<div class="cm-edit glass" id="profEdit">
@@ -4733,16 +4823,29 @@ function profEditorHTML(acc){
     ${row('Bio', 'A few words about you', '', `<div class="bio-box"><textarea id="profBio" maxlength="${BIO_MAX}" rows="3" placeholder="Say something about yourself">${esc(acc.bio || '')}</textarea><span class="cnt${n >= BIO_MAX ? ' full' : ''}" id="bioCount">${n}/${BIO_MAX}</span></div>`)}
     ${row('Favorite songs', `Up to ${FAV_MAX} songs from your playlists`, `<button class="btn sm ${favs.length ? 'ghost' : 'primary'}" data-act="favPick">${ic('music', 16)}${favs.length ? 'Change' : 'Choose'}</button>`,
       favs.length ? `<div class="cm-favs">${favs.map(m => `<div class="pc-fav">${songIcon(m)}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist)}</small></span><button class="iconbtn" data-favdel="${m.id}" aria-label="Take ${esc(m.title)} off">${ic('x', 16)}</button></div>`).join('')}</div>` : '')}
-    ${row('Badges', bd.length ? 'Badges you have' : 'No badges yet. Badges you get show next to your name', '', bd.length ? `<div class="prof-badges big">${bd.map(badgeHTML).join('')}</div>` : '')}
+    ${row('Badges', bd.length ? 'From developer mode' : 'No badges yet. Badges you get show under your name', '', bd.length ? `<div class="prof-badges big">${bd.map(badgeHTML).join('')}</div>` : '')}
   </div>`;
 }
 function renderCommunity(){
   const pg = $('#page-community'); if (!pg) return;
-  const acc = curAcc() || {}, ed = !!S.profEdit && !DEMO;
-  pg.innerHTML = `<h1 class="page-title">${esc(tabName('community'))}</h1>
-    <div class="cm-top${ed ? ' editing' : ''}"><div class="cm-me">${profileCardHTML(acc)}${ed ? '' : `<button class="btn sm primary" data-act="profEdit">${ic('edit', 16)}Edit profile</button>`}</div>${ed ? profEditorHTML(acc) : ''}</div>
-    <div class="soon small"><div class="soon-ic">${ic('people', 30)}</div><b>Coming soon…</b></div>`;
-  const t = $('#profBio'); if (t) fitBio(t);
+  const acc = curAcc() || {};
+  if (S.cmView === 'me') {   // your full profile (later the same view shows anyone you tap in the list)
+    const ed = !!S.profEdit && !DEMO;
+    pg.innerHTML = `<button class="btn sm ghost cm-back" data-act="cmBack">${ic('back', 16)}${esc(tabName('community'))}</button>
+      <h1 class="page-title">Your profile</h1>
+      <div class="cm-top${ed ? ' editing' : ''}"><div class="cm-me">${profileCardHTML(acc)}${ed ? '' : `<button class="btn sm primary" data-act="profEdit">${ic('edit', 16)}Edit profile</button>`}</div>${ed ? profEditorHTML(acc) : ''}</div>`;
+    const t = $('#profBio'); if (t) fitBio(t);
+    return;
+  }
+  const ghost = w => `<div class="cm-ghost"><span class="g-av"></span><span class="g-l"><i style="width:${w}%"></i><i style="width:${Math.round(w * .6)}%"></i></span><span class="g-b"></span></div>`;
+  pg.innerHTML = `<div class="cm-bar"><h1 class="page-title">${esc(tabName('community'))}</h1>
+      <button class="cm-mebtn glass" data-act="myProfile"><span class="av">${acc.avatar ? `<img src="${esc(acc.avatar)}" alt="">` : esc(initial(acc.name || '?'))}</span><span><b>${esc(acc.name || '')}</b><small>Your profile</small></span>${ic('fwd', 18)}</button></div>
+    <div class="cm-people glass">
+      <div class="cm-ptop"><span><b>People on Wave</b><small>Everyone who has Wave</small></span><span class="cm-search" aria-disabled="true">${ic('search', 16)}Search people</span></div>
+      <div class="cm-tabs"><span class="on">Everyone</span><span>Friends</span><span>Requests</span></div>
+      <div class="cm-list"><div class="cm-ghosts">${[46, 34, 52, 40, 30, 44].map(ghost).join('')}</div>
+        <div class="soon small"><div class="soon-ic">${ic('people', 30)}</div><b>Coming soon…</b><p>Everyone who has Wave will show up here. You'll be able to add friends and tap anyone to see their full profile.</p></div></div>
+    </div>`;
 }
 function refreshProfile(){ const p = $('#page-community'); if (!p || !p.classList.contains('on')) return; const c = $('#content'), y = c.scrollTop; renderCommunity(); c.scrollTop = y; }
 const fitBio = t => { t.style.height = 'auto'; t.style.height = Math.min(220, Math.max(92, t.scrollHeight + 2)) + 'px'; };
