@@ -338,28 +338,64 @@ body.is-playing .song.playing .eqm{display:flex}
 .songs.selecting .song::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);margin-right:2px;transition:background .15s,border-color .15s}
 .songs.selecting .song.sel{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .songs.selecting .song.sel::before{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23061018' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
-/* the profile card (Settings → Profile; later in Community) */
-.prof-card{border-radius:calc(18px*var(--rk));overflow:hidden;margin-top:10px;max-width:520px}
-.prof-banner{height:120px;background:linear-gradient(120deg,var(--accent),var(--accent2));background-size:cover;background-position:center}
-.prof-body{position:relative;padding:0 18px 18px}
-.prof-av{width:84px;height:84px;border-radius:50%;margin-top:-42px;border:4px solid var(--bg);background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:32px;font-weight:800;color:#fff;overflow:hidden}
-.prof-av img{width:100%;height:100%;object-fit:cover}
-.prof-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:20px}
-.prof-bio{margin-top:6px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-.prof-bio.empty{color:var(--muted)}
-.prof-favs{margin-top:14px;display:grid;gap:6px}
-.prof-favs>small{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.prof-fav{display:flex;align-items:center;gap:10px;min-width:0}
-.prof-fav .qicon{width:38px;height:38px;font-size:15px}
-.prof-fav .meta{min-width:0;flex:1}.prof-fav b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prof-fav small{color:var(--muted);font-size:12.5px}
-.prof-favs.edit{margin-top:10px}
+/* the profile card (Community). The ring around the picture is a hole cut out of the banner, so it is always the card's own
+   background — a colour, two colours blending, or a picture — like on Discord */
+.pc{position:relative;width:100%;max-width:400px;border-radius:calc(18px*var(--rk));overflow:hidden;isolation:isolate;--pt:var(--text);--pm:var(--muted)}
+.pc.theme{background:linear-gradient(180deg,var(--c1),var(--c2))!important;border-color:transparent!important}
+.pc.pic{background-color:#05070d!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;border-color:transparent!important}
+.pc.theme,.pc.pic{--pt:#fff;--pm:rgba(255,255,255,.74)}
+.pc-banner{height:128px;background:linear-gradient(120deg,var(--accent),var(--accent2)) center/cover no-repeat;-webkit-mask:radial-gradient(circle at 66px 128px,transparent 53px,#000 53.5px);mask:radial-gradient(circle at 66px 128px,transparent 53px,#000 53.5px)}
+.pc.theme .pc-banner{background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 80%,#fff),color-mix(in srgb,var(--c2) 80%,#fff)) center/cover no-repeat}
+.pc.pic .pc-banner{background:none center/cover no-repeat}
+.pc.pic::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.35));pointer-events:none;z-index:-1}
+.pc-av{position:absolute;left:20px;top:82px;width:92px;height:92px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:36px;font-weight:800;z-index:2}
+.pc-av img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-in{position:relative;margin:56px 12px 12px;padding:14px 16px 14px;border-radius:calc(12px*var(--rk));color:var(--pt)}
+.pc.theme .pc-in,.pc.pic .pc-in{background:rgba(6,8,16,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pc-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:21px;font-weight:800;letter-spacing:-.01em;word-break:break-word}
+.pc-bio{margin-top:8px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.pc-bio.none{color:var(--pm)}
+.pc-in{text-align:left}
+.pc-sec{margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--pt) 14%,transparent)}
+.pc-sec>small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pm);margin-bottom:9px}
+.pc-favs,.cm-favs{display:grid;gap:8px}
+.pc-fav{display:flex;align-items:center;gap:10px;min-width:0}
+.pc-fav .qicon{width:38px;height:38px;font-size:15px;flex:none}
+.pc-fav .meta{min-width:0;flex:1}.pc-fav b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc-fav small{display:block;color:var(--pm);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-favs .pc-fav small{color:var(--muted)}
+.pc-since{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--pm)}
+.pc-since svg{flex:none;opacity:.85}.pc-since b{color:var(--pt);font-weight:700}
 .prof-badges{display:inline-flex;gap:6px;flex-wrap:wrap}
 .prof-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 6px;border-radius:999px;background:color-mix(in srgb,var(--bc) 18%,transparent);color:var(--bc);font-size:12px;font-weight:800}
 .prof-badge svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .prof-badges:not(.big) .prof-badge span{display:none}
 .prof-badges:not(.big) .prof-badge{padding:4px}
-.prof-bioin{width:100%;margin-top:8px;resize:vertical;min-height:70px;font:inherit}
-.prof-count{color:var(--muted);font-variant-numeric:tabular-nums}
+/* Community: your profile at the top, and (while editing) the editor next to it */
+.cm-top{display:grid;grid-template-columns:minmax(0,400px);gap:22px;align-items:start;margin-top:20px}
+.cm-top.editing{grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+@media (max-width:860px){.cm-top.editing{grid-template-columns:minmax(0,1fr)}.cm-top.editing .pc{margin:0 auto}}
+.cm-me{display:grid;gap:14px;justify-items:start}
+.cm-me>.btn{justify-self:start}
+.cm-edit{border-radius:calc(20px*var(--rk));overflow:hidden}
+.cm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:17px}
+.cm-row{padding:14px 18px;border-top:1px solid var(--line)}
+.cm-head+.cm-row{border-top:0}
+.cm-row .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;font-weight:700}
+.cm-row .top small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
+.cm-row .top+*{margin-top:12px}
+.cm-btns{display:flex;gap:8px;flex:none;justify-content:flex-end}
+.cm-cols{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cm-col{flex:1 1 150px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:calc(12px*var(--rk));background:var(--field);border:1px solid var(--line);cursor:pointer}
+.cm-col input{width:34px;height:34px;border:0;border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden;flex:none}
+.cm-col input::-webkit-color-swatch-wrapper{padding:0}.cm-col input::-webkit-color-swatch{border:0;border-radius:50%}.cm-col input::-moz-color-swatch{border:0;border-radius:50%}
+.cm-col span{font-size:14px;font-weight:700}.cm-col small{display:block;color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;font-variant-numeric:tabular-nums}
+/* the bio: a proper text box, the count sits inside it */
+.bio-box{position:relative;border-radius:calc(14px*var(--rk));background:var(--field);border:1px solid var(--line);transition:border-color .2s}
+.bio-box:focus-within{border-color:var(--accent)}
+.bio-box textarea{display:block;width:100%;min-height:92px;max-height:220px;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:15px;line-height:1.5;padding:12px 14px 30px;overflow-y:auto}
+.bio-box textarea::placeholder{color:var(--muted);opacity:.75}
+.bio-box .cnt{position:absolute;right:12px;bottom:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
+.bio-box .cnt.full{color:#ffb347}
 .fav-pick{display:grid;gap:4px;max-height:min(52vh,420px);overflow:auto;margin:6px 0 14px}
 .fav-row{display:flex;align-items:center;gap:10px;padding:8px;border-radius:calc(12px*var(--rk));text-align:left;width:100%}
 .fav-row:hover{background:var(--hover)}.fav-row.on{background:color-mix(in srgb,var(--accent) 14%,transparent)}
@@ -367,10 +403,24 @@ body.is-playing .song.playing .eqm{display:flex}
 .fav-tick{width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
 .fav-row.on .fav-tick{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 #favN{margin-right:auto}
-/* the Community tab, for now */
+/* cropping a picture: drag it, zoom it */
+.m-card.wide{max-width:640px}
+.crop-box{position:relative;width:100%;border-radius:calc(14px*var(--rk));overflow:hidden;background:#000;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;margin:4px auto 14px}
+.crop-box.drag{cursor:grabbing}
+.crop-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.crop-box::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);pointer-events:none}
+.crop-box.round{max-width:330px}
+.crop-box.round::after{border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.58),inset 0 0 0 2px rgba(255,255,255,.75)}
+.crop-zoom{display:flex;align-items:center;gap:12px;margin:0 2px 16px;color:var(--muted)}
+.crop-zoom svg{flex:none}
+.volpct.boost{color:var(--accent)}
+/* the Community tab: the rest is coming soon */
 .soon{display:grid;justify-items:center;gap:14px;text-align:center;padding:clamp(60px,14vh,140px) 20px}
+.soon.small{padding:clamp(36px,8vh,80px) 20px 10px}
 .soon-ic{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.soon.small .soon-ic{width:62px;height:62px;border-radius:20px}
 .soon b{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em}
+.soon.small b{font-size:clamp(20px,2.4vw,26px)}
 /* hiding everything but the background */
 #app{transition:opacity .45s ease}
 html.hud-off #app,html.hud-off #big,html.hud-off #fps,html.hud-off #toast{opacity:0!important;pointer-events:none!important}
@@ -632,9 +682,9 @@ body.pmuted .side-brand::after{content:"muted";font-size:11px;font-weight:700;le
 /* ---------- start-up animation: the black hole, or your own video (Settings → Start-up). Plays once each time Wave opens ---------- */
 #boot{position:fixed;inset:0;z-index:2147483000;background:var(--bt-bg,#01020a);color:#fff;overflow:hidden;opacity:1;transition:opacity .95s ease,filter .95s ease,transform .95s cubic-bezier(.4,0,.2,1);cursor:default;font-family:var(--font,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif)}
 #boot[hidden]{display:none}#boot.out{opacity:0;filter:blur(10px);transform:scale(1.06);pointer-events:none}
-/* as it fades, Wave itself fades in underneath */
-body.boot-reveal .screen.on{animation:bootReveal 1s ease both}
-@keyframes bootReveal{from{opacity:0}to{opacity:1}}
+/* as it fades, Wave settles into place underneath (moved, not faded: a faded screen loses the blur of its glass for a moment) */
+body.boot-reveal .screen.on{animation:bootReveal 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bootReveal{from{transform:scale(1.025)}to{transform:none}}
 #boot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #boot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease;background:#000}
 #boot video.on{opacity:1}#boot video.fit{object-fit:contain}
@@ -931,8 +981,8 @@ window.WaveBoot = (() => {
     <button data-page="home" class="on"><span data-ic="home"></span><span class="tl">Home</span></button>
     <button data-page="playlists"><span data-ic="list"></span><span class="tl">Playlists</span></button>
     <button data-page="cinema"><span data-ic="film"></span><span class="tl">Cinema</span></button>
-    <button data-page="wrapped"><span data-ic="chart"></span><span class="tl">Usage</span></button>
     <button data-page="community" hidden><span data-ic="people"></span><span class="tl">Community</span></button>
+    <button data-page="wrapped"><span data-ic="chart"></span><span class="tl">Usage</span></button>
     <button data-page="settings"><span data-ic="gear"></span><span class="tl">Settings</span></button>
     <button class="navw" data-act="widgetOn" hidden><span data-ic="mini"></span>Widget mode</button>
   </nav>
@@ -1196,7 +1246,7 @@ const SPECIAL_KEYS = ['panic', 'panicMute', 'widget', 'widgetHide'];   // these 
 const DEFAULT_KEYS = Object.fromEntries(KEY_ACTIONS.map(([k, , d]) => [k, d]));
 const DEFAULTS = {
   v: 7,
-  accent: '#5ee7ff', accent2: '#7b5cff', btnColorOn: false, btnColor: '#ffffff', bgColor: '#01020a', autoText: true, textColor: '#eef2ff',
+  accent: '#5ee7ff', accent2: '#7b5cff', btnColor: '', bgColor: '#01020a', autoText: true, textColor: '#eef2ff',
   textTransp: 0, btnTransp: 0, boxTransp: 55, panelBlur: 20, blur: true,
   oled: false, noGlow: false,
   fontScale: 100, radius: 100,
@@ -1210,7 +1260,7 @@ const DEFAULTS = {
   cursor: null, cursorSize: 32, cursorPoint: 'tip', cursorFx: 'none', cursorFxColor: '#5ee7ff', cursorFxPic: null, cursorFxSize: 26,
   keySoundsOn: true, keySoundVol: 70, keySounds: {}, soundLib: [], globalKeys: true, panicResume: false,
   widgetTop: true, widgetAlpha: 92, autoStart: false, autoStartAs: 'full',
-  homeOrder: ['greet', 'queue', 'miles', 'ver'], homeHalf: {}, homeHide: {}, tabOrder: ['home', 'playlists', 'cinema', 'wrapped', 'community', 'settings'],
+  homeOrder: ['greet', 'queue', 'miles', 'ver'], homeHalf: {}, homeHide: {}, tabOrder: ['home', 'playlists', 'cinema', 'community', 'wrapped', 'settings'],
   keysOn: true, keys: { ...DEFAULT_KEYS },
   bhOn: true, bhColor: '#3a8bff', bhSize: 100, bhSpeed: 100, bhBright: 100, bhInteractive: true,
   stars: true, starDensity: 100, lensing: true, particles: true,
@@ -1230,6 +1280,8 @@ function loadSettings(){
   delete st.bootAnim; delete st.bootLen;
   if (['trail', 'comet', 'glow'].includes(st.cursorFx)) st.cursorFx = 'sparkle';   // those effects were removed
   delete st.cursorClick;
+  if ('btnColorOn' in st) { if (!st.btnColorOn) st.btnColor = ''; delete st.btnColorOn; }   // the button colour is just a colour now (empty = same as the accent)
+  if (Array.isArray(st.tabOrder) && st.tabOrder.join() === 'home,playlists,cinema,wrapped,community,settings') st.tabOrder = ['home', 'playlists', 'cinema', 'community', 'wrapped', 'settings'];   // Community moved to after Cinema
   const out = { ...DEFAULTS, ...st, keys: { ...DEFAULT_KEYS, ...(st.keys || {}) } };
   if (isIOS) out.fxEngine = false;   // Apple stops Web Audio when the app is in the background, which would cut the music off
   return out;
@@ -1308,7 +1360,7 @@ function applySettings(){
   root.setProperty('--accent', st.accent);
   root.setProperty('--accent2', st.accent2);
   root.setProperty('--on-accent', lum(ac) > .6 ? '#061018' : '#ffffff');
-  const bc = st.btnColorOn && /^#[0-9a-f]{6}$/i.test(st.btnColor || '') ? st.btnColor : null;   // your own button color
+  const bc = /^#[0-9a-f]{6}$/i.test(st.btnColor || '') ? st.btnColor : null;   // your own button color (none = the accent)
   root.setProperty('--btn', bc || st.accent); root.setProperty('--on-btn', lum(hexRgb(bc || st.accent)) > .6 ? '#061018' : '#ffffff');
   document.documentElement.classList.toggle('mybtn', !!bc);
   root.setProperty('--text', rgba(tc, ta));
@@ -1353,7 +1405,7 @@ const BH = (() => {
   const ptr = { x: .5, y: .5, tx: .5, ty: .5, moved: -1e9 }, pos = { cx: 0, cy: 0, R: 0, ready: false };
   const newP = () => ({ r: 1.6 + Math.pow(Math.random(), 1.6) * 3.6, a: Math.random() * 6.2832, s: .6 + Math.random() * .8, j: Math.random() });
   function build(){
-    const st = S.settings, q = QUALITY[st.quality] || QUALITY.high, dpr = Math.min(devicePixelRatio || 1, q.dpr);
+    const st = S.settings, q0 = QUALITY[st.quality] || QUALITY.high, q = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? { disk: Math.min(q0.disk, 900), star: Math.min(q0.star, .7), dpr: 2 } : q0, dpr = Math.min(devicePixelRatio || 1, q.dpr);   // (a phone: a lighter one, so it never stutters)
     W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stars = Array.from({ length: Math.round(Math.min(600, W * H / 4000) * q.star * st.starDensity / 100) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: Math.random() * .8 + .2, tw: Math.random() * 6.28, vy: (Math.random() - .5) * .06 }));
     disk = Array.from({ length: Math.round(q.disk * (W < 600 ? .6 : 1)) }, newP);
@@ -1370,7 +1422,7 @@ const BH = (() => {
       const t = performance.now() / 1000;
       return { cx: W * (.5 + .27 * Math.sin(t * .23) + .06 * Math.sin(t * .61)), cy: H * (.5 + .2 * Math.sin(t * .31 + 1.3) + .05 * Math.cos(t * .53)), R: Math.min(W, H) * (.1 + .02 * Math.sin(t * .17)) };
     }
-    for (const [scr, spot] of [['#install', '#holeSpotI'], ['#auth', '#holeSpot']]) if ($(scr).classList.contains('on')) { let b = $(spot).getBoundingClientRect(); if (!b.width && scr === '#install') { const o = [...document.querySelectorAll('#install .hole')].find(h => h.getBoundingClientRect().width); if (o) b = o.getBoundingClientRect(); } if (!b.width) return { cx: W / 2, cy: -H * .35, R: pos.R || 40 }; return { cx: b.left + b.width / 2, cy: b.top + b.height / 2, R: b.width * .15 }; }
+    for (const [scr, spot] of [['#install', '#holeSpotI'], ['#auth', '#holeSpot']]) if ($(scr).classList.contains('on')) { let b = $(spot).getBoundingClientRect(); if (!b.width && scr === '#install') { const o = [...document.querySelectorAll('#install .hole')].find(h => h.getBoundingClientRect().width); if (o) b = o.getBoundingClientRect(); } if (!b.width) return { cx: W / 2, cy: -H * .35, R: pos.R || 40 }; return { cx: b.left + b.width / 2, cy: b.top + b.height / 2, R: b.width * .15, page: scr === '#install' }; }
     if ($('#tos').classList.contains('on')) return { cx: W / 2, cy: -H * .35, R: pos.R || 40 };   // the Terms card fills the screen: the hole slides away instead of sitting behind the glass as a smudge
     if ($('#app').classList.contains('on') && $('#page-cinema').classList.contains('on') && document.getElementById('cineVid')) return { cx: W / 2, cy: -H * .35, R: pos.R || 40 };   // watching a video: the hole stays out of the way
     if ($('#app').classList.contains('on')) { const m = $('#content').getBoundingClientRect(); return { cx: m.left + m.width * .5, cy: m.top + m.height * .5, R: Math.min(m.width, m.height) * .085 }; }
@@ -1437,7 +1489,8 @@ const BH = (() => {
     const tg = target();
     if (tg) { tg.R *= st.bhSize / 100;
       if (!pos.ready) { Object.assign(pos, tg); pos.ready = true; }
-      const k = st.reduceMotion ? 1 : .12; pos.cx += (tg.cx - pos.cx) * k; pos.cy += (tg.cy - pos.cy) * k; pos.R += (tg.R - pos.R) * k; }
+      const scrolled = tg.page && Math.abs(tg.cx - pos.cx) < 2 && Math.abs(tg.R - pos.R) < 2 && Math.abs(tg.cy - pos.cy) < H * .6;   // the website moved under it: stay glued to the page instead of trailing behind
+      const k = st.reduceMotion || scrolled ? 1 : .12; pos.cx += (tg.cx - pos.cx) * k; pos.cy += (tg.cy - pos.cy) * k; pos.R += (tg.R - pos.R) * k; }
     ctx.clearRect(0, 0, W, H);
     const SP = st.bhSpeed / 100 * (st.reduceMotion ? .3 : 1) * dt, bright = st.bhBright / 100;
     clock += dt;
@@ -1624,8 +1677,9 @@ const Player = (() => {
       analyser.fftSize = 2048; analyser.smoothingTimeConstant = .8;
       low.connect(mid); mid.connect(high); high.connect(dry); high.connect(conv); conv.connect(wet);
       dry.connect(master); wet.connect(master); master.connect(sleepGain); sleepGain.connect(analyser); analyser.connect(c.destination);
+      const lim = c.createDynamicsCompressor(); lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .003; lim.release.value = .25; lim.connect(analyser);   // past 100%: keeps the loudest bits from crackling
       els.forEach((e, k) => { const s = c.createMediaElementSource(e), g = c.createGain(); s.connect(g); g.connect(low); P.fades[k] = g; g.gain.value = P.lvl[k]; e.volume = 1; });
-      Object.assign(P, { ctx: c, master, sleepGain, eq: [low, mid, high], dry, wet, conv, analyser });
+      Object.assign(P, { ctx: c, master, sleepGain, eq: [low, mid, high], dry, wet, conv, analyser, lim, boosted: false });
     } catch (e) { P.failed = true; }
     applyAudio();
   }
@@ -1638,10 +1692,13 @@ const Player = (() => {
   function fxFor(){ return { reverb: 0, room: 'hall' }; }   // reverb was removed; old playlist settings are ignored
   const canFade = () => !!P.master || CAN_SET_VOLUME;
   const vol01 = () => S.pmute ? 0 : PHONE_VOLUME ? 1 : st().volume / 100;
+  // up to 200% when the sound engine is on (it can make the sound louder than the file); otherwise 100%
+  const volMax = () => PHONE_VOLUME ? 100 : (!isIOS && st().fxEngine && !P.failed && !!(window.AudioContext || window.webkitAudioContext)) ? 200 : 100;
+  function boost(on){ if (!P.lim || P.boosted === on) return; try { P.sleepGain.disconnect(); P.sleepGain.connect(on ? P.lim : P.analyser); P.boosted = on; } catch (e) {} }
   function applyAudio(){
     const s = st(), v = vol01();
     if (P.master) {
-      P.master.gain.value = v * v;
+      P.master.gain.value = v <= 1 ? v * v : 2 * v - 1; boost(v > 1.001);   // (past 100% it keeps getting louder at the same rate)
       P.eq[0].gain.value = s.eqBass; P.eq[1].gain.value = s.eqMid; P.eq[2].gain.value = s.eqTreble;
       const fx = fxFor(), w = fx.reverb / 100;
       if (P.conv.buffer !== impulse(fx.room)) P.conv.buffer = impulse(fx.room);
@@ -1767,10 +1824,10 @@ const Player = (() => {
     const s = st(); s.repeat = s.repeat === 'off' ? 'all' : s.repeat === 'all' ? 'one' : 'off'; saveSettings();
     toast({ off: 'Repeat off', all: 'Repeat all', one: 'Repeat this song' }[s.repeat]); refresh();
   }
-  function setVolume(v){ if (PHONE_VOLUME) return; S.settings.volume = clamp(Math.round(v), 0, 100); saveSettings(); applyAudio(); syncVol(); }
+  function setVolume(v){ if (PHONE_VOLUME) return; S.settings.volume = clamp(Math.round(v), 0, volMax()); saveSettings(); applyAudio(); syncVol(); }
   let lastVol = 80;
   function toggleMute(){ const s = S.settings; if (s.volume) { lastVol = s.volume; setVolume(0); } else setVolume(lastVol || 80); refresh(); }
-  function syncVol(){ const v = S.settings.volume; $$('.volr').forEach(r => { if (document.activeElement !== r) r.value = v; r.style.setProperty('--p', v + '%'); }); const sv = document.querySelector('[data-range="volume"]'); if (sv) { sv.value = v; sv.style.setProperty('--p', v + '%'); const lab = document.querySelector('[data-val="volume"]'); if (lab) lab.textContent = v + '%'; } $$('[data-pl-act="mute"]').forEach(b => b.innerHTML = ic(v ? 'vol' : 'mute', 19)); $$('[data-volpct]').forEach(x => x.textContent = v + '%'); }
+  function syncVol(){ const v = S.settings.volume, M = volMax(), pc = Math.min(100, v / M * 100).toFixed(1) + '%'; $$('.volr').forEach(r => { if (+r.max !== M) r.max = M; if (document.activeElement !== r) r.value = v; r.style.setProperty('--p', pc); }); const sv = document.querySelector('[data-range="volume"]'); if (sv) { if (+sv.max !== M) sv.max = M; sv.value = v; sv.style.setProperty('--p', pc); const lab = document.querySelector('[data-val="volume"]'); if (lab) lab.textContent = v + '%'; } $$('[data-pl-act="mute"]').forEach(b => b.innerHTML = ic(v ? 'vol' : 'mute', 19)); $$('[data-volpct]').forEach(x => { x.textContent = v + '%'; x.classList.toggle('boost', v > 100); }); }
 
   /* ----- sleep timer ----- */
   function setSleep(min){
@@ -2212,7 +2269,7 @@ const Player = (() => {
           <button class="iconbtn" data-pl-act="next" title="Next">${ic('next', 20)}</button>
           ${repBtn(18)}
         </div>
-        ${PHONE_VOLUME ? '' : `<div class="nc-vol"><button class="iconbtn" data-pl-act="mute" title="Mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="100" value="${vol}" style="--p:${vol}%" aria-label="Volume"><span class="volpct" data-volpct>${vol}%</span></div>`}
+        ${PHONE_VOLUME ? '' : `<div class="nc-vol"><button class="iconbtn" data-pl-act="mute" title="Mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}" data-volpct>${vol}%</span></div>`}
         <div class="grp">${sleepPill()}${castPill()}</div>
       </div>`;
   }
@@ -2227,7 +2284,7 @@ const Player = (() => {
     b.innerHTML = `<div class="pb-who" data-pl-act="big" title="Open big view">${songIcon(m)}<div class="meta"><div class="t">${esc(m.title)}</div><div class="r">${esc(m.artist)}</div></div></div>
       <div class="pb-mid"><div class="pb-ctl"><button class="iconbtn pb-x${s.shuffle ? ' on' : ''}" data-pl-act="shuffle" title="Shuffle">${ic('shuffle', 17)}</button><button class="iconbtn" data-pl-act="prev" title="Previous">${ic('prev', 19)}</button><button class="playbtn" data-pl-act="toggle" title="Play or pause">${ic(playing() ? 'pause' : 'play', 20)}</button><button class="iconbtn" data-pl-act="next" title="Next">${ic('next', 19)}</button>${repBtn(17).replace('class="iconbtn', 'class="iconbtn pb-x')}</div>
         <div class="seekrow"><span data-t="cur">0:00</span><div class="seekwrap"><input type="range" class="seek" min="0" max="1000" value="0" aria-label="Seek"></div><span data-t="dur">${fmtDur(m.duration)}</span></div></div>
-      <div class="pb-right">${PHONE_VOLUME ? '' : `<button class="iconbtn" data-pl-act="mute" title="Mute">${ic(vol ? 'vol' : 'mute', 18)}</button><input type="range" class="volr" min="0" max="100" value="${vol}" style="--p:${vol}%" aria-label="Volume">`}<button class="iconbtn" data-pl-act="big" title="Open big view">${ic('expand', 18)}</button></div>`;
+      <div class="pb-right">${PHONE_VOLUME ? '' : `<button class="iconbtn" data-pl-act="mute" title="Mute">${ic(vol ? 'vol' : 'mute', 18)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume">`}<button class="iconbtn" data-pl-act="big" title="Open big view">${ic('expand', 18)}</button></div>`;
   }
   function bigHTML(m){
     const s = st(), vol = s.volume;
@@ -2245,7 +2302,7 @@ const Player = (() => {
             <button class="iconbtn" data-pl-act="next" title="Next">${ic('next', 28)}</button>
             ${repBtn(22)}
           </div>
-          ${PHONE_VOLUME ? '' : `<div class="nc-vol" style="max-width:none;width:100%;margin-top:12px"><button class="iconbtn" data-pl-act="mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="100" value="${vol}" style="--p:${vol}%" aria-label="Volume"><span class="volpct" data-volpct>${vol}%</span></div>`}
+          ${PHONE_VOLUME ? '' : `<div class="nc-vol" style="max-width:none;width:100%;margin-top:12px"><button class="iconbtn" data-pl-act="mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}" data-volpct>${vol}%</span></div>`}
           <div class="big-extra">${sleepPill()}${castPill()}${PHONE_VOLUME ? `<span class="phone-vol">${ic('vol', 14)}Use your phone’s volume buttons</span>` : ''}</div>
           ${PHONE_VOLUME ? `<p class="big-hint">Swipe up or down to change song</p>` : ''}
         </div>
@@ -2445,7 +2502,7 @@ const Player = (() => {
   } catch (e) {}
 
   return { start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop,
-    pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
+    pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, boosted: !!P.boosted }), toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
     get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
     syncSet(ids){   // the setlist was reordered or changed while it is playing
       if (P.src?.type !== 'setlist' || !P.order.length) return; const c = P.order[P.i], was = P.i;
@@ -2494,7 +2551,7 @@ const PHONE_BLOCK = isPhoneDevice && !window.__WAVE_TEST_PHONE;   // (__WAVE_TES
 const detectPlat = () => isIOS ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : /Mac/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'windows';
 /* The website (what people see in a browser) is in site.js, which is only loaded then — never inside the app. */
 let siteWait = [], siteLoading = false;
-window.WaveSite = { ic, esc, get RELEASE(){ return RELEASE; }, get REPO(){ return REPO; }, phone: () => { const m = detectPlat(); return PHONE_BLOCK || m === 'ios' || m === 'android'; }, desktop: () => desktopDL, findDesktop: cb => { if (cb) siteWait.push(cb); findDesktop(); } };
+window.WaveSite = { ic, esc, get RELEASE(){ return RELEASE; }, get REPO(){ return REPO; }, phone: () => { const m = detectPlat(); return PHONE_BLOCK || m === 'ios' || m === 'android'; }, lookup: (t, a) => demoLookup(t, a), desktop: () => desktopDL, findDesktop: cb => { if (cb) siteWait.push(cb); findDesktop(); } };
 function renderInstall(){
   if (window.WaveSiteRender) return window.WaveSiteRender();
   if (siteLoading) return; siteLoading = true;
@@ -2645,7 +2702,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 31;
+const APP_VERSION = 1, BUILD = 32;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 const FEATURES = [
   'A black hole start-up animation — or your own video, trimmed in Wave — and your own start-up sound',
@@ -2660,8 +2717,10 @@ const FEATURES = [
   'Choose several songs and change their artist in one go',
   'Hide everything to look at just your background (press H)',
   'Light bending: stars now bend into arcs and rings around the black hole',
-  'Your profile: a bio, a banner and your favorite songs (Settings → Profile)',
-  'A Community tab — coming soon (turn it on in Settings → Appearance)',
+  'Your profile in the Community tab: picture, banner, two-color or picture background, bio, favorite songs and how long you’ve been a member',
+  'Crop and zoom your profile picture, banner and background',
+  'Music volume up to 200% for quiet songs',
+  'The Community tab sits after Cinema (turn it on in Settings → Appearance)',
   'With everything hidden, the black hole drifts around the screen',
   'Change your name any time in Settings → Account',
   'Opens by itself when your computer starts, if you want',
@@ -3411,9 +3470,9 @@ async function exportEverything(){
   if (!S.user) return;
   const acc = accounts()[S.user] || {}, blobs = [], add = b => { blobs.push(b); return blobs.length - 1; };
   Stats.save();
-  const bg = await DB.get('kv', 'bg').catch(() => null), banner = acc.banner ? await DB.get('kv', 'banner.' + S.user).catch(() => null) : null;
+  const bg = await DB.get('kv', 'bg').catch(() => null), banner = acc.banner ? await DB.get('kv', 'banner.' + S.user).catch(() => null) : null, pbg = acc.pbg ? await DB.get('kv', 'pbg.' + S.user).catch(() => null) : null;
   const meta = { kind: 'backup', version: 1, app: 'Wave.mp4', exported: Date.now(),
-    profile: { name: acc.name, avatar: acc.avatar || null, tos: !!acc.tos, created: acc.created || Date.now(), bio: acc.bio || '', favs: acc.favs || [], banner: banner instanceof Blob ? add(banner) : null },
+    profile: { name: acc.name, avatar: acc.avatar || null, tos: !!acc.tos, created: acc.created || Date.now(), bio: acc.bio || '', favs: acc.favs || [], banner: banner instanceof Blob ? add(banner) : null, pstyle: acc.pstyle || '', pcol: acc.pcol || null, pbg: pbg instanceof Blob ? add(pbg) : null },
     settings: S.settings, bg: bg instanceof Blob ? add(bg) : null, stats: Stats.data || null, resume: store.get('resume.' + S.user) || null,
     media: S.media.filter(m => m.blob).map(m => ({ id: m.id, order: m.order, title: m.title, artist: m.artist, icon: m.icon || null, fileName: m.fileName, ext: m.ext, type: m.type, kind: m.kind, size: m.size, duration: m.duration, trim: m.trim || null, inQueue: !!m.inQueue, added: m.added, file: add(m.blob) })),
     playlists: S.playlists.map(pl => ({ id: pl.id, name: pl.name, songs: pl.songs, fx: pl.fx || null, pinned: pl.pinned || 0, created: pl.created, iconType: pl.iconType || '', icon: pl.icon ? add(pl.icon) : null })) };
@@ -3452,6 +3511,9 @@ async function restoreBackup(head, blobs, fresh, tell){
     { const pr = head.profile || {}, all = accounts(), a = all[id];   // the profile: bio, favorite songs (with the restored songs' ids) and banner
       if (a) { if (typeof pr.bio === 'string' && !a.bio) a.bio = pr.bio.slice(0, BIO_MAX); if (Array.isArray(pr.favs) && !(a.favs || []).length) a.favs = pr.favs.map(x => map[x]).filter(Boolean).slice(0, FAV_MAX);
         if (pr.banner != null && blobs[pr.banner] && !a.banner) { const bb = new Blob([blobs[pr.banner]], { type: blobs[pr.banner].type || 'image/jpeg' }); if (await DB.put('kv', bb, 'banner.' + id)) a.banner = Date.now(); }
+        if (pr.pbg != null && blobs[pr.pbg] && !a.pbg) { const bb = new Blob([blobs[pr.pbg]], { type: blobs[pr.pbg].type || 'image/jpeg' }); if (await DB.put('kv', bb, 'pbg.' + id)) a.pbg = Date.now(); }
+        if (!a.pstyle && ['colors', 'image'].includes(pr.pstyle)) a.pstyle = pr.pstyle;
+        if (!a.pcol && Array.isArray(pr.pcol) && pr.pcol.every(isHex)) a.pcol = pr.pcol.slice(0, 2);
         saveAccounts(all); } }
     const r = head.resume; if (r && r.src) store.set('resume.' + id, { ...r, src: { ...r.src, id: pmap[r.src.id] || r.src.id }, ids: (r.ids || []).map(x => map[x] || x), order: (r.order || []).map(x => map[x] || x) });
     applySettings();
@@ -3805,7 +3867,6 @@ const R = (k, l, min, max, u, s, step) => ({ k, t: 'range', l, min, max, u, s, s
 const T = (k, l, s, extra) => ({ k, t: 'toggle', l, s, ...extra });
 const UI = [
   { id: 'account', g: 'Account', icon: 'user', items: [{ t: 'account' }] },
-  { id: 'profile', g: 'Profile', icon: 'people', items: [{ t: 'profile' }] },
   { id: 'appearance', g: 'Appearance', icon: 'palette', items: [
     { t: 'sub', l: 'Font' },
     { k: 'font', t: 'font', l: 'Text font', s: 'Changes the lettering everywhere in Wave. Tap one to try it. Only fonts this device has are shown' },
@@ -3821,8 +3882,7 @@ const UI = [
     { t: 'sub', l: 'Colors' },
     { k: 'accent', t: 'color', l: 'Accent color', s: 'Buttons, highlights and links' },
     { k: 'accent2', t: 'color', l: 'Second accent', s: 'Used in gradients like the greeting' },
-    T('btnColorOn', 'My own button color', 'Play buttons and main buttons get their own color instead of the accent', { rerender: true }),
-    { k: 'btnColor', t: 'color', l: 'Button color', when: st => st.btnColorOn },
+    { k: 'btnColor', t: 'btncolor', l: 'Button color', s: 'Play buttons and main buttons' },
     { k: 'bgColor', t: 'color', l: 'Background color', when: st => !st.oled },
     T('autoText', 'Automatic text color', 'Picks light or dark text to match the background', { rerender: true }),
     { k: 'textColor', t: 'color', l: 'Text color', when: st => !st.autoText },
@@ -3845,7 +3905,7 @@ const UI = [
     { t: 'layout' },
     { t: 'sub', l: 'Tabs' },
     T('tabCinema', 'Show the Cinema tab', 'Turn off to take it out of the tab bar. Your videos are kept'), T('tabUsage', 'Show the Usage tab', 'Turn off to take it out of the tab bar. The numbers are still counted'),
-    T('tabCommunity', 'Show the Community tab', 'Coming soon — turn on to put it in the tab bar'),
+    T('tabCommunity', 'Show the Community tab', 'Your profile lives there (the rest is coming soon)'),
     { t: 'sub', l: 'Home screen' },
     T('greetCaps', 'Greeting in capitals'), T('showDate', 'Show date'), T('showTime', 'Show time'), T('clock24', '24-hour clock'), T('showSeconds', 'Show seconds')]},
   { id: 'startup', g: 'Start-up', icon: 'spark', items: [
@@ -3859,7 +3919,7 @@ const UI = [
     { ...R('bootVol', 'Start-up sound volume', 0, 100, '%'), when: st => !!st.bootSound }]},
   { id: 'playback', g: 'Playback', icon: 'sliders', items: [
     { t: 'sub', l: 'Volume & flow' },
-    { ...R('volume', 'Volume', 0, 100, '%'), when: () => !PHONE_VOLUME },
+    Object.defineProperties(R('volume', 'Volume', 0, 100, '%'), { max: { get: () => Player.volMax(), enumerable: true }, s: { get: () => Player.volMax() > 100 ? 'Past 100% turns quiet songs up — all the way to 200%' : '', enumerable: true }, when: { value: () => !PHONE_VOLUME, enumerable: true } }),
     { t: 'info', l: 'Volume follows your phone’s volume buttons and slider.', when: () => PHONE_VOLUME },
     T('autoplay', 'Play the next song automatically'),
     { ...R('crossfade', 'Crossfade', 0, 12, ' s', 'Blends the end of one song into the next. 0 turns it off'), when: () => CAN_SET_VOLUME || !isIOS },
@@ -3918,10 +3978,10 @@ const UI = [
 ];
 const isTouchOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
 /* ---------- layout: the order of the tabs, and the Home boxes (order, half width, hidden) ---------- */
-const TAB_IDS = ['home', 'playlists', 'cinema', 'wrapped', 'community', 'settings'], TAB_NAMES = { home: 'Home', playlists: 'Playlists', cinema: 'Cinema', wrapped: 'Usage', community: 'Community', settings: 'Settings' };
+const TAB_IDS = ['home', 'playlists', 'cinema', 'community', 'wrapped', 'settings'], TAB_NAMES = { home: 'Home', playlists: 'Playlists', cinema: 'Cinema', wrapped: 'Usage', community: 'Community', settings: 'Settings' };
 const HB_IDS = ['greet', 'queue', 'miles', 'ver'], HB_NAMES = { greet: 'Greeting and clock', queue: 'Queue', miles: 'Milestones', ver: 'Version' };
 const ordered = (saved, all) => { const a = (Array.isArray(saved) ? saved : []).filter((x, i, arr) => all.includes(x) && arr.indexOf(x) === i); return [...a, ...all.filter(x => !a.includes(x))]; };
-const tabOrder = () => { const o = ordered(S.settings.tabOrder, TAB_IDS); if (!(S.settings.tabOrder || []).includes('community')) { o.splice(o.indexOf('community'), 1); o.splice(o.indexOf('settings'), 0, 'community'); } return o; }, homeOrder = () => ordered(S.settings.homeOrder, HB_IDS);
+const tabOrder = () => { const o = ordered(S.settings.tabOrder, TAB_IDS); if (!(S.settings.tabOrder || []).includes('community')) { o.splice(o.indexOf('community'), 1); o.splice(o.indexOf('cinema') + 1, 0, 'community'); } return o; }, homeOrder = () => ordered(S.settings.homeOrder, HB_IDS);
 function tabName(id){ const n = String((S.settings.tabNames || {})[id] || '').trim(); return n || TAB_NAMES[id] || id; }
 function applyLayout(){
   const st = S.settings;
@@ -3963,6 +4023,8 @@ function ctrlHTML(o){
       <button class="btn sm ghost full" data-act="resetLayout" style="margin-top:10px">Put the layout back to normal</button><p class="note" style="margin-top:8px">The size of everything is the “Interface size” slider.</p></div>`; }
     case 'toggle': return `<button class="item" data-tog="${o.k}"><span class="lbl">${esc(o.l)}${sub}</span><span class="tog${v ? ' on' : ''}"></span></button>`;
     case 'color': return `<label class="item"><span class="lbl">${esc(o.l)}${sub}</span><span class="colorpick"><span class="hex">${esc(v)}</span><input type="color" data-color="${o.k}" value="${esc(v)}"></span></label>`;
+    case 'btncolor': { const mine = /^#[0-9a-f]{6}$/i.test(v || ''), c = mine ? v : S.settings.accent;   // no colour of your own = it follows the accent
+      return `<label class="item"><span class="lbl">${esc(o.l)}<small>${mine ? esc(o.s) : 'Same as the accent — pick a color to change it'}</small></span>${mine ? '<button class="btn sm ghost" data-act="btnColorReset">Use the accent</button>' : ''}<span class="colorpick"><span class="hex">${esc(c)}</span><input type="color" data-color="${o.k}" value="${esc(c)}"></span></label>`; }
     case 'range': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span><span class="val" data-val="${o.k}">${v}${o.u}</span></div><input type="range" data-range="${o.k}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${v}" style="--p:${rangeP(o, v)}" aria-label="${esc(o.l)}"></div>`;
     case 'seg': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="seg">${o.opts.map(([val, lab]) => `<button data-seg="${o.k}" data-v="${val}" class="${String(v) === String(val) ? 'on' : ''}">${lab}</button>`).join('')}</div></div>`;
     case 'keys': return KEY_ACTIONS.map(([k, l]) => `<div class="kb"><span class="kbl">${esc(l)}<small data-kbnote="${k}"></small></span><button class="ksnd" data-ksnd="${k}"></button><button class="kbd" data-kb="${k}"></button></div>`).join('') + `<div class="stack"><button class="btn sm ghost full" data-act="resetKeys">Reset shortcuts</button><p class="note" style="margin-top:8px">Press Backspace while setting a shortcut to clear it, or Esc to cancel.</p></div>`;
@@ -3971,13 +4033,7 @@ function ctrlHTML(o){
     case 'presets': return `<div class="stack"><div class="top"><span>Quick presets<small>Set several options at once</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="presetSaver">Battery saver</button><button class="btn sm ghost" data-act="presetBest">Best looking</button></div></div>`;
     case 'backup': return `<div class="stack"><div class="top"><span>Everything<small>Saves your profile, every song, your playlists, settings and usage into one file. Keep it in Files or iCloud Drive. On a phone, deleting the app deletes its music — this file is how you get it all back.${accounts()[S.user]?.lastBackup ? ' Last backup: ' + new Date(accounts()[S.user].lastBackup).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) + '.' : ' You have not made a backup yet.'}</small></span></div><div class="btnrow"><button class="btn sm primary" data-act="backupAll">${ic('upload', 16)}Back up everything</button><button class="btn sm ghost" data-act="restoreAll">${ic('download', 16)}Restore a backup</button></div></div><div class="stack"><div class="top"><span>Playback log<small>If music misbehaves, copy this and send it to the developer. It records what the player did (starts, pauses, times) — no song names.</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="viewLog">View playback log</button><button class="btn sm ghost" data-act="copyLog">Copy playback log</button></div></div><div class="stack"><div class="top"><span>Playlists<small>Export a playlist with its songs and icon. Send the file to anyone — they import it and get the whole thing.</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="expPl">${ic('upload', 16)}Export a playlist</button><button class="btn sm ghost" data-act="imp">${ic('download', 16)}Import</button></div></div>
       <div class="stack"><div class="top"><span>Settings & background<small>Export your whole look and setup, including your custom background and shortcuts</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="expSet">${ic('upload', 16)}Export settings</button><button class="btn sm ghost" data-act="imp">${ic('download', 16)}Import</button></div></div>`;
-    case 'profile': { const acc = curAcc() || {}, favs = favSongs(acc), n = (acc.bio || '').length;
-      return `<div class="stack"><div class="top"><span>Your profile<small>How people will see you in Community when it opens</small></span></div>${profileCardHTML(acc)}</div>
-      <div class="stack"><div class="top"><span>Banner<small>A wide picture across the top of your profile</small></span></div><div class="btnrow"><button class="btn sm ${acc.banner ? 'ghost' : 'primary'}" data-act="bannerUp">${ic('upload', 16)}${acc.banner ? 'Change banner' : 'Upload a banner'}</button>${acc.banner ? '<button class="btn sm ghost" data-act="bannerDel">Remove it</button>' : ''}</div></div>
-      <div class="stack"><div class="top"><span>Bio<small>A few words about you</small></span><small class="prof-count" id="bioCount">${n}/${BIO_MAX}</small></div><textarea class="field prof-bioin" id="profBio" maxlength="${BIO_MAX}" rows="3" placeholder="Say something about yourself">${esc(acc.bio || '')}</textarea></div>
-      <div class="stack"><div class="top"><span>Favorite songs<small>Up to ${FAV_MAX} songs from your playlists</small></span><button class="btn sm ${favs.length ? 'ghost' : 'primary'}" data-act="favPick">${ic('music', 16)}${favs.length ? 'Change' : 'Choose songs'}</button></div>${favs.length ? `<div class="prof-favs edit">${favs.map(m => `<div class="prof-fav">${songIcon(m)}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist)}</small></span><button class="iconbtn" data-favdel="${m.id}" title="Take it off" aria-label="Take ${esc(m.title)} off">${ic('x', 16)}</button></div>`).join('')}</div>` : ''}</div>
-      <div class="stack"><div class="top"><span>Badges<small>${badgesOf(acc).length ? 'Badges you have' : 'No badges yet. Badges you get will show on your profile'}</small></span></div>${badgesOf(acc).length ? `<div class="prof-badges big">${badgesOf(acc).map(badgeHTML).join('')}</div>` : ''}</div>`; }
-    case 'account': { const acc = curAcc() || { name: '' }; return `<div class="stack"><div class="acct"><div class="avatar"></div><div><b>${esc(acc.name)}</b>${acc.testAccount ? '<p class="sub">Test account</p>' : ''}</div></div></div><div class="stack"><div class="top"><span>Your name<small>The name you sign in with and see on Home. 3–20 letters, numbers, _ or .</small></span></div><div class="namerow"><input id="accName" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(acc.name)}" aria-label="Your name"><button class="btn sm primary" data-act="saveName">Save</button></div></div><div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="changePic">${ic('camera', 16)}Change picture</button><button class="btn sm ghost" data-act="logout">Log out</button></div></div>`; }
+    case 'account': { const acc = curAcc() || { name: '' }; return `<div class="stack"><div class="acct"><div class="avatar"></div><div><b>${esc(acc.name)}</b>${acc.testAccount ? '<p class="sub">Test account</p>' : ''}</div></div></div><div class="stack"><div class="top"><span>Your name<small>The name you sign in with and see on Home. 3–20 letters, numbers, _ or .</small></span></div><div class="namerow"><input id="accName" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(acc.name)}" aria-label="Your name"><button class="btn sm primary" data-act="saveName">Save</button></div></div><div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="editProfile">${ic('people', 16)}Edit your profile</button><button class="btn sm ghost" data-act="logout">Log out</button></div><p class="sub" style="margin-top:10px;font-size:12.5px">Your picture, banner, background, bio and favorite songs are changed in the Community tab.</p></div>`; }
     case 'reset': return `<div class="stack"><div class="top"><span>Undo changes<small>Puts settings back to how they were when you opened this page</small></span></div><button class="btn sm ghost full" data-act="undo" id="undoBtn">Reset settings</button></div>
       <div class="stack"><div class="top"><span>Default settings<small>Every setting goes back to how Wave.mp4 came. Your account, queue and playlists stay.</small></span></div><button class="btn sm ghost full" data-act="defaults">Reset to default settings</button></div>
       <div class="stack"><div class="top"><span>Factory reset<small>Deletes everything on this device: all accounts, queues, playlists, stats, backgrounds and settings</small></span></div><button class="btn sm solid-danger full" data-act="factory">Factory reset</button></div>`;
@@ -4019,6 +4075,7 @@ list.addEventListener('input', e => {
   if (r) { const k = r.dataset.range, o = allCtrls.find(x => x.k === k); r.style.setProperty('--p', rangeP(o, +r.value)); list.querySelector(`[data-val="${k}"]`).textContent = r.value + o.u; setSetting(k, +r.value); }
   if (c) { c.previousElementSibling.textContent = c.value; setSetting(c.dataset.color, c.value); }
 });
+list.addEventListener('change', e => { if (e.target.matches('[data-color="btnColor"]')) rerenderKeepScroll(); });   // (shows “Use the accent” once you've picked a colour)
 list.addEventListener('click', e => {
   const kb = e.target.closest('[data-kb]'); if (kb) { capturing = capturing === kb.dataset.kb ? null : kb.dataset.kb; paintKeys(); return; }
   const hm = e.target.closest('[data-hbmove]'); if (hm) { const [id, d] = hm.dataset.hbmove.split(':'), ord = homeOrder(), i = ord.indexOf(id), j = i + +d; if (i >= 0 && j >= 0 && j < ord.length) { [ord[i], ord[j]] = [ord[j], ord[i]]; S.settings.homeOrder = ord; saveSettings(); applyLayout(); rerenderKeepScroll(); } return; }
@@ -4086,8 +4143,15 @@ document.addEventListener('click', async e => {
     }); break;
     case 'curFxRemove': await DB.del('kv', 'curfx'); curFxURL = null; CurFx.pic(null); S.settings.cursorFxPic = null; saveSettings(); CurFx.apply(); rerenderKeepScroll(); toast('Effect picture removed'); break;
     case 'hudOff': Hud.hide(); break;
-    case 'bannerUp': pickFile('image/*,.png,.jpg,.jpeg,.webp,.gif,.avif', f => setBanner(f)); break;
-    case 'bannerDel': await DB.del('kv', 'banner.' + S.user); setAcc({ banner: 0 }); await loadBanner(); rerenderKeepScroll(); toast('Banner removed'); break;
+    case 'btnColorReset': setSetting('btnColor', ''); rerenderKeepScroll(); break;
+    case 'editProfile': S.profEdit = true; setPage('community'); break;
+    case 'profEdit': S.profEdit = true; refreshProfile(); break;
+    case 'profDone': S.profEdit = false; refreshProfile(); break;
+    case 'profPic': pickFile(PIC_TYPES, f => profPicture('avatar', f)); break;
+    case 'bannerUp': pickFile(PIC_TYPES, f => profPicture('banner', f)); break;
+    case 'bannerDel': await DB.del('kv', 'banner.' + S.user); setAcc({ banner: 0 }); await loadBanner(); refreshProfile(); toast('Banner removed'); break;
+    case 'pbgUp': pickFile(PIC_TYPES, f => profPicture('pbg', f)); break;
+    case 'pbgDel': await DB.del('kv', 'pbg.' + S.user); setAcc({ pbg: 0 }); await loadBanner(); refreshProfile(); toast('Background picture removed'); break;
     case 'favPick': pickFavs(); break;
     case 'curRemove': await DB.del('kv', 'cursor'); curURL = null; S.settings.cursor = null; saveSettings(); await applyCursor(); rerenderKeepScroll(); toast('Back to the normal pointer'); break;
     case 'fontDrop': { const d = a.closest('.fdrop'), l = d.querySelector('.fd-list'); l.hidden = !l.hidden; d.classList.toggle('open', !l.hidden); if (!l.hidden) { const on = l.querySelector('.on'); if (on) l.scrollTop = on.offsetTop - 80; } break; }
@@ -4391,28 +4455,28 @@ const Widget = (() => {
   const W = DESK2 && DESK2.widget; let on = false, iv = 0, lastKey = '';
   const off = { available: false, get on(){ return false; }, toggle(){ toast(DESKTOP ? 'Widget mode needs the newest Wave for Windows — download it from the Wave website' : 'Widget mode is in the Wave app for Windows'); }, hideShow(){}, sync(){} };
   if (!W) return off;
-  const theme = () => { const st = S.settings, cs = getComputedStyle(document.documentElement); return { accent: st.accent, accent2: st.accent2, on: cs.getPropertyValue('--on-accent').trim(), btn: st.btnColorOn && /^#[0-9a-f]{6}$/i.test(st.btnColor || '') ? st.btnColor : '', onBtn: cs.getPropertyValue('--on-btn').trim(), text: cs.getPropertyValue('--text').trim(), font: cs.getPropertyValue('--font').trim(), bg: st.oled ? '#000000' : st.bgColor, alpha: (st.widgetAlpha ?? 92) / 100, cursor: curCss }; };
+  const theme = () => { const st = S.settings, cs = getComputedStyle(document.documentElement); return { accent: st.accent, accent2: st.accent2, on: cs.getPropertyValue('--on-accent').trim(), btn: /^#[0-9a-f]{6}$/i.test(st.btnColor || '') ? st.btnColor : '', onBtn: cs.getPropertyValue('--on-btn').trim(), text: cs.getPropertyValue('--text').trim(), font: cs.getPropertyValue('--font').trim(), bg: st.oled ? '#000000' : st.bgColor, alpha: (st.widgetAlpha ?? 92) / 100, cursor: curCss }; };
   const order = () => (Player.order || []).slice(0, 400);
   function full(){
     const m = Player.cur(), p = Player.pos();
-    return { kind: 'full', theme: theme(), shuffle: !!S.settings.shuffle, repeat: S.settings.repeat, has: !!m, title: m ? m.title : '', artist: m ? m.artist : '', art: m && m.icon || null, initial: m ? initial(m.title) : 'W', playing: Player.isPlaying(), t: p.t, d: p.d, vol: S.settings.volume, cur: m ? m.id : null,
+    return { kind: 'full', theme: theme(), shuffle: !!S.settings.shuffle, repeat: S.settings.repeat, has: !!m, title: m ? m.title : '', artist: m ? m.artist : '', art: m && m.icon || null, initial: m ? initial(m.title) : '', playing: Player.isPlaying(), t: p.t, d: p.d, vol: S.settings.volume, volMax: Player.volMax(), cur: m ? m.id : null,
       list: order().map(mediaById).filter(Boolean).map(x => ({ id: x.id, t: x.title, a: x.artist })), playlists: sortedPls().map(pl => ({ id: pl.id, n: pl.name, c: pl.songs.length })) };
   }
-  const keyOf = () => { const m = Player.cur(), o = order(), st = S.settings; return [m && m.id, o.length, o[0], o[o.length - 1], S.playlists.map(p => p.id + p.songs.length + p.name).join(), st.accent, st.accent2, st.bgColor, st.oled, st.widgetAlpha, st.font, st.shuffle, st.repeat, st.myFont && st.myFont.name, curCss && curCss.url.length, curCss && curCss.x, m && m.title, m && m.artist, m && m.icon && m.icon.length].join('|'); };
+  const keyOf = () => { const m = Player.cur(), o = order(), st = S.settings; return [m && m.id, o.length, o[0], o[o.length - 1], S.playlists.map(p => p.id + p.songs.length + p.name).join(), st.accent, st.accent2, st.btnColor, st.bgColor, st.oled, Player.volMax(), st.widgetAlpha, st.font, st.shuffle, st.repeat, st.myFont && st.myFont.name, curCss && curCss.url.length, curCss && curCss.x, m && m.title, m && m.artist, m && m.icon && m.icon.length].join('|'); };
   function send(){ if (!on) return; const k = keyOf(); if (k !== lastKey) { lastKey = k; W.state(full()); } else { const p = Player.pos(); W.state({ kind: 'tick', playing: Player.isPlaying(), t: p.t, d: p.d, vol: S.settings.volume, shuffle: !!S.settings.shuffle, repeat: S.settings.repeat }); } }
   W.onMode(v => { on = !!v; lastKey = ''; clearInterval(iv); if (on) { send(); iv = setInterval(send, 500); } paintWidgetBtns(); });
   W.onCmd(c => {
     if (!c) return;
     switch (c.c) {
       case 'hello': lastKey = ''; break;
-      case 'toggle': if (Player.cur()) Player.toggle(); break;
+      case 'toggle': if (Player.cur()) Player.toggle(); else { const pl = sortedPls().find(q => q.songs.some(id => mediaById(id))); if (pl) Player.start(pl.songs, { type: 'playlist', id: pl.id }); else toast('Make a playlist first'); } break;   // nothing loaded yet: start your first playlist
       case 'next': if (Player.cur()) Player.next(); break;
       case 'prev': if (Player.cur()) Player.prev(); break;
       case 'seek': { const p = Player.pos(); if (p.d && isFinite(+c.v)) Player.seekTo(clamp(+c.v, 0, 1) * p.d); break; }
       case 'play': { const src = Player.src; if (!src) break; const ids = src.type === 'setlist' ? Setlist.ids() : (plById(src.id)?.songs || []); if (Player.cur()?.id === c.v) Player.toggle(); else if (ids.includes(c.v)) Player.start(ids, src, c.v); break; }
       case 'playPl': { const pl = plById(c.v); if (pl && pl.songs.length) Player.start(pl.songs, { type: 'playlist', id: pl.id }); else toast('That playlist is empty'); break; }
       case 'vol': Player.setVolume(S.settings.volume + (+c.v || 0)); break;
-      case 'volSet': if (isFinite(+c.v)) Player.setVolume(clamp(Math.round(+c.v), 0, 100)); break;
+      case 'volSet': if (isFinite(+c.v)) Player.setVolume(Math.round(+c.v)); break;
       case 'shuffle': Player.toggleShuffle(); break;
       case 'repeat': Player.cycleRepeat(); break;
       case 'key': handleCombo(String(c.v || '')); break;
@@ -4612,46 +4676,129 @@ function saveName(){
 }
 list.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'accName') { e.preventDefault(); saveName(); } });
 
-/* ----- your profile (for Community): a bio, a banner, favorite songs, and badges.
-   Kept with the account on this device, and in "Back up everything". ----- */
-const BIO_MAX = 160, FAV_MAX = 5;
+/* ----- your profile (Community): picture, banner, background (two colours or a picture), bio, favorite songs, badges and how long
+   you've been a member. Kept with the account on this device and in "Back up everything". It can only be changed in the Community tab. ----- */
+const BIO_MAX = 160, FAV_MAX = 5, PIC_TYPES = 'image/*,.png,.jpg,.jpeg,.webp,.gif,.avif,.bmp';
 // Badges. None are given out yet: when they are, each one gets an entry here, like
 //   tools: { name: 'Builder', color: '#f5a524', icon: '<path d="…"/>' }  (icon = the inside of a 24×24 line drawing)
 // and an account shows the ones listed in its "badges". Badges are never taken from backups, so they can't be copied in.
 const BADGES = {};
 const badgesOf = acc => (Array.isArray(acc?.badges) ? acc.badges : []).filter(id => BADGES[id]);
-const badgeHTML = id => { const b = BADGES[id]; return `<span class="prof-badge" style="--bc:${esc(b.color || '#5ee7ff')}" title="${esc(b.name)}"><svg viewBox="0 0 24 24" aria-hidden="true">${b.icon}</svg><span>${esc(b.name)}</span></span>`; };
+const badgeHTML = id => { const b = BADGES[id]; return `<span class="prof-badge" style="--bc:${esc(b.color || '#5ee7ff')}"><svg viewBox="0 0 24 24" aria-hidden="true">${b.icon}</svg><span>${esc(b.name)}</span></span>`; };
 const favSongs = acc => (Array.isArray(acc?.favs) ? acc.favs : []).map(mediaById).filter(Boolean).slice(0, FAV_MAX);
+const isHex = c => /^#[0-9a-f]{6}$/i.test(c || '');
+const profCols = acc => { const c = Array.isArray(acc?.pcol) ? acc.pcol : []; return [isHex(c[0]) ? c[0].toLowerCase() : '#5865f2', isHex(c[1]) ? c[1].toLowerCase() : '#0f1225']; };
+const profMode = acc => acc?.pstyle === 'image' ? (pbgURL ? 'pic' : '') : acc?.pstyle === 'colors' ? 'theme' : '';
 function setAcc(o){ const all = accounts(); if (!all[S.user]) return; Object.assign(all[S.user], o); saveAccounts(all); }
-let bannerURL = null;
-async function loadBanner(){
-  if (bannerURL) URL.revokeObjectURL(bannerURL); bannerURL = null;
-  const acc = curAcc(); if (!acc || !acc.banner) return;
-  const b = await DB.get('kv', 'banner.' + S.user); if (b instanceof Blob) bannerURL = URL.createObjectURL(b);
+let bannerURL = null, pbgURL = null;
+async function loadBanner(){   // the banner and the background picture
+  [bannerURL, pbgURL].forEach(u => { if (u) URL.revokeObjectURL(u); }); bannerURL = pbgURL = null;
+  const acc = curAcc(); if (!acc) return;
+  if (acc.banner) { const b = await DB.get('kv', 'banner.' + S.user); if (b instanceof Blob) bannerURL = URL.createObjectURL(b); }
+  if (acc.pbg) { const b = await DB.get('kv', 'pbg.' + S.user); if (b instanceof Blob) pbgURL = URL.createObjectURL(b); }
+}
+// "Member for 3 months · since Sep 14, 2026"
+function memberSince(t){
+  if (!(t > 1.6e12)) return '';   // (no real date kept for this account)
+  const d = new Date(t), now = new Date(), days = Math.floor((now - d) / 864e5), date = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  let m = (now.getFullYear() - d.getFullYear()) * 12 + now.getMonth() - d.getMonth(); if (now.getDate() < d.getDate()) m--;
+  const y = Math.floor(m / 12), r = m % 12;
+  const howLong = days < 1 ? 'Joined today' : m < 1 ? `Member for ${plural(days, 'day')}` : m < 12 ? `Member for ${plural(m, 'month')}` : `Member for ${plural(y, 'year')}${r ? ' and ' + plural(r, 'month') : ''}`;
+  return `<b>${howLong}</b> · ${days < 1 ? date : 'since ' + date}`;
 }
 function profileCardHTML(acc){
-  const favs = favSongs(acc), bd = badgesOf(acc);
-  return `<div class="prof-card glass" id="profCard">
-    <div class="prof-banner"${bannerURL ? ` style="background-image:url('${bannerURL}')"` : ''}></div>
-    <div class="prof-body">
-      <div class="prof-av">${acc.avatar ? `<img src="${esc(acc.avatar)}" alt="">` : esc(initial(acc.name || '?'))}</div>
-      <div class="prof-name"><b>${esc(acc.name || '')}</b>${bd.length ? `<span class="prof-badges">${bd.map(badgeHTML).join('')}</span>` : ''}</div>
-      <p class="prof-bio${acc.bio ? '' : ' empty'}" id="profBioShow">${acc.bio ? esc(acc.bio) : 'No bio yet'}</p>
-      ${favs.length ? `<div class="prof-favs"><small>Favorite songs</small>${favs.map(m => `<div class="prof-fav">${songIcon(m)}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist)}</small></span></div>`).join('')}</div>` : ''}
+  const favs = favSongs(acc), bd = badgesOf(acc), mode = profMode(acc), [c1, c2] = profCols(acc), since = memberSince(acc.created);
+  const style = mode === 'theme' ? `--c1:${c1};--c2:${c2}` : mode === 'pic' ? `background-image:url('${pbgURL}')` : '';
+  return `<div class="pc glass${mode ? ' ' + mode : ''}" id="profCard" style="${style}">
+    <div class="pc-banner"${bannerURL ? ` style="background-image:url('${bannerURL}')"` : ''}></div>
+    <div class="pc-av">${acc.avatar ? `<img src="${esc(acc.avatar)}" alt="">` : esc(initial(acc.name || '?'))}</div>
+    <div class="pc-in">
+      <div class="pc-name"><span>${esc(acc.name || '')}</span>${bd.length ? `<span class="prof-badges">${bd.map(badgeHTML).join('')}</span>` : ''}</div>
+      <p class="pc-bio${acc.bio ? '' : ' none'}" id="profBioShow">${acc.bio ? esc(acc.bio) : 'No bio yet'}</p>
+      ${favs.length ? `<div class="pc-sec"><small>Favorite songs</small><div class="pc-favs">${favs.map(m => `<div class="pc-fav">${songIcon(m)}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist)}</small></span></div>`).join('')}</div></div>` : ''}
+      ${since ? `<div class="pc-sec pc-since">${ic('people', 16)}<span id="profSince">${since}</span></div>` : ''}
     </div></div>`;
 }
-async function setBanner(f){
-  if (!f) return;
-  if (f.size > 20 * 1048576) return toast('That picture is too big (20 MB at most)');
-  const u = URL.createObjectURL(f), img = await loadImg(u);
-  if (!img || !img.width) { URL.revokeObjectURL(u); return toast("That picture can't be used"); }
-  const W = 1500, H = 500, c = document.createElement('canvas'); c.width = W; c.height = H;   // cropped to a wide 3 : 1 strip, from the middle
-  const k = Math.max(W / img.width, H / img.height), w = img.width * k, h = img.height * k;
-  c.getContext('2d').drawImage(img, (W - w) / 2, (H - h) / 2, w, h); URL.revokeObjectURL(u);
-  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .86));
-  if (!blob || !await DB.put('kv', blob, 'banner.' + S.user)) return toast("Couldn't save it — this device may be out of space");
-  setAcc({ banner: Date.now() }); await loadBanner(); rerenderKeepScroll(); toast('Banner saved');
+function profEditorHTML(acc){
+  const mode = acc.pstyle === 'image' ? 'image' : acc.pstyle === 'colors' ? 'colors' : 'default', [c1, c2] = profCols(acc), favs = favSongs(acc), n = (acc.bio || '').length, bd = badgesOf(acc);
+  const row = (title, sub, right, body) => `<div class="cm-row"><div class="top"><span>${title}${sub ? `<small>${sub}</small>` : ''}</span>${right || ''}</div>${body || ''}</div>`;
+  const pickBtns = (has, up, del, what) => `<div class="cm-btns">${has ? `<button class="btn sm ghost" data-act="${del}">Remove</button>` : ''}<button class="btn sm ${has ? 'ghost' : 'primary'}" data-act="${up}">${ic('image', 16)}${has ? 'Change' : 'Upload'}${what ? ' ' + what : ''}</button></div>`;
+  return `<div class="cm-edit glass" id="profEdit">
+    <div class="cm-head"><b>Edit profile</b><button class="btn sm primary" data-act="profDone">${ic('check', 16)}Done</button></div>
+    ${row('Profile picture', 'Move and zoom it after you pick one', `<button class="btn sm ghost" data-act="profPic">${ic('camera', 16)}Change</button>`)}
+    ${row('Banner', 'A wide picture across the top', pickBtns(!!acc.banner, 'bannerUp', 'bannerDel'))}
+    ${row('Background', 'Two colors that blend into each other, or a picture', '', `<div class="seg" id="pstyleSeg">${[['default', 'Default'], ['colors', 'Colors'], ['image', 'Picture']].map(([v, l]) => `<button data-pstyle="${v}" class="${mode === v ? 'on' : ''}">${l}</button>`).join('')}</div>`
+      + (mode === 'colors' ? `<div class="cm-cols">${[['Top', c1], ['Bottom', c2]].map(([l, c], i) => `<label class="cm-col"><input type="color" data-pcol="${i}" value="${c}" aria-label="${l} color"><span>${l}<small data-pcolhex="${i}">${c}</small></span></label>`).join('')}</div>` : '')
+      + (mode === 'image' ? `<div style="margin-top:12px">${pickBtns(!!acc.pbg, 'pbgUp', 'pbgDel', 'picture')}</div>` : ''))}
+    ${row('Bio', 'A few words about you', '', `<div class="bio-box"><textarea id="profBio" maxlength="${BIO_MAX}" rows="3" placeholder="Say something about yourself">${esc(acc.bio || '')}</textarea><span class="cnt${n >= BIO_MAX ? ' full' : ''}" id="bioCount">${n}/${BIO_MAX}</span></div>`)}
+    ${row('Favorite songs', `Up to ${FAV_MAX} songs from your playlists`, `<button class="btn sm ${favs.length ? 'ghost' : 'primary'}" data-act="favPick">${ic('music', 16)}${favs.length ? 'Change' : 'Choose'}</button>`,
+      favs.length ? `<div class="cm-favs">${favs.map(m => `<div class="pc-fav">${songIcon(m)}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist)}</small></span><button class="iconbtn" data-favdel="${m.id}" aria-label="Take ${esc(m.title)} off">${ic('x', 16)}</button></div>`).join('')}</div>` : '')}
+    ${row('Badges', bd.length ? 'Badges you have' : 'No badges yet. Badges you get show next to your name', '', bd.length ? `<div class="prof-badges big">${bd.map(badgeHTML).join('')}</div>` : '')}
+  </div>`;
 }
+function renderCommunity(){
+  const pg = $('#page-community'); if (!pg) return;
+  const acc = curAcc() || {}, ed = !!S.profEdit && !DEMO;
+  pg.innerHTML = `<h1 class="page-title">${esc(tabName('community'))}</h1>
+    <div class="cm-top${ed ? ' editing' : ''}"><div class="cm-me">${profileCardHTML(acc)}${ed ? '' : `<button class="btn sm primary" data-act="profEdit">${ic('edit', 16)}Edit profile</button>`}</div>${ed ? profEditorHTML(acc) : ''}</div>
+    <div class="soon small"><div class="soon-ic">${ic('people', 30)}</div><b>Coming soon…</b></div>`;
+  const t = $('#profBio'); if (t) fitBio(t);
+}
+function refreshProfile(){ const p = $('#page-community'); if (!p || !p.classList.contains('on')) return; const c = $('#content'), y = c.scrollTop; renderCommunity(); c.scrollTop = y; }
+const fitBio = t => { t.style.height = 'auto'; t.style.height = Math.min(220, Math.max(92, t.scrollHeight + 2)) + 'px'; };
+// a picture for the profile: pick it, then move and zoom it in the cropper
+const PROF_PICS = {
+  avatar: { W: 400, H: 400, round: true, title: 'Your profile picture', done: 'Profile picture updated' },
+  banner: { key: 'banner', W: 1500, H: 500, title: 'Your banner', done: 'Banner saved' },
+  pbg: { key: 'pbg', W: 900, H: 1200, title: 'Your background picture', done: 'Background picture saved' }
+};
+async function profPicture(kind, f){
+  const o = PROF_PICS[kind]; if (!f || !o) return;
+  if (!(f.type || '').startsWith('image/') && !/\.(jpe?g|png|gif|webp|bmp|avif|heic|heif)$/i.test(f.name || '')) return toast("That file isn't a picture. Choose a JPG, PNG or similar.");
+  if (f.size > 25 * 1048576) return toast('That picture is too big (25 MB at most)');
+  const u = URL.createObjectURL(f), img = await loadImg(u);
+  if (!img || !img.naturalWidth) { URL.revokeObjectURL(u); return toast("That picture can't be used"); }
+  const c = await cropImage(img, o); URL.revokeObjectURL(u); if (!c) return;   // (cancelled)
+  if (kind === 'avatar') { setAcc({ avatar: c.toDataURL('image/jpeg', .88) }); paintAvatar(); refreshProfile(); return toast(o.done); }
+  let blob = null; try { blob = dataToBlob(c.toDataURL('image/jpeg', .86)); } catch (e) {}   // (made right away, so it's saved the moment you press Save)
+  if (!blob || !await DB.put('kv', blob, o.key + '.' + S.user)) return toast("Couldn't save it — this device may be out of space");
+  setAcc(kind === 'banner' ? { banner: Date.now() } : { pbg: Date.now(), pstyle: 'image' }); await loadBanner(); refreshProfile(); toast(o.done);
+}
+// The cropper: the frame has the shape of the result. Drag to move the picture, zoom with the slider or the mouse wheel.
+// Zooming out further than the frame is fine: the empty space gets a blurred copy of the picture. Resolves to a canvas, or null.
+function cropImage(img, o){ return new Promise(done => {
+  const W = o.W, H = o.H, iw = img.naturalWidth, ih = img.naturalHeight;
+  const cover = Math.max(W / iw, H / ih), fit = Math.min(W / iw, H / ih), most = cover * 4, span = Math.log(most / fit);
+  let s = cover, ox = 0, oy = 0, over = false, raf = 0;
+  const toV = x => Math.round(Math.log(x / fit) / span * 1000), fromV = v => fit * Math.exp(v / 1000 * span);
+  openModal(`<h3>${esc(o.title)}</h3><p class="sub">Drag to move it. Zoom in or out to change its size.</p>
+    <div class="crop-box${o.round ? ' round' : ''}" id="cropBox" style="aspect-ratio:${W}/${H};max-width:min(100%, calc(min(56vh, 560px) * ${(W / H).toFixed(3)}))"><canvas id="cropCv"></canvas></div>
+    <div class="crop-zoom">${ic('image', 15)}<input type="range" id="cropZoom" min="0" max="1000" value="${toV(s)}" aria-label="Zoom">${ic('image', 22)}</div>
+    <div class="m-row"><button class="btn ghost" id="cropReset">${ic('reset', 16)}Reset</button><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="cropSave">Save</button></div>`);
+  if (W / H > 1.2) $('#modal .m-card').classList.add('wide');
+  const box = $('#cropBox'), cv = $('#cropCv'), zoom = $('#cropZoom');
+  const finish = v => { if (over) return; over = true; mo.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); done(v); };
+  const mo = new MutationObserver(() => { if (!document.getElementById('cropBox')) finish(null); }); mo.observe($('#modal'), { childList: true, subtree: true });   // closed some other way = cancelled
+  const keep = () => { const mx = Math.max(0, (iw * s - W) / 2), my = Math.max(0, (ih * s - H) / 2); ox = clamp(ox, -mx, mx); oy = clamp(oy, -my, my); };
+  function draw(g, k){
+    const w = iw * s, h = ih * s;
+    g.setTransform(k, 0, 0, k, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+    if (w < W - .5 || h < H - .5) { const cw = iw * cover * 1.12, ch = ih * cover * 1.12; g.filter = `blur(${Math.round(Math.max(W, H) / 36 * k)}px) brightness(.72)`; g.drawImage(img, (W - cw) / 2, (H - ch) / 2, cw, ch); g.filter = 'none'; }
+    g.imageSmoothingQuality = 'high'; g.drawImage(img, W / 2 + ox - w / 2, H / 2 + oy - h / 2, w, h);
+  }
+  const paint = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const dpr = Math.min(2, devicePixelRatio || 1), bw = box.clientWidth || 1, cw = Math.round(bw * dpr), ch = Math.round(bw * H / W * dpr); if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; } draw(cv.getContext('2d'), cw / W); zoom.style.setProperty('--p', (zoom.value / 10) + '%'); }); };
+  const ro = new ResizeObserver(paint); ro.observe(box);
+  const zoomTo = (ns, px = 0, py = 0) => { ns = clamp(ns, fit, most); ox = px - (px - ox) * ns / s; oy = py - (py - oy) * ns / s; s = ns; keep(); zoom.value = toV(s); paint(); };   // (px, py: the point that stays put)
+  zoom.addEventListener('input', () => zoomTo(fromV(+zoom.value)));
+  let drag = null;
+  box.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; box.classList.add('drag'); box.setPointerCapture(e.pointerId); e.preventDefault(); });
+  box.addEventListener('pointermove', e => { if (!drag) return; const k = W / (box.clientWidth || 1); ox += (e.clientX - drag.x) * k; oy += (e.clientY - drag.y) * k; drag = { x: e.clientX, y: e.clientY }; keep(); paint(); });
+  const up = () => { drag = null; box.classList.remove('drag'); }; box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  box.addEventListener('wheel', e => { e.preventDefault(); const b = box.getBoundingClientRect(), k = W / b.width; zoomTo(s * Math.exp(-e.deltaY * .0015), (e.clientX - b.left - b.width / 2) * k, (e.clientY - b.top - b.height / 2) * k); }, { passive: false });
+  $('#cropReset').onclick = () => { s = cover; ox = oy = 0; zoom.value = toV(s); paint(); };
+  $('#cropSave').onclick = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; draw(c.getContext('2d'), 1); finish(c); closeModal(); };
+  paint();
+}); }
 function pickFavs(){
   const songs = [...new Set(S.playlists.flatMap(p => p.songs))].map(mediaById).filter(Boolean).sort((a, b) => a.title.localeCompare(b.title));
   if (!songs.length) return toast('Put some songs in a playlist first');
@@ -4661,21 +4808,34 @@ function pickFavs(){
     <div class="m-row"><span class="sub" id="favN"></span><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="favSave">Save</button></div>`);
   const paint = () => { $$('#favPick [data-fav]').forEach(b => { const i = pick.indexOf(b.dataset.fav); b.classList.toggle('on', i >= 0); b.querySelector('.fav-tick').textContent = i >= 0 ? i + 1 : ''; }); $('#favN').textContent = `${pick.length} of ${FAV_MAX}`; };
   $('#favPick').onclick = e => { const b = e.target.closest('[data-fav]'); if (!b) return; const id = b.dataset.fav; if (pick.includes(id)) pick = pick.filter(x => x !== id); else if (pick.length >= FAV_MAX) return toast(`${FAV_MAX} songs at most — take one off first`); else pick.push(id); paint(); };
-  $('#favSave').onclick = () => { setAcc({ favs: pick }); closeModal(); rerenderKeepScroll(); toast(pick.length ? 'Favorite songs saved' : 'Favorite songs cleared'); };
+  $('#favSave').onclick = () => { setAcc({ favs: pick }); closeModal(); refreshProfile(); toast(pick.length ? 'Favorite songs saved' : 'Favorite songs cleared'); };
   paint();
 }
-let bioT = 0;
+let bioT = 0, colT = 0;
 document.addEventListener('input', e => {
-  if (e.target.id !== 'profBio') return;
-  const v = e.target.value.slice(0, BIO_MAX); $('#bioCount').textContent = `${v.length}/${BIO_MAX}`;
-  const show = $('#profBioShow'); if (show) { show.textContent = v.trim() || 'No bio yet'; show.classList.toggle('empty', !v.trim()); }
-  clearTimeout(bioT); bioT = setTimeout(() => setAcc({ bio: v.trim() }), 400);
+  if (e.target.id === 'profBio') {
+    const t = e.target, v = t.value.slice(0, BIO_MAX), cnt = $('#bioCount'); cnt.textContent = `${v.length}/${BIO_MAX}`; cnt.classList.toggle('full', v.length >= BIO_MAX); fitBio(t);
+    const show = $('#profBioShow'); if (show) { show.textContent = v.trim() || 'No bio yet'; show.classList.toggle('none', !v.trim()); }
+    clearTimeout(bioT); bioT = setTimeout(() => setAcc({ bio: v.trim() }), 400);
+  }
+  const pc = e.target.closest && e.target.closest('[data-pcol]');
+  if (pc) {   // the two background colours: the card follows as you pick
+    const i = +pc.dataset.pcol, card = $('#profCard'), hex = $(`[data-pcolhex="${i}"]`); if (card) card.style.setProperty(i ? '--c2' : '--c1', pc.value); if (hex) hex.textContent = pc.value;
+    clearTimeout(colT); colT = setTimeout(() => { const c = profCols(curAcc()); c[i] = pc.value; setAcc({ pcol: c }); }, 250);
+  }
 });
-document.addEventListener('change', e => { if (e.target.id === 'profBio') { clearTimeout(bioT); setAcc({ bio: e.target.value.slice(0, BIO_MAX).trim() }); } });
-document.addEventListener('click', e => { const d = e.target.closest('[data-favdel]'); if (!d) return; setAcc({ favs: (curAcc()?.favs || []).filter(x => x !== d.dataset.favdel) }); rerenderKeepScroll(); });
-function renderCommunity(){
-  $('#page-community').innerHTML = `<h1 class="page-title">${esc(tabName('community'))}</h1><div class="soon"><div class="soon-ic">${ic('people', 34)}</div><b>Coming soon…</b></div>`;
-}
+document.addEventListener('change', e => {
+  if (e.target.id === 'profBio') { clearTimeout(bioT); setAcc({ bio: e.target.value.slice(0, BIO_MAX).trim() }); }
+  const pc = e.target.closest && e.target.closest('[data-pcol]'); if (pc) { clearTimeout(colT); const c = profCols(curAcc()); c[+pc.dataset.pcol] = pc.value; setAcc({ pcol: c }); }
+});
+document.addEventListener('click', e => {
+  const d = e.target.closest('[data-favdel]'); if (d) { setAcc({ favs: (curAcc()?.favs || []).filter(x => x !== d.dataset.favdel) }); refreshProfile(); return; }
+  const ps = e.target.closest('[data-pstyle]'); if (ps) {
+    const v = ps.dataset.pstyle, acc = curAcc() || {};
+    setAcc({ pstyle: v === 'default' ? '' : v, ...(v === 'colors' && !Array.isArray(acc.pcol) ? { pcol: profCols(acc) } : {}) }); refreshProfile();
+    if (v === 'image' && !acc.pbg) pickFile(PIC_TYPES, f => profPicture('pbg', f));   // no picture yet: pick one now
+  }
+});
 function startAuth(){
   const id = store.get('session') || ss.get();
   if (id && accounts()[id]) resume(id); else go('login');
@@ -4711,7 +4871,7 @@ function demoLookup(t, a){
     window[cb] = j => {
       const list = ((j && j.results) || []).filter(r => r && /^https:\/\//.test(r.previewUrl || '') && norm(r.trackName).startsWith(norm(t)) && norm(r.artistName).includes(norm(a)));
       const pick = list.find(r => r.trackExplicitness !== 'explicit') || list[0];
-      fin(pick ? pick.previewUrl : null);
+      fin(pick ? { url: pick.previewUrl, art: /^https:\/\//.test(pick.artworkUrl100 || '') ? pick.artworkUrl100.replace(/\/\d+x\d+bb\./, '/600x600bb.') : null } : null);   // the real cover art too
     };
     to = setTimeout(() => fin(null), 6000); sc.onerror = () => fin(null);
     sc.src = `https://itunes.apple.com/search?term=${encodeURIComponent(t + ' ' + a)}&media=music&entity=song&limit=15&callback=${cb}`;
@@ -4724,11 +4884,11 @@ function demoSilence(){   // 30 seconds of silence, for a song whose preview can
   return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
 }
 async function startDemo(){
-  const id = 'demo', now = Date.now(), urls = await Promise.all(DEMO_SONGS.map(([t, a]) => demoLookup(t, a)));
+  const id = 'demo', now = Date.now(), found = await Promise.all(DEMO_SONGS.map(([t, a]) => demoLookup(t, a)));
   let quiet = null;
-  DEMO_SONGS.forEach(([t, a], i) => {
-    const url = urls[i] || (quiet ||= demoSilence());
-    memDB.media.set('dm' + i, { id: 'dm' + i, user: id, order: i + 1, title: t, artist: a, icon: null, fileName: t + '.m4a', ext: 'm4a', type: 'audio/mp4', inQueue: true, kind: 'audio', size: 960000 + i * 37000, duration: 30, url, added: now - i * 1000 });
+  DEMO_SONGS.forEach(([t, a], i) => {   // (the songs are only in the playlists — the queue on Home starts empty)
+    const url = found[i]?.url || (quiet ||= demoSilence());
+    memDB.media.set('dm' + i, { id: 'dm' + i, user: id, order: i + 1, title: t, artist: a, icon: found[i]?.art || null, fileName: t + '.m4a', ext: 'm4a', type: 'audio/mp4', inQueue: false, kind: 'audio', size: 960000 + i * 37000, duration: 30, url, added: now - i * 1000 });
   });
   [['Late Night Drive', [1, 2, 6, 3, 9]], ['Gym', [5, 0, 4, 9, 6]], ['Classics', [8, 7, 2, 3]]].forEach(([n, ix], k) =>
     memDB.playlists.set('dp' + k, { id: 'dp' + k, user: id, name: n, icon: null, iconType: '', songs: ix.map(i => 'dm' + i), fx: { reverb: 0, room: 'hall' }, pinned: k === 0 ? now : 0, created: now - (3 - k) * 864e5, updated: now }));

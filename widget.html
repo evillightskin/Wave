@@ -27,6 +27,8 @@ button.main:hover{background:var(--btn,var(--accent));filter:brightness(1.08)}
 button.main svg{width:19px;height:19px}
 button.on{color:var(--accent);opacity:1}
 button:disabled{opacity:.3;cursor:default;background:none}
+button.main:disabled{opacity:.45;background:var(--btn,var(--accent))}   /* (the play button never disappears) */
+.art svg{width:30px;height:30px;fill:currentColor;opacity:.92}
 button .one{position:absolute;right:3px;bottom:3px;font:800 8px/1 system-ui,sans-serif;color:var(--accent)}
 .vol{display:flex;align-items:center;gap:2px;flex:1;min-width:0;margin-left:6px}
 .vol button{width:24px;height:24px}
@@ -61,7 +63,7 @@ body.tall .more{display:flex}
 <body>
 <div class="card" id="card">
   <div class="top">
-    <div class="art" id="art">W</div>
+    <div class="art" id="art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3v10.6A3.5 3.5 0 1 0 12 16.7V7h6V3z"/></svg></div>
     <div class="info">
       <div class="t" id="title">Nothing playing</div>
       <div class="r" id="artist">Pick a song from the list</div>
@@ -92,7 +94,8 @@ body.tall .more{display:flex}
 (() => {
   const D = window.waveDesktop && window.waveDesktop.widget; if (!D) return;
   const $ = id => document.getElementById(id);
-  const S = { title: '', artist: '', art: null, initial: 'W', playing: false, t: 0, d: 0, vol: 80, list: [], cur: null, playlists: [], tab: 'next', has: false, shuffle: false, repeat: 'all', volShow: 0, lastVol: 80 };
+  const NOTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3v10.6A3.5 3.5 0 1 0 12 16.7V7h6V3z"/></svg>';   // nothing playing: a music note instead of a letter
+  const S = { title: '', artist: '', art: null, initial: '', playing: false, t: 0, d: 0, vol: 80, volMax: 100, list: [], cur: null, playlists: [], tab: 'next', has: false, shuffle: false, repeat: 'all', volShow: 0, lastVol: 80 };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
   const send = (c, v) => D.cmd(v === undefined ? { c } : { c, v });
@@ -122,23 +125,25 @@ body.tall .more{display:flex}
   }
   const bar = slider($('bar'), f => { S.dragT = f * S.d; paintTime(); }, f => { S.t = f * S.d; S.dragT = null; paintTime(); if (S.d) send('seek', f); });
   let volSent = 0;
-  const vol = slider($('vol'), f => { S.vol = Math.round(f * 100); paintVol(); if (Date.now() - volSent > 80) { volSent = Date.now(); send('volSet', S.vol); } }, f => { S.vol = Math.round(f * 100); paintVol(); send('volSet', S.vol); });
+  const vol = slider($('vol'), f => { S.vol = Math.round(f * S.volMax); paintVol(); if (Date.now() - volSent > 80) { volSent = Date.now(); send('volSet', S.vol); } }, f => { S.vol = Math.round(f * S.volMax); paintVol(); send('volSet', S.vol); });   // (up to 200% when Wave can go that loud)
   function paintTime(){
     const t = S.dragT != null ? S.dragT : S.t;
     bar.show(S.d > 0 ? t / S.d : 0); if (S.d > 0) delete $('bar').dataset.off; else $('bar').dataset.off = '1';
     $('tCur').textContent = fmt(t); $('tDur').textContent = fmt(S.d);
   }
   function paintVol(){
-    vol.show(S.vol / 100);
+    vol.show(S.vol / S.volMax);
     $('volIc').setAttribute('d', S.vol === 0 ? 'M4 9v6h4l5 4V5L8 9zm12.6 3l2.2 2.2-1.4 1.4-2.2-2.2-2.2 2.2-1.4-1.4 2.2-2.2-2.2-2.2 1.4-1.4 2.2 2.2 2.2-2.2 1.4 1.4z' : 'M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z');
     $('mute').setAttribute('aria-label', S.vol === 0 ? 'Unmute' : 'Mute');
   }
   function paint(){
     $('title').textContent = S.has ? S.title : 'Nothing playing';
     $('artist').textContent = S.has ? (S.artist ? 'by ' + S.artist : '') : 'Pick a song from the list';
-    if (lastArt !== S.art + '|' + S.initial) { lastArt = S.art + '|' + S.initial; $('art').innerHTML = S.art ? `<img src="${esc(S.art)}" alt="">` : esc(S.initial || 'W'); }
+    const artKey = S.has + '|' + S.art + '|' + S.initial;
+    if (lastArt !== artKey) { lastArt = artKey; $('art').innerHTML = S.has && S.art ? `<img src="${esc(S.art)}" alt="">` : S.has && S.initial ? esc(S.initial) : NOTE; }
     $('playIc').setAttribute('d', S.playing ? 'M7 5h3.5v14H7zm6.5 0H17v14h-3.5z' : 'M8 5v14l11-7z'); $('play').setAttribute('aria-label', S.playing ? 'Pause' : 'Play');
-    ['prev', 'next', 'play'].forEach(id => $(id).disabled = !S.has);
+    ['prev', 'next'].forEach(id => $(id).disabled = !S.has);
+    $('play').disabled = !S.has && !S.playlists.some(p => p.c > 0);   // with nothing loaded, Play starts your first playlist
     $('shuf').classList.toggle('on', !!S.shuffle);
     $('rep').classList.toggle('on', S.repeat === 'all' || S.repeat === 'one'); $('repOne').hidden = S.repeat !== 'one';
     $('rep').setAttribute('aria-label', S.repeat === 'one' ? 'Repeat one song' : S.repeat === 'all' ? 'Repeat all' : 'Repeat off');
@@ -158,6 +163,7 @@ body.tall .more{display:flex}
     if (!s) return;
     if (s.theme) theme(s.theme);
     for (const k of ['title', 'artist', 'art', 'initial', 'playing', 't', 'd', 'list', 'cur', 'playlists', 'has', 'shuffle', 'repeat']) if (s[k] !== undefined) S[k] = s[k];
+    if (s.volMax > 0) S.volMax = s.volMax;
     if (s.vol !== undefined && !vol.dragging && Date.now() - volSent > 600) S.vol = s.vol;   // (not while you're moving it)
     if (S.vol > 0) S.lastVol = S.vol;
     if (s.kind === 'full' && !S.has && S.tab === 'next' && !S.list.length) S.tab = 'pls';
@@ -173,7 +179,7 @@ body.tall .more{display:flex}
   $('listBtn').onclick = () => { const tall = !document.body.classList.contains('tall'); document.body.classList.toggle('tall', tall); $('listBtn').classList.toggle('on', tall); send('size', tall); lastList = ''; paintList(); };
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; paintList(); });
   $('list').addEventListener('click', e => { const r = e.target.closest('[data-id]'), p = e.target.closest('[data-pl]'); if (r) send('play', r.dataset.id); else if (p) { send('playPl', p.dataset.pl); S.tab = 'next'; lastList = ''; } });
-  addEventListener('wheel', e => { if (e.target.closest('.list')) return; e.preventDefault(); const dv = e.deltaY < 0 ? 5 : -5; S.vol = Math.max(0, Math.min(100, S.vol + dv)); paintVol(); volSent = Date.now(); send('volSet', S.vol); }, { passive: false });
+  addEventListener('wheel', e => { if (e.target.closest('.list')) return; e.preventDefault(); const dv = e.deltaY < 0 ? 5 : -5; S.vol = Math.max(0, Math.min(S.volMax, S.vol + dv)); paintVol(); volSent = Date.now(); send('volSet', S.vol); }, { passive: false });
   // the full Wave's keyboard shortcuts (and their sounds) work here too
   const comboOf = e => [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', e.metaKey && 'Meta', e.code].filter(Boolean).join('+');
   document.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.blur(); }, true);

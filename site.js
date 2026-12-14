@@ -30,7 +30,15 @@ const PLS = [
   { n: 'Classics', s: [8, 7, 2, 3], c: ['#a18cd1', '#5b3cc4'] }
 ];
 const FILES = ['Last Resort.mp3', 'Blinding Lights.m4a', 'Mr. Brightside.flac', 'Numb.wav', 'HUMBLE..mp3', 'Lose Yourself.wma'];
-const art = (s, sz = 34) => `<span class="wm-art" style="width:${sz}px;height:${sz}px;background:linear-gradient(135deg,${s.c[0]},${s.c[1]})">${esc(s.t[0])}</span>`;
+const art = (s, sz = 34) => `<span class="wm-art" data-si="${SONGS.indexOf(s)}" style="width:${sz}px;height:${sz}px;background:linear-gradient(135deg,${s.c[0]},${s.c[1]})">${esc(s.t[0])}</span>`;
+/* the real cover art, looked up from Apple once the page is open (if it can't be reached, the coloured squares stay) */
+function covers(){
+  if (!A.lookup) return;
+  Promise.all(SONGS.map(s => A.lookup(s.t, s.a).catch(() => null))).then(found => {
+    const css = found.map((f, i) => f && f.art ? `.wm-art[data-si="${i}"]{background:#111 url("${f.art}") center/cover no-repeat!important;color:transparent!important;text-shadow:none!important}` : '').join('');
+    if (!css) return; const st = document.createElement('style'); st.id = 'siteCovers'; st.textContent = css; document.head.appendChild(st);
+  });
+}
 const eq = '<span class="wm-eq"><i></i><i></i><i></i></span>';
 
 /* =========================== look =========================== */
@@ -177,8 +185,8 @@ html.siteon #big{display:none}
 .ft-fonts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.ft-fonts button{border:1px solid var(--line);background:var(--hover);color:var(--text);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}.ft-fonts button.on{border-color:var(--sa);color:var(--sa)}
 .ft-own{text-align:center}.ft-own h3{font-size:28px;letter-spacing:-.02em}.ft-own p{font-size:13.5px}
 .ft-spark{position:absolute;inset:0;pointer-events:none}
-.ft-keys{display:flex;gap:10px;align-items:center;justify-content:center}
-.ft-keys kbd{min-width:62px;height:58px;padding:0 14px;border-radius:12px;background:linear-gradient(#1b2238,#10152a);border:1px solid rgba(255,255,255,.14);border-bottom-width:4px;display:grid;place-items:center;font:700 16px/1 var(--font,system-ui);color:var(--text);cursor:pointer;transition:transform .1s,border-bottom-width .1s}
+.ft-keys{display:flex;gap:10px;align-items:center;justify-content:center;pointer-events:none}
+.ft-keys kbd{min-width:62px;height:58px;padding:0 14px;border-radius:12px;background:linear-gradient(#1b2238,#10152a);border:1px solid rgba(255,255,255,.14);border-bottom-width:4px;display:grid;place-items:center;font:700 16px/1 var(--font,system-ui);color:var(--text);cursor:default;transition:transform .1s,border-bottom-width .1s}
 .ft-keys kbd:active,.ft-keys kbd.down{transform:translateY(3px);border-bottom-width:1px}
 .ft-keys b{color:var(--muted)}
 .ft-screen{--a:var(--sa);width:min(330px,100%);height:150px;margin-top:22px;border-radius:14px;border:1px solid var(--line);position:relative;overflow:hidden;background:#05070f;transition:background .3s;pointer-events:none}
@@ -238,6 +246,7 @@ html.siteon #big{display:none}
 .s-card h3{font-size:17px;margin-bottom:6px}.s-card p{font-size:14.5px;line-height:1.55}
 .s-final{text-align:center}.s-final .s-cta{animation:none}
 .s-foot{padding:30px 20px 50px;text-align:center;display:grid;gap:8px;justify-items:center}
+@media (max-width:700px){.s-final{padding-bottom:26px}.s-foot{padding:18px 20px calc(22px + env(safe-area-inset-bottom,0px))}}
 .s-foot-brand{display:flex;align-items:center;gap:10px}.s-foot-brand img{width:30px;height:30px;border-radius:8px}.s-foot-brand .brand{font-size:19px}
 .s-foot p{color:var(--muted);font-size:13.5px}.s-foot a{color:var(--sa);font-weight:700}
 /* download page */
@@ -280,7 +289,7 @@ function markup(){
   const tick = t => `<li>${ic('check', 20)}<span>${t}</span></li>`;
   return `<header class="s-nav" id="sNav">
     <button class="s-logo" data-sgo="home" aria-label="Wave.mp4 — top of the page"><img src="icon-192.png" alt=""><span class="brand">Wave<b>.mp4</b></span></button>
-    <nav class="s-links"><button data-sgo="s-story">How it works</button><button data-sgo="s-demo">Try it</button><button data-sgo="s-features">Features</button>
+    <nav class="s-links"><button data-sgo="s-story">How it works</button>${ph ? '' : '<button data-sgo="s-demo">Try it</button>'}<button data-sgo="s-features">Features</button>
       <a class="btn sm s-dc" href="${DISCORD}" target="_blank" rel="noopener noreferrer" id="sNavDc">${DC_ICON}<span class="t">Discord</span></a>
       <button class="btn primary sm" data-sdl>Download</button></nav>
   </header>
@@ -292,7 +301,7 @@ function markup(){
         <h1 class="brand">Wave<b>.mp4</b></h1>
         <p class="s-tag">Your music and movies. No Wi-Fi, no data, no ads.</p>
         <p class="s-lead">Wave plays the songs and videos you already have, straight from your computer — no streaming service, no internet. Then it lets you make every part of it your own.</p>
-        <div class="s-cta"><button class="btn primary" data-sdl>${ic('download', 18)}Download Wave</button><button class="btn ghost" data-sgo="s-demo">${ic('play', 16)}Try the demo</button><a class="btn ghost" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON.replace('<svg', '<svg width="18" height="18"')}Join the Discord</a></div>
+        <div class="s-cta"><button class="btn primary" data-sdl>${ic('download', 18)}Download Wave</button>${ph ? '' : `<button class="btn ghost" data-sgo="s-demo">${ic('play', 16)}Try the demo</button>`}<a class="btn ghost" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON.replace('<svg', '<svg width="18" height="18"')}Join the Discord</a></div>
       </div>
     </section>
 
@@ -328,10 +337,10 @@ function markup(){
       </div>
     </section>
 
-    <section class="s-sec" id="s-demo">
+    ${ph ? '' : `<section class="s-sec" id="s-demo">
       <div class="s-center rv"><p class="s-kicker">Try it</p><h2>Click around. It's live.</h2><p>This is the real Wave, running right here. Play songs, open the playlists, the big view, Cinema and Usage — everything works like in the app. Settings are locked in the preview.</p></div>
       <div class="dm-wrap rv" id="dmWrap"><div class="dm-load" id="dmLoad"><span class="dm-spin"></span>Loading Wave…</div></div>
-    </section>
+    </section>`}
 
     <section class="s-sec" id="s-features">
       <div class="s-center rv"><p class="s-kicker">Why Wave</p><h2>The stuff you won't find anywhere else</h2></div>
@@ -350,7 +359,7 @@ function markup(){
           <div class="ft-fonts">${[['Standard', ''], ['Rounded', '"Arial Rounded MT Bold","Nunito","Varela Round",sans-serif'], ['Serif', 'Georgia,"Times New Roman",serif'], ['Mono', 'ui-monospace,Consolas,Menlo,monospace']].map(([n, f], i) => `<button data-font="${esc(f)}" class="${i ? '' : 'on'}" style="font-family:${f ? f.replace(/"/g, "'") : 'inherit'}">${n}</button>`).join('')}</div></div></div>
       </div>
       <div class="ft">
-        <div class="rv fl"><p class="s-kicker">Panic keys</p><h2>Someone walks in? One key.</h2><p>Ctrl + Alt + P pauses everything and hides Wave instantly — even from inside a game. Press it again and it's back. There's a panic mute too.</p><p style="margin-top:10px">Try it: click the keys, or press Ctrl + Alt + P.</p></div>
+        <div class="rv fl"><p class="s-kicker">Panic keys</p><h2>Someone walks in? One key.</h2><p>Ctrl + Alt + P pauses everything and hides Wave instantly — even from inside a game. Press it again and it's back. There's a panic mute too, and you can change any of these keys to the ones you want.</p>${ph ? '' : '<p style="margin-top:10px">Try it: press Ctrl + Alt + P.</p>'}</div>
         <div class="ft-vis rv fr"><div style="display:grid;justify-items:center"><div class="ft-keys" id="ftKeys"><kbd>Ctrl</kbd><b>+</b><kbd>Alt</kbd><b>+</b><kbd>P</kbd></div>
           <div class="ft-screen" id="ftScreen"><div class="wm-np"><div class="top">${art(SONGS[2], 40)}<span class="m"><span class="now">NOW PLAYING</span><b>${esc(SONGS[2].t)}</b><small>${esc(SONGS[2].a)}</small></span></div><div class="tl"><span>1:02</span><span class="wm-sl"><i class="f" style="width:28%"></i><i class="k" style="left:28%"></i></span><span>${fmt(SONGS[2].d)}</span></div></div><span class="msg">Hidden. Press it again to come back.</span></div></div></div>
       </div>
@@ -387,7 +396,7 @@ function markup(){
               <div class="cine-tl"><span id="cineT">48:10</span><span class="wm-sl" data-s="cseek" id="cineSeek"><i class="f"></i><i class="k"></i></span><span>1:54:00</span></div>
               <div class="cine-row">
                 <button data-c="rew" title="Back 10 seconds">−10</button><button class="main" data-c="play" id="cinePlay" aria-label="Play or pause"></button><button data-c="fwd" title="Forward 10 seconds">+10</button>
-                <span class="cine-vol"><button data-c="mute" id="cineMute" aria-label="Mute"></button><span class="wm-sl" data-s="cvol" id="cineVol"><i class="f"></i><i class="k"></i></span><b id="cineVolT">150%</b></span>
+                <span class="cine-vol"><button data-c="mute" id="cineMute" aria-label="Mute"></button><span class="wm-sl" data-s="cvol" id="cineVol"><i class="f"></i><i class="k"></i></span><b id="cineVolT">200%</b></span>
                 <span class="cine-pill"><button data-c="sleep" id="cineSleep">${ic('moon', 14)}<span>Sleep</span></button><button data-c="full" class="ico" title="Full screen" aria-label="Full screen">${ic('expand', 14)}</button></span>
               </div>
             </div>
@@ -403,6 +412,7 @@ function markup(){
         ['listen', 'sliders', 'Equalizer & speed', 'Bass, mids and treble presets, and 50–200% speed that can keep the pitch.'],
         ['listen', 'wave', 'Crossfade', 'Blend the end of one song into the next — up to 12 seconds.'],
         ['listen', 'reset', 'Picks up where you left off', 'Open Wave again and it’s on the same song, at the same spot.'],
+        ['listen', 'vol', 'Up to 200% volume', 'Quiet song? Turn it past 100% — all the way to 200%.'],
         ['look', 'palette', 'Colours & buttons', 'Accent, background, text — and the colour of the buttons too.'],
         ['look', 'image', 'Your own background', 'Any picture behind Wave, darkened or blurred the way you like.'],
         ['look', 'edit', 'Dozens of fonts', 'Pick one from the list, or upload your own font file.'],
@@ -448,7 +458,7 @@ function build(){
   const hole = document.getElementById('holeSpotI'); if (hole) hole.remove();
   root.classList.add('site'); root.innerHTML = markup();
   const slot = $('#sHoleSlot'); const h = hole || document.createElement('div'); h.id = 'holeSpotI'; h.className = 'hole s-hole'; slot.replaceWith(h);
-  reveal(); story(); demo(); toys(); cinema(); extras();
+  reveal(); story(); demo(); toys(); cinema(); extras(); covers(); edges();
   root.addEventListener('scroll', onScroll, { passive: true });
   root.addEventListener('click', onClick);
   addEventListener('hashchange', route); addEventListener('popstate', route);
@@ -500,6 +510,17 @@ function plats(){
   if (d === null) A.findDesktop(() => { if ($('#sWinBody')) fill(); });
 }
 
+/* phones: no stretching past the top or the bottom of the page (some phones ignore overscroll-behavior) */
+function edges(){
+  if (!A.phone()) return;
+  let y0 = 0;
+  root.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+  root.addEventListener('touchmove', e => {
+    if (e.touches.length !== 1 || e.target.closest('input, textarea')) return;
+    const dy = e.touches[0].clientY - y0, top = root.scrollTop <= 0, end = root.scrollTop + root.clientHeight >= root.scrollHeight - 1;
+    if ((end && dy < 0) || (top && dy > 0)) e.preventDefault();
+  }, { passive: false });
+}
 /* ---------- the story: Wave does it as you scroll ---------- */
 let stEl, stPrev = -1, sparkSt = null;
 function story(){ stEl = $('#s-story'); sparkSt = sparkler($('#stSpark')); storyFrame(); }
@@ -562,7 +583,7 @@ function sparkler(cv){
 let frame = null;
 const say = msg => { try { if (frame && frame.contentWindow) frame.contentWindow.postMessage(msg, location.origin); } catch (e) {} };
 function demo(){
-  const wrap = $('#dmWrap');
+  const wrap = $('#dmWrap'); if (!wrap) return;   // (phones don't get the preview)
   const size = () => {   // computers see Wave as on a computer; phones see the phone layout, big enough to tap
     const w = wrap.clientWidth || 1, phone = w < 700, LW = phone ? 420 : 1280, LH = phone ? 800 : 780, k = w / LW;
     wrap.style.height = Math.round(LH * k) + 'px';
@@ -588,7 +609,7 @@ function stopAudio(){ say({ wave: 'demo-pause' }); }
 /* ---------- Cinema: a movie you can pause, scrub and turn up to 200% ---------- */
 function cinema(){   // just a preview that plays by itself — nothing to click
   const c = $('#cine'); if (!c) return;
-  const host = c.closest('.rv'), LEN = 6840, vol = 150;
+  const host = c.closest('.rv'), LEN = 6840, vol = 200;
   let t = 2890;
   const hms = x => { x = Math.floor(x); const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60), sec = x % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(sec).padStart(2, '0'); };
   const paint = () => {
@@ -632,7 +653,7 @@ function toys(){
   // panic keys
   const scr = $('#ftScreen'), keys = $$('#ftKeys kbd');
   const panic = () => { keys.forEach(k => { k.classList.add('down'); setTimeout(() => k.classList.remove('down'), 160); }); scr.classList.toggle('hidden'); };
-  $('#ftKeys').addEventListener('click', e => { if (e.target.closest('kbd')) panic(); });
+  setInterval(() => { const box = $('#ftKeys'); if (box && box.closest('.rv').classList.contains('in') && !$('#siteHome').hidden) panic(); }, 2600);   // it shows itself while you look at it
   addEventListener('keydown', e => { if (!root.classList.contains('on') || !(e.ctrlKey && e.altKey && e.code === 'KeyP')) return; e.preventDefault(); panic(); });
   // the widget in the features plays along
   let wt = 74; setInterval(() => { const w = $('#ftWg'); if (!w || !w.closest('.rv').classList.contains('in')) return; wt = (wt + 1) % SONGS[0].d; const f = wt / SONGS[0].d; w.querySelector('[data-w="seek"] .f').style.width = f * 100 + '%'; w.querySelector('[data-w="seek"] .k').style.left = f * 100 + '%'; w.querySelector('[data-w="tc"]').textContent = fmt(wt); }, 1000);
