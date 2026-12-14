@@ -3,7 +3,7 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 const on = (ch, fn) => ipcRenderer.on(ch, (event, v) => { try { fn(v); } catch (e) {} });
 contextBridge.exposeInMainWorld('waveDesktop', {
   isDesktop: true,
-  api: 3,   // 2 = widget mode, auto start, panic keys and file converting; 3 = start-up animation also when Windows opens Wave
+  api: 4,   // 2 = widget mode, auto start, panic keys and file converting; 3 = start-up animation also when Windows opens Wave; 4 = Discord buttons + song cover
   presence: info => ipcRenderer.send('wave:presence', info),   // what is playing, for Discord
   onUpdate: fn => on('wave:update', fn),   // "a newer Wave was downloaded"
   bootState: playing => ipcRenderer.send('wave:boot-state', !!playing),   // the start-up animation began (or there is none)

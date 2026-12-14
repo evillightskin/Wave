@@ -20,6 +20,15 @@ Run step 3 again whenever you change Wave, so the desktop app gets the new versi
 In the Discord Developer Portal → your Wave application → Rich Presence → Art Assets, upload the Wave icon
 and name it exactly `wave`. Without it the status still works but has no picture.
 
+## Discord buttons and the song cover (installer 1.5.6)
+
+Under the status there are two buttons, **Download** (the website's download page) and **Discord** (the server invite).
+Other people see them on your profile; Discord never shows you your own buttons, so check from a friend's account.
+The little circle on the big Wave picture is the song's real cover: Wave looks the song up online by name and artist
+(Settings → Widget & PC → "Show the song's cover on Discord" turns this off). Songs it can't find get no circle.
+Wave sends the buttons and the cover itself (`discord.js` just checks them), so later changes to them come with the normal
+automatic updates — no new installer.
+
 ## What the desktop app adds
 
 - Discord status (above), automatic updates of Wave's files from the website (`updater.js`).

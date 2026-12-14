@@ -73,8 +73,26 @@ class DiscordPresence {
   destroy() { this.closed = true; clearTimeout(this.timer); try { this.set(null); } catch (e) {} if (this.socket) { const s = this.socket; setTimeout(() => s.destroy(), 150); } }
 }
 
+// The two buttons under the status (other people see them; Discord never shows you your own) — Wave sends its own list,
+// these are only used if it doesn't.
+const BUTTONS = [{ label: 'Download', url: 'https://evillightskin.github.io/Wave/#download' }, { label: 'Discord', url: 'https://discord.gg/nFFr3zE9Dg' }];
+const okUrl = u => typeof u === 'string' && u.length <= 512 && /^https:\/\/[^\s]+$/.test(u);
+// Buttons, and the little circle picture (the song's cover, as an https picture Wave found online).
+function extras(a, info) {
+  if (!a) return a;
+  const want = info && Array.isArray(info.buttons) ? info.buttons : BUTTONS;
+  const buttons = want.filter(b => b && okUrl(b.url) && String(b.label || '').trim()).slice(0, 2).map(b => ({ label: String(b.label).trim().slice(0, 32), url: b.url }));
+  if (buttons.length) a.buttons = buttons;
+  if (info && info.small && okUrl(info.small.image)) {
+    a.assets.small_image = info.small.image;
+    const t = String(info.small.text || '').trim(); if (t) a.assets.small_text = (t.length < 2 ? t + ' ' : t).slice(0, 128);
+  }
+  return a;
+}
+
 // Turns "what Wave is playing" into the status people see on your profile.
-function activityFor(info, credit) {
+function activityFor(info, credit) { return extras(baseActivity(info, credit), info); }
+function baseActivity(info, credit) {
   // Sitting in the app with nothing playing: say so instead of showing nothing.
   if (info && info.idle) {
     const base = { timestamps: { start: Math.round(info.since || Date.now()) }, assets: { large_image: 'wave', large_text: String(credit || 'Wave.mp4').slice(0, 128) }, instance: false };
@@ -98,4 +116,4 @@ function activityFor(info, credit) {
   return a;
 }
 
-module.exports = { DiscordPresence, activityFor, encode, OP };
+module.exports = { DiscordPresence, activityFor, encode, OP, BUTTONS };
