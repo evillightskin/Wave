@@ -101,12 +101,12 @@ html.siteon #big{display:none}
 .wm-ib.big{width:42px;height:42px;background:#fff;color:#05070f;opacity:1}.wm-ib.big:hover{background:#fff;transform:scale(1.05)}
 .wm-sl{position:relative;height:18px;flex:1;cursor:pointer;touch-action:none}
 .wm-sl::before{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:3px;background:rgba(255,255,255,.16)}
-.wm-sl .f{position:absolute;left:0;top:7px;height:4px;border-radius:3px;background:var(--a);width:0}
+.wm-sl .f{position:absolute;left:0;top:7px;height:4px;border-radius:3px;background:var(--a,var(--sa));width:0}
 .wm-sl .k{position:absolute;top:3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.5);transition:transform .12s}
 .wm-sl:hover .k{transform:scale(1.25)}
 .wm-np{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
 .wm-np .top{display:flex;align-items:center;gap:10px}.wm-np .top .m{min-width:0;flex:1}.wm-np b{display:block}.wm-np small{color:rgba(238,242,255,.55)}
-.wm-np .now{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--a)}
+.wm-np .now{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--a,var(--sa))}
 .wm-np .tl{display:flex;align-items:center;gap:10px;font-size:11px;color:rgba(238,242,255,.55);font-variant-numeric:tabular-nums}
 .wm-np .ctl{display:flex;align-items:center;gap:4px}
 /* the widget */
@@ -154,63 +154,14 @@ html.siteon #big{display:none}
 .st[data-s="4"] .st-cursor{opacity:1}
 @media (max-width:900px){.st{height:520vh}.st-pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:center;gap:14px}.st-caps{height:170px}.st-cap h2{font-size:28px}.st-stage{height:min(380px,48vh)}.st-stage .wm{grid-template-columns:minmax(0,1fr)}.st-stage .wm-side{display:none}}
 
-/* ---------- the demo you can click around in ---------- */
-.dm-wrap{position:relative;max-width:1060px;margin:0 auto}
-.dm{height:560px;grid-template-rows:minmax(0,1fr) auto;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s}
-.dm .wm-side{grid-row:1/3}
-.dm .dm-main{grid-column:2;grid-row:1}
-.dm-view{position:absolute;inset:0;padding:18px 22px;overflow:auto;scrollbar-width:none;opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.dm-view::-webkit-scrollbar{display:none}
-.dm-view.on{opacity:1;transform:none;pointer-events:auto}
-.dm-main{padding:0;overflow:hidden}
-.dm-greet{font-size:30px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
-.dm-sub{color:rgba(238,242,255,.55);margin:4px 0 16px}
-.dm-card{border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:12px}
-.dm-card h5{font-size:13px;margin:2px 4px 8px;display:flex;justify-content:space-between;align-items:center}
-.dm-grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
-.dm-pills{display:flex;flex-wrap:wrap;gap:6px}.dm-pills span{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);font-size:12px;font-weight:600}.dm-pills span.on{background:color-mix(in srgb,var(--a) 20%,transparent);color:var(--a)}
-.dm-pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.dm-pl{border:0;background:rgba(255,255,255,.04);border-radius:14px;padding:10px;text-align:left;color:#eef2ff;font:inherit;cursor:pointer;transition:transform .25s,background .25s}
-.dm-pl:hover{transform:translateY(-3px);background:rgba(255,255,255,.07)}
-.dm-pl .cov{aspect-ratio:1;border-radius:10px;margin-bottom:8px;display:grid;place-items:center;color:#fff}
-.dm-pl b{display:block}.dm-pl small{color:rgba(238,242,255,.55)}
-.dm-plh{display:flex;gap:16px;align-items:center;margin-bottom:14px}
-.dm-plh .cov{width:96px;height:96px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:none}
-.dm-plh h4{font-size:28px;letter-spacing:-.02em}.dm-plh small{font-size:10px;font-weight:800;letter-spacing:.14em;color:rgba(238,242,255,.55)}
-.dm-plh .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.dm-list .wm-row{cursor:pointer}.dm-list .wm-row:hover{background:rgba(255,255,255,.05)}
-.dm-movies{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.dm-movie{border:0;border-radius:12px;aspect-ratio:16/10;color:#fff;font:inherit;font-weight:700;display:flex;align-items:flex-end;padding:10px;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s}
-.dm-movie:hover{transform:scale(1.03)}
-.dm-movie::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.6))}.dm-movie span{position:relative;z-index:1}
-.dm-set{display:grid;gap:12px}
-.dm-set .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.dm-sw{display:flex;gap:8px}.dm-sw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .2s}.dm-sw button:hover{transform:scale(1.12)}.dm-sw button.on{border-color:#fff}
-.dm-seg{display:flex;gap:6px;flex-wrap:wrap}.dm-seg button{border:0;border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.06);color:#eef2ff;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.dm-seg button.on{background:var(--a);color:#061018}
-.dm-bar{grid-column:2;display:flex;align-items:center;gap:14px;padding:10px 16px;border-top:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.25)}
-.dm-bar .who{display:flex;align-items:center;gap:10px;width:220px;min-width:0}.dm-bar .who .m{min-width:0}.dm-bar .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dm-bar .who small{color:rgba(238,242,255,.55);white-space:nowrap}
-.dm-bar .mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-.dm-bar .ctl{display:flex;align-items:center;gap:6px}
-.dm-bar .tl{display:flex;align-items:center;gap:10px;width:100%;font-size:11px;color:rgba(238,242,255,.55);font-variant-numeric:tabular-nums}
-.dm-bar .vol{display:flex;align-items:center;gap:6px;width:150px}
-.dm-wrap.mybtn .wm-ib.big,.dm-wrap.mybtn .wg .ctl .wm-ib.big,.dm-wrap.mybtn .wm-btn.pri{background:var(--btnc);color:var(--onbtn)}
-.dm-sw button.auto{background:conic-gradient(var(--a),#fff,var(--a))}
-.dm-toast{position:absolute;left:50%;bottom:86px;transform:translate(-50%,20px);opacity:0;background:#141a2e;border:1px solid rgba(255,255,255,.12);padding:10px 16px;border-radius:12px;font-weight:600;font-size:13px;transition:opacity .3s,transform .35s;pointer-events:none;white-space:nowrap;z-index:5}
-.dm-toast.on{opacity:1;transform:translate(-50%,0)}
-.dm-boot{position:absolute;inset:0;z-index:6;background:#01020a;opacity:0;pointer-events:none;transition:opacity .6s}
-.dm-boot.on{opacity:1;pointer-events:auto}
-.dm-boot .lg{position:absolute;left:0;right:0;text-align:center;font-size:34px;font-weight:800;letter-spacing:-.02em;opacity:0;line-height:1}
-.dm-boot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.dm-boot .lg i{font-style:normal;font-size:.4em;color:var(--a,var(--sa))}
-.dm-wg{display:grid;justify-items:center;gap:14px;position:absolute;left:50%;top:50%;transform:translate(-50%,-40%) scale(.8);opacity:0;pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
-.dm-wrap.widget .dm{transform:scale(.7);opacity:0;filter:blur(6px);pointer-events:none}
-.dm-wrap.widget .dm-wg{transform:translate(-50%,-50%) scale(1.1);opacity:1;pointer-events:auto}
-.dm-wrap.widget .dm-bg{opacity:1}
-.dm-bg{position:absolute;inset:6% 0;border-radius:26px;background:radial-gradient(120% 90% at 70% 0%,#2e5bd8,#0d1a4a 55%,#050816);opacity:0;transition:opacity .8s}
-.dm-note{text-align:center;color:var(--muted);font-size:13.5px;margin-top:14px}
-@media (max-width:900px){.dm{grid-template-columns:minmax(0,1fr);height:620px}.dm .wm-side{display:none}.dm .dm-main{grid-column:1}.dm-view{top:46px}.dm-bar{grid-column:1;flex-wrap:wrap}.dm-bar .vol{display:none}.dm-bar .who{width:auto;flex:1}.dm-grid2{grid-template-columns:1fr}.dm-mtabs{display:flex!important}}
-.dm-mtabs{display:none;gap:6px;overflow:auto;padding:10px 14px 0;scrollbar-width:none}
-
+/* ---------- the live preview: the real Wave in a frame ---------- */
+.dm-wrap{position:relative;max-width:1180px;margin:0 auto;border-radius:20px;overflow:hidden;background:#01020a;border:1px solid rgba(255,255,255,.12);box-shadow:0 50px 100px -40px #000}
+.dm-wrap iframe{position:absolute;left:0;top:0;border:0;display:block;transform-origin:0 0;background:#01020a;opacity:0;transition:opacity .6s ease}
+.dm-wrap iframe.ready{opacity:1}
+.dm-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-weight:700;transition:opacity .4s}
+.dm-load.gone{opacity:0;pointer-events:none}
+.dm-spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--sa);animation:dmSpin .9s linear infinite}
+@keyframes dmSpin{to{transform:rotate(360deg)}}
 /* ---------- the best features ---------- */
 .ft{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(26px,5vw,70px);align-items:center;margin-bottom:clamp(70px,12vh,130px)}
 .ft.flip>.ft-vis{order:-1}
@@ -230,15 +181,15 @@ html.siteon #big{display:none}
 .ft-keys kbd{min-width:62px;height:58px;padding:0 14px;border-radius:12px;background:linear-gradient(#1b2238,#10152a);border:1px solid rgba(255,255,255,.14);border-bottom-width:4px;display:grid;place-items:center;font:700 16px/1 var(--font,system-ui);color:var(--text);cursor:pointer;transition:transform .1s,border-bottom-width .1s}
 .ft-keys kbd:active,.ft-keys kbd.down{transform:translateY(3px);border-bottom-width:1px}
 .ft-keys b{color:var(--muted)}
-.ft-screen{width:min(330px,100%);height:150px;margin-top:22px;border-radius:14px;border:1px solid var(--line);position:relative;overflow:hidden;background:#05070f;transition:background .3s}
+.ft-screen{--a:var(--sa);width:min(330px,100%);height:150px;margin-top:22px;border-radius:14px;border:1px solid var(--line);position:relative;overflow:hidden;background:#05070f;transition:background .3s;pointer-events:none}
 .ft-screen .wm-np{position:absolute;inset:12px;transition:opacity .25s,transform .3s}
 .ft-screen.hidden{background:#fff}.ft-screen.hidden .wm-np{opacity:0;transform:scale(.95)}
 .ft-screen .msg{position:absolute;inset:0;display:grid;place-items:center;color:#334;font-weight:700;font-size:13px;opacity:0;transition:opacity .3s}.ft-screen.hidden .msg{opacity:1}
 /* Cinema: a movie that really plays */
 .ft-vis.cv{padding:12px;min-height:0}
-.cine{position:relative;width:100%;max-width:560px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;color:#fff;user-select:none;box-shadow:0 30px 60px -25px #000}
+.cine{position:relative;width:100%;max-width:560px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;color:#fff;user-select:none;box-shadow:0 30px 60px -25px #000;pointer-events:none}
 .cine:fullscreen{max-width:none;border-radius:0}
-.cine-scene{position:absolute;inset:0;cursor:pointer}
+.cine-scene{position:absolute;inset:0}
 .cine-scene svg{width:100%;height:100%;display:block}
 .cine .cine-scene *{animation-play-state:paused}
 .cine.run:not(.paused) .cine-scene *{animation-play-state:running}
@@ -378,27 +329,8 @@ function markup(){
     </section>
 
     <section class="s-sec" id="s-demo">
-      <div class="s-center rv"><p class="s-kicker">Try it</p><h2>Click around. It's live.</h2><p>This is Wave, running right here. Open playlists, press play to hear a 30-second preview, change the colours and buttons, switch to widget mode.</p></div>
-      <div class="dm-wrap rv" id="dmWrap">
-        <div class="dm-bg"></div>
-        <div class="wm dm" id="dm">
-          <div class="wm-side"><div class="wm-brand">Wave<i>.mp4</i></div>
-            ${[['home', 'Home', 'home'], ['list', 'Playlists', 'pls'], ['film', 'Cinema', 'cine'], ['gear', 'Settings', 'set']].map(([i, n, v]) => `<button class="wm-tab${v === 'home' ? ' on' : ''}" data-dt="${v}">${ic(i, 17)}${n}</button>`).join('')}
-          </div>
-          <div class="wm-main dm-main">
-            <div class="dm-mtabs">${[['Home', 'home'], ['Playlists', 'pls'], ['Cinema', 'cine'], ['Settings', 'set']].map(([n, v]) => `<button class="wm-btn${v === 'home' ? ' pri' : ''}" data-dt="${v}">${n}</button>`).join('')}</div>
-            <div class="dm-view on" data-dv="home"></div>
-            <div class="dm-view" data-dv="pls"></div>
-            <div class="dm-view" data-dv="cine"></div>
-            <div class="dm-view" data-dv="set"></div>
-          </div>
-          <div class="dm-bar" id="dmBar"></div>
-          <div class="dm-toast" id="dmToast"></div>
-          <div class="dm-boot" id="dmBoot"><canvas id="dmBootCv"></canvas><span class="lg">Wave<i>.mp4</i></span></div>
-        </div>
-        <div class="dm-wg"><div id="dmWg"></div><button class="wm-btn dm-wgback" data-dm="full">${ic('expand', 14)}Back to the full player</button></div>
-      </div>
-      <p class="dm-note rv">Song previews: Apple Music. Nothing is uploaded — adding your own music needs the app.</p>
+      <div class="s-center rv"><p class="s-kicker">Try it</p><h2>Click around. It's live.</h2><p>This is the real Wave, running right here. Play songs, open the playlists, the big view, Cinema and Usage — everything works like in the app. Settings are locked in the preview.</p></div>
+      <div class="dm-wrap rv" id="dmWrap"><div class="dm-load" id="dmLoad"><span class="dm-spin"></span>Loading Wave…</div></div>
     </section>
 
     <section class="s-sec" id="s-features">
@@ -423,7 +355,7 @@ function markup(){
           <div class="ft-screen" id="ftScreen"><div class="wm-np"><div class="top">${art(SONGS[2], 40)}<span class="m"><span class="now">NOW PLAYING</span><b>${esc(SONGS[2].t)}</b><small>${esc(SONGS[2].a)}</small></span></div><div class="tl"><span>1:02</span><span class="wm-sl"><i class="f" style="width:28%"></i><i class="k" style="left:28%"></i></span><span>${fmt(SONGS[2].d)}</span></div></div><span class="msg">Hidden. Press it again to come back.</span></div></div></div>
       </div>
       <div class="ft flip">
-        <div class="rv fr"><p class="s-kicker">Cinema</p><h2>Your movies, with the sound turned up</h2><p>Drop in your own videos and watch them right in Wave. Quiet movie? Turn the volume past 100% — all the way to 200%.</p><ul>${tick('Volume up to 200% for quiet videos')}${tick('Jump back or forward 10 seconds, scrub anywhere')}${tick('A sleep timer that stops after a time or at the end of the video')}${tick('Full screen, repeat and shuffle')}</ul><p style="margin-top:10px">Try it: click the movie to pause, drag the bars.</p></div>
+        <div class="rv fr"><p class="s-kicker">Cinema</p><h2>Your movies, with the sound turned up</h2><p>Drop in your own videos and watch them right in Wave. Quiet movie? Turn the volume past 100% — all the way to 200%.</p><ul>${tick('Volume up to 200% for quiet videos')}${tick('Jump back or forward 10 seconds, scrub anywhere')}${tick('A sleep timer that stops after a time or at the end of the video')}${tick('Full screen, repeat and shuffle')}</ul></div>
         <div class="ft-vis cv rv fl">
           <div class="cine" id="cine">
             <div class="cine-scene">
@@ -626,291 +558,48 @@ function sparkler(cv){
   };
 }
 
-/* ---------- the black hole, drawn the same way as Wave's start-up ---------- */
-const rgbOf = h => { const n = parseInt(String(h).replace('#', ''), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
-function holeView(cv, opt = {}){
-  const g = cv.getContext('2d'), hot = [255, 236, 210], white = [255, 255, 255];
-  const mix = (a, c, k) => a.map((v, i) => Math.round(v + (c[i] - v) * k)), css = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-  const ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3), easeIn = x => Math.pow(clamp(x, 0, 1), 3);
-  let C1 = rgbOf(opt.c1 || '#3a8bff'), C2 = rgbOf(opt.c2 || '#7b5cff'), W = 0, H = 0, disk = null, diskR = 0, raf = 0, running = false, last = 0, t = 0, once = null;
-  const stars = Array.from({ length: opt.stars || 260 }, () => ({ r: Math.random(), a: Math.random() * Math.PI * 2, s: .5 + Math.random() * 1.5, tw: Math.random() * 6, c: Math.random() }));
-  function makeDisk(R){   // the glowing ring, worked out pixel by pixel once, then spun
-    const S = Math.ceil(R * 3.6) * 2, c = document.createElement('canvas'); c.width = c.height = S;
-    const d = c.getContext('2d'), img = d.createImageData(S, S), px = img.data, m = S / 2, r0 = R * 1.4, r1 = R * 3.55;
-    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-      const dx = x - m, dy = y - m, r = Math.sqrt(dx * dx + dy * dy); if (r < r0 || r > r1) continue;
-      const k = (r - r0) / (r1 - r0), a = Math.atan2(dy, dx);
-      const edge = Math.min(1, (r - r0) / (R * .12)) * Math.pow(1 - k, 1.8);
-      const n = .62 + .22 * Math.sin(a * 3 + r * .045) * Math.sin(a * 5 - r * .09) + .16 * Math.sin(a * 11 + r * .21) + .1 * Math.sin(r * .9 + a * 2);
-      const v = Math.max(0, edge * n), col = mix(mix(hot, C1, Math.min(1, k * 2.4)), C2, Math.max(0, k * 1.6 - .5)), i = (y * S + x) * 4;
-      px[i] = col[0]; px[i + 1] = col[1]; px[i + 2] = col[2]; px[i + 3] = Math.min(255, v * 300);
-    }
-    d.putImageData(img, 0, 0); return c;
-  }
-  function fit(){
-    const b = cv.getBoundingClientRect(); if (!b.width || !b.height) return false;
-    if (disk && Math.abs(W - b.width) < .5 && Math.abs(H - b.height) < .5) return true;
-    const dpr = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const R = Math.min(W * .125, H * (opt.k || .16)); if (!disk || Math.abs(R - diskR) > 2) { diskR = R; disk = makeDisk(R); }
-    return true;
-  }
-  function draw(dt){
-    let inK = 1, outK = 0;
-    if (once) { inK = ease(t / 1.5); outK = easeIn((t - (once.len - .95)) / .76); }
-    const R = diskR * inK * (1 - outK), cx = W / 2, cy = H * (opt.cy || .44), far = Math.hypot(W, H) * .55, spin = t * .55 + outK * 3;
-    g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
-    g.globalCompositeOperation = 'lighter';
-    for (const s of stars) {   // stars spiralling in
-      const pull = .035 + .16 * (1 - s.r) + outK * 2.4;
-      s.r -= s.r * pull * dt; s.a += (.04 + .25 * Math.pow(1 - s.r, 2)) * dt * 2;
-      if (s.r < .03) { s.r = .9 + Math.random() * .2; s.a = Math.random() * Math.PI * 2; }
-      const r = s.r * far, x = cx + Math.cos(s.a) * r, y = cy + Math.sin(s.a) * r * .62;
-      if (Math.hypot(x - cx, y - cy) < diskR * 1.1 * inK) continue;
-      const al = Math.min(1, t / 1.2 + (once ? 0 : 1)) * (.35 + .65 * Math.abs(Math.sin(t * 1.3 + s.tw))) * (1 - outK * .6);
-      g.fillStyle = css(s.c < .7 ? white : mix(white, C1, .6), al); g.fillRect(x, y, s.s, s.s);
-    }
-    if (R > 1) {
-      let gr = g.createRadialGradient(cx, cy, R * .8, cx, cy, R * 5.5); gr.addColorStop(0, css(C1, .22 * inK)); gr.addColorStop(1, css(C1, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-      const sc = R / diskR, Sz = disk.width;
-      const drawDisk = top => { g.save(); g.beginPath(); top ? g.rect(0, 0, W, cy) : g.rect(0, cy, W, H - cy); g.clip(); g.translate(cx, cy); g.scale(sc, sc * .27); g.rotate(spin); g.drawImage(disk, -Sz / 2, -Sz / 2); g.restore(); };
-      drawDisk(true);   // the far side, behind the hole
-      g.save(); g.beginPath(); g.rect(0, 0, W, cy); g.clip();   // the far side bent over the top by gravity
-      gr = g.createRadialGradient(cx, cy, R * 1.08, cx, cy, R * 2.15); gr.addColorStop(0, css(hot, .55)); gr.addColorStop(.25, css(C1, .32)); gr.addColorStop(1, css(C1, 0));
-      g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * 2.15, 0, Math.PI * 2); g.moveTo(cx + R * 1.08, cy); g.arc(cx, cy, R * 1.08, 0, Math.PI * 2, true); g.fill();
-      g.restore();
-      g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();   // the event horizon
-      g.globalCompositeOperation = 'lighter';
-      gr = g.createRadialGradient(cx, cy, R * .98, cx, cy, R * 1.22); gr.addColorStop(0, css(hot, 0)); gr.addColorStop(.12, css(hot, .9)); gr.addColorStop(.3, css(C1, .45)); gr.addColorStop(1, css(C1, 0));
-      g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * 1.22, 0, Math.PI * 2); g.moveTo(cx + R * .98, cy); g.arc(cx, cy, R * .98, 0, Math.PI * 2, true); g.fill();   // the thin photon ring
-      drawDisk(false);   // the near side, in front of the hole
-    }
-    if (once) {   // the flash as everything falls in
-      const fl = Math.max(0, 1 - Math.abs(t - (once.len - .22)) / .22);
-      if (fl > 0) { const gr = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .6); gr.addColorStop(0, css(white, .9 * fl)); gr.addColorStop(.25, css(C1, .5 * fl)); gr.addColorStop(1, css(C1, 0)); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-    }
-    const lg = opt.logo;
-    if (lg) {
-      lg.style.top = (cy + diskR * 1.85) + 'px';
-      if (once) { const k = ease((t - 1.1) / 1.3), o = k * (1 - easeIn((t - (once.len - .95)) / .66)); lg.style.opacity = o.toFixed(3); lg.style.transform = `translateY(${(1 - k) * -diskR * 1.4}px) scale(${(.7 + .3 * k) * (1 - outK * .5)})`; lg.style.filter = `blur(${((1 - k) * 10).toFixed(1)}px)`; }
-      else { lg.style.opacity = 1; lg.style.transform = ''; lg.style.filter = ''; }
-    }
-  }
-  function frame(T){
-    raf = 0; if (!running) return;
-    const now = T / 1000, dt = Math.min(.05, now - (last || now)); last = now; t += dt;
-    if (fit()) draw(dt);
-    if (once && t >= once.len) { const d = once.done; once = null; running = false; if (d) d(); return; }
-    raf = requestAnimationFrame(frame);
-  }
-  const start = () => { if (running) return; running = true; last = 0; raf = requestAnimationFrame(frame); };
-  return {
-    start, stop(){ running = false; cancelAnimationFrame(raf); raf = 0; },
-    get running(){ return running; },
-    colors(c1, c2){ C1 = rgbOf(c1); if (c2) C2 = rgbOf(c2); disk = null; },
-    playOnce(len, done){ once = { len, done }; t = 0; stars.forEach(s => { s.r = .2 + Math.random() * .9; }); start(); },
-    cancel(){ once = null; running = false; cancelAnimationFrame(raf); }
-  };
-}
-
-/* ---------- 30-second previews: the official ones from Apple Music, played straight from Apple (nothing is stored here) ---------- */
-const PREV = {}, PEND = {};
-const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
-let jsonpN = 0;
-function previewOf(n){
-  if (n in PREV) return Promise.resolve(PREV[n]);
-  if (PEND[n]) return PEND[n];
-  const s = SONGS[n];
-  return PEND[n] = new Promise(res => {
-    const cb = '__wavePreview' + (++jsonpN), sc = document.createElement('script');
-    let to = 0;
-    const done = v => { if (n in PREV) return; PREV[n] = v; delete PEND[n]; clearTimeout(to); window[cb] = () => {}; sc.remove(); res(v); };
-    window[cb] = j => {
-      const t = norm(s.t), a = norm(s.a), list = ((j && j.results) || []).filter(r => r && r.previewUrl && /^https:\/\//.test(r.previewUrl) && norm(r.trackName).startsWith(t) && norm(r.artistName).includes(a));
-      const pick = list.find(r => r.trackExplicitness !== 'explicit') || list[0];
-      done(pick ? { url: pick.previewUrl, link: /^https:\/\//.test(pick.trackViewUrl || '') ? pick.trackViewUrl : '' } : false);
-    };
-    to = setTimeout(() => done(false), 8000);
-    sc.onerror = () => done(false);
-    sc.src = `https://itunes.apple.com/search?term=${encodeURIComponent(s.t + ' ' + s.a)}&media=music&entity=song&limit=15&callback=${cb}`;
-    document.head.appendChild(sc);
-  });
-}
-const SILENT = (() => { const n = 400, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, s) => { for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i); }; w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44); let s = ''; b.forEach(x => s += String.fromCharCode(x)); return 'data:audio/wav;base64,' + btoa(s); })();
-const au = new Audio(); au.preload = 'auto';
-let unlocked = false, warned = false;
-function unlock(){ if (unlocked) return; unlocked = true; try { au.src = SILENT; au.play().catch(() => {}); } catch (e) {} }   // phones only allow sound that starts from a tap
-function stopAudio(){ if (D.playing) { D.playing = false; try { au.pause(); } catch (e) {} paintAll(); } }
-
-/* ---------- the demo: a Wave you can click around in ---------- */
-const D = { list: PLS[0].s.slice(), i: 0, playing: false, t: 0, dur: 30, src: 'none', link: '', loadN: 0, vol: 70, shuffle: false, repeat: 'all', view: 'home', pl: null };
-const cur = () => SONGS[D.list[D.i]];
+/* ---------- the live preview: the real Wave in a frame, shown at its real size and scaled to fit ---------- */
+let frame = null;
+const say = msg => { try { if (frame && frame.contentWindow) frame.contentWindow.postMessage(msg, location.origin); } catch (e) {} };
 function demo(){
-  const w = $('#dmWrap');
-  w.addEventListener('click', demoClick);
-  const seek = f => { D.t = f * D.dur; if (D.src === 'prev' && isFinite(au.duration)) { try { au.currentTime = f * au.duration; } catch (e) {} } paintBar(true); };
-  const vol = f => { D.vol = Math.round(f * 100); applyVol(); paintBar(true); };
-  slider($('#dmBar'), 'seek', seek); slider($('#dmBar'), 'vol', vol);
-  slider($('#dmWg'), 'seek', seek); slider($('#dmWg'), 'vol', vol);
-  au.addEventListener('ended', () => { if (D.src === 'prev') ended(); });
-  au.addEventListener('error', () => { if (D.src === 'prev' && au.src !== SILENT) { D.src = 'none'; if (D.playing && !warned) { warned = true; toast('That preview could not play — carrying on without sound'); } } });
-  views(); paintBar(); setInterval(tickDemo, 250);
+  const wrap = $('#dmWrap');
+  const size = () => {   // computers see Wave as on a computer; phones see the phone layout, big enough to tap
+    const w = wrap.clientWidth || 1, phone = w < 700, LW = phone ? 420 : 1280, LH = phone ? 800 : 780, k = w / LW;
+    wrap.style.height = Math.round(LH * k) + 'px';
+    if (frame) { frame.style.width = LW + 'px'; frame.style.height = LH + 'px'; frame.style.transform = `scale(${k})`; }
+  };
+  const make = () => {
+    if (frame) return;
+    frame = document.createElement('iframe');
+    frame.title = 'Wave — live preview'; frame.setAttribute('allow', 'autoplay; fullscreen');
+    frame.addEventListener('load', () => { setTimeout(() => { frame.classList.add('ready'); $('#dmLoad').classList.add('gone'); }, 350); });
+    frame.src = 'index.html?demo=1';
+    wrap.appendChild(frame); size();
+  };
+  size(); addEventListener('resize', size);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { make(); o.disconnect(); } }, { root, rootMargin: '900px 0px' }).observe(wrap);
+    // the preview only draws while you can see it (the music keeps playing)
+    new IntersectionObserver(es => es.forEach(e => say({ wave: 'demo-visible', v: e.isIntersecting })), { root, threshold: 0 }).observe(wrap);
+  } else make();
 }
-function applyVol(){ try { au.volume = clamp(D.vol / 100, 0, 1); } catch (e) {} }
-async function load(){
-  const n = D.list[D.i], my = ++D.loadN;
-  D.t = 0; D.dur = 30; D.src = 'load'; D.link = ''; try { au.pause(); } catch (e) {}
-  paintBar();
-  const p = await previewOf(n); if (my !== D.loadN) return;
-  if (!p) { D.src = 'none'; if (D.playing && !warned) { warned = true; toast('Couldn’t load the preview — it plays without sound'); } paintBar(); return; }
-  D.src = 'prev'; D.link = p.link; au.src = p.url; applyVol();
-  if (D.playing) au.play().catch(() => { if (my === D.loadN && D.playing) { D.src = 'none'; paintBar(); } });
-  paintBar();
-  const nx = D.list[(D.i + 1) % D.list.length]; if (!(nx in PREV)) previewOf(nx);   // get the next one ready
-}
-function setPlaying(on){
-  D.playing = on;
-  if (on) { unlock(); if (D.src === 'prev') au.play().catch(() => {}); else if (D.src !== 'load') load(); }
-  else { try { au.pause(); } catch (e) {} }
-  paintAll();
-}
-function ended(){ if (D.repeat === 'one') { D.t = 0; if (D.src === 'prev') { au.currentTime = 0; au.play().catch(() => {}); } } else if (D.i < D.list.length - 1 || D.repeat === 'all') next(); else { D.playing = false; paintAll(); } }
-function slider(host, name, set){
-  let drag = false;
-  const at = (el, e) => { const b = el.getBoundingClientRect(); return clamp((e.clientX - b.left) / b.width, 0, 1); };
-  host.addEventListener('pointerdown', e => { const el = e.target.closest(`[data-s="${name}"],[data-w="${name}"]`); if (!el) return; drag = el; el.setPointerCapture(e.pointerId); set(at(el, e)); e.preventDefault(); });
-  host.addEventListener('pointermove', e => { if (drag) set(at(drag, e)); });
-  host.addEventListener('pointerup', () => { drag = false; });
-}
-function tickDemo(){
-  if (!D.playing) return;
-  if (D.src === 'prev') { D.t = au.currentTime || 0; if (isFinite(au.duration) && au.duration > 0) D.dur = au.duration; }
-  else if (D.src === 'none') { D.t += .25; if (D.t >= D.dur) return ended(); }
-  paintBar(true);
-}
-function next(){ D.i = D.shuffle ? (D.i + 1 + Math.floor(Math.random() * (D.list.length - 1))) % D.list.length : (D.i + 1) % D.list.length; load(); paintAll(); }
-function prev(){ if (D.t > 3) { D.t = 0; if (D.src === 'prev') au.currentTime = 0; paintBar(true); } else { D.i = (D.i - 1 + D.list.length) % D.list.length; load(); paintAll(); } }
-function play(list, i){ D.list = list.slice(); D.i = i; unlock(); D.playing = true; load(); paintAll(); }
-function paintAll(){ paintBar(); paintLists(); }
-let toastT = 0;
-function toast(msg){ const t = $('#dmToast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
-function greet(){ const h = new Date().getHours(); return h >= 22 || h < 4 ? 'Up late?' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
-function rowsHTML(list, ctx){ return list.map((n, i) => { const s = SONGS[n]; const isCur = SONGS[D.list[D.i]] === s && D.list.join() === list.join(); return `<div class="wm-row${isCur ? ' cur' : ''}${isCur && D.playing ? ' playing' : ''}" data-play="${ctx}:${i}">${art(s)}<span class="m"><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span>${eq}<span class="tm">${fmt(s.d)}</span></div>`; }).join(''); }
-const ALL = SONGS.map((s, i) => i);
-const BTNS = [['', 'Same as accent'], ['#ffffff', 'White'], ['#ff5fa2', 'Pink'], ['#3ddc84', 'Green'], ['#ffd34d', 'Yellow'], ['#ff6b4a', 'Orange']];
-function views(){
-  const v = $$('#dm .dm-view');
-  v[0].innerHTML = `<div class="dm-greet">${greet()}</div><p class="dm-sub">${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
-    <div class="dm-grid2"><div class="dm-card"><h5>Your songs <button class="wm-btn" data-dm="add">${ic('upload', 14)}Add songs</button></h5><div class="dm-list" data-list="all">${rowsHTML(ALL.slice(0, 6), 'all')}</div></div>
-    <div style="display:grid;gap:12px;align-content:start"><div class="dm-card"><h5>Milestones</h5><div class="dm-pills"><span class="on">3-day streak</span><span>50 songs played</span><span class="on">10 hours</span><span>First playlist</span></div></div>
-    <div class="dm-card"><h5>Release ${esc(A.RELEASE)}</h5><p style="color:rgba(238,242,255,.6);font-size:12.5px;line-height:1.5">Widget mode, panic keys, your own start-up, pointer, fonts and button colours.</p></div></div></div>`;
-  v[2].innerHTML = `<h4 style="font-size:24px;margin-bottom:12px">Cinema</h4><div class="dm-movies">${[['Summer trip.mp4', '#ff9966,#ff5e62'], ['Concert.mkv', '#4568dc,#b06ab3'], ['Movie night.mp4', '#0f2027,#2c5364'], ['Birthday.mov', '#f7971e,#ffd200']].map(([n, g]) => `<button class="dm-movie" data-dm="movie" style="background:linear-gradient(135deg,${g})"><span>${n}</span></button>`).join('')}</div>`;
-  v[3].innerHTML = `<h4 style="font-size:24px;margin-bottom:12px">Settings</h4><div class="dm-set">
-    <div class="dm-card row"><span><b>Accent colour</b></span><span class="dm-sw">${['#5ee7ff', '#ff5fa2', '#3ddc84', '#ffd34d', '#b48cff'].map((c, i) => `<button data-dacc="${c}" class="${i ? '' : 'on'}" style="background:${c}" aria-label="Accent colour"></button>`).join('')}</span></div>
-    <div class="dm-card row"><span><b>Button colour</b><br><small style="color:rgba(238,242,255,.55)">Play buttons and main buttons</small></span><span class="dm-sw">${BTNS.map(([c, n], i) => `<button data-dbtn="${c}" class="${i ? '' : 'on'}${c ? '' : ' auto'}" style="${c ? `background:${c}` : ''}" aria-label="${n}" title="${n}"></button>`).join('')}</span></div>
-    <div class="dm-card row"><span><b>Font</b></span><span class="dm-seg">${[['Standard', ''], ['Rounded', '"Arial Rounded MT Bold","Nunito",sans-serif'], ['Serif', 'Georgia,serif'], ['Mono', 'ui-monospace,Consolas,monospace']].map(([n, f], i) => `<button data-dfont="${esc(f)}" class="${i ? '' : 'on'}">${n}</button>`).join('')}</span></div>
-    <div class="dm-card row"><span><b>Start-up animation</b><br><small style="color:rgba(238,242,255,.55)">The black hole, or your own video</small></span><button class="wm-btn pri" data-dm="boot">${ic('play', 14)}Watch it</button></div>
-    <div class="dm-card row"><span><b>Widget mode</b><br><small style="color:rgba(238,242,255,.55)">A small player on top of everything</small></span><button class="wm-btn pri" data-dm="widget">${ic('mini', 14)}Switch</button></div>
-    <div class="dm-card row"><span><b>Panic key</b><br><small style="color:rgba(238,242,255,.55)">Hides Wave in one press</small></span><span class="wm-btn" style="pointer-events:none">Ctrl + Alt + P</span></div></div>`;
-  plsView();
-}
-function plsView(){
-  const v = $$('#dm .dm-view')[1];
-  if (D.pl === null) v.innerHTML = `<h4 style="font-size:24px;margin-bottom:12px">Playlists</h4><div class="dm-pls">${PLS.map((p, i) => `<button class="dm-pl" data-dm="pl" data-i="${i}"><span class="cov" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})">${ic('music', 28)}</span><b>${esc(p.n)}</b><small>${p.s.length} songs</small></button>`).join('')}</div>`;
-  else { const p = PLS[D.pl], mins = Math.round(p.s.reduce((a, n) => a + SONGS[n].d, 0) / 60), on = D.list.join() === p.s.join() && D.playing;
-    v.innerHTML = `<button class="wm-btn" data-dm="back" style="margin-bottom:12px">${ic('back', 14)}All playlists</button><div class="dm-plh"><span class="cov" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})">${ic('music', 34)}</span><div><small>PLAYLIST</small><h4>${esc(p.n)}</h4><span style="color:rgba(238,242,255,.55)">${p.s.length} songs · ${mins} min</span>
-      <div class="btns"><button class="wm-btn pri" data-dm="plplay">${ic(on ? 'pause' : 'play', 14)}${on ? 'Playing' : 'Play'}</button><button class="wm-btn${D.shuffle ? ' pri' : ''}" data-dm="shuf">${ic('shuffle', 14)}Shuffle</button><button class="wm-btn" data-dm="add">${ic('plus', 14)}Add songs</button></div></div></div>
-      <div class="dm-list">${rowsHTML(p.s, 'pl' + D.pl)}</div>`; }
-}
-function paintLists(){
-  const all = $('#dm [data-list="all"]'); if (all) all.innerHTML = rowsHTML(ALL.slice(0, 6), 'all');
-  if ($$('#dm .dm-view')[1].classList.contains('on')) plsView();
-}
-function paintBar(fromTick){
-  const s = cur(), f = clamp(D.t / D.dur, 0, 1), bar = $('#dmBar');
-  if (!fromTick || !bar.firstChild) bar.innerHTML = `<div class="who">${art(s, 40)}<span class="m"><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span></div>
-    <div class="mid"><div class="ctl"><button class="wm-ib${D.shuffle ? ' on' : ''}" data-dm="shuf" aria-label="Shuffle">${ic('shuffle', 17)}</button><button class="wm-ib" data-dm="prev" aria-label="Previous">${ic('prev', 18)}</button><button class="wm-ib big" data-dm="toggle" aria-label="Play or pause">${ic(D.playing ? 'pause' : 'play', 20)}</button><button class="wm-ib" data-dm="next" aria-label="Next">${ic('next', 18)}</button><button class="wm-ib${D.repeat !== 'off' ? ' on' : ''}" data-dm="rep" style="position:relative" aria-label="Repeat">${ic('repeat', 17)}${D.repeat === 'one' ? '<b style="position:absolute;right:5px;bottom:4px;font-size:8px">1</b>' : ''}</button></div>
-    <div class="tl"><span data-v="tc">${fmt(D.t)}</span><span class="wm-sl" data-s="seek"><i class="f"></i><i class="k"></i></span><span data-v="td">${fmt(D.dur)}</span></div></div>
-    <div class="vol"><button class="wm-ib" data-dm="mute" aria-label="Mute">${ic(D.vol ? 'vol' : 'mute', 17)}</button><span class="wm-sl" data-s="vol"><i class="f"></i><i class="k"></i></span><button class="wm-ib" data-dm="widget" aria-label="Widget mode">${ic('mini', 17)}</button></div>`;
-  const put = (el, v) => { if (!el) return; el.querySelector('.f').style.width = v * 100 + '%'; el.querySelector('.k').style.left = v * 100 + '%'; };
-  put(bar.querySelector('[data-s="seek"]'), f); put(bar.querySelector('[data-s="vol"]'), D.vol / 100);
-  const tc = bar.querySelector('[data-v="tc"]'); if (tc) tc.textContent = fmt(D.t); const td = bar.querySelector('[data-v="td"]'); if (td) td.textContent = fmt(D.dur);
-  // the widget copy
-  const wg = $('#dmWg');
-  if (!fromTick || !wg.firstChild) { wg.innerHTML = widgetHTML('', s, D.playing); wg.querySelector('[data-w="shuf"]').classList.toggle('on', D.shuffle); wg.querySelector('[data-w="rep"]').classList.toggle('on', D.repeat !== 'off'); }
-  put(wg.querySelector('[data-w="seek"]'), f); put(wg.querySelector('[data-w="vol"]'), D.vol / 100); wg.querySelector('[data-w="tc"]').textContent = fmt(D.t); wg.querySelector('[data-w="td"]').textContent = fmt(D.dur);
-}
-let dmHole = null;
-function demoBoot(){
-  const bt = $('#dmBoot'); if (bt.classList.contains('on')) return;
-  if (!dmHole) dmHole = holeView($('#dmBootCv'), { logo: $('#dmBoot .lg'), c1: getComputedStyle($('#dm')).getPropertyValue('--a').trim() || '#3a8bff' });
-  dmHole.colors(getComputedStyle($('#dm')).getPropertyValue('--a').trim() || '#3a8bff', '#7b5cff');
-  bt.classList.add('on'); dmHole.playOnce(5, () => bt.classList.remove('on'));
-}
-const lumOf = h => { const [r, g, b] = rgbOf(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
-function demoClick(e){
-  const r = e.target.closest('[data-play]');
-  if (r) { const [ctx, i] = r.dataset.play.split(':'), list = ctx === 'all' ? ALL.slice(0, 6) : PLS[+ctx.slice(2)].s; if (D.list.join() === list.join() && D.i === +i) setPlaying(!D.playing); else play(list, +i); return; }
-  const t = e.target.closest('[data-dt]');
-  if (t) { D.view = t.dataset.dt; $$('#dm [data-dt]').forEach(b => { b.classList.toggle('on', b.dataset.dt === D.view); if (b.classList.contains('wm-btn')) b.classList.toggle('pri', b.dataset.dt === D.view); }); $$('#dm .dm-view').forEach(v => v.classList.toggle('on', v.dataset.dv === D.view)); if (D.view === 'pls') plsView(); return; }
-  const ac = e.target.closest('[data-dacc]'); if (ac) { $('#dmWrap').style.setProperty('--sa', ac.dataset.dacc); $$('#dm [data-dacc]').forEach(b => b.classList.toggle('on', b === ac)); return; }
-  const bc = e.target.closest('[data-dbtn]');
-  if (bc) { const c = bc.dataset.dbtn, w = $('#dmWrap'); w.classList.toggle('mybtn', !!c); if (c) { w.style.setProperty('--btnc', c); w.style.setProperty('--onbtn', lumOf(c) > .6 ? '#061018' : '#ffffff'); } else { w.style.removeProperty('--btnc'); w.style.removeProperty('--onbtn'); } $$('#dm [data-dbtn]').forEach(b => b.classList.toggle('on', b === bc)); return; }
-  const fo = e.target.closest('[data-dfont]'); if (fo) { $('#dmWrap').style.fontFamily = fo.dataset.dfont || ''; $$('#dm [data-dfont]').forEach(b => b.classList.toggle('on', b === fo)); return; }
-  const w = e.target.closest('[data-w]');
-  if (w) { const k = w.dataset.w; if (k === 'play') setPlaying(!D.playing); else if (k === 'next') next(); else if (k === 'prev') prev(); else if (k === 'shuf') { D.shuffle = !D.shuffle; paintAll(); } else if (k === 'rep') { D.repeat = { all: 'one', one: 'off', off: 'all' }[D.repeat]; paintAll(); } else if (k === 'full' || k === 'list') { $('#dmWrap').classList.remove('widget'); } return; }
-  const b = e.target.closest('[data-dm]'); if (!b) return;
-  switch (b.dataset.dm) {
-    case 'toggle': setPlaying(!D.playing); break;
-    case 'next': next(); break;
-    case 'prev': prev(); break;
-    case 'shuf': D.shuffle = !D.shuffle; paintAll(); break;
-    case 'rep': D.repeat = { all: 'one', one: 'off', off: 'all' }[D.repeat]; paintAll(); toast(D.repeat === 'one' ? 'Repeat this song' : D.repeat === 'all' ? 'Repeat the playlist' : 'Repeat off'); break;
-    case 'mute': D.vol = D.vol ? 0 : 70; applyVol(); paintBar(); break;
-    case 'add': toast('In the app, drop your songs here — the demo can’t add any'); break;
-    case 'movie': toast('In the app, your video plays right here'); break;
-    case 'pl': D.pl = +b.dataset.i; plsView(); break;
-    case 'back': D.pl = null; plsView(); break;
-    case 'plplay': { const p = PLS[D.pl]; if (D.list.join() === p.s.join()) setPlaying(!D.playing); else play(p.s, 0); break; }
-    case 'widget': $('#dmWrap').classList.add('widget'); break;
-    case 'full': $('#dmWrap').classList.remove('widget'); break;
-    case 'boot': demoBoot(); break;
-  }
-}
+function stopAudio(){ say({ wave: 'demo-pause' }); }
 
 /* ---------- Cinema: a movie you can pause, scrub and turn up to 200% ---------- */
-function cinema(){
+function cinema(){   // just a preview that plays by itself — nothing to click
   const c = $('#cine'); if (!c) return;
-  const host = c.closest('.rv'), LEN = 6840;
-  let t = 2890, playing = true, vol = 150, sleep = 0;
-  const SL = ['Sleep', '15 min', '30 min', 'End of video'];
+  const host = c.closest('.rv'), LEN = 6840, vol = 150;
+  let t = 2890;
+  const hms = x => { x = Math.floor(x); const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60), sec = x % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(sec).padStart(2, '0'); };
   const paint = () => {
     $('#cineT').textContent = hms(t);
     const f = t / LEN; $('#cineSeek .f').style.width = f * 100 + '%'; $('#cineSeek .k').style.left = f * 100 + '%';
     $('#cineVol .f').style.width = vol / 2 + '%'; $('#cineVol .k').style.left = vol / 2 + '%';
-    const lb = $('#cineVolT'); lb.textContent = vol ? vol + '%' : 'Muted'; lb.classList.toggle('boost', vol > 100);
-    $('#cinePlay').innerHTML = ic(playing ? 'pause' : 'play', 22); c.classList.toggle('paused', !playing);
-    $('#cineSleep span').textContent = SL[sleep]; $('#cineSleep').classList.toggle('on', !!sleep);
-    $('#cineMute').innerHTML = ic(vol ? 'vol' : 'mute', 18);
+    const lb = $('#cineVolT'); lb.textContent = vol + '%'; lb.classList.add('boost');
+    $('#cinePlay').innerHTML = ic('pause', 22); $('#cineMute').innerHTML = ic('vol', 18);
   };
-  const hms = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
-  const flash = () => { const f = $('#cineFlash'); f.innerHTML = ic(playing ? 'play' : 'pause', 30); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
-  slider(c, 'cseek', f => { t = f * LEN; paint(); });
-  slider(c, 'cvol', f => { vol = Math.round(f * 40) * 5; paint(); });
-  c.addEventListener('click', e => {
-    const b = e.target.closest('[data-c]');
-    if (!b) { if (e.target.closest('.cine-scene')) { playing = !playing; flash(); paint(); } return; }
-    switch (b.dataset.c) {
-      case 'play': playing = !playing; flash(); break;
-      case 'rew': t = Math.max(0, t - 10); break;
-      case 'fwd': t = Math.min(LEN - 1, t + 10); break;
-      case 'mute': vol = vol ? 0 : 100; break;
-      case 'sleep': sleep = (sleep + 1) % SL.length; break;
-      case 'full': try { if (document.fullscreenElement) document.exitFullscreen(); else if (c.requestFullscreen) c.requestFullscreen().catch(() => {}); } catch (er) {} break;
-    }
-    paint();
-  });
   host.addEventListener('seen', e => c.classList.toggle('run', !!e.detail));
-  setInterval(() => { if (playing && c.classList.contains('run')) { t = (t + 1) % LEN; paint(); } }, 1000);
+  setInterval(() => { if (c.classList.contains('run')) { t = (t + 1) % LEN; paint(); } }, 1000);
   paint();
 }
 
