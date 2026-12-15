@@ -21,6 +21,9 @@ protocol.registerSchemesAsPrivileged([{ scheme: 'wave', privileges: { standard: 
 // Music must never be slowed down or paused because the window is minimised, covered, hidden or in the background.
 for (const sw of ['disable-renderer-backgrounding', 'disable-background-timer-throttling', 'disable-backgrounding-occluded-windows']) app.commandLine.appendSwitch(sw);
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+// Linux AppImage: newer Ubuntu (and others) block the sandbox an AppImage would need, so it wouldn't open at all. The .deb
+// installs the sandbox properly and keeps it.
+if (process.platform === 'linux' && process.env.APPIMAGE) app.commandLine.appendSwitch('no-sandbox');
 
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
@@ -113,14 +116,27 @@ else {
 
   /* ---------- open when the computer starts ---------- */
   const loginArgs = as => as === 'widget' ? ['--widget'] : as === 'min' ? ['--minimized'] : [];
+  // Linux (and ChromeOS's Linux): desktops start the programs listed in ~/.config/autostart when you sign in
+  const LINUX = process.platform === 'linux';
+  const autoFile = () => path.join(process.env.XDG_CONFIG_HOME || path.join(app.getPath('home'), '.config'), 'autostart', 'wave.desktop');
+  const linuxExe = () => process.env.APPIMAGE || process.execPath;   // (an AppImage runs from a temporary folder: start the AppImage file itself)
+  function linuxAuto(on, as) {
+    const f = autoFile();
+    if (!on) { try { fs.unlinkSync(f); } catch (e) {} return; }
+    const q = a => `"${String(a).replace(/(["\\$`])/g, '\\$1')}"`;
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, ['[Desktop Entry]', 'Type=Application', 'Name=Wave', 'Comment=Wave music player', `Exec=${[q(linuxExe()), ...loginArgs(as)].join(' ')}`, 'Terminal=false', 'X-GNOME-Autostart-enabled=true', ''].join('\n'));
+  }
   function autoStartGet() {
     const saved = readJSON('autostart.json') || { on: false, as: 'full' };
     let on = !!saved.on;
-    try { const s = app.getLoginItemSettings({ path: process.execPath, args: loginArgs(saved.as) }); on = !!s.openAtLogin; } catch (e) {}
-    return { on, as: saved.as || 'full', supported: process.platform === 'win32' || process.platform === 'darwin' };
+    if (LINUX) on = fs.existsSync(autoFile());
+    else try { const s = app.getLoginItemSettings({ path: process.execPath, args: loginArgs(saved.as) }); on = !!s.openAtLogin; } catch (e) {}
+    return { on, as: saved.as || 'full', supported: process.platform === 'win32' || process.platform === 'darwin' || LINUX };
   }
   function autoStartSet(on, as) {
     as = ['full', 'widget', 'min'].includes(as) ? as : 'full';
+    if (LINUX) { try { linuxAuto(!!on, as); } catch (e) { return { ...autoStartGet(), error: e.message }; } writeJSON('autostart.json', { on: !!on, as }); return autoStartGet(); }
     const old = readJSON('autostart.json');
     try { if (old && old.on && old.as !== as) app.setLoginItemSettings({ openAtLogin: false, path: process.execPath, args: loginArgs(old.as) }); } catch (e) {}
     try { app.setLoginItemSettings({ openAtLogin: !!on, path: process.execPath, args: loginArgs(as) }); } catch (e) { return { ...autoStartGet(), error: e.message }; }

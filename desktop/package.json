@@ -1,7 +1,7 @@
 {
   "name": "wave-desktop",
   "productName": "Wave",
-  "version": "1.5.6",
+  "version": "1.6.0",
   "description": "Wave",
   "author": {
     "name": "Nightmare"
@@ -18,7 +18,7 @@
   "build": {
     "appId": "com.lightskinsuicide.wave",
     "productName": "Wave",
-    "copyright": "Copyright \u00a9 2026 Nightmare",
+    "copyright": "Copyright © 2026 Nightmare",
     "files": [
       "main.js",
       "preload.js",
@@ -51,15 +51,30 @@
     },
     "linux": {
       "target": [
-        "AppImage"
+        "AppImage",
+        "deb"
       ],
-      "category": "Audio"
+      "category": "Audio",
+      "executableName": "wave",
+      "synopsis": "Wave — your music, offline",
+      "description": "Wave plays the music and videos you have on your computer.",
+      "maintainer": "Nightmare <nightmare@users.noreply.github.com>",
+      "artifactName": "Wave-${arch}.${ext}"
     },
     "asarUnpack": [
       "node_modules/ffmpeg-static/**"
-    ]
+    ],
+    "deb": {
+      "packageName": "wave",
+      "artifactName": "Wave-${arch}.${ext}"
+    },
+    "appImage": {
+      "artifactName": "Wave-${arch}.${ext}"
+    },
+    "afterPack": "./linux-sandbox.js"
   },
   "optionalDependencies": {
     "ffmpeg-static": "^5.2.0"
-  }
+  },
+  "homepage": "https://evillightskin.github.io/Wave/"
 }
