@@ -1,26 +1,29 @@
 name: Build Wave desktop app
 
 # Run it by hand: Actions tab -> "Build Wave desktop app" -> Run workflow -> choose what to build.
-# Windows is the default. The Mac build is separate so that a busy Mac machine at GitHub never fails the Windows build.
+# "Windows and Linux" is the default. Linux builds an AppImage and a .deb (the .deb is also what ChromeOS uses), for normal
+# PCs (x64) and ARM ones (arm64, like many Chromebooks). The Mac build is separate so a busy Mac machine never holds up the rest.
 on:
   workflow_dispatch:
     inputs:
       target:
         description: "Build for"
         type: choice
-        default: Windows
+        default: Windows and Linux
         options:
+          - Windows and Linux
           - Windows
+          - Linux
           - Mac
-          - Windows and Mac
+          - Everything
 
-# lets the build put the installer on the repository's Releases page
+# lets the build put the installers on the repository's Releases page
 permissions:
   contents: write
 
 jobs:
   windows:
-    if: ${{ inputs.target != 'Mac' }}
+    if: ${{ contains(fromJSON('["Windows and Linux", "Windows", "Everything"]'), inputs.target) }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +35,7 @@ jobs:
         run: npm install
       - name: Build installer
         working-directory: desktop
-        run: npm run dist
+        run: npm run dist -- --win
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - name: Upload installer
@@ -41,17 +44,55 @@ jobs:
           name: Wave-Windows
           path: desktop/dist/*.exe
           if-no-files-found: error
-      # The launch page (the website) offers this file as "Download Wave for Windows".
+      # The website offers this file as "Download for Windows".
       - name: Publish the installer for the website
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view desktop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create desktop --repo "$GITHUB_REPOSITORY" --title "Wave for computers" --notes "Installers for the Wave desktop app. Windows: download Wave Setup and open it." --latest
+          gh release view desktop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create desktop --repo "$GITHUB_REPOSITORY" --title "Wave for computers" --notes "Installers for the Wave desktop app." --latest
           gh release upload desktop desktop/dist/*.exe --clobber --repo "$GITHUB_REPOSITORY"
 
+  linux:
+    if: ${{ contains(fromJSON('["Windows and Linux", "Linux", "Everything"]'), inputs.target) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        working-directory: desktop
+        run: npm install
+      - name: Build for normal PCs (x64)
+        working-directory: desktop
+        run: npm run dist -- --linux --x64
+      # ARM (arm64): the file converter needs the ARM version of FFmpeg, so fetch that one before building
+      - name: Build for ARM PCs and Chromebooks (arm64)
+        working-directory: desktop
+        run: |
+          rm -f node_modules/ffmpeg-static/ffmpeg
+          npm_config_arch=arm64 npm_config_platform=linux npm rebuild ffmpeg-static || echo "No ARM FFmpeg: converting won't be offered on ARM"
+          npx electron-builder --linux --arm64 --publish never
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wave-Linux
+          path: |
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+          if-no-files-found: error
+      # The website offers these as "Download for Linux" / "Download for ChromeOS".
+      - name: Publish the installers for the website
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view desktop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create desktop --repo "$GITHUB_REPOSITORY" --title "Wave for computers" --notes "Installers for the Wave desktop app." --latest
+          gh release upload desktop desktop/dist/*.AppImage desktop/dist/*.deb --clobber --repo "$GITHUB_REPOSITORY"
+
   mac:
-    if: ${{ inputs.target != 'Windows' }}
+    if: ${{ contains(fromJSON('["Mac", "Everything"]'), inputs.target) }}
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
@@ -64,7 +105,7 @@ jobs:
         run: npm install
       - name: Build installer
         working-directory: desktop
-        run: npm run dist
+        run: npm run dist -- --mac
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - name: Upload installer
@@ -78,5 +119,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view desktop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create desktop --repo "$GITHUB_REPOSITORY" --title "Wave for computers" --notes "Installers for the Wave desktop app. Windows: download Wave Setup and open it." --latest
+          gh release view desktop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create desktop --repo "$GITHUB_REPOSITORY" --title "Wave for computers" --notes "Installers for the Wave desktop app." --latest
           gh release upload desktop desktop/dist/*.dmg --clobber --repo "$GITHUB_REPOSITORY"
