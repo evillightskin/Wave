@@ -287,6 +287,7 @@ html.siteon #big{display:none}
 @media (max-width:520px){.cine-pill button span{display:none}.cine-pill button{padding:0 8px}.cine-vol{max-width:110px}.cine-row [data-c=rew],.cine-row [data-c=fwd]{display:none}}
 .n-plat.flash{animation:nFlash 1.2s ease}
 .n-plat .hd em{white-space:nowrap;flex:none}
+.n-plat[hidden],.n-menu .mi[hidden],.n-foot [hidden]{display:none!important}
 .n-cmd{display:flex;align-items:center;gap:8px;padding:7px 7px 7px 12px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid var(--nl);min-width:0}
 .n-cmd code{flex:1;min-width:0;font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e6f3ff;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .n-cmd code::-webkit-scrollbar{display:none}
@@ -348,18 +349,25 @@ const OPTS = [
 const MINE = { windows: 'win', linux: 'appimage', chromeos: 'chromeos', mac: 'mac' }[PL.os] || 'win';
 const optOf = id => OPTS.find(o => o.id === id);
 // the file for an option: null = still asking GitHub · '' = not there (yet)
+// the real file for an option on this kind of PC (no fallback): '' when the release has no such file
+function fileUrl(id, arm = PL.arm){
+  const d = A.desktop(), o = optOf(id); if (!d || !o || !o.file) return '';
+  return ({ exe: d.exe, appimage: arm ? d.appimageArm : d.appimage, deb: arm ? d.debArm : d.deb, rpm: arm ? d.rpmArm : d.rpm, tar: arm ? d.tarArm : d.tar })[o.file] || '';
+}
+// does the release have this download at all? Only those are shown. (While GitHub hasn't answered, or can't be reached, everything stays listed.)
+const exists = id => { const d = A.desktop(), o = optOf(id); if (!d || !o || !o.file) return true; return !!(fileUrl(id, false) || fileUrl(id, true)); };
+// the file for an option: null = still asking GitHub · '' = not there
 function urlOf(id, arm = PL.arm){
   const d = A.desktop(), o = optOf(id); if (d === null) return null; if (!o.file || !d) return d && d.page ? d.page : '';
-  if (o.file === 'exe') return d.exe || d.page || '';
-  if (o.file === 'appimage') return (arm ? d.appimageArm : d.appimage) || d.page || '';
-  if (o.file === 'rpm') return (arm ? d.rpmArm : d.rpm) || d.page || '';
-  if (o.file === 'tar') return (arm ? d.tarArm : d.tar) || d.page || '';
-  return (arm ? d.debArm : d.deb) || d.page || '';
+  return fileUrl(id, arm) || fileUrl(id, !arm) || d.page || '';
 }
+const nameOf = u => { try { return decodeURIComponent(String(u).split('/').pop().split('?')[0]); } catch (e) { return ''; } };
 // the file names (normal PCs: x64 · ARM: arm64) and the commands that install them
 const fileOf = (ext, arm = PL.arm) => `Wave-${arm ? 'arm64' : 'x64'}.${ext}`;
-const CMDS = { deb: () => `sudo apt install ./${fileOf('deb')}`, chromeos: () => `sudo apt install ./${fileOf('deb')}`, rpm: () => `sudo dnf install ./${fileOf('rpm')}`, tar: () => `tar -xzf ${fileOf('tar.gz')}` };
-const cmdHTML = id => CMDS[id] ? `<div class="n-cmd"><code>${esc(CMDS[id]())}</code><button type="button" data-copy="${esc(CMDS[id]())}">Copy</button></div>` : '';
+const CMDS = { deb: n => `sudo apt install ./${n}`, chromeos: n => `sudo apt install ./${n}`, rpm: n => `sudo dnf install ./${n}`, tar: n => `tar -xzf ${n}` };
+const EXT = { deb: 'deb', chromeos: 'deb', rpm: 'rpm', tar: 'tar.gz' };
+const cmdOf = id => { const u = fileUrl(id, PL.arm) || fileUrl(id, !PL.arm); return CMDS[id](u ? nameOf(u) : fileOf(EXT[id])); };   // (the name of the file you actually get)
+const cmdHTML = id => CMDS[id] ? `<div class="n-cmd"><code>${esc(cmdOf(id))}</code><button type="button" data-copy="${esc(cmdOf(id))}">Copy</button></div>` : '';
 const HINTS = {
   win: 'Open <b>Wave Setup.exe</b>. If Windows says it protected your PC, click <b>More info</b> → <b>Run anyway</b>.',
   appimage: 'Right-click the file → <b>Properties</b> → allow it to run as a program, then double-click it.',
@@ -374,7 +382,7 @@ const STEPS = {
   deb: ['Download the .deb.', 'Open a terminal in your Downloads folder and run the command below (or open the file with your software app).', 'Find Wave with your other apps.'],
   rpm: ['Download the .rpm.', 'Open a terminal in your Downloads folder and run the command below (openSUSE: <code>sudo zypper install</code> instead of <code>sudo dnf install</code>).', 'Find Wave with your other apps.'],
   tar: ['Download it and unpack it (right-click → <b>Extract here</b>, or the command below).', 'Open the folder and run <code>./wave</code> — or double-click <b>wave</b>.', 'Nothing to install: it runs from that folder. Delete the folder to remove it.'],
-  chromeos: ['Turn on Linux: <b>Settings → About ChromeOS → Developers → Linux development environment → Set up</b>.', 'Download the .deb, then in the <b>Files</b> app drag it into <b>Linux files</b>.', 'Open the <b>Terminal</b> app, pick <b>penguin</b> (your Linux), and run the command below. Wave then shows up in your launcher with your Linux apps. (Newer ChromeOS no longer installs .deb files from the Files app, so this one command does it.)'],
+  chromeos: ['Turn on Linux: <b>Settings → About ChromeOS → Developers → Linux development environment → Set up</b>.', 'Download the .deb, then in the <b>Files</b> app drag it into <b>Linux files</b>.', 'Open the <b>Terminal</b> app, pick <b>penguin</b> (your Linux), and run the command below. Wave then shows up in your launcher with your Linux apps. (Newer ChromeOS no longer installs .deb files from the Files app, so this one command does it. If it says “Unsupported file”, type <code>ls</code> to see the file’s exact name and use that name.)'],
   mac: ['Wave for Mac is on the way.', 'Join the Discord to hear the moment it’s out.']
 };
 const splitHTML = n => {
@@ -556,8 +564,14 @@ const flash = id => { const c = $(`[data-plat="${id}"]`); if (!c) return; c.clas
 // #download (the Discord button links here) goes straight to the downloads
 function route(){ if (root.classList.contains('on') && location.hash === '#download') setTimeout(() => goTo('s-download', false), 30); }
 // the download buttons, once GitHub says where the files are
+const FALLBACK = { appimage: ['appimage', 'deb', 'tar', 'rpm'], chromeos: ['chromeos', 'tar'], win: ['win'], mac: ['mac'] };
 function paintDL(){
   const ph = A.phone(), d = A.desktop();
+  $$('[data-plat]', root).forEach(c => { c.hidden = !exists(c.dataset.plat); });
+  $$('.n-menu .mi[data-get], .n-foot [data-get]', root).forEach(a => { a.hidden = !exists(a.dataset.get); });
+  $$('[data-plat] .n-cmd', root).forEach(c => { const id = c.closest('[data-plat]').dataset.plat, t = cmdOf(id); c.querySelector('code').textContent = t; c.querySelector('[data-copy]').dataset.copy = t; });
+  const want = (FALLBACK[MINE] || [MINE]).find(exists) || MINE;   // your computer's file isn't there: the next one that works on it
+  $$('.n-split .n-dl', root).forEach(a => { if (a.dataset.get !== want) { a.dataset.get = want; a.querySelector('span').textContent = optOf(want).btn.replace('the .deb', 'for Linux (.deb)').replace('the .tar.gz', 'for Linux (.tar.gz)').replace('the .rpm', 'for Linux (.rpm)'); } });
   $$('[data-get]', root).forEach(a => { if (a.tagName !== 'A') return; const u = urlOf(a.dataset.get, a.dataset.arch ? a.dataset.arch === 'arm64' : PL.arm); a.setAttribute('href', u ? u : '#s-download'); a.classList.toggle('na', u === ''); });
   $$('[data-btns]', root).forEach(box => {
     const id = box.dataset.btns, o = optOf(id);
@@ -565,8 +579,8 @@ function paintDL(){
     if (ph) { box.innerHTML = '<span class="n-go" aria-disabled="true">Open this page on a computer</span>'; return; }
     if (d === null) { box.innerHTML = '<span class="n-go" aria-disabled="true">Looking for the download…</span>'; return; }
     if (!d) { box.innerHTML = `<a class="n-go" href="${GH}/releases/tag/desktop" target="_blank" rel="noopener noreferrer">${ic('download', 17)}Open the download page</a>`; return; }
-    const one = (arm, label, alt) => { const u = urlOf(id, arm); return u ? `<a class="n-go${alt ? ' alt' : ''}" data-get="${id}" data-arch="${arm ? 'arm64' : 'x64'}" href="${esc(u)}">${ic('download', 17)}${label}</a>` : `<span class="n-go${alt ? ' alt' : ''}" aria-disabled="true">${label} — not ready yet</span>`; };
-    box.innerHTML = id === 'win' ? one(false, 'Download for Windows') : one(PL.arm, `Download (${PL.arm ? 'ARM' : 'x64'})`) + one(!PL.arm, PL.arm ? 'x64 version' : 'ARM version (arm64)', true);
+    const one = (arm, label, alt) => { const u = fileUrl(id, arm); return u ? `<a class="n-go${alt ? ' alt' : ''}" data-get="${id}" data-arch="${arm ? 'arm64' : 'x64'}" href="${esc(u)}">${ic('download', 17)}${label}</a>` : ''; };   // (only files that exist)
+    box.innerHTML = id === 'win' ? one(false, 'Download for Windows') : (one(PL.arm, `Download (${PL.arm ? 'ARM' : 'x64'})`) || one(!PL.arm, `Download (${PL.arm ? 'x64' : 'ARM'})`)) + (fileUrl(id, PL.arm) ? one(!PL.arm, PL.arm ? 'x64 version' : 'ARM version (arm64)', true) : '');
   });
 }
 

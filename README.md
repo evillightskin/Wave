@@ -24,15 +24,13 @@ Play your own music anywhere — fully offline, no account service needed.
 
 1. Upload the new files over the old ones (same names).
 2. Each time you change anything, bump `VERSION` at the top of `sw.js` (e.g. `wave-mp4-v11` → `wave-mp4-v12`).
-3. In `index.html`, raise `BUILD` by one (the line `const APP_VERSION = 1, BUILD = 36;`). The computer app looks at this number to know an update is out, so keep the line written exactly like that.
+3. In `index.html`, raise `BUILD` by one (the line `const APP_VERSION = 1, BUILD = 37;`). The computer app looks at this number to know an update is out, so keep the line written exactly like that.
 4. The version people see is the line below it: `const RELEASE = '1.0';` — change it to `'1.1'`, `'1.2'`… when you want the Home screen to say "Release 1.1".
 5. Computers with the Wave app get the update by themselves within a few minutes of opening Wave.
 
 ## Themes
 
-Settings → Themes has three looks. **OG** is the original Wave. **Glass** has an icon sidebar (point at an icon to see its name), a big home box with the playing song's cover and your playlists in a row, glassy panels and buttons (no glow), a floating player bar the page scrolls behind, and Settings in two panes — categories on the left with a search box, one category on the right, and an X to close. **Ambient** is Glass with the playing song's music video (or its cover, blurred) filling the background, a “Continue playing” list, a big cover card and a big clock; its blur and darkness can be changed under Themes. Everything works the same in all three; only the look changes. To rename a theme, change its name in the `THEMES` line of `index.html`.
-
-**Music videos:** the pencil button on any song has a “Music video” row — upload the song's video and, in the Ambient theme, it plays behind Wave muted and in time with the song (pausing, skipping and speed included). A song that is itself a video shows its own picture. Music videos are kept in backups and removed with the song.
+Settings → Themes has two looks. **OG** is the original Wave. **Glass** has an icon sidebar (point at an icon to see its name), a big home box with the playing song's cover and your playlists in a row, glassy panels and buttons (no glow), a floating player bar the page scrolls behind, and Settings in two panes — categories on the left with a search box, one category on the right, and an X to close. Everything works the same in both; only the look changes. To rename a theme, change its name in the `THEMES` line of `index.html`. (An "Ambient" theme was tried in build 36 and taken out again in build 37; anyone who had it is moved to Glass.)
 
 ## Signing in
 
@@ -55,7 +53,7 @@ The website's download button finds the installers once the desktop build has be
 - `Wave-x64.AppImage`, `Wave-x64.deb`, `Wave-x64.rpm`, `Wave-x64.tar.gz` — Linux (the .deb is also for ChromeOS)
 - `Wave-arm64.…` — the same for ARM computers (Raspberry Pi, ARM Chromebooks and laptops)
 
-ChromeOS 145 and newer no longer installs .deb files from the Files app, so the website tells Chromebook users to drag the file into Linux files and run one command in the Terminal (with a Copy button): `sudo apt install ./Wave-x64.deb`.
+ChromeOS 145 and newer no longer installs .deb files from the Files app, so the website tells Chromebook users to drag the file into Linux files and run one command in the Terminal (with a Copy button): `sudo apt install ./Wave-x64.deb`. The build renames electron-builder's own names (`amd64`, `x86_64`, `aarch64`) to these fixed ones, and the website shows each command with the real name of the file it found. The website only lists downloads that are really in the release.
 
 The big button offers the one for the computer that opened the page (Windows, Linux, ChromeOS; ARM is detected too); the arrow next to it opens a menu with the others. Mac shows "coming soon".
 
