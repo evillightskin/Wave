@@ -85,6 +85,18 @@ jobs:
         working-directory: desktop
         continue-on-error: true
         run: npx electron-builder --linux rpm --arm64 --publish never
+      # electron-builder names the files its own way (Wave-amd64.deb, Wave-x86_64.AppImage, Wave-aarch64.rpm…).
+      # Give them the fixed names the website and its install commands use: Wave-x64.* and Wave-arm64.*
+      - name: Give the files fixed names
+        shell: bash
+        working-directory: desktop/dist
+        run: |
+          shopt -s nullglob
+          for f in Wave-*.AppImage Wave-*.deb Wave-*.rpm Wave-*.tar.gz; do
+            n="${f/-amd64./-x64.}"; n="${n/-x86_64./-x64.}"; n="${n/-aarch64./-arm64.}"
+            if [ "$n" != "$f" ]; then mv -f "$f" "$n"; echo "$f -> $n"; fi
+          done
+          ls -la
       - name: Upload installers
         uses: actions/upload-artifact@v4
         with:
@@ -105,6 +117,10 @@ jobs:
           files=(desktop/dist/*.AppImage desktop/dist/*.deb desktop/dist/*.rpm desktop/dist/*.tar.gz)
           echo "Publishing: ${files[*]}"
           gh release view desktop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create desktop --repo "$GITHUB_REPOSITORY" --title "Wave for computers" --notes "Installers for the Wave desktop app." --latest
+          # take down the old Linux files first, so no file with an old name is left behind
+          gh release view desktop --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -E '\.(AppImage|deb|rpm|tar\.gz)$' | while read -r old; do
+            echo "Removing old $old"; gh release delete-asset desktop "$old" --yes --repo "$GITHUB_REPOSITORY" || true
+          done
           gh release upload desktop "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
 
   mac:
