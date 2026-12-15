@@ -17,6 +17,8 @@ your profile shows "Listening to Wave" with the song, artist, time bar and "Wave
    `Wave Setup.exe` (Windows); `Wave-x64.AppImage`, `.deb`, `.rpm` and `.tar.gz` (Linux; the .deb is also for ChromeOS);
    and the same four as `Wave-arm64.…` (ARM computers: Raspberry Pi, ARM Chromebooks and laptops). If the .rpm step fails,
    the rest is still published (that step is allowed to fail).
+   electron-builder names these files its own way (`amd64`, `x86_64`, `aarch64`); the build renames them to the fixed
+   `Wave-x64.*` / `Wave-arm64.*` names and removes the old Linux files from the release before uploading.
 
 Run step 3 again whenever you change Wave, so the desktop app gets the new version.
 
@@ -60,7 +62,7 @@ automatic updates — no new installer. (Since build 35 there is no song cover i
 - Open when the computer starts — Windows or Linux (full, widget or minimized — the start-up animation and sound play first either way). If Windows starts Wave before you've signed in (behind the lock screen), Wave waits until you're in. Panic keys that work system-wide.
 - New versions of Wave's files are looked for before the window opens (up to 2.5 seconds), so an update never cuts the start-up animation short.
 - Converting files the player can't play (`convert.js`, using the `ffmpeg-static` package that the build downloads).
-- `installer.nsh` (copied into `build/` by `prepare.js` before each build, so it can sit right next to the other files): the installer closes Wave by itself if it is open (also when it runs without a window), carries on if the old version can't be removed first, and makes Windows forget the old, long name it remembered for Wave, so the taskbar menu and tooltip just say "Wave". If an old pinned taskbar icon still shows the long text, unpin it and pin Wave again.
+- `installer.nsh` (copied into `build/` by `prepare.js` before each build, so it can sit right next to the other files; **it must be uploaded**, or the installer falls back to electron-builder's own steps): since installer 1.6.2 it also skips the old version's uninstaller, which could get stuck on "Wave cannot be closed… click Retry" forever — the new files are written over the old ones. It also closes Wave by itself if it is open (also when it runs without a window), carries on if the old version can't be removed first, and makes Windows forget the old, long name it remembered for Wave, so the taskbar menu and tooltip just say "Wave". If an old pinned taskbar icon still shows the long text, unpin it and pin Wave again.
 
 ## Notes
 
