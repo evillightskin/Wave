@@ -944,6 +944,46 @@ html.th-glass .gs-close:hover{background:rgba(255,255,255,.2)}
 .help-list .help-it b{display:block;font-size:15px}
 .help-list .help-it small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 @media (max-width:899px){html.th-glass #page-settings.on{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);height:calc(100% - 20px);margin:10px}html.th-glass #setNav{grid-row:1;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);max-height:38vh}html.th-glass #setList{grid-column:1;grid-row:3;padding:18px 18px 36px}}
+/* ---- Glass is a light theme: frosted white glass, black text (the colors themselves come from applySettings) ---- */
+html.th-glass{--gedge:rgba(20,30,62,.12);--gsoft:rgba(24,34,72,.26);color-scheme:light}
+html.th-glass .glass{background:linear-gradient(150deg,rgba(255,255,255,.7),rgba(255,255,255,.34) 40%,rgba(255,255,255,.26) 70%,rgba(255,255,255,.46)),color-mix(in srgb,var(--panel) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 24px 54px -30px var(--gsoft)}
+html.th-glass .btn.ghost{background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.4));border-color:var(--gedge);box-shadow:inset 0 1px 0 #fff}
+html.th-glass .btn.primary,html.th-glass .playbtn{box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+@media (min-width:900px){
+  html.th-glass .nav{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28));border-right:1px solid var(--gedge)}
+  html.th-glass .nav button{background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.45));border:1px solid var(--gedge);box-shadow:inset 0 1px 0 #fff}
+  html.th-glass .nav button:hover{background:#fff}
+  html.th-glass .nav button.on{color:#fff;border-color:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+}
+@media (max-width:899px){html.th-glass .nav{box-shadow:inset 0 1px 0 #fff,0 18px 40px -20px var(--gsoft)}}
+html.th-glass .hb[data-hb="greet"] .greet{background:radial-gradient(55% 75% at 80% 38%,color-mix(in srgb,var(--accent2) 22%,transparent),transparent 72%),radial-gradient(45% 65% at 28% 78%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 72%),linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.36) 45%,rgba(255,255,255,.5)),color-mix(in srgb,var(--panel) 60%,transparent);background-clip:padding-box;box-shadow:inset 0 1px 0 #fff,0 30px 70px -36px var(--gsoft)}
+html.th-glass .gh-np{background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(255,255,255,.55));border:1px solid var(--gedge);box-shadow:inset 0 1px 0 #fff,0 22px 46px -24px var(--gsoft)}
+html.th-glass .gh-stack>div{border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 22px 46px -20px var(--gsoft)}
+html.th-glass .pl-card{background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.38));border:1px solid var(--gedge);box-shadow:inset 0 1px 0 #fff,0 14px 30px -22px var(--gsoft)}
+html.th-glass .pl-card:hover{background:linear-gradient(150deg,#fff,rgba(255,255,255,.6))}
+html.th-glass .g-card.g-new .gpc{background:linear-gradient(150deg,rgba(255,255,255,.7),rgba(255,255,255,.35));border:1px dashed rgba(20,30,62,.28)}
+html.th-glass .g-card .gplay{box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+html.th-glass #modal .m-bg{background:rgba(20,28,52,.24)}
+html.th-glass .m-card .seg{background:rgba(20,30,62,.05);border:1px solid var(--gedge);box-shadow:none}
+html.th-glass .m-card .seg button.on{background:#fff;color:var(--text);box-shadow:0 0 0 1px var(--gedge)}
+html.th-glass .snd-row,html.th-glass .snd-tog{background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.4));border:1px solid var(--gedge);box-shadow:inset 0 1px 0 #fff}
+html.th-glass #page-settings.on{background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.4) 40%,rgba(255,255,255,.5)),color-mix(in srgb,var(--panel) 62%,transparent);box-shadow:inset 0 1px 0 #fff,0 40px 90px -44px var(--gsoft)}
+html.th-glass #setNav{background:rgba(255,255,255,.4);border-right:1px solid var(--gedge)}
+html.th-glass .gs-close{background:linear-gradient(150deg,#fff,rgba(255,255,255,.7));box-shadow:inset 0 1px 0 #fff}
+html.th-glass .gs-close:hover{background:#fff}
+html.th-glass .gs-search{background:rgba(255,255,255,.7);border:1px solid var(--gedge)}
+html.th-glass #setNav .gs-item:hover{background:rgba(20,30,62,.05)}
+html.th-glass #setNav .gs-item.on{background:#fff;box-shadow:0 0 0 1px var(--gedge)}
+html.th-glass .help-list .help-it{background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.45));border:1px solid var(--gedge)}
+html.th-glass .help-list .help-it:hover{background:#fff}
+html.th-glass .help-list .help-it .hi{background:rgba(20,30,62,.05)}
+@media (max-width:899px){html.th-glass #setNav{border-bottom:1px solid var(--gedge)}}
+/* the Glass card in Settings → Themes shows the light look */
+html.th-glass #big{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(233,237,245,.82)),var(--panel)}
+.th-prev.glass{background:radial-gradient(120% 90% at 70% 10%,color-mix(in srgb,var(--accent2) 22%,#eef1f8),#e4e8f1 70%)}
+.th-prev.glass .a,.th-prev.glass .c,.th-prev.glass .d,.th-prev.glass .e{background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.6));border:1px solid rgba(20,30,62,.12)}
+.th-prev.glass .f{background:rgba(255,255,255,.9);border:1px solid rgba(20,30,62,.12)}
+.th-prev.glass .g{background:rgba(12,16,28,.82)}
 </style>
 <script>
 /* Runs before the page is drawn: on iPhone/iPad home-screen apps, stretch the page to the real screen right away
@@ -1475,7 +1515,7 @@ const SPECIAL_KEYS = ['panic', 'panicMute', 'widget', 'widgetHide'];   // these 
 const DEFAULT_KEYS = Object.fromEntries(KEY_ACTIONS.map(([k, , d]) => [k, d]));
 const DEFAULTS = {
   v: 7,
-  accent: '#5ee7ff', accent2: '#7b5cff', btnColor: '', bgColor: '#01020a', autoText: true, textColor: '#eef2ff',
+  accent: '#5ee7ff', accent2: '#7b5cff', btnColor: '', bgColor: '#01020a', glassBg: '#e9edf5', autoText: true, textColor: '#eef2ff',
   textTransp: 0, btnTransp: 0, boxTransp: 55, panelBlur: 20, blur: true,
   oled: false, noGlow: false,
   fontScale: 100, radius: 100,
@@ -1578,8 +1618,26 @@ if (isIOS) document.documentElement.style.setProperty('--topx', '24px');
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
 if (window.waveDesktop && window.waveDesktop.onUpdate) window.waveDesktop.onUpdate(() => setTimeout(() => toast('A newer Wave was downloaded. Close Wave and open it again to use it.', 7000), 1500));   // newer iPhones blur a strip just under the clock; keep headers and messages below it
+// Glass is a light theme: frosted white glass with black text. It has its own light background color (Settings →
+// Appearance), white text picked for the dark themes turns black, the all-black OLED look stays off while Glass is on,
+// and a very light accent (like the standard cyan) is made a little deeper so it can be read on white.
+const GLASS_BG = '#e9edf5';
+let LOOK = null;   // the settings as they're drawn right now (the Glass changes applied)
+function lookOf(st){
+  if (!st || st.theme !== 'glass' || DEMO) return st;
+  const isLight = c => /^#[0-9a-f]{6}$/i.test(c || '') && lum(hexRgb(c)) > .5;
+  const hex6 = c => '#' + [c.r, c.g, c.b].map(v => v.toString(16).padStart(2, '0')).join('');
+  const deep = c => { const x = hexRgb(c || '#5ee7ff'); return lum(x) > .55 ? hex6(mix(x, BLACK, .32)) : c; };
+  return Object.assign({}, st, {
+    oled: false,
+    bgColor: isLight(st.glassBg) ? st.glassBg : GLASS_BG,
+    autoText: st.autoText || isLight(st.textColor),
+    accent: deep(st.accent), accent2: deep(st.accent2),
+    btnColor: /^#[0-9a-f]{6}$/i.test(st.btnColor || '') ? deep(st.btnColor) : st.btnColor
+  });
+}
 function applySettings(){
-  const st = S.settings, root = document.documentElement.style;
+  const st = LOOK = lookOf(S.settings), root = document.documentElement.style;
   root.setProperty('--font', fontStack(st.font));
   document.body.classList.toggle('navclear', !!st.bgOverNav);
   try { applyLayout(); } catch (e) {}
@@ -1728,20 +1786,20 @@ const BH = (() => {
     const SP = st.bhSpeed / 100 * (st.reduceMotion ? .3 : 1) * dt, bright = st.bhBright / 100;
     clock += dt;
     const bgOn = st.bgImage && bgURL;
-    if (bgOn) { ctx.fillStyle = `rgba(0,0,0,${st.bgDim / 100})`; ctx.fillRect(0, 0, W, H); }
+    if (bgOn) { ctx.fillStyle = `rgba(${LOOK && LOOK !== st && LOOK.theme === 'glass' ? '255,255,255' : '0,0,0'},${st.bgDim / 100})`; ctx.fillRect(0, 0, W, H); }
     if (bgOn || !st.bhOn || !pos.ready) { if (st.particles) particles(SP); return; }
 
     if (!st.bhInteractive || clock - ptr.moved > 180) { ptr.tx = .5 + .18 * Math.sin(clock * .004); ptr.ty = .5 + .14 * Math.cos(clock * .003); }
     ptr.x += (ptr.tx - ptr.x) * .04; ptr.y += (ptr.ty - ptr.y) * .04;
     const { cx, cy, R } = pos, tilt = .2 + (ptr.y - .5) * .26, rot = (ptr.x - .5) * .4 - .12;
-    const c = hexRgb(st.bhColor), bl = st.oled ? 0 : lum(hexRgb(st.bgColor));
+    const lk = LOOK || st, c = hexRgb(st.bhColor), bl = lk.oled ? 0 : lum(hexRgb(lk.bgColor));
     const light = bl > .4, glowOp = light ? 'source-over' : 'lighter';
     const cols = light
       ? Array.from({ length: 16 }, (_, i) => { const h = i / 15, m = mix(mix(c, BLACK, .45), c, h); return `rgb(${m.r},${m.g},${m.b})`; })
       : Array.from({ length: 16 }, (_, i) => { const h = i / 15, m = mix(mix(BLACK, c, .5 + .5 * h), WHITE, h * h * .85); return `rgb(${m.r},${m.g},${m.b})`; });
     if (!st.noGlow) {
       const neb = ctx.createRadialGradient(cx, cy, R, cx, cy, light ? R * 6 : Math.max(W, H) * .75);
-      neb.addColorStop(0, rgba(c, Math.min(1, (light ? .18 : st.oled ? .16 : .24) * bright))); neb.addColorStop(.3, rgba(light ? c : mix(c, BLACK, .4), (light ? .06 : .08) * bright)); neb.addColorStop(1, rgba(c, 0));
+      neb.addColorStop(0, rgba(c, Math.min(1, (light ? .18 : lk.oled ? .16 : .24) * bright))); neb.addColorStop(.3, rgba(light ? c : mix(c, BLACK, .4), (light ? .06 : .08) * bright)); neb.addColorStop(1, rgba(c, 0));
       ctx.globalCompositeOperation = glowOp; ctx.fillStyle = neb; ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'source-over';
     }
@@ -3052,7 +3110,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 37;
+const APP_VERSION = 1, BUILD = 38;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 const FEATURES = [
   'A black hole start-up animation — or your own video, trimmed in Wave — and your own start-up sound',
@@ -4284,7 +4342,8 @@ const UI = [
     { k: 'accent', t: 'color', l: 'Accent color', s: 'Buttons, highlights and links' },
     { k: 'accent2', t: 'color', l: 'Second accent', s: 'Used in gradients like the greeting' },
     { k: 'btnColor', t: 'btncolor', l: 'Button color', s: 'Play buttons and main buttons' },
-    { k: 'bgColor', t: 'color', l: 'Background color', when: st => !st.oled },
+    { k: 'bgColor', t: 'color', l: 'Background color', when: st => !st.oled && st.theme !== 'glass' },
+    { k: 'glassBg', t: 'color', l: 'Background color', s: 'Glass is a light theme, so pick a light color (a dark one is ignored)', when: st => st.theme === 'glass' },
     T('autoText', 'Automatic text color', 'Picks light or dark text to match the background', { rerender: true }),
     { k: 'textColor', t: 'color', l: 'Text color', when: st => !st.autoText },
     { t: 'sub', l: 'Transparency' },
@@ -4294,7 +4353,7 @@ const UI = [
     T('blur', 'Blur behind boxes', 'Frosted-glass look. Turn off on slower devices', { rerender: true }),
     { ...R('panelBlur', 'Blur strength', 0, 40, 'px'), when: st => st.blur },
     { t: 'sub', l: 'OLED' },
-    T('oled', 'OLED mode', 'True black everywhere — saves battery on OLED screens', { rerender: true }),
+    { ...T('oled', 'OLED mode', 'True black everywhere — saves battery on OLED screens', { rerender: true }), when: st => st.theme !== 'glass' },
     T('noGlow', 'Turn off the space glow', 'Removes the colored haze around the black hole'),
     { t: 'sub', l: 'Size & shape' },
     R('fontScale', 'Interface size', 80, 130, '%'),
@@ -4961,7 +5020,7 @@ const Widget = (() => {
   const W = DESK2 && DESK2.widget; let on = false, iv = 0, lastKey = '';
   const off = { available: false, get on(){ return false; }, toggle(){ toast(DESKTOP ? 'Widget mode needs the newest Wave computer app — download it from the Wave website' : 'Widget mode is in the Wave computer app'); }, hideShow(){}, sync(){} };
   if (!W) return off;
-  const theme = () => { const st = S.settings, cs = getComputedStyle(document.documentElement); return { accent: st.accent, accent2: st.accent2, on: cs.getPropertyValue('--on-accent').trim(), btn: /^#[0-9a-f]{6}$/i.test(st.btnColor || '') ? st.btnColor : '', onBtn: cs.getPropertyValue('--on-btn').trim(), text: cs.getPropertyValue('--text').trim(), font: cs.getPropertyValue('--font').trim(), bg: st.oled ? '#000000' : st.bgColor, alpha: (st.widgetAlpha ?? 92) / 100, cursor: curCss }; };
+  const theme = () => { const st = LOOK || S.settings, cs = getComputedStyle(document.documentElement); return { accent: st.accent, accent2: st.accent2, on: cs.getPropertyValue('--on-accent').trim(), btn: /^#[0-9a-f]{6}$/i.test(st.btnColor || '') ? st.btnColor : '', onBtn: cs.getPropertyValue('--on-btn').trim(), text: cs.getPropertyValue('--text').trim(), font: cs.getPropertyValue('--font').trim(), bg: st.oled ? '#000000' : st.bgColor, alpha: (st.widgetAlpha ?? 92) / 100, cursor: curCss }; };
   const order = () => (Player.order || []).slice(0, 400);
   function full(){
     const m = Player.cur(), p = Player.pos();

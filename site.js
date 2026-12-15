@@ -337,6 +337,15 @@ const PL = (() => {
   if (/Linux|X11/i.test(pf + ' ' + ua)) return { os: 'linux', arm };
   return { os: 'windows', arm: false };
 })();
+// Chrome no longer tells in its user agent whether a computer is ARM — every Chromebook says "x86_64" — so ask it the
+// proper way (Chrome, Edge). Browsers that can't answer keep the guess above.
+const archCheck = (() => {
+  try {
+    const u = navigator.userAgentData;
+    if (u && u.getHighEntropyValues && (PL.os === 'chromeos' || PL.os === 'linux')) return u.getHighEntropyValues(['architecture', 'bitness']).then(v => { if (v && v.architecture) { PL.arm = v.architecture === 'arm'; PL.archKnown = true; } }).catch(() => {});
+  } catch (e) {}
+  return Promise.resolve();
+})();
 const OPTS = [
   { id: 'win', name: 'Windows', sub: 'Windows 10 and 11', file: 'exe', btn: 'Download for Windows' },
   { id: 'appimage', name: 'Linux', sub: 'AppImage — runs on almost any Linux', file: 'appimage', btn: 'Download for Linux' },
@@ -382,7 +391,7 @@ const STEPS = {
   deb: ['Download the .deb.', 'Open a terminal in your Downloads folder and run the command below (or open the file with your software app).', 'Find Wave with your other apps.'],
   rpm: ['Download the .rpm.', 'Open a terminal in your Downloads folder and run the command below (openSUSE: <code>sudo zypper install</code> instead of <code>sudo dnf install</code>).', 'Find Wave with your other apps.'],
   tar: ['Download it and unpack it (right-click → <b>Extract here</b>, or the command below).', 'Open the folder and run <code>./wave</code> — or double-click <b>wave</b>.', 'Nothing to install: it runs from that folder. Delete the folder to remove it.'],
-  chromeos: ['Turn on Linux: <b>Settings → About ChromeOS → Developers → Linux development environment → Set up</b>.', 'Download the .deb, then in the <b>Files</b> app drag it into <b>Linux files</b>.', 'Open the <b>Terminal</b> app, pick <b>penguin</b> (your Linux), and run the command below. Wave then shows up in your launcher with your Linux apps. (Newer ChromeOS no longer installs .deb files from the Files app, so this one command does it. If it says “Unsupported file”, type <code>ls</code> to see the file’s exact name and use that name.)'],
+  chromeos: ['Turn on Linux: <b>Settings → About ChromeOS → Developers → Linux development environment → Set up</b>.', 'Download the .deb for your Chromebook’s chip (this page picks it for you), then in the <b>Files</b> app drag it into <b>Linux files</b>. Not sure which chip? In the <b>Terminal</b>, type <code>dpkg --print-architecture</code>: <b>amd64</b> means Intel or AMD, <b>arm64</b> means ARM.', 'Open the <b>Terminal</b> app, pick <b>penguin</b> (your Linux), and run the command below. Wave then shows up in your launcher with your Linux apps. If it lists packages ending in <code>:amd64</code> as “not installable”, that file is for Intel and AMD Chromebooks and yours has an ARM chip: download the ARM one and run its command instead. If it says “Unsupported file”, type <code>ls</code> to see the file’s exact name and use that name.'],
   mac: ['Wave for Mac is on the way.', 'Join the Discord to hear the moment it’s out.']
 };
 const splitHTML = n => {
@@ -518,6 +527,7 @@ function build(){
   root.classList.add('site'); root.innerHTML = markup();
   const slot = $('#sHoleSlot'); const h = hole || document.createElement('div'); h.id = 'holeSpotI'; h.className = 'hole s-hole'; slot.replaceWith(h);
   reveal(); demo(); toys(); cinema(); covers(); edges(); paintDL();
+  archCheck.then(() => { try { paintDL(); } catch (e) {} });
   if (A.desktop() === null) A.findDesktop(paintDL);
   root.addEventListener('scroll', onScroll, { passive: true });
   root.addEventListener('click', onClick);
@@ -580,6 +590,11 @@ function paintDL(){
     if (d === null) { box.innerHTML = '<span class="n-go" aria-disabled="true">Looking for the download…</span>'; return; }
     if (!d) { box.innerHTML = `<a class="n-go" href="${GH}/releases/tag/desktop" target="_blank" rel="noopener noreferrer">${ic('download', 17)}Open the download page</a>`; return; }
     const one = (arm, label, alt) => { const u = fileUrl(id, arm); return u ? `<a class="n-go${alt ? ' alt' : ''}" data-get="${id}" data-arch="${arm ? 'arm64' : 'x64'}" href="${esc(u)}">${ic('download', 17)}${label}</a>` : ''; };   // (only files that exist)
+    if (id === 'chromeos') {   // (Chromebooks come with both kinds of chip, so both are always offered, named by chip)
+      const lab = arm => arm ? 'ARM Chromebook (MediaTek, Snapdragon, Kompanio)' : 'Intel or AMD Chromebook';
+      box.innerHTML = (one(PL.arm, `Download — ${lab(PL.arm)}`) || one(!PL.arm, `Download — ${lab(!PL.arm)}`)) + (fileUrl(id, PL.arm) ? one(!PL.arm, lab(!PL.arm), true) : '');
+      return;
+    }
     box.innerHTML = id === 'win' ? one(false, 'Download for Windows') : (one(PL.arm, `Download (${PL.arm ? 'ARM' : 'x64'})`) || one(!PL.arm, `Download (${PL.arm ? 'x64' : 'ARM'})`)) + (fileUrl(id, PL.arm) ? one(!PL.arm, PL.arm ? 'x64 version' : 'ARM version (arm64)', true) : '');
   });
 }
