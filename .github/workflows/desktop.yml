@@ -1,8 +1,8 @@
 name: Build Wave desktop app
 
 # Run it by hand: Actions tab -> "Build Wave desktop app" -> Run workflow -> choose what to build.
-# "Windows and Linux" is the default. Linux builds an AppImage and a .deb (the .deb is also what ChromeOS uses), for normal
-# PCs (x64) and ARM ones (arm64, like many Chromebooks). The Mac build is separate so a busy Mac machine never holds up the rest.
+# "Windows and Linux" is the default. Linux builds an AppImage, a .deb (also what ChromeOS uses), an .rpm and a .tar.gz,
+# for normal PCs (x64) and ARM ones (arm64, like many Chromebooks). The Mac build is separate so a busy Mac machine never holds up the rest.
 on:
   workflow_dispatch:
     inputs:
@@ -61,19 +61,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # the .rpm (Fedora, openSUSE) is made with the "rpm" tool
+      - name: Get the rpm tool
+        run: sudo apt-get update && sudo apt-get install -y rpm
       - name: Install
         working-directory: desktop
         run: npm install
-      - name: Build for normal PCs (x64)
+      - name: Build for normal PCs (x64) — AppImage, .deb, .tar.gz
         working-directory: desktop
-        run: npm run dist -- --linux --x64
+        run: npm run dist -- --linux AppImage deb tar.gz --x64
+      - name: Build the .rpm for normal PCs (x64)
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --linux rpm --x64 --publish never
       # ARM (arm64): the file converter needs the ARM version of FFmpeg, so fetch that one before building
-      - name: Build for ARM PCs and Chromebooks (arm64)
+      - name: Build for ARM PCs and Chromebooks (arm64) — AppImage, .deb, .tar.gz
         working-directory: desktop
         run: |
           rm -f node_modules/ffmpeg-static/ffmpeg
           npm_config_arch=arm64 npm_config_platform=linux npm rebuild ffmpeg-static || echo "No ARM FFmpeg: converting won't be offered on ARM"
-          npx electron-builder --linux --arm64 --publish never
+          npx electron-builder --linux AppImage deb tar.gz --arm64 --publish never
+      - name: Build the .rpm for ARM (arm64)
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --linux rpm --arm64 --publish never
       - name: Upload installers
         uses: actions/upload-artifact@v4
         with:
@@ -81,15 +92,20 @@ jobs:
           path: |
             desktop/dist/*.AppImage
             desktop/dist/*.deb
+            desktop/dist/*.rpm
+            desktop/dist/*.tar.gz
           if-no-files-found: error
-      # The website offers these as "Download for Linux" / "Download for ChromeOS".
+      # The website offers these as "Download for Linux" / "Download for ChromeOS" and in the arrow menu.
       - name: Publish the installers for the website
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          shopt -s nullglob
+          files=(desktop/dist/*.AppImage desktop/dist/*.deb desktop/dist/*.rpm desktop/dist/*.tar.gz)
+          echo "Publishing: ${files[*]}"
           gh release view desktop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create desktop --repo "$GITHUB_REPOSITORY" --title "Wave for computers" --notes "Installers for the Wave desktop app." --latest
-          gh release upload desktop desktop/dist/*.AppImage desktop/dist/*.deb --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload desktop "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
 
   mac:
     if: ${{ contains(fromJSON('["Mac", "Everything"]'), inputs.target) }}
