@@ -44,10 +44,17 @@
 
 ; 3) Windows remembers the name it first saw for an app and keeps showing it in the taskbar menu and tooltip.
 ;    Older copies of Wave had a long description there, so forget the remembered name: Windows then reads "Wave" again.
-; 4) Afterwards, tell Windows that shortcuts and icons changed, so Start and search show Wave with its icon right away
-;    (instead of a blank file icon left from the old copy).
+; 4) Check that Wave's program file is really there. New programs that aren't signed can be removed by Windows Security
+;    (or another antivirus) right after they're installed: that left a blank icon and a Wave that couldn't be found.
+;    Instead of that, say what happened and open the page where it can be allowed.
+; 5) Afterwards, tell Windows that shortcuts and icons changed, so Start and search show Wave with its icon right away.
 !macro customInstall
   DeleteRegValue HKCU "Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache" "$INSTDIR\Wave.exe.FriendlyAppName"
   DeleteRegValue HKCU "Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache" "$INSTDIR\Wave.exe.ApplicationCompany"
+  Sleep 1500
+  ${IfNot} ${FileExists} "$INSTDIR\${APP_EXECUTABLE_FILENAME}"
+    MessageBox MB_OK|MB_ICONEXCLAMATION "Wave was installed, but Windows Security (or your antivirus) removed Wave.exe straight away.$\r$\n$\r$\nIn Windows Security, open Virus & threat protection > Protection history, pick the Wave entry and choose Actions > Allow (or Restore). Then run this installer again." /SD IDOK
+    ExecShell "open" "windowsdefender://threat"
+  ${EndIf}
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
 !macroend

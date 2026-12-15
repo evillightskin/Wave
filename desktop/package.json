@@ -1,7 +1,7 @@
 {
   "name": "wave-desktop",
   "productName": "Wave",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "description": "Wave",
   "author": {
     "name": "Nightmare"
@@ -40,7 +40,9 @@
       "oneClick": true,
       "perMachine": false,
       "shortcutName": "Wave",
-      "artifactName": "Wave Setup.${ext}"
+      "artifactName": "Wave Setup.${ext}",
+      "useZip": true,
+      "differentialPackage": false
     },
     "mac": {
       "target": [
