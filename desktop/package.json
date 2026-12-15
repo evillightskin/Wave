@@ -1,7 +1,7 @@
 {
   "name": "wave-desktop",
   "productName": "Wave",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Wave",
   "author": {
     "name": "Nightmare"
@@ -52,7 +52,9 @@
     "linux": {
       "target": [
         "AppImage",
-        "deb"
+        "deb",
+        "rpm",
+        "tar.gz"
       ],
       "category": "Audio",
       "executableName": "wave",
@@ -71,7 +73,11 @@
     "appImage": {
       "artifactName": "Wave-${arch}.${ext}"
     },
-    "afterPack": "./linux-sandbox.js"
+    "afterPack": "./linux-sandbox.js",
+    "rpm": {
+      "packageName": "wave",
+      "artifactName": "Wave-${arch}.${ext}"
+    }
   },
   "optionalDependencies": {
     "ffmpeg-static": "^5.2.0"

@@ -14,8 +14,9 @@ your profile shows "Listening to Wave" with the song, artist, time bar and "Wave
    normal choice), Windows, Linux, Mac or Everything.
 4. When it finishes (about 10–15 minutes), the files are on the release called `desktop` (Releases on the right of the
    repository page), and the website's download buttons find them by themselves:
-   `Wave Setup.exe` (Windows), `Wave-x64.AppImage` and `Wave-x64.deb` (Linux and ChromeOS), and
-   `Wave-arm64.AppImage` and `Wave-arm64.deb` (ARM computers: Raspberry Pi, ARM Chromebooks and laptops).
+   `Wave Setup.exe` (Windows); `Wave-x64.AppImage`, `.deb`, `.rpm` and `.tar.gz` (Linux; the .deb is also for ChromeOS);
+   and the same four as `Wave-arm64.…` (ARM computers: Raspberry Pi, ARM Chromebooks and laptops). If the .rpm step fails,
+   the rest is still published (that step is allowed to fail).
 
 Run step 3 again whenever you change Wave, so the desktop app gets the new version.
 
@@ -31,20 +32,23 @@ Other people see them on your profile; Discord never shows you your own buttons,
 Wave sends the buttons itself (`discord.js` just checks them), so later changes to them come with the normal
 automatic updates — no new installer. (Since build 35 there is no song cover in the small circle any more.)
 
-## Linux and ChromeOS (installer 1.6.0)
+## Linux and ChromeOS (installer 1.6.0; .rpm, .tar.gz and the ChromeOS Terminal install from 1.6.1)
 
 - **AppImage** — one file that runs on almost every Linux (Ubuntu, Fedora, Arch, openSUSE, Mint, SteamOS desktop…):
   download it, right-click → Properties → allow it to run as a program (or `chmod +x Wave-x64.AppImage`), then
   double-click it. Some systems need FUSE 2 for AppImages: Ubuntu 22.04 `sudo apt install libfuse2`, Ubuntu 24.04 and newer
   `sudo apt install libfuse2t64` (or just use the .deb).
   The AppImage starts with Chromium's sandbox turned off, because newer Ubuntu (24.04+) blocks it inside AppImages and
-  the app would not open otherwise (`linux-sandbox.js` makes the program file a small launcher that does this; the .deb
-  keeps the sandbox on).
+  the app would not open otherwise. `linux-sandbox.js` makes the program file a small launcher that does this — also for
+  the .tar.gz when the system blocks the sandbox; the .deb, the .rpm and ChromeOS keep the sandbox on.
 - **.deb** — Ubuntu, Debian, Mint, Pop!_OS, Zorin, elementary: open it with the software app, or
   `sudo apt install ./Wave-x64.deb`. It adds Wave to the app menu and can be removed like any other app.
-- **ChromeOS** — turn on Linux first (Settings → About ChromeOS → Developers → Linux development environment), then
-  open the `.deb` in Files and click Install. Wave shows up in the launcher with your Linux apps. To play your music,
-  share the folder with Linux (right-click the folder in Files → Share with Linux).
+- **.rpm** — Fedora, openSUSE, Nobara: `sudo dnf install ./Wave-x64.rpm` (openSUSE: `sudo zypper install ./Wave-x64.rpm`).
+- **.tar.gz** — any Linux, nothing to install: unpack it and run `./wave` in the folder.
+- **ChromeOS** — turn on Linux first (Settings → About ChromeOS → Developers → Linux development environment). ChromeOS 145
+  and newer no longer installs .deb files from the Files app, so: drag the `.deb` into **Linux files**, open the **Terminal**
+  app, pick penguin and run `sudo apt install ./Wave-x64.deb`. Wave shows up in the launcher with your Linux apps. To
+  play your music, share the folder with Linux (right-click the folder in Files → Share with Linux).
 - **ARM** (Raspberry Pi 4/5 with a 64-bit OS, ARM Chromebooks and laptops): use the `arm64` files.
 - "Open when the computer starts" works on Linux too (it writes `~/.config/autostart/wave.desktop`).
 - Discord status works with the normal Discord app, and with the Flatpak and Snap versions.
