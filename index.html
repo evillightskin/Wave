@@ -462,6 +462,20 @@ body.is-playing .song.playing .eqm{display:flex}
 .btn.is-on{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent)}
 .chip8d{display:inline-flex;align-items:center;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.04em;vertical-align:2px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
 .deskcard.upd .dc-ic{color:#ffb347;background:color-mix(in srgb,#ffb347 14%,transparent)}
+/* a playlist's speed, pitch and reverb */
+.snd-pre{margin:4px 0 14px}
+.snd-row{padding:4px 0 12px}
+.snd-row .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-weight:700}
+.snd-row .top b{font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums}
+.snd-row.off{opacity:.55}
+.snd-row input[type=range]{width:100%}
+.snd-tog{display:flex;align-items:center;gap:12px;margin:2px 0 12px;padding:10px 12px;border-radius:calc(12px*var(--rk));background:var(--field);border:1px solid var(--line);cursor:pointer}
+.snd-tog>span:first-child{flex:1}.snd-tog b{display:block;font-size:14px}.snd-tog small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.snd-tog input{position:absolute;opacity:0;pointer-events:none}
+.snd-tog .sw{width:40px;height:24px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.snd-tog .sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.snd-tog input:checked+.sw{background:var(--accent)}.snd-tog input:checked+.sw::after{transform:translateX(16px)}
+.snd-room{margin:0 0 16px}
 /* developer mode (the very bottom of Settings) */
 .dev-row{display:flex;align-items:center;gap:12px;margin:26px 2px 8px;padding:14px 16px;border-radius:calc(16px*var(--rk));border:1px dashed var(--line);color:var(--muted)}
 .dev-row .dev-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--field);flex:none}
@@ -780,6 +794,155 @@ body.boot-reveal .screen.on{animation:bootReveal 1s cubic-bezier(.2,.8,.2,1) bot
 .tabnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:8px}
 .tabnames label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
 .tabnames input{height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:14.5px}
+
+/* ================= Theme: Glass (Settings → Themes). OG is everything above; this only adds on top. ================= */
+.g-logo,.g-hero,.g-rows,.gs-close{display:none}
+/* the theme picker (both themes) */
+.th-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:6px 18px 18px}
+.th-card{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 10px 12px;border-radius:calc(18px*var(--rk));background:var(--field);border:2px solid var(--line);color:var(--text);transition:border-color .2s,transform .15s}
+.th-card:hover{transform:translateY(-2px)}
+.th-card.on{border-color:var(--accent)}
+.th-card b{font-size:15px;margin-top:8px;display:flex;align-items:center;gap:8px}
+.th-card b em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.th-card small{font-size:12.5px;color:var(--muted);line-height:1.4}
+.th-prev{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 70% 10%,color-mix(in srgb,var(--accent2) 35%,#060914),#04060d 70%)}
+.th-prev i{position:absolute;display:block;border-radius:4px;background:rgba(255,255,255,.14)}
+.th-prev.og .a{left:0;top:0;bottom:0;width:26%;border-radius:0;background:rgba(255,255,255,.07)}
+.th-prev.og .b{left:5%;top:12%;width:15%;height:6%;background:var(--accent)}
+.th-prev.og .c{left:5%;top:26%;width:14%;height:5%}.th-prev.og .d{left:5%;top:36%;width:12%;height:5%}
+.th-prev.og .e{left:33%;top:12%;width:40%;height:10%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.th-prev.og .f{left:33%;top:30%;right:6%;height:42%;border-radius:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12)}
+.th-prev.og .g{left:30%;right:4%;bottom:5%;height:11%;border-radius:6px;background:rgba(255,255,255,.1)}
+.th-prev.glass .a{left:4%;top:8%;bottom:8%;width:9%;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2)}
+.th-prev.glass .b{left:18%;top:8%;right:5%;height:44%;border-radius:10px;background:linear-gradient(130deg,color-mix(in srgb,var(--accent) 75%,transparent),color-mix(in srgb,var(--accent2) 80%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.th-prev.glass .c,.th-prev.glass .d,.th-prev.glass .e{top:58%;width:17%;height:22%;border-radius:7px;background:linear-gradient(150deg,rgba(255,255,255,.24),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18)}
+.th-prev.glass .c{left:18%}.th-prev.glass .d{left:38%}.th-prev.glass .e{left:58%}
+.th-prev.glass .f{left:30%;right:17%;bottom:5%;height:9%;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22)}
+.th-prev.glass .g{left:23%;top:20%;width:30%;height:8%;background:rgba(255,255,255,.85)}
+
+html.th-glass{--gr:26px;--gtint:rgba(255,255,255,.14);--gedge:rgba(255,255,255,.17)}
+/* panels: a lighter tint, a bright top edge and a soft sheen */
+html.th-glass .glass{background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.035) 36%,rgba(255,255,255,.015) 68%,rgba(255,255,255,.06)),color-mix(in srgb,var(--panel) 58%,transparent);border:1px solid var(--gedge);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.04),0 26px 60px -30px rgba(0,0,0,.8)}
+html.th-glass .panel{border-radius:calc(var(--gr)*var(--rk))}
+html.th-glass .page{max-width:1180px}
+/* buttons: glossy */
+html.th-glass .btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--btn,var(--accent)) 82%,#fff 18%),var(--btn,var(--accent)) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -12px color-mix(in srgb,var(--btn,var(--accent)) 85%,transparent)}
+html.th-glass .btn.ghost{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03));border-color:var(--gedge);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+html.th-glass .playbtn{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px -8px color-mix(in srgb,var(--accent) 80%,transparent)}
+/* the icon rail */
+html.th-glass .nav button{position:relative}
+html.th-glass .nav button .ic-tile{display:contents}
+@media (min-width:900px){
+  html.th-glass .nav{position:relative;z-index:6;width:calc(96px + var(--sal));padding:calc(20px + var(--sat)) 0 20px var(--sal);align-items:center;gap:10px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-right:1px solid rgba(255,255,255,.06)}
+  html.th-glass .nav .side-brand{display:none}
+  html.th-glass .nav .g-logo{display:block;width:46px;height:46px;border-radius:15px;margin:0 0 20px;box-shadow:0 10px 28px -8px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 0 0 1px rgba(255,255,255,.2)}
+  html.th-glass .nav button{width:56px;height:56px;padding:0;gap:0;justify-content:center;border-radius:19px;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:background .2s,color .2s,box-shadow .2s,transform .15s}
+  html.th-glass .nav button .tl{display:none}
+  html.th-glass .nav button:hover{background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.05));color:var(--text);transform:translateY(-1px)}
+  html.th-glass .nav button.on{color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 80%,#fff 20%),color-mix(in srgb,var(--accent2) 85%,transparent));border-color:rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 30px -10px color-mix(in srgb,var(--accent) 80%,transparent)}
+  html.th-glass .nav button::after{content:attr(data-tip);position:absolute;left:calc(100% + 14px);top:50%;transform:translate(-6px,-50%);padding:7px 11px;border-radius:11px;background:rgba(10,13,22,.88);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:30;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
+  html.th-glass .nav button:hover::after{opacity:1;transform:translate(0,-50%)}
+  html.th-glass .nav .navw{margin-top:auto;font-size:0}
+  body.navclear html.th-glass .nav{background:transparent}
+}
+@media (max-width:899px){
+  html.th-glass .nav{left:calc(12px + var(--sal));right:calc(12px + var(--sar));bottom:calc(10px + var(--sab));height:var(--navh);padding:0 6px;border-radius:24px;border:1px solid var(--gedge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 40px -18px rgba(0,0,0,.8)}
+  html.th-glass .main-col{padding-bottom:calc(var(--navh) + var(--sab) + 20px)}
+  html.th-glass .nav button.on{color:var(--accent)}
+}
+/* home: the “My Wave” hero and playlist rows */
+html.th-glass .hb[data-hb="greet"] .greet{position:relative;overflow:hidden;padding:clamp(26px,3.4vw,42px);padding-right:clamp(26px,30%,300px);border-radius:calc(32px*var(--rk));min-height:310px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;
+  background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--accent2) 60%,transparent),transparent 60%),radial-gradient(70% 90% at 0% 100%,color-mix(in srgb,var(--accent) 45%,transparent),transparent 65%),linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),color-mix(in srgb,var(--panel) 60%,transparent);
+  border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 40px 80px -40px rgba(0,0,0,.85)}
+html.th-glass .hb[data-hb="greet"] .greet::before{content:"My Wave";order:-1;margin-bottom:auto;align-self:flex-start;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff}
+html.th-glass .hb[data-hb="greet"] .greet::after{content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-120px;bottom:-200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);filter:blur(10px)}
+html.th-glass .hb[data-hb="greet"] .greet small{margin-top:22px}
+html.th-glass .g-hero{display:block}
+html.th-glass .gh-sub{margin-top:8px;color:var(--muted);font-weight:600}
+html.th-glass .gh-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+html.th-glass .gh-btns .btn{height:46px;padding:0 20px;font-size:15px}
+html.th-glass .gh-np{position:absolute;right:clamp(20px,2.6vw,36px);top:50%;transform:translateY(-50%);width:min(24%,224px);padding:12px;border-radius:24px;text-align:left;color:var(--text);background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 24px 50px -24px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);cursor:pointer}
+html.th-glass .gh-np .qicon{width:100%;height:auto;aspect-ratio:1;border-radius:16px;font-size:54px;max-height:176px}
+html.th-glass .gh-np .qicon img{width:100%;height:100%;object-fit:cover}
+html.th-glass .gh-np small{display:block;margin-top:12px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+html.th-glass .gh-np b{display:block;font-size:16px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.th-glass .gh-np span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.th-glass .gh-stack{position:absolute;right:clamp(30px,4vw,60px);top:50%;transform:translateY(-50%);width:min(26%,230px);aspect-ratio:1}
+html.th-glass .gh-stack>div{position:absolute;inset:0;border-radius:22px;overflow:hidden;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 24px 50px -20px rgba(0,0,0,.85)}
+html.th-glass .gh-stack>div img,html.th-glass .gh-stack>div video{width:100%;height:100%;object-fit:cover}
+html.th-glass .gh-stack>div:nth-child(1){transform:rotate(-9deg) translate(-26%,4%) scale(.82);opacity:.75}
+html.th-glass .gh-stack>div:nth-child(2){transform:rotate(7deg) translate(24%,2%) scale(.86);opacity:.85}
+html.th-glass .gh-stack>div:nth-child(3){transform:none}
+html.th-glass .g-rows{display:block}
+html.th-glass .g-rows:empty{display:none}
+.g-row{margin-top:28px}
+.g-row-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 4px 12px}
+.g-row-h h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.g-row-h button{font-size:13.5px;font-weight:700;color:var(--muted)}
+.g-row-h button:hover{color:var(--text)}
+.g-scroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,176px);gap:14px;overflow-x:auto;padding:4px 4px 16px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.g-card{scroll-snap-align:start;text-align:left;padding:10px 10px 12px;border-radius:calc(22px*var(--rk));color:var(--text);transition:transform .2s,box-shadow .2s}
+.g-card:hover{transform:translateY(-4px)}
+.g-card .gpw{position:relative}
+.g-card .gpc{aspect-ratio:1;border-radius:16px;overflow:hidden;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.g-card .gpc img,.g-card .gpc video{width:100%;height:100%;object-fit:cover}
+.g-card b{display:block;margin-top:10px;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-card small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.g-card .gplay{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--btn,var(--accent));color:var(--on-btn,var(--on-accent));opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 22px -8px rgba(0,0,0,.7)}
+.g-card:hover .gplay,.g-card:focus-within .gplay,.g-card .gplay.on{opacity:1;transform:none}
+@media (hover:none){.g-card .gplay{opacity:1;transform:none}}
+html.th-glass .pl-card{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:transform .2s,background .2s}
+html.th-glass .pl-card:hover{transform:translateY(-4px);background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.04))}
+.g-card.g-new .gpc{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px dashed rgba(255,255,255,.28);color:var(--accent);box-shadow:none}
+@media (max-width:760px){html.th-glass .hb[data-hb="greet"] .greet{padding-right:clamp(22px,4vw,40px)}html.th-glass .gh-np,html.th-glass .gh-stack{display:none}}
+/* the player bar: a compact floating glass bar */
+html.th-glass .pbar{width:min(900px,calc(100% - 28px));margin:0 auto 14px;padding:8px 16px 8px 8px;border-radius:calc(26px*var(--rk));grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.85fr);gap:14px}
+html.th-glass .pb-who .qicon{width:48px;height:48px;border-radius:15px}
+html.th-glass .pb-ctl .playbtn{width:40px;height:40px}
+@media (max-width:899px){html.th-glass .pbar{width:calc(100% - 24px);margin:0 auto 10px}}
+/* pop-ups */
+html.th-glass .m-card{border-radius:calc(30px*var(--rk));padding:24px}
+html.th-glass #modal .m-bg{background:rgba(3,5,12,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html.th-glass .m-card .seg{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html.th-glass .m-card .seg button.on{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.12));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px -8px rgba(0,0,0,.6)}
+html.th-glass .snd-row,html.th-glass .snd-tog{background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);border-radius:calc(18px*var(--rk))}
+html.th-glass .snd-row{padding:12px 14px 14px;margin-bottom:10px}
+html.th-glass .snd-tog{padding:12px 14px;margin:0 0 10px}
+html.th-glass .snd-room{margin-top:2px}
+/* Settings: two panes — categories on the left, one category on the right */
+html.th-glass .content:has(>#page-settings.on){overflow:hidden}
+html.th-glass #page-settings.on{display:grid;grid-template-columns:262px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);position:relative;max-width:1120px;height:calc(100% - 28px - var(--sat));margin:calc(14px + var(--sat)) auto 14px;padding:0;overflow:hidden;border-radius:calc(30px*var(--rk));
+  background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.025) 40%,rgba(255,255,255,.05)),color-mix(in srgb,var(--panel) 62%,transparent);border:1px solid var(--gedge);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 40px 90px -40px rgba(0,0,0,.9)}
+html.th-glass #page-settings>.page-title,html.th-glass #page-settings>p.sub{display:none}
+html.th-glass #demoNote{grid-column:2;grid-row:1;margin:20px 70px 0 34px}
+html.th-glass #setNav{grid-column:1;grid-row:1/-1;display:block;max-width:none;margin:0;padding:22px 14px 24px;overflow-y:auto;scrollbar-width:thin;background:rgba(255,255,255,.035);border-right:1px solid rgba(255,255,255,.08)}
+html.th-glass #setList{grid-column:2;grid-row:2;overflow-y:auto;scrollbar-width:thin;max-width:none;margin:0;padding:22px 34px 44px;display:block}
+html.th-glass #setList>.group:not(.cur){display:none}
+html.th-glass #setList>.group{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;overflow:visible;max-width:760px}
+html.th-glass #setList>.group>h4{font-size:26px;letter-spacing:-.02em;padding:4px 0 16px;gap:12px}
+html.th-glass #setList>.group>h4 svg{width:24px;height:24px}
+html.th-glass #setList>.dev-row{display:none}
+html.th-glass .gs-close{display:grid;place-items:center;position:absolute;z-index:3;top:16px;right:16px;width:40px;height:40px;border-radius:50%;color:var(--text);background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid var(--gedge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+html.th-glass .gs-close:hover{background:rgba(255,255,255,.2)}
+.gs-title{font-size:19px;font-weight:800;letter-spacing:-.02em;padding:0 10px 14px}
+.gs-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;margin:0 0 14px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:var(--muted)}
+.gs-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:14px}
+.gs-sec{margin-top:12px}
+.gs-sec>small{display:block;padding:0 10px 6px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.gs-sec[hidden]{display:none}
+#setNav .gs-item{-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;align-items:center;gap:11px;width:100%;height:40px;padding:0 10px;border-radius:12px;font-size:14px;font-weight:650;color:var(--muted);background:none;border:0;text-align:left;transition:background .15s,color .15s}
+#setNav .gs-item:hover{background:rgba(255,255,255,.07);color:var(--text)}
+#setNav .gs-item.on{color:var(--text);background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1px rgba(255,255,255,.1)}
+#setNav .gs-item.on svg{color:var(--accent)}
+#setNav .gs-item[hidden]{display:none}
+.gs-none{padding:8px 10px;font-size:13px;color:var(--muted)}
+.help-list{display:grid;gap:10px;padding:2px 0 8px}
+.help-list .help-it{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;text-align:left;color:var(--text);background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12)}
+.help-list .help-it:hover{background:rgba(255,255,255,.12)}
+.help-list .help-it .hi{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--accent);flex:none}
+.help-list .help-it b{display:block;font-size:15px}
+.help-list .help-it small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+@media (max-width:899px){html.th-glass #page-settings.on{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);height:calc(100% - 20px);margin:10px}html.th-glass #setNav{grid-row:1;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);max-height:38vh}html.th-glass #setList{grid-column:1;grid-row:3;padding:18px 18px 36px}}
 </style>
 <script>
 /* Runs before the page is drawn: on iPhone/iPad home-screen apps, stretch the page to the real screen right away
@@ -1036,6 +1199,7 @@ window.WaveBoot = (() => {
 <section class="screen" id="app">
   <nav class="nav">
     <div class="side-brand brand">Wave<b>.mp4</b></div>
+    <img class="g-logo" src="icon-192.png" alt="Wave">
     <button data-page="home" class="on"><span data-ic="home"></span><span class="tl">Home</span></button>
     <button data-page="playlists"><span data-ic="list"></span><span class="tl">Playlists</span></button>
     <button data-page="cinema"><span data-ic="film"></span><span class="tl">Cinema</span></button>
@@ -1064,7 +1228,8 @@ window.WaveBoot = (() => {
         <div class="hb" data-hb="greet"><div class="greet">
           <small id="dateLine"><span id="dateText"></span><span class="dot" id="dateDot">·</span><span id="timeText"></span></small>
           <h1 id="greetH"><span id="greetWord">Good morning</span><span id="greetSep">, </span><bdi id="greetName"></bdi></h1>
-        </div></div>
+          <div class="g-hero" id="gHero"></div>
+        </div><div class="g-rows" id="gRows"></div></div>
         <div class="hb" data-hb="queue"><section class="panel glass">
           <div class="q-head">
             <div><h2>Queue</h2><p class="sub" id="qCount">Nothing here yet</p></div>
@@ -1089,6 +1254,7 @@ window.WaveBoot = (() => {
       <div class="page" id="page-community"></div>
 
       <div class="page" id="page-settings">
+        <button class="gs-close" data-act="setClose" aria-label="Close settings" title="Close"><span data-ic="x"></span></button>
         <h1 class="page-title" id="setTitle">Settings</h1>
         <p class="sub" style="margin-top:6px">Changes save automatically.</p>
         <div class="demo-note" id="demoNote" hidden>Settings are locked in this preview. Download Wave to change everything.</div>
@@ -1153,6 +1319,8 @@ const I = {
   people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M17.5 14.2a6.5 6.5 0 0 1 4 5.8"/>',
   reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
   sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  theme:'<rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 7V6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-1"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17.2h.01"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   rows:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>',
   shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
@@ -1306,7 +1474,7 @@ const SPECIAL_KEYS = ['panic', 'panicMute', 'widget', 'widgetHide'];   // these 
 const DEFAULT_KEYS = Object.fromEntries(KEY_ACTIONS.map(([k, , d]) => [k, d]));
 const DEFAULTS = {
   v: 7,
-  accent: '#5ee7ff', accent2: '#7b5cff', btnColor: '', discordCovers: true, bgColor: '#01020a', autoText: true, textColor: '#eef2ff',
+  accent: '#5ee7ff', accent2: '#7b5cff', btnColor: '', bgColor: '#01020a', autoText: true, textColor: '#eef2ff',
   textTransp: 0, btnTransp: 0, boxTransp: 55, panelBlur: 20, blur: true,
   oled: false, noGlow: false,
   fontScale: 100, radius: 100,
@@ -1316,6 +1484,7 @@ const DEFAULTS = {
   speed: 100, keepPitch: true, eqPreset: 'flat', eqBass: 0, eqMid: 0, eqTreble: 0, shuffle: false, repeat: 'all',
   fxEngine: !isIOS, sleepFade: 30, keepReady: -1, autoResume: true, vizStyle: 'bars',
   playerBar: true, plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, tabCommunity: false, lockHold: true, font: 'system', bgOverNav: false,
+  theme: 'og',
   bootOn: true, bootStyle: 'hole', bootVideo: null, bootSound: null, bootVol: 80, myFont: null, tabNames: {},
   cursor: null, cursorSize: 32, cursorPoint: 'tip', cursorFx: 'none', cursorFxColor: '#5ee7ff', cursorFxPic: null, cursorFxSize: 26,
   keySoundsOn: true, keySoundVol: 70, keySounds: {}, soundLib: [], globalKeys: true, panicResume: false,
@@ -1339,7 +1508,7 @@ function loadSettings(){
   if (st.bootOn === undefined && st.bootAnim) st.bootOn = st.bootAnim !== 'none';   // build 24 had many animations; now it's on or off
   delete st.bootAnim; delete st.bootLen;
   if (['trail', 'comet', 'glow'].includes(st.cursorFx)) st.cursorFx = 'sparkle';   // those effects were removed
-  delete st.cursorClick;
+  delete st.cursorClick; delete st.discordCovers; try { localStorage.removeItem('wave.covers'); } catch (e) {}   // (song covers on Discord were taken out again)
   if ('btnColorOn' in st) { if (!st.btnColorOn) st.btnColor = ''; delete st.btnColorOn; }   // the button colour is just a colour now (empty = same as the accent)
   if (Array.isArray(st.tabOrder) && st.tabOrder.join() === 'home,playlists,cinema,wrapped,community,settings') st.tabOrder = ['home', 'playlists', 'cinema', 'community', 'wrapped', 'settings'];   // Community moved to after Cinema
   const out = { ...DEFAULTS, ...st, keys: { ...DEFAULT_KEYS, ...(st.keys || {}) } };
@@ -1412,6 +1581,7 @@ function applySettings(){
   root.setProperty('--font', fontStack(st.font));
   document.body.classList.toggle('navclear', !!st.bgOverNav);
   try { applyLayout(); } catch (e) {}
+  applyTheme();
   [['cinema', 'tabCinema'], ['wrapped', 'tabUsage'], ['community', 'tabCommunity']].forEach(([pg, k]) => { const b = document.querySelector(`.nav button[data-page="${pg}"]`); if (b) b.hidden = st[k] === false; });
   const bgHex = st.oled ? '#000000' : st.bgColor, bg = hexRgb(bgHex), light = !st.oled && lum(bg) > .5, ac = hexRgb(st.accent);
   const pa = 1 - st.boxTransp / 100, ta = 1 - st.textTransp / 100, ba = 1 - st.btnTransp / 100;
@@ -1439,7 +1609,8 @@ function applySettings(){
   $('#dyn').textContent =
     `.glass,.nav,.set-nav button{backdrop-filter:${bf};-webkit-backdrop-filter:${bf}}` +
     `#big{backdrop-filter:${b ? `blur(${b + 14}px)` : 'none'};-webkit-backdrop-filter:${b ? `blur(${b + 14}px)` : 'none'}}` +
-    (st.oled ? '.glass{background:var(--panel);box-shadow:none}' : '') +
+    (st.oled ? '.glass{background:var(--panel);box-shadow:none}html.th-glass .glass,html.th-glass #page-settings.on{background:var(--panel);box-shadow:none}' : '') +
+    (b ? `html.th-glass .glass,html.th-glass #page-settings.on,html.th-glass .hb[data-hb="greet"] .greet{backdrop-filter:blur(${b + 8}px) saturate(170%);-webkit-backdrop-filter:blur(${b + 8}px) saturate(170%)}` : '') +
     (z !== 1 ? `.page,.nav,.auth-wrap,.tos-card,.m-card,.big-in{zoom:${z}}` : '');
   document.querySelector('meta[name=theme-color]').content = bgHex;
   document.body.classList.toggle('rm', st.reduceMotion);
@@ -1738,7 +1909,8 @@ const Player = (() => {
       low.connect(mid); mid.connect(high); high.connect(dry); high.connect(conv); conv.connect(wet);
       dry.connect(master); wet.connect(master); master.connect(sleepGain); sleepGain.connect(analyser); analyser.connect(c.destination);
       const lim = c.createDynamicsCompressor(); lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .003; lim.release.value = .25; lim.connect(analyser);   // past 100%: keeps the loudest bits from crackling
-      els.forEach((e, k) => { const s = c.createMediaElementSource(e), g = c.createGain(); s.connect(g); g.connect(low); P.fades[k] = g; g.gain.value = P.lvl[k]; e.volume = 1; });
+      const pre = c.createGain(); pre.connect(low);   // (both players meet here; the pitch shifter goes between this and the EQ when a playlist asks for it)
+      els.forEach((e, k) => { const s = c.createMediaElementSource(e), g = c.createGain(); s.connect(g); g.connect(pre); P.fades[k] = g; g.gain.value = P.lvl[k]; e.volume = 1; });
       // 8D: the music slowly circles around your head (one full turn every 8 seconds). Two slow waves move a 3D sound source
       // in a circle; it's only in the path while a playlist with 8D on is playing.
       let pan = null;
@@ -1753,7 +1925,7 @@ const Player = (() => {
         const t0 = c.currentTime + .05; ox.start(t0); oz.start(t0);
         pan.connect(sleepGain);
       } catch (e) { pan = null; }
-      Object.assign(P, { ctx: c, master, sleepGain, eq: [low, mid, high], dry, wet, conv, analyser, lim, boosted: false, pan, is8d: false });
+      Object.assign(P, { ctx: c, master, sleepGain, eq: [low, mid, high], dry, wet, conv, analyser, lim, boosted: false, pan, is8d: false, pre, shift: null, shifting: false, shiftLoad: null });
     } catch (e) { P.failed = true; }
     applyAudio();
   }
@@ -1763,9 +1935,100 @@ const Player = (() => {
     for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, room === 'room' ? 3.2 : 2.4); }
     return P.irs[room] = buf;
   }
-  const on8d = () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; return !!(p && p.fx && p.fx.e8d); };
+  const plFx = () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; return p && p.fx ? p.fx : null; };
+  const on8d = () => !!(plFx() && plFx().e8d);
+  // The pitch shifter (an audio worklet). It stretches the sound in time with a phase vocoder (each note's frequencies are kept
+  // together, so it doesn't warble), then plays the stretched sound back faster or slower — same length as before, pitch moved.
+  const SHIFTER = `  class WavePitch extends AudioWorkletProcessor {
+    static get parameterDescriptors(){ return [{ name: 'ratio', defaultValue: 1, minValue: .25, maxValue: 4, automationRate: 'k-rate' }]; }
+    constructor(){
+      super();
+      const N = this.N = 2048, H = N / 2; this.Ha = N / 8; this.FQ = 1 << 16;
+      this.win = new Float64Array(N); for (let k = 0; k < N; k++) this.win[k] = .5 - .5 * Math.cos(2 * Math.PI * k / N);
+      this.rev = new Uint32Array(N); for (let i = 0, j = 0; i < N; i++) { this.rev[i] = j; let b = N >> 1; while (b && (j & b)) { j ^= b; b >>= 1; } j |= b; }
+      this.cs = new Float64Array(H); this.sn = new Float64Array(H); for (let i = 0; i < H; i++) { this.cs[i] = Math.cos(2 * Math.PI * i / N); this.sn[i] = Math.sin(2 * Math.PI * i / N); }
+      this.re = new Float64Array(N); this.im = new Float64Array(N); this.mag = new Float64Array(H + 1); this.ph = new Float64Array(H + 1); this.peak = new Int32Array(H + 1);
+      const mk = () => ({ inp: new Float64Array(N), last: new Float64Array(H + 1), syn: new Float64Array(H + 1), ola: new Float64Array(3 * N), nrm: new Float64Array(3 * N), q: new Float64Array(this.FQ) });
+      this.ch = [mk(), mk()]; this.ip = 0; this.fill = 0; this.since = 0; this.hsAcc = 0; this.qw = 0; this.qr = 0; this.first = true;
+    }
+    fft(inv){
+      const N = this.N, re = this.re, im = this.im, rev = this.rev, cs = this.cs, sn = this.sn;
+      for (let i = 0; i < N; i++) { const j = rev[i]; if (j > i) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+      for (let size = 2; size <= N; size <<= 1) {
+        const half = size >> 1, st = N / size;
+        for (let i = 0; i < N; i += size) for (let j = 0, t = 0; j < half; j++, t += st) {
+          const wr = cs[t], wi = inv ? sn[t] : -sn[t], a = i + j, b = a + half, xr = re[b] * wr - im[b] * wi, xi = re[b] * wi + im[b] * wr;
+          re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
+        }
+      }
+    }
+    // one frame: stretch time by Hs/Ha with a phase-locked phase vocoder, add it into the output
+    frame(c, Hs){
+      const N = this.N, H = N / 2, Ha = this.Ha, re = this.re, im = this.im, win = this.win, mag = this.mag, ph = this.ph, pk = this.peak, TAU = 2 * Math.PI;
+      for (let k = 0, j = this.ip; k < N; k++, j = (j + 1) & (N - 1)) { re[k] = c.inp[j] * win[k]; im[k] = 0; }   // (oldest sample first)
+      this.fft(false);
+      for (let k = 0; k <= H; k++) { mag[k] = Math.hypot(re[k], im[k]); ph[k] = Math.atan2(im[k], re[k]); }
+      for (let k = 0; k <= H; k++) pk[k] = (k === 0 || mag[k] > mag[k - 1]) && (k === H || mag[k] >= mag[k + 1]) ? 1 : 0;
+      for (let k = 0; k <= H; k++) if (pk[k]) {   // peaks: advance by their true frequency
+        const om = TAU * k / N; let d = ph[k] - c.last[k] - om * Ha; d -= TAU * Math.round(d / TAU);
+        c.syn[k] = this.first ? ph[k] : c.syn[k] + (om + d / Ha) * Hs;
+      }
+      for (let k = 0; k <= H; k++) if (!pk[k]) {   // the rest follow the peak they belong to (walk uphill)
+        let q = k; for (let s = 0; s < 64 && !pk[q]; s++) q = (q < H && mag[q + 1] > mag[q]) ? q + 1 : (q > 0 && mag[q - 1] > mag[q]) ? q - 1 : q;
+        c.syn[k] = pk[q] ? c.syn[q] + ph[k] - ph[q] : ph[k];
+      }
+      for (let k = 0; k <= H; k++) { c.last[k] = ph[k]; re[k] = mag[k] * Math.cos(c.syn[k]); im[k] = mag[k] * Math.sin(c.syn[k]); }
+      for (let k = H + 1; k < N; k++) { re[k] = re[N - k]; im[k] = -im[N - k]; }
+      this.fft(true);
+      for (let k = 0; k < N; k++) { c.ola[k] += win[k] * re[k] / N; c.nrm[k] += win[k] * win[k]; }
+      for (let k = 0; k < Hs; k++) { c.q[(this.qw + k) % this.FQ] = c.nrm[k] > 1e-3 ? c.ola[k] / c.nrm[k] : 0; }   // finished samples
+      c.ola.copyWithin(0, Hs); c.ola.fill(0, c.ola.length - Hs); c.nrm.copyWithin(0, Hs); c.nrm.fill(0, c.nrm.length - Hs);
+    }
+    process(ins, outs, prm){
+      const inp = ins[0], out = outs[0], n = out[0].length, r = prm.ratio[0], N = this.N, Ha = this.Ha, FQ = this.FQ;
+      for (let i = 0; i < n; i++) {
+        for (let ch = 0; ch < 2; ch++) this.ch[ch].inp[this.ip] = inp && inp.length ? (inp[ch] || inp[0])[i] : 0;
+        this.ip = (this.ip + 1) & (N - 1);
+        if (this.fill < N) this.fill++;
+        if (++this.since >= Ha && this.fill >= N) {
+          this.since = 0; this.hsAcc += Ha * r; const Hs = Math.max(1, Math.floor(this.hsAcc)); this.hsAcc -= Hs;
+          for (let ch = 0; ch < 2; ch++) this.frame(this.ch[ch], Hs);
+          this.qw = (this.qw + Hs) % FQ; this.first = false;
+        }
+        // play the stretched sound back r times faster: same length as the input, pitch moved by r
+        const avail = (this.qw - Math.floor(this.qr) + FQ) % FQ;
+        for (let ch = 0; ch < out.length; ch++) {
+          const q = this.ch[Math.min(ch, 1)].q, a = Math.floor(this.qr), t = this.qr - a;
+          out[ch][i] = avail > 2 ? q[a % FQ] * (1 - t) + q[(a + 1) % FQ] * t : 0;
+        }
+        if (avail > 2) { this.qr += r; if (this.qr >= FQ) this.qr -= FQ; }
+        if (avail > N * 6) this.qr = (this.qw - N * 2 + FQ) % FQ;   // (never fall far behind)
+      }
+      return true;
+    }
+  }
+  registerProcessor('wave-pitch', WavePitch);`;
+  function setShift(ratio){
+    if (!P.pre) return;
+    const on = Math.abs(ratio - 1) > .001;
+    if (on && !P.shift) {   // load the shifter the first time it's needed, then try again
+      if (!P.shiftLoad && P.ctx.audioWorklet) P.shiftLoad = P.ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([SHIFTER], { type: 'application/javascript' })))
+        .then(() => { P.shift = new AudioWorkletNode(P.ctx, 'wave-pitch', { outputChannelCount: [2] }); P.shift.connect(P.eq[0]); applyAudio(); }).catch(() => {});
+      return;
+    }
+    if (P.shift) P.shift.parameters.get('ratio').value = on ? ratio : 1;
+    if (on === P.shifting) return;
+    try { P.pre.disconnect(); P.pre.connect(on ? P.shift : P.eq[0]); P.shifting = on; } catch (e) {}
+  }
+  // what a playlist's sound settings ask for: speed (with or without its pitch), a separate pitch, and reverb
+  function soundFor(s){
+    const fx = plFx(), sp = fx && +fx.speed > 0 ? clamp(+fx.speed, .5, 1.5) : 1, semi = fx ? clamp(+fx.pitch || 0, -12, 12) : 0;
+    if (!fx || (Math.abs(sp - 1) < .001 && !semi && !fx.link)) return { rate: clamp((+s.speed || 100) / 100, .25, 4), keep: s.keepPitch, ratio: 1 };   // (nothing set: Settings → Playback decides)
+    if (fx.link) return { rate: sp, keep: false, ratio: 1 };   // pitch follows speed, like slowed / nightcore songs (the browser does it: best quality)
+    return { rate: sp, keep: true, ratio: Math.pow(2, semi / 12) };
+  }
   function set8D(on){ if (!P.pan || P.is8d === on) return; try { P.master.disconnect(); P.master.connect(on ? P.pan : P.sleepGain); P.is8d = on; } catch (e) {} }
-  function fxFor(){ return on8d() ? { reverb: 14, room: 'hall' } : { reverb: 0, room: 'hall' }; }   // (reverb by itself was removed; 8D adds a little room)
+  function fxFor(){ const fx = plFx(), r = clamp(+(fx && fx.reverb) || 0, 0, 100); return { reverb: Math.max(r, on8d() ? 14 : 0), room: (fx && ['room', 'hall', 'cathedral'].includes(fx.room)) ? fx.room : 'hall' }; }   // (8D adds a little room by itself)
   const canFade = () => !!P.master || CAN_SET_VOLUME;
   const vol01 = () => S.pmute ? 0 : PHONE_VOLUME ? 1 : st().volume / 100;
   // up to 200% when the sound engine is on (it can make the sound louder than the file); otherwise 100%
@@ -1780,7 +2043,8 @@ const Player = (() => {
       if (P.conv.buffer !== impulse(fx.room)) P.conv.buffer = impulse(fx.room);
       P.wet.gain.value = w * 1.1; P.dry.gain.value = 1 - w * .45; set8D(on8d());
     } else els.forEach((e, k) => e.volume = clamp(P.lvl[k] * v, 0, 1));
-    els.forEach(e => { e.playbackRate = s.speed / 100; e.preservesPitch = e.mozPreservesPitch = e.webkitPreservesPitch = s.keepPitch; });
+    const snd = soundFor(s); setShift(P.master ? snd.ratio : 1);
+    els.forEach(e => { e.playbackRate = snd.rate; e.preservesPitch = e.mozPreservesPitch = e.webkitPreservesPitch = snd.keep; });
   }
   function setLvl(k, v){ P.lvl[k] = v; clearInterval(P.ft[k]); if (P.fades[k]) { const g = P.fades[k].gain; g.cancelScheduledValues(P.ctx.currentTime); g.value = v; } else els[k].volume = clamp(v * vol01(), 0, 1); }
   function ramp(k, to, secs){
@@ -2355,9 +2619,10 @@ const Player = (() => {
     const on = !!m && !!S.settings.playerBar && !!S.user;
     b.hidden = !on; document.body.classList.toggle('has-pbar', on);
     if (!on) { b.innerHTML = ''; b.dataset.id = ''; return; }
-    if (!force && b.dataset.id === m.id && b.dataset.e8 === String(!!P.is8d) && b.innerHTML) return;
-    b.dataset.id = m.id; b.dataset.e8 = String(!!P.is8d); const s = st(), vol = s.volume;
-    b.innerHTML = `<div class="pb-who" data-pl-act="big" title="Open big view">${songIcon(m)}<div class="meta"><div class="t">${esc(m.title)}${P.is8d ? '<span class="chip8d">8D</span>' : ''}</div><div class="r">${esc(m.artist)}</div></div></div>
+    const fxk = String(!!P.is8d) + (plFx() ? +plFx().speed || 1 : 1);
+    if (!force && b.dataset.id === m.id && b.dataset.e8 === fxk && b.innerHTML) return;
+    b.dataset.id = m.id; b.dataset.e8 = fxk; const s = st(), vol = s.volume;
+    b.innerHTML = `<div class="pb-who" data-pl-act="big" title="Open big view">${songIcon(m)}<div class="meta"><div class="t">${esc(m.title)}${P.is8d ? '<span class="chip8d">8D</span>' : ''}${(() => { const fx = plFx(), sp = fx && +fx.speed > 0 ? +fx.speed : 1; return Math.abs(sp - 1) > .001 ? `<span class="chip8d">${sp.toFixed(2).replace(/0$/, '')}×</span>` : ''; })()}</div><div class="r">${esc(m.artist)}</div></div></div>
       <div class="pb-mid"><div class="pb-ctl"><button class="iconbtn pb-x${s.shuffle ? ' on' : ''}" data-pl-act="shuffle" title="Shuffle">${ic('shuffle', 17)}</button><button class="iconbtn" data-pl-act="prev" title="Previous">${ic('prev', 19)}</button><button class="playbtn" data-pl-act="toggle" title="Play or pause">${ic(playing() ? 'pause' : 'play', 20)}</button><button class="iconbtn" data-pl-act="next" title="Next">${ic('next', 19)}</button>${repBtn(17).replace('class="iconbtn', 'class="iconbtn pb-x')}</div>
         <div class="seekrow"><span data-t="cur">0:00</span><div class="seekwrap"><input type="range" class="seek" min="0" max="1000" value="0" aria-label="Seek"></div><span data-t="dur">${fmtDur(m.duration)}</span></div></div>
       <div class="pb-right">${PHONE_VOLUME ? '' : `<button class="iconbtn" data-pl-act="mute" title="Mute">${ic(vol ? 'vol' : 'mute', 18)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume">`}<button class="iconbtn" data-pl-act="big" title="Open big view">${ic('expand', 18)}</button></div>`;
@@ -2424,6 +2689,7 @@ const Player = (() => {
     const m = cur();
     document.body.classList.toggle('is-playing', playing());
     const nc = $('#plNow');
+    try { renderGHero(); } catch (e) {}
     if (!m) { P.renderedId = null; if (nc) nc.hidden = true; $('#big').innerHTML = ''; paintBar(null); renderBanner(); markPlaying(); return; }
     paintBar(m, force);
     if (force || P.renderedId !== m.id) {
@@ -2553,9 +2819,7 @@ const Player = (() => {
       : vid ? { playing: false, idle: true, status: 'cinema', title: vid.title, since: vid.since }
       : { playing: false, idle: true, since: P.idleAt };
     info.buttons = PRESENCE_BUTTONS;   // "Download" and "Discord" under your status (other people see them; Discord hides your own)
-    const cover = on && st().discordCovers ? coverFor(m, () => { lastPresence = ''; desktopPresence(); }) : null;
-    if (cover) info.small = { image: cover, text: m.title };   // the little circle: the song's real cover, found online
-    const key = on ? [info.title, info.artist, info.playlist, Math.round((Date.now() / 1000 - info.position / info.rate) / 3), Math.round(info.duration), info.rate, cover || ''].join('|') : (info.idle ? (info.status || 'idle') + (info.title || '') + info.since : 'off');
+    const key = on ? [info.title, info.artist, info.playlist, Math.round((Date.now() / 1000 - info.position / info.rate) / 3), Math.round(info.duration), info.rate].join('|') : (info.idle ? (info.status || 'idle') + (info.title || '') + info.since : 'off');
     if (key === lastPresence) return; lastPresence = key;
     try { d.presence(info); } catch (er) {}
   }
@@ -2581,7 +2845,7 @@ const Player = (() => {
   } catch (e) {}
 
   return { start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop,
-    pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, is8D: () => !!P.is8d, audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, boosted: !!P.boosted }), toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
+    pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, is8D: () => !!P.is8d, soundState: () => ({ rate: els[P.active].playbackRate, keep: els[P.active].preservesPitch, shifting: !!P.shifting, ratio: P.shift ? P.shift.parameters.get('ratio').value : 1, reverb: P.wet ? Math.round(P.wet.gain.value / 1.1 * 100) : 0 }), audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, boosted: !!P.boosted }), toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
     get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
     syncSet(ids){   // the setlist was reordered or changed while it is playing
       if (P.src?.type !== 'setlist' || !P.order.length) return; const c = P.order[P.i], was = P.i;
@@ -2602,16 +2866,20 @@ const isPreview = (() => { try { return !!window.waveDesktop || location.protoco
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); if (PHONE_BLOCK) return; deferredPrompt = e; });
 addEventListener('appinstalled', () => { deferredPrompt = null; renderInstall(true); });
 let instPlat = null;
-/* The computer installer. The build workflow publishes "Wave Setup.exe" in a GitHub release called "desktop"; this asks GitHub where it is. */
+/* The computer installers. The build workflow publishes them in a GitHub release called "desktop" (Wave Setup.exe, Wave-x64.AppImage, Wave-x64.deb and the arm64 ones); this asks GitHub where they are. */
 const REPO = (() => { const h = location.hostname.match(/^([^.]+)\.github\.io$/), seg = location.pathname.split('/').filter(Boolean)[0]; return h && seg ? `${h[1]}/${seg}` : 'evillightskin/Wave'; })();
-let desktopDL = null;   // null = not asked yet · false = nothing published (or no internet) · { exe, dmg, page }
+let desktopDL = null;   // null = not asked yet · false = nothing published (or no internet) · { exe, dmg, appimage, appimageArm, deb, debArm, page }
 let dlBusy = false;
 async function findDesktop(){
   if (desktopDL !== null || dlBusy) return; dlBusy = true;
   let found = false;
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/desktop`, { headers: { Accept: 'application/vnd.github+json' } });
-    if (r.ok) { const j = await r.json(), pick = ext => ((j.assets || []).find(a => String(a.name).toLowerCase().endsWith(ext)) || {}).browser_download_url || ''; found = { exe: pick('.exe'), dmg: pick('.dmg') }; }
+    if (r.ok) {   // Windows .exe, Mac .dmg, and for Linux / ChromeOS an AppImage and a .deb for normal (x64) and ARM (arm64) computers
+      const j = await r.json(), as = j.assets || [], arm = n => /arm64|aarch64/i.test(n);
+      const pick = (ext, wantArm) => ((as.find(a => { const n = String(a.name).toLowerCase(); return n.endsWith(ext) && (wantArm === undefined || arm(n) === wantArm); }) || {}).browser_download_url) || '';
+      found = { exe: pick('.exe'), dmg: pick('.dmg'), appimage: pick('.appimage', false), appimageArm: pick('.appimage', true), deb: pick('.deb', false), debArm: pick('.deb', true) };
+    }
     else if (r.status !== 404) found = { page: `https://github.com/${REPO}/releases/tag/desktop` };   // (GitHub is busy: send people to the page instead)
   } catch (e) {}
   desktopDL = found; dlBusy = false;
@@ -2624,6 +2892,7 @@ const isPhoneDevice = (() => {
   if (window.waveDesktop) return false;
   const ua = navigator.userAgent, pf = navigator.platform || '';
   if (isIOS || /Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
+  if (/CrOS/.test(ua)) return false;   // a Chromebook folded into a tablet is still a computer: Wave installs on it
   try { return !/Win|Mac/i.test(pf) && navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches; } catch (e) { return false; }
 })();
 const PHONE_BLOCK = isPhoneDevice && !window.__WAVE_TEST_PHONE;   // (__WAVE_TEST_PHONE exists only for the automated tests of the phone player; nothing on a phone can set it)
@@ -2636,7 +2905,7 @@ function renderInstall(){
   if (siteLoading) return; siteLoading = true;
   const sc = document.createElement('script'); sc.src = 'site.js?b=' + BUILD;
   sc.onload = () => { if (window.WaveSiteRender && $('#install').classList.contains('on')) window.WaveSiteRender(); };
-  sc.onerror = () => { siteLoading = false; if (!$('#install .s-fallback')) $('#install').insertAdjacentHTML('beforeend', `<div class="s-fallback" style="text-align:center;padding:40px 20px"><h1 class="brand" style="font-size:56px">Wave<b>.mp4</b></h1><p style="color:var(--muted);margin:12px 0 20px">Your music and movies, fully offline.</p><a class="btn primary" href="https://github.com/${REPO}/releases/tag/desktop">Download for Windows</a></div>`); };
+  sc.onerror = () => { siteLoading = false; if (!$('#install .s-fallback')) $('#install').insertAdjacentHTML('beforeend', `<div class="s-fallback" style="text-align:center;padding:40px 20px"><h1 class="brand" style="font-size:56px">Wave<b>.mp4</b></h1><p style="color:var(--muted);margin:12px 0 20px">Your music and movies, fully offline.</p><a class="btn primary" href="https://github.com/${REPO}/releases/tag/desktop">Download Wave</a><p style="color:var(--muted);margin-top:12px;font-size:13px">For Windows, Linux and ChromeOS</p></div>`); };
   document.head.appendChild(sc);
 }
 
@@ -2781,7 +3050,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 34;
+const APP_VERSION = 1, BUILD = 35;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 const FEATURES = [
   'A black hole start-up animation — or your own video, trimmed in Wave — and your own start-up sound',
@@ -2803,7 +3072,12 @@ const FEATURES = [
   'Community: your profile button at the top, and the people list (coming soon)',
   'Developer mode at the bottom of Settings (developers only)',
   '8D audio for any playlist',
-  'Discord status: Download and Discord buttons, and the song’s cover in the little circle',
+  'Speed, pitch and reverb for any playlist (with Slowed + reverb and Nightcore presets)',
+  'Discord status: Download and Discord buttons',
+  'Themes (Settings → Themes): keep the OG look or switch to the new Glass look — an icon sidebar, a big “My Wave” home, glassy panels and a two-pane Settings',
+  'Wave for Linux and ChromeOS (AppImage and .deb, also for ARM computers)',
+  'A new website, with a download button for your computer and a menu for the others',
+  'Profiles say “Member since” and the date (“Joined today” only on the day you joined)',
   'With everything hidden, the black hole drifts around the screen',
   'Change your name any time in Settings → Account',
   'Opens by itself when your computer starts, if you want',
@@ -2902,12 +3176,13 @@ function updateClock(){
 }
 function setPage(p){
   Sel.stop();
+  const was = ($('.page.on')?.id || '').slice(5); if (was && was !== p && p === 'settings') S.lastPage = was;
   $$('.nav button[data-page]').forEach(b => b.classList.toggle('on', b.dataset.page === p));
   $$('.page').forEach(pg => pg.classList.toggle('on', pg.id === 'page-' + p));
   $('#content').scrollTop = 0;
   if (p === 'settings') { S.snapshot = JSON.stringify(S.settings); renderSettings(); }
   if (p === 'playlists') renderPlaylistsPage();
-  if (p === 'home') renderMilestones();
+  if (p === 'home') { renderMilestones(); renderGHome(); }
   if (p === 'wrapped') renderWrapped();
   if (p === 'community') renderCommunity();
   if (p === 'cinema') { if (window.WaveCinema) WaveCinema.render(); else $('#page-cinema').innerHTML = `<h1 class="page-title">Cinema</h1><div class="empty"><div class="big">${ic('film', 30)}</div><b>Cinema isn\'t installed</b>The file cinema.js is missing next to index.html. Upload it and reopen Wave.</div>`; }
@@ -3105,7 +3380,7 @@ function renderQueue(){
   $('#qList').innerHTML = q.length ? q.map(m => songRow(m, 'queue')).join('') :
     `<button class="drop" id="dropZone"><span class="big">${ic('upload', 30)}</span><b>Drop songs or folders here</b>or tap to choose files. Any audio or video file works. Videos play as audio only.</button>`;
   $('#addAllPl').hidden = !q.length; $('#selBtn').hidden = !q.length; $('#qFoot').hidden = !q.length;
-  updateQueueTotals(); renderMilestones(); Sel.refresh('#qList');
+  updateQueueTotals(); renderMilestones(); Sel.refresh('#qList'); renderGHome();
 }
 async function removeFromQueue(ids, silent){
   for (const id of ids) { const m = mediaById(id); if (!m) continue; m.inQueue = false; await DB.put('media', m); }
@@ -3261,18 +3536,46 @@ function openPlaylistEditor(p){
   };
   $('#plSave').onclick = save; $('#plName').onkeydown = e => { if (e.key === 'Enter') save(); };
 }
-function openFx(p){
-  p.fx ||= { reverb: 0, room: 'hall' };
-  const engine = S.settings.fxEngine;
-  openModal(`<h3>Reverb · ${esc(p.name)}</h3><p class="sub">These effects apply whenever you play this playlist.${engine ? '' : ' Turn on “Sound effects engine” in Settings › Playback to use reverb.'}</p>
-    <div class="stack" style="padding:0 0 14px"><div class="top"><span>Reverb amount</span><span class="val" id="fxVal">${p.fx.reverb}%</span></div><input type="range" id="fxRev" min="0" max="100" value="${p.fx.reverb}" style="--p:${p.fx.reverb}%" ${engine ? '' : 'disabled'}></div>
-    <div class="stack" style="padding:0 0 16px"><div class="top"><span>Space</span></div><div class="seg" id="fxRoom">${[['room', 'Room'], ['hall', 'Hall'], ['cathedral', 'Cathedral']].map(([v, l]) => `<button data-room="${v}" class="${p.fx.room === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
-    <div class="m-row"><button class="btn ghost" id="fxOff">Turn off</button><button class="btn primary" data-m="close">Done</button></div>`);
-  const upd = async () => { await savePl(p); if (Player.src?.id === p.id) Player.applyAudio(); };
-  $('#fxRev').oninput = e => { p.fx.reverb = +e.target.value; e.target.style.setProperty('--p', p.fx.reverb + '%'); $('#fxVal').textContent = p.fx.reverb + '%'; upd(); };
-  $$('[data-room]').forEach(b => b.onclick = () => { p.fx.room = b.dataset.room; $$('[data-room]').forEach(x => x.classList.toggle('on', x === b)); upd(); });
-  $('#fxOff').onclick = () => { p.fx.reverb = 0; upd(); closeModal(); toast('Reverb off'); };
+// A playlist's sound: speed, pitch and reverb. Used whenever you play that playlist.
+const SOUND_PRESETS = { normal: { speed: 1, pitch: 0, link: false, reverb: 0 }, slowed: { speed: .85, pitch: 0, link: true, reverb: 30, room: 'hall' }, nightcore: { speed: 1.25, pitch: 0, link: true, reverb: 0 } };
+const semiOf = sp => Math.round(12 * Math.log2(sp) * 10) / 10;
+function openSound(p){
+  p.fx = { reverb: 0, room: 'hall', ...(p.fx || {}) };
+  const f = p.fx, engine = S.settings.fxEngine && !isIOS;
+  f.speed = +f.speed > 0 ? +f.speed : 1; f.pitch = +f.pitch || 0; f.link = !!f.link;
+  const sl = (id, min, max, step, v, pct) => `<input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}" style="--p:${pct}%">`;
+  openModal(`<h3>Speed &amp; pitch · ${esc(p.name)}</h3><p class="sub">Used whenever you play this playlist.${engine ? '' : ' Pitch and reverb need “Sound effects engine” (Settings → Playback).'}</p>
+    <div class="seg snd-pre" id="sndPre">${[['normal', 'Normal'], ['slowed', 'Slowed + reverb'], ['nightcore', 'Nightcore']].map(([k, l]) => `<button data-pre="${k}">${l}</button>`).join('')}</div>
+    <div class="snd-row"><div class="top"><span>Speed</span><b id="sndSpV"></b></div>${sl('sndSp', .5, 1.5, .05, f.speed, (f.speed - .5) * 100)}</div>
+    <label class="snd-tog"><span><b>Pitch follows speed</b><small>Slower sounds deeper, faster sounds higher — like slowed and nightcore songs</small></span><input type="checkbox" id="sndLink"${f.link ? ' checked' : ''}><span class="sw"></span></label>
+    <div class="snd-row" id="sndPitchRow"><div class="top"><span>Pitch</span><b id="sndPiV"></b></div>${sl('sndPi', -12, 12, 1, f.pitch, (f.pitch + 12) / 24 * 100)}</div>
+    <div class="snd-row"><div class="top"><span>Reverb</span><b id="sndRvV"></b></div>${sl('sndRv', 0, 100, 1, f.reverb, f.reverb)}</div>
+    <div class="seg snd-room" id="sndRoom">${[['room', 'Room'], ['hall', 'Hall'], ['cathedral', 'Cathedral']].map(([v, l]) => `<button data-room="${v}">${l}</button>`).join('')}</div>
+    <div class="m-row"><button class="btn ghost" id="sndReset">${ic('reset', 16)}Reset</button><button class="btn primary" data-m="close">Done</button></div>`);
+  let saveT = 0;
+  const save = () => { clearTimeout(saveT); saveT = setTimeout(async () => { await savePl(p); renderPlaylistsPage(); }, 250); if (Player.src?.type === 'playlist' && Player.src.id === p.id) { Player.applyAudio(); Player.render(true); } };
+  const paint = () => {
+    const fx2 = (v, d) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+    $('#sndSpV').textContent = f.speed.toFixed(2) + '×';
+    $('#sndPiV').textContent = f.link ? `${fx2(semiOf(f.speed), 1)} (follows speed)` : f.pitch ? `${fx2(f.pitch, 0)} semitone${Math.abs(f.pitch) === 1 ? '' : 's'}` : 'Normal';
+    $('#sndRvV').textContent = f.reverb ? f.reverb + '%' : 'Off';
+    $('#sndPi').disabled = f.link || !engine; $('#sndPitchRow').classList.toggle('off', f.link || !engine); $('#sndRv').disabled = !engine;
+    if (f.link) { $('#sndPi').value = clamp(Math.round(semiOf(f.speed)), -12, 12); }
+    [['sndSp', (f.speed - .5) * 100], ['sndPi', (+$('#sndPi').value + 12) / 24 * 100], ['sndRv', f.reverb]].forEach(([id, pc]) => $('#' + id).style.setProperty('--p', pc + '%'));
+    $$('#sndRoom [data-room]').forEach(b => b.classList.toggle('on', b.dataset.room === (f.room || 'hall')));
+    const pre = Object.entries(SOUND_PRESETS).find(([, v]) => Math.abs(v.speed - f.speed) < .001 && v.link === f.link && (v.link || v.pitch === f.pitch) && v.reverb === f.reverb);
+    $$('#sndPre [data-pre]').forEach(b => b.classList.toggle('on', !!pre && b.dataset.pre === pre[0]));
+  };
+  $('#sndSp').oninput = e => { f.speed = Math.round(+e.target.value * 100) / 100; paint(); save(); };
+  $('#sndPi').oninput = e => { f.pitch = +e.target.value; paint(); save(); };
+  $('#sndRv').oninput = e => { f.reverb = +e.target.value; paint(); save(); };
+  $('#sndLink').onchange = e => { f.link = e.target.checked; if (!f.link) f.pitch = 0; paint(); save(); };
+  $$('#sndRoom [data-room]').forEach(b => b.onclick = () => { f.room = b.dataset.room; paint(); save(); });
+  $$('#sndPre [data-pre]').forEach(b => b.onclick = () => { Object.assign(f, { room: 'hall' }, SOUND_PRESETS[b.dataset.pre]); $('#sndSp').value = f.speed; $('#sndPi').value = f.pitch; $('#sndRv').value = f.reverb; $('#sndLink').checked = f.link; paint(); save(); });
+  $('#sndReset').onclick = () => { Object.assign(f, SOUND_PRESETS.normal, { room: 'hall' }); $('#sndSp').value = 1; $('#sndPi').value = 0; $('#sndRv').value = 0; $('#sndLink').checked = false; paint(); save(); };
+  paint();
 }
+const soundSet = p => { const f = p.fx || {}; return (+f.speed > 0 && Math.abs(+f.speed - 1) > .001) || !!+f.pitch || !!+f.reverb; };
 // 8D audio for a playlist: while it plays, the music circles around your head (best with headphones)
 async function toggle8D(p){
   if (!S.settings.fxEngine || isIOS) return toast('8D needs “Sound effects engine” — turn it on in Settings → Playback');
@@ -3313,6 +3616,7 @@ function paintSongList(p){
 }
 function renderPlaylistsPage(){
   const page = $('#page-playlists'); if (!S.user) return;
+  renderGHome();
   if (S.setView) return renderSetlist();
   const st = S.settings, p = S.openPl && plById(S.openPl);
   if (S.openPl && !p) S.openPl = null;
@@ -3326,6 +3630,7 @@ function renderPlaylistsPage(){
           <button class="btn sm primary" data-pp="play" ${songs.length ? '' : 'disabled'}>${ic('play', 16)}Play</button>
           <button class="btn sm ghost" data-pp="shuffle" ${songs.length ? '' : 'disabled'}>${ic('shuffle', 16)}Shuffle</button>
           <button class="btn sm ghost" data-pp="flow" title="Choose whether the music carries on to the next song by itself">${flowLabel()}</button>
+          <button class="btn sm ghost${soundSet(p) ? ' is-on' : ''}" data-pp="sound">${ic('sliders', 16)}Speed &amp; pitch</button>
           <button class="btn sm ghost${p.fx && p.fx.e8d ? ' is-on' : ''}" data-pp="8d" aria-pressed="${!!(p.fx && p.fx.e8d)}">${ic('orbit', 16)}8D audio</button>
           <button class="btn sm ghost" data-pp="add">${ic('plus', 16)}Add songs</button>
           <button class="btn sm ghost" data-pp="select" ${songs.length ? '' : 'disabled'}>${ic('check', 16)}Select</button>
@@ -3388,7 +3693,7 @@ $('#page-playlists').addEventListener('click', e => {
     case 'select': Sel.start('#plSongs'); break;
     case 'shuffle': S.settings.shuffle = true; saveSettings(); Player.start(p.songs, { type: 'playlist', id: p.id }); break;
     case 'add': addSongsToOpen(p); break;
-    case 'fx': openFx(p); break;
+    case 'fx': case 'sound': openSound(p); break;
     case '8d': toggle8D(p); break;
     case 'edit': openPlaylistEditor(p); break;
     case 'pin': togglePin(p); break;
@@ -3959,6 +4264,7 @@ const R = (k, l, min, max, u, s, step) => ({ k, t: 'range', l, min, max, u, s, s
 const T = (k, l, s, extra) => ({ k, t: 'toggle', l, s, ...extra });
 const UI = [
   { id: 'account', g: 'Account', icon: 'user', items: [{ t: 'account' }] },
+  { id: 'themes', g: 'Themes', icon: 'theme', items: [{ t: 'themes' }] },
   { id: 'appearance', g: 'Appearance', icon: 'palette', items: [
     { t: 'sub', l: 'Font' },
     { k: 'font', t: 'font', l: 'Text font', s: 'Changes the lettering everywhere in Wave. Tap one to try it. Only fonts this device has are shown' },
@@ -4046,9 +4352,8 @@ const UI = [
     { t: 'sub', l: 'Widget', when: () => !!DESK2 },
     { ...T('widgetTop', 'Keep the widget on top of other windows'), when: () => !!DESK2 },
     { ...R('widgetAlpha', 'Widget background', 35, 100, '%', 'Lower lets your desktop show through'), when: () => !!DESK2 },
-    { t: 'sub', l: 'Discord status', when: () => !!DESK2 },
+    { t: 'sub', l: 'Discord status', when: () => !!DESK2 && !(DESKTOP.api >= 4) },
     { t: 'deskold', when: () => !!DESK2 && !(DESKTOP.api >= 4) },
-    { ...T('discordCovers', 'Show the song’s cover on Discord', 'The little circle on your status. Wave looks the song up online by name and artist to find its cover'), when: () => !!DESK2 },
     { t: 'sub', l: 'Start with your PC', when: () => !!DESK2 },
     { ...T('autoStart', 'Open Wave when the computer starts', 'Wave opens by itself after you sign in to Windows', { rerender: true }), when: () => !!DESK2 },
     { k: 'autoStartAs', t: 'seg', l: 'Open as', opts: [['full', 'Full window'], ['widget', 'Widget'], ['min', 'Minimized']], when: st => !!DESK2 && st.autoStart }] },
@@ -4097,6 +4402,7 @@ function ctrlHTML(o){
   const v = S.settings[o.k], sub = o.s ? `<small>${esc(o.s)}</small>` : '';
   switch (o.t) {
     case 'sub': return `<div class="subhead">${esc(o.l)}</div>`;
+    case 'themes': return themesHTML();
     case 'info': return `<div class="stack"><p class="note" style="font-size:13px">${esc(o.l)}</p></div>`;
     case 'font': { const fonts = [...(S.settings.myFont ? [['mine', [S.settings.myFont.name, fontStack('mine')]]] : []), ...Object.entries(FONTS).filter(([, f]) => !f[2] || fontHere(f[2]))];
       const cur = fonts.find(([id]) => id === (S.settings.font || 'system')) || fonts.find(([id]) => id === 'system'), fam = st => st.replace(/"/g, "'");
@@ -4108,9 +4414,9 @@ function ctrlHTML(o){
     case 'bootpreview': return `<div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="bootPreview">${ic('play', 15)}Watch the start-up${S.settings.bootSound ? ' with its sound' : ''}</button></div></div>`;
     case 'bootsound': { const b = S.settings.bootSound; return `<div class="stack"><div class="top"><span>Start-up sound<small>Plays as Wave opens, and Wave opens when it ends. Up to 10 seconds of it is played</small></span></div>${b ? `<div class="sndbox"><span class="sn">${esc(b.name)}<small>Start-up sound${b.dur ? ' · ' + Math.min(10, b.dur).toFixed(1) + ' seconds' : ''}</small></span><button class="btn sm ghost" data-act="bootPlay">${bootSnd ? ic('pause', 15) + 'Playing' : ic('play', 15) + 'Play'}</button></div>` : ''}<div class="btnrow"><button class="btn sm ${b ? 'ghost' : 'primary'}" data-act="bootUpload">${ic('upload', 16)}${b ? 'Use a different sound' : 'Upload a sound'}</button>${b ? '<button class="btn sm ghost" data-act="bootRemove">Remove it</button>' : ''}</div></div>`; }
     case 'keysounds': { const n = Object.values(S.settings.keySounds || {}).filter(Boolean).length; return `<div class="stack"><div class="top"><span>Same sound for every key<small>${n ? `${plural(n, 'shortcut')} ${n === 1 ? 'has' : 'have'} a sound` : 'No shortcut has a sound yet'}</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="ksndAll">${ic('upload', 16)}Upload one sound for all keys</button><button class="btn sm ghost" data-act="ksndClear" ${n ? '' : 'disabled'}>Remove all key sounds</button></div></div>`; }
-    case 'deskold': return `<div class="stack"><div class="deskcard upd"><span class="dc-ic">${ic('download', 22)}</span><span style="flex:1"><b>Get the new PC app</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">The Download and Discord buttons and the song’s cover on your Discord status need the newest installer. Download it and run it once — your songs and settings stay.</small></span><a class="btn sm primary" href="https://evillightskin.github.io/Wave/#download" target="_blank" rel="noopener noreferrer">${ic('download', 15)}Download</a></div></div>`;
+    case 'deskold': return `<div class="stack"><div class="deskcard upd"><span class="dc-ic">${ic('download', 22)}</span><span style="flex:1"><b>Get the new PC app</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">The Download and Discord buttons on your Discord status need the newest installer. Download it and run it once — your songs and settings stay.</small></span><a class="btn sm primary" href="https://evillightskin.github.io/Wave/#download" target="_blank" rel="noopener noreferrer">${ic('download', 15)}Download</a></div></div>`;
     case 'desk': return DESK2 ? `<div class="stack"><div class="deskcard"><span class="dc-ic">${ic('mini', 24)}</span><span style="flex:1"><b>Widget mode</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">Wave turns into a small player on your desktop. Drag it anywhere. The list button shows what's up next and your playlists; the arrows button brings the full Wave back.</small></span></div><button class="btn sm primary full" data-act="widgetOn" style="margin-top:10px">${ic('mini', 16)}Switch to widget mode</button></div>`
-      : `<div class="stack"><p class="note" style="font-size:13px">${DESKTOP ? 'Widget mode, opening with your PC and panic keys that work everywhere need the newest Wave for Windows. Download it from the Wave website and install it over this one — your music and settings stay.' : 'Widget mode and opening with your PC are part of the Wave app for Windows. Get it from the Wave website.'}</p></div>`;
+      : `<div class="stack"><p class="note" style="font-size:13px">${DESKTOP ? 'Widget mode, opening with your PC and panic keys that work everywhere need the newest Wave computer app. Download it from the Wave website and install it over this one — your music and settings stay.' : 'Widget mode and opening with your PC are part of the Wave computer app (Windows, Linux and ChromeOS). Get it from the Wave website.'}</p></div>`;
     case 'layout': { const ord = tabOrder(), hb = homeOrder(), st = S.settings, arrow = (attr, id, i, len, names) => `<button ${attr}="${id}:-1" aria-label="Move ${names[id]} up" ${i ? '' : 'disabled'}>${ic('up', 16)}</button><button ${attr}="${id}:1" aria-label="Move ${names[id]} down" ${i < len - 1 ? '' : 'disabled'}>${ic('down', 16)}</button>`;
       return `<div class="stack"><div class="top"><span>Home screen<small>The boxes on Home, top to bottom. Use the arrows to move one, make it half as wide (two halves sit side by side on a computer), or hide it</small></span></div>
         <div class="tabsort">${hb.map((id, i) => { const off = !!(st.homeHide || {})[id], half = !!(st.homeHalf || {})[id]; return `<div class="${off ? 'off' : ''}"><span>${HB_NAMES[id]}</span>${arrow('data-hbmove', id, i, hb.length, HB_NAMES)}<button class="txt" data-hbset="size:${id}">${half ? 'Half' : 'Full'}</button><button class="txt" data-hbset="hide:${id}">${off ? 'Hidden' : 'Shown'}</button></div>`; }).join('')}</div></div>
@@ -4136,12 +4442,103 @@ function ctrlHTML(o){
   }
   return '';
 }
+/* ---------- Themes: OG (the original look) and Glass ---------- */
+const THEMES = [['og', 'OG', 'The original Wave look: sidebar with names, panels and the big black hole.'], ['glass', 'Glass', 'An icon sidebar, a big “My Wave” home, glassy panels and a two-pane Settings.']];
+const isGlass = () => S.settings.theme === 'glass' && !DEMO;
+function applyTheme(){
+  document.documentElement.classList.toggle('th-glass', isGlass());
+  $$('.nav button[data-page]').forEach(b => { b.dataset.tip = b.querySelector('.tl')?.textContent || ''; });
+  const w = $('.nav .navw'); if (w) w.dataset.tip = 'Widget mode';
+}
+function themesHTML(){
+  const cur = isGlass() ? 'glass' : 'og';
+  return `<div class="th-cards">${THEMES.map(([id, name, d]) => `<button class="th-card${cur === id ? ' on' : ''}" data-theme-pick="${id}" aria-pressed="${cur === id}"><span class="th-prev ${id}"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="f"></i><i class="g"></i></span><b>${name}${cur === id ? '<em>In use</em>' : ''}</b><small>${d}</small></button>`).join('')}</div>`;
+}
+// Glass Settings: categories grouped on the left (with a search), one category on the right
+const SET_SECTIONS = [['Account', ['account']], ['Player', ['playback', 'keys']], ['Interface', ['themes', 'appearance', 'background', 'blackhole', 'startup']], ['Integrations', ['desktop']], ['Application', ['performance', 'backup', 'reset', 'dev']], ['Help', ['help']]];
+function setGroups(){
+  const g = visibleUI().map(x => ({ id: x.id, name: x.g, icon: x.icon }));
+  if (!DEMO) g.push({ id: 'dev', name: 'Developer', icon: 'code' });
+  g.push({ id: 'help', name: 'Help', icon: 'help' });
+  return g;
+}
+function glassSetNav(){
+  const gs = setGroups(), placed = new Set(SET_SECTIONS.flatMap(x => x[1]));
+  const secs = SET_SECTIONS.map(([t, ids]) => [t, ids.map(id => gs.find(g => g.id === id)).filter(Boolean)]);
+  const rest = gs.filter(g => !placed.has(g.id)); if (rest.length) secs[4][1].push(...rest);   // (a category added later lands under Application)
+  return `<div class="gs-title">Settings</div><label class="gs-search">${ic('search', 16)}<input id="gsSearch" type="search" placeholder="Search settings" autocomplete="off" spellcheck="false" aria-label="Search settings"></label>
+    ${secs.filter(s => s[1].length).map(([t, gs2]) => `<div class="gs-sec"><small>${t}</small>${gs2.map(g => `<button class="gs-item" data-jump="${g.id}">${ic(g.icon, 18)}<span>${esc(g.name)}</span></button>`).join('')}</div>`).join('')}<div class="gs-none" id="gsNone" hidden>Nothing found</div>`;
+}
+function helpGroupHTML(){
+  const it = (icon, t, d, attr) => `<${attr.startsWith('href') ? 'a' : 'button'} class="help-it" ${attr}><span class="hi">${ic(icon, 20)}</span><span><b>${t}</b><small>${d}</small></span></${attr.startsWith('href') ? 'a' : 'button'}>`;
+  return `<section class="group glass" id="set-help"><h4>${ic('help', 19)}Help</h4><div class="help-list">
+    ${it('spark', 'How it works', 'Adding songs, playlists, the queue and the player', 'data-act="how"')}
+    ${it('box', 'Terms', 'What you agreed to', 'data-act="terms"')}
+    ${it('people', 'Credits', 'Who made Wave', 'data-act="credits"')}
+    ${it('share', 'Join the Discord', 'Ask questions, report a bug, see what’s coming', `href="https://discord.gg/nFFr3zE9Dg" target="_blank" rel="noopener noreferrer"`)}
+  </div></section>`;
+}
+function showSetGroup(id, quiet){
+  const ok = id && document.getElementById('set-' + id) ? id : 'account';
+  S.setCur = ok;
+  $$('#setList > .group').forEach(g => g.classList.toggle('cur', g.id === 'set-' + ok));
+  $$('#setNav .gs-item').forEach(b => b.classList.toggle('on', b.dataset.jump === ok));
+  if (!quiet) $('#setList').scrollTop = 0;
+}
+document.addEventListener('input', e => {
+  if (e.target.id !== 'gsSearch') return;
+  const q = e.target.value.trim().toLowerCase(); let first = null;
+  $$('#setNav .gs-item').forEach(b => { const sec = document.getElementById('set-' + b.dataset.jump), hit = !q || (b.textContent + ' ' + (sec ? sec.textContent : '')).toLowerCase().includes(q); b.hidden = !hit; if (hit && !first) first = b.dataset.jump; });
+  $$('#setNav .gs-sec').forEach(s => { s.hidden = !s.querySelector('.gs-item:not([hidden])'); });
+  $('#gsNone').hidden = !!first;
+  if (q && first && !$(`#setNav .gs-item[data-jump="${S.setCur}"]:not([hidden])`)) showSetGroup(first);
+});
+document.addEventListener('keydown', e => { if (e.target.id === 'gsSearch' && e.key === 'Enter') { const b = $('#setNav .gs-item:not([hidden])'); if (b) showSetGroup(b.dataset.jump); } });
+
+/* ---------- Glass Home: the “My Wave” hero and the playlist row ---------- */
+let gHeroKey = '';
+function renderGHero(){
+  const box = $('#gHero'); if (!box || !isGlass() || !S.user) { gHeroKey = ''; return; }
+  const m = Player.cur(), pls = sortedPls(), songs = S.media.length, on = !!m && Player.isPlaying();
+  const key = [m?.id, on, songs, pls.length, pls.slice(0, 3).map(p => p.id + p.updated).join()].join('|'); if (key === gHeroKey) return; gHeroKey = key;
+  const top = pls.find(p => p.songs.some(mediaById));
+  const stat = [songs ? plural(songs, 'song') : 'No songs yet', pls.length ? plural(pls.length, 'playlist') : ''].filter(Boolean).join(' · ');
+  const right = m ? `<div class="gh-np" data-gh="big" role="button" tabindex="0" title="Open big view">${songIcon(m)}<small>${on ? 'Now playing' : 'Paused'}</small><b>${esc(m.title)}</b><span>${esc(m.artist)}</span></div>`
+    : pls.length ? `<div class="gh-stack" aria-hidden="true">${pls.slice(0, 3).reverse().map(p => plIcon(p, 'gs-c')).join('')}</div>` : '';
+  box.innerHTML = `<p class="gh-sub">${stat}</p><div class="gh-btns">${m ? `<button class="btn primary" data-gh="toggle">${ic(on ? 'pause' : 'play', 18)}${on ? 'Pause' : 'Resume'}</button>` : top ? `<button class="btn primary" data-gh="play" data-id="${top.id}">${ic('play', 18)}Play ${esc(top.name)}</button>` : ''}
+    <button class="btn ghost" data-gh="add">${ic('plus', 18)}Add music</button></div>${right}`;
+}
+function renderGHome(){
+  if (!isGlass() || !S.user) { const r = $('#gRows'); if (r && r.innerHTML) r.innerHTML = ''; gHeroKey = ''; const h = $('#gHero'); if (h) h.innerHTML = ''; return; }
+  renderGHero();
+  const pls = sortedPls(), cur = Player.src?.type === 'playlist' ? Player.src.id : null, on = Player.isPlaying();
+  $('#gRows').innerHTML = `<div class="g-row"><div class="g-row-h"><h2>Your playlists</h2><button data-gopage="playlists">See all</button></div><div class="g-scroll">
+    ${pls.map(p => { const n = p.songs.filter(mediaById).length, here = cur === p.id; return `<div class="g-card glass" data-gopen="${p.id}" role="button" tabindex="0"><div class="gpw">${plIcon(p, 'gpc')}${n ? `<button class="gplay${here ? ' on' : ''}" data-gplay="${p.id}" aria-label="${here && on ? 'Pause' : 'Play'} ${esc(p.name)}">${ic(here && on ? 'pause' : 'play', 18)}</button>` : ''}</div><b>${esc(p.name)}</b><small>${p.pinned ? 'Pinned · ' : ''}${plural(n, 'song')}</small></div>`; }).join('')}
+    <div class="g-card g-new glass" data-gnew role="button" tabindex="0"><div class="gpw"><div class="gpc">${ic('plus', 34)}</div></div><b>New playlist</b><small>Make one</small></div></div></div>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-gh],[data-gplay],[data-gopen],[data-gnew]'); if (!t || !isGlass()) return;
+  if (t.dataset.gplay) { e.stopPropagation(); const p = plById(t.dataset.gplay); if (!p) return; if (Player.src?.type === 'playlist' && Player.src.id === p.id && Player.cur()) Player.toggle(); else Player.start(p.songs, { type: 'playlist', id: p.id }); setTimeout(renderGHome, 60); return; }
+  if (t.dataset.gopen) { S.openPl = t.dataset.gopen; S.setView = false; S.songSearch = ''; setPage('playlists'); return; }
+  if (t.hasAttribute('data-gnew')) { S.openPl = null; S.setView = false; setPage('playlists'); openPlaylistEditor(null); return; }
+  switch (t.dataset.gh) {
+    case 'toggle': Player.toggle(); break;
+    case 'play': { const p = plById(t.dataset.id); if (p) Player.start(p.songs, { type: 'playlist', id: p.id }); break; }
+    case 'add': $('#fileIn').click(); break;
+    case 'big': Player.openBig(); break;
+  }
+  setTimeout(renderGHero, 60);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('[data-gopen],[data-gnew],.gh-np')) e.target.click(); });
+
 function renderSettings(){
-  $('#setNav').innerHTML = visibleUI().map(g => `<button data-jump="${g.id}">${ic(g.icon, 16)}${esc(g.g)}</button>`).join('');
+  const glass = isGlass();
+  $('#setNav').innerHTML = glass ? glassSetNav() : visibleUI().map(g => `<button data-jump="${g.id}">${ic(g.icon, 16)}${esc(g.g)}</button>`).join('');
   $('#setList').innerHTML = visibleUI().map(g => `<section class="group glass" id="set-${g.id}"><h4>${ic(g.icon, 19)}${esc(g.g)}</h4>${g.items.map(ctrlHTML).join('')}</section>`).join('') + (DEMO ? '' : devRowHTML());
+  if (glass) { $('#setList').insertAdjacentHTML('beforeend', (DEMO ? '' : `<section class="group glass" id="set-dev"><h4>${ic('code', 19)}Developer</h4>${devRowHTML()}</section>`) + helpGroupHTML()); showSetGroup(S.setCur, true); }
   paintAvatar(); paintBgPreview(); updateUndo(); paintKeys();
 }
-function rerenderKeepScroll(){ const c = $('#content'), y = c.scrollTop; renderSettings(); c.scrollTop = y; }
+function rerenderKeepScroll(){ const c = $('#content'), y = c.scrollTop, y2 = $('#setList').scrollTop; renderSettings(); c.scrollTop = y; $('#setList').scrollTop = y2; }
 function paintBgPreview(){
   const p = $('#bgPrev'); if (!p) return;
   const on = S.settings.bgImage && bgURL;
@@ -4157,6 +4554,7 @@ function setSetting(k, v){
   if (k === 'volume') Player.setVolume(v);
   if (['songDensity', 'nowPlayingBanner'].includes(k)) renderPlaylistsPage();
   if (k === 'playerBar') Player.render(true);
+  if (k === 'theme') { renderGHome(); Player.render(true); }
   if (k === 'autoStart' || k === 'autoStartAs') syncAutoStart();
   if (k === 'globalKeys' || k === 'keysOn') syncGlobalKeys();
   if (k === 'widgetTop' || k === 'widgetAlpha' || k === 'font') Widget.sync();
@@ -4164,7 +4562,7 @@ function setSetting(k, v){
   if (k === 'cursorSize' || k === 'cursorPoint') applyCursor();
   if (['cursorFx', 'cursorFxColor', 'cursorFxSize', 'accent'].includes(k)) CurFx.apply();
 }
-$('#setNav').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (b) $('#set-' + b.dataset.jump).scrollIntoView({ behavior: S.settings.reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
+$('#setNav').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (b && isGlass()) { showSetGroup(b.dataset.jump); return; } if (b) $('#set-' + b.dataset.jump).scrollIntoView({ behavior: S.settings.reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
 const list = $('#setList');
 list.addEventListener('input', e => {
   const r = e.target.closest('[data-range]'), c = e.target.closest('[data-color]');
@@ -4173,6 +4571,7 @@ list.addEventListener('input', e => {
 });
 list.addEventListener('change', e => { if (e.target.matches('[data-color="btnColor"]')) rerenderKeepScroll(); });   // (shows “Use the accent” once you've picked a colour)
 list.addEventListener('click', e => {
+  const tp = e.target.closest('[data-theme-pick]'); if (tp) { if (S.settings.theme !== tp.dataset.themePick) { setSetting('theme', tp.dataset.themePick); S.setCur = 'themes'; rerenderKeepScroll(); toast(tp.dataset.themePick === 'glass' ? 'Glass theme on — everything works the same, it just looks new' : 'Back to the OG look'); } return; }
   const kb = e.target.closest('[data-kb]'); if (kb) { capturing = capturing === kb.dataset.kb ? null : kb.dataset.kb; paintKeys(); return; }
   const hm = e.target.closest('[data-hbmove]'); if (hm) { const [id, d] = hm.dataset.hbmove.split(':'), ord = homeOrder(), i = ord.indexOf(id), j = i + +d; if (i >= 0 && j >= 0 && j < ord.length) { [ord[i], ord[j]] = [ord[j], ord[i]]; S.settings.homeOrder = ord; saveSettings(); applyLayout(); rerenderKeepScroll(); } return; }
   const hs = e.target.closest('[data-hbset]'); if (hs) { const [what, id] = hs.dataset.hbset.split(':'), key = what === 'size' ? 'homeHalf' : 'homeHide'; S.settings[key] = { ...(S.settings[key] || {}), [id]: !(S.settings[key] || {})[id] }; saveSettings(); applyLayout(); rerenderKeepScroll(); return; }
@@ -4218,6 +4617,7 @@ document.addEventListener('click', async e => {
     case 'copyLog': copyLog(); break;
     case 'viewLog': viewLog(); break;
     case 'credits': openCredits(); break;
+    case 'setClose': setPage(S.lastPage && S.lastPage !== 'settings' ? S.lastPage : 'home'); break;
     case 'bgUpload': $('#bgIn').click(); break;
     case 'bgRemove': await DB.del('kv', 'bg'); if (bgURL) URL.revokeObjectURL(bgURL); bgURL = null; setSetting('bgImage', false); paintBgPreview(); toast('Background removed'); break;
     case 'presetSaver': Object.assign(S.settings, { quality: 'low', fps: 30, blur: false, starDensity: 50, pauseIdle: true, lensing: false }); saveSettings(); applySettings(); rerenderKeepScroll(); toast('Battery saver on'); break;
@@ -4553,7 +4953,7 @@ function setPanicMute(on){
 /* ---------- widget mode (desktop app): a small player that floats on the desktop ---------- */
 const Widget = (() => {
   const W = DESK2 && DESK2.widget; let on = false, iv = 0, lastKey = '';
-  const off = { available: false, get on(){ return false; }, toggle(){ toast(DESKTOP ? 'Widget mode needs the newest Wave for Windows — download it from the Wave website' : 'Widget mode is in the Wave app for Windows'); }, hideShow(){}, sync(){} };
+  const off = { available: false, get on(){ return false; }, toggle(){ toast(DESKTOP ? 'Widget mode needs the newest Wave computer app — download it from the Wave website' : 'Widget mode is in the Wave computer app'); }, hideShow(){}, sync(){} };
   if (!W) return off;
   const theme = () => { const st = S.settings, cs = getComputedStyle(document.documentElement); return { accent: st.accent, accent2: st.accent2, on: cs.getPropertyValue('--on-accent').trim(), btn: /^#[0-9a-f]{6}$/i.test(st.btnColor || '') ? st.btnColor : '', onBtn: cs.getPropertyValue('--on-btn').trim(), text: cs.getPropertyValue('--text').trim(), font: cs.getPropertyValue('--font').trim(), bg: st.oled ? '#000000' : st.bgColor, alpha: (st.widgetAlpha ?? 92) / 100, cursor: curCss }; };
   const order = () => (Player.order || []).slice(0, 400);
@@ -4697,7 +5097,7 @@ async function prepareFiles(files, kind){
     finally { if (temp) DESK2.media.dropTemp(temp); }
   }
   ConvBox.hide();
-  if (bad.length) toast(`${bad.length === 1 ? `“${bad[0]}” can't` : `${bad.length} files can't`} be played here${conv ? '' : DESKTOP ? ' — get the newest Wave for Windows from the website to convert them' : ' — the Wave app for Windows can convert them'}`, 5200);
+  if (bad.length) toast(`${bad.length === 1 ? `“${bad[0]}” can't` : `${bad.length} files can't`} be played here${conv ? '' : DESKTOP ? ' — get the newest Wave computer app from the website to convert them' : ' — the Wave computer app can convert them'}`, 5200);
   return out;
 }
 
@@ -4840,14 +5240,11 @@ async function loadBanner(){   // the banner and the background picture
   if (acc.banner) { const b = await DB.get('kv', 'banner.' + S.user); if (b instanceof Blob) bannerURL = URL.createObjectURL(b); }
   if (acc.pbg) { const b = await DB.get('kv', 'pbg.' + S.user); if (b instanceof Blob) pbgURL = URL.createObjectURL(b); }
 }
-// "Member for 3 months · since Sep 14, 2026"
+// "Joined today · Dec 15, 2026" on the day you made the account (by the calendar, not 24 hours), then "Member since Dec 14, 2026"
 function memberSince(t){
   if (!(t > 1.6e12)) return '';   // (no real date kept for this account)
-  const d = new Date(t), now = new Date(), days = Math.floor((now - d) / 864e5), date = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-  let m = (now.getFullYear() - d.getFullYear()) * 12 + now.getMonth() - d.getMonth(); if (now.getDate() < d.getDate()) m--;
-  const y = Math.floor(m / 12), r = m % 12;
-  const howLong = days < 1 ? 'Joined today' : m < 1 ? `Member for ${plural(days, 'day')}` : m < 12 ? `Member for ${plural(m, 'month')}` : `Member for ${plural(y, 'year')}${r ? ' and ' + plural(r, 'month') : ''}`;
-  return `<b>${howLong}</b> · ${days < 1 ? date : 'since ' + date}`;
+  const d = new Date(t), date = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  return d.toDateString() === new Date().toDateString() ? `<b>Joined today</b> · ${date}` : `<b>Member since</b> ${date}`;
 }
 function profileCardHTML(acc){
   const favs = favSongs(acc), bd = badgesOf(S.user), mode = profMode(acc), [c1, c2] = profCols(acc), since = memberSince(acc.created);
@@ -5019,43 +5416,6 @@ const DEMO_SONGS = [['Last Resort', 'Papa Roach'], ['Blinding Lights', 'The Week
   ['Lose Yourself', 'Eminem'], ['SICKO MODE', 'Travis Scott'], ['Smells Like Teen Spirit', 'Nirvana'], ['Bohemian Rhapsody', 'Queen'], ['In the End', 'Linkin Park']];
 /* ----- Discord status extras ----- */
 const PRESENCE_BUTTONS = [{ label: 'Download', url: 'https://evillightskin.github.io/Wave/#download' }, { label: 'Discord', url: 'https://discord.gg/nFFr3zE9Dg' }];
-// A song's real cover, for the little circle on your Discord status. Discord can only show pictures that are online, so Wave
-// looks the song up by name and artist (Apple's music search) and uses the cover only when both clearly match.
-// Found covers are remembered on this device, so each song is only looked up once.
-const coverMem = new Map(), coverBusy = new Set(), coverFail = new Map();
-const songClean = t => String(t || '').replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').replace(/\s(ft|feat|featuring)\.?\s.*$/i, ' ').replace(/\b(official|music|lyrics?|video|audio|hd|hq|4k|visuali[sz]er|explicit|clean|dirty|version|remaster(ed)?)\b/gi, ' ').replace(/\s+/g, ' ').trim();
-const songNorm = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
-function itunesSearch(term){
-  return new Promise(res => {
-    const cb = '__waveSearch' + Math.random().toString(36).slice(2), sc = document.createElement('script'); let done = false, to = 0;
-    const fin = v => { if (done) return; done = true; clearTimeout(to); window[cb] = () => {}; sc.remove(); res(v); };
-    window[cb] = j => fin((j && j.results) || []);
-    to = setTimeout(() => fin(null), 6000); sc.onerror = () => fin(null);   // (null = couldn't reach it; [] = nothing found)
-    sc.src = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=15&callback=${cb}`;
-    document.head.appendChild(sc);
-  });
-}
-async function coverLookup(title, artist){
-  const t = songNorm(songClean(title)), a = songNorm(String(artist || '').split(/,|&| x | and |\sfeat|\sft\.?\s/i)[0]);
-  if (t.length < 2 || !a || a === 'unknown artist') return null;
-  const list = await itunesSearch(songClean(title) + ' ' + String(artist || '').split(/,|&| x /i)[0]); if (list === null) return undefined;
-  const hit = list.find(r => { const rt = songNorm(songClean(r.trackName)), ra = songNorm(r.artistName); return rt && (rt === t || (t.length >= 4 && (t.includes(rt) || rt.includes(t)))) && (ra.includes(a) || (ra.length >= 3 && a.includes(ra))); });
-  return hit && /^https:\/\//.test(hit.artworkUrl100 || '') ? hit.artworkUrl100.replace(/\/\d+x\d+bb\./, '/512x512bb.') : null;
-}
-function coverFor(m, then){   // the cover if it's known; otherwise null for now, and `then` runs once it's found
-  const k = songNorm(m.title) + '|' + songNorm(m.artist);
-  if (coverMem.has(k)) return coverMem.get(k) || null;
-  const saved = store.get('covers') || {}; if (saved[k]) { coverMem.set(k, saved[k]); return saved[k]; }
-  if (coverBusy.has(k) || Date.now() - (coverFail.get(k) || 0) < 600000) return null;
-  coverBusy.add(k);
-  coverLookup(m.title, m.artist).then(u => {
-    coverBusy.delete(k);
-    if (u === undefined) { coverFail.set(k, Date.now()); return; }   // offline: try again in 10 minutes
-    coverMem.set(k, u || '');
-    if (u) { const all = store.get('covers') || {}; all[k] = u; const ks = Object.keys(all); if (ks.length > 500) delete all[ks[0]]; store.set('covers', all); if (then) then(); }
-  });
-  return null;
-}
 function demoLookup(t, a){
   return new Promise(res => {
     const norm = x => String(x || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -5111,7 +5471,7 @@ if (DEMO) {
     if (d.wave === 'demo-visible') demoHidden = !d.v;
   });
 }
-window.WaveAPI = { DEMO, get demoHidden(){ return demoHidden; }, coverLookup: (t, a) => coverLookup(t, a), $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
+window.WaveAPI = { DEMO, get demoHidden(){ return demoHidden; },  $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
 })();
 </script>
 <script src="cinema.js" defer></script>

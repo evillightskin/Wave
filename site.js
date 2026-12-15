@@ -44,45 +44,132 @@ const eq = '<span class="wm-eq"><i></i><i></i><i></i></span>';
 /* =========================== look =========================== */
 const CSS = `
 #install.site.on{display:block}
-#install.site{overflow-y:auto;overflow-x:hidden;--sa:var(--accent);--sa2:var(--accent2)}
+#install.site{overflow-y:auto;overflow-x:hidden;--sa:var(--accent);--sa2:var(--accent2);--nb:rgba(255,255,255,.045);--nl:rgba(255,255,255,.09);--nt:#eef2ff;--nm:#98a2bf}
 #install.site *{-webkit-user-select:none;user-select:none}
-#siteHome{overflow-x:clip}
+#siteHome{overflow-x:clip;color:var(--nt)}
 html.siteon,html.siteon body{height:100%;overflow:hidden;overscroll-behavior:none}
 html.siteon #big{display:none}
 #install.site{overscroll-behavior:none;-webkit-overflow-scrolling:touch}
-.s-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);transition:background .35s,box-shadow .35s}
-.s-nav.solid{background:rgba(3,6,18,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px -20px #000}
-.s-logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--text);cursor:pointer;padding:0}
-.s-logo img{width:36px;height:36px;border-radius:10px;display:block}
-.s-logo .brand{font-size:21px}
-.s-links{display:flex;align-items:center;gap:6px}
-.s-links>button:not(.btn){background:none;border:0;color:var(--muted);font:inherit;font-size:14.5px;font-weight:600;padding:8px 12px;border-radius:10px;cursor:pointer;transition:color .2s}
-.s-links>button:not(.btn):hover{color:var(--text)}
-.s-links .btn{height:40px}
-.s-dc{background:#5865f2!important;color:#fff!important}
-.s-dc svg{width:18px;height:18px}
-@media (max-width:700px){.s-links>button:not(.btn){display:none}.s-links .s-dc span.t{display:none}.s-links .s-dc{padding:0 12px}}
-.s-hero{position:relative;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 20px 60px}
-.s-hole{position:relative;flex:none;width:clamp(280px,44vw,600px);aspect-ratio:2/1;pointer-events:none;margin-bottom:clamp(4px,1.5vh,16px)}
-.s-hero-in{position:relative;max-width:800px;will-change:transform,opacity}
-.s-hero h1{font-size:clamp(52px,9.5vw,116px);animation:sUp 1s cubic-bezier(.2,.8,.2,1) .1s both}
-.s-tag{font-size:clamp(18px,2.5vw,27px);font-weight:700;margin-top:14px;animation:sUp 1s cubic-bezier(.2,.8,.2,1) .25s both}
-.s-lead{color:var(--muted);font-size:clamp(15px,1.6vw,18px);line-height:1.6;max-width:640px;margin:12px auto 0}
-.s-hero .s-lead{animation:sUp 1s cubic-bezier(.2,.8,.2,1) .4s both}
-.s-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;animation:sUp 1s cubic-bezier(.2,.8,.2,1) .55s both}
-.s-cta .btn{min-width:180px}
-.s-pill{display:inline-block;margin-bottom:18px;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--sa) 16%,transparent);color:var(--sa);font-size:13.5px;font-weight:700}
-@keyframes sUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.s-sec{scroll-margin-top:70px;max-width:1160px;margin:0 auto;padding:clamp(60px,10vh,120px) clamp(18px,4vw,40px)}
-.s-kicker{color:var(--sa);font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
-.s-sec h2,.st-cap h2{font-size:clamp(30px,4.2vw,50px);font-weight:800;letter-spacing:-.02em;line-height:1.06;margin-bottom:14px}
-.s-sec p,.st-cap p{color:var(--muted);font-size:16px;line-height:1.65}
-.s-center{text-align:center;max-width:720px;margin:0 auto 40px}
-/* every block fades in each time it scrolls into view (up or down) */
-.rv{opacity:0;transform:translateY(40px) scale(.985);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+#install.site a{text-decoration:none}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-.rv.fl{transform:translateX(-50px)}.rv.fr{transform:translateX(50px)}.rv.fl.in,.rv.fr.in{transform:none}
-@media (prefers-reduced-motion:reduce){.rv,.rv.fl,.rv.fr{transform:none!important;transition:opacity .4s}.s-hero h1,.s-tag,.s-hero .s-lead,.s-cta{animation:none}}
+.rv.fl{transform:translateX(-40px)}.rv.fr{transform:translateX(40px)}.rv.fl.in,.rv.fr.in{transform:none}
+@media (prefers-reduced-motion:reduce){.rv,.rv.fl,.rv.fr{transform:none!important;transition:opacity .4s}}
+/* the bar at the top: logo, the links in a pill, GitHub + download */
+.n-nav{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px clamp(16px,4vw,48px);transition:background .3s,box-shadow .3s}
+.n-nav.solid{background:rgba(5,7,14,.74);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--nl)}
+.n-logo{justify-self:start;display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--nt);cursor:pointer;padding:0;font:inherit}
+.n-logo img{width:34px;height:34px;border-radius:10px;display:block}
+.n-logo .brand{font-size:20px}
+.n-pill{display:flex;gap:2px;padding:5px;border-radius:999px;background:var(--nb);border:1px solid var(--nl);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.n-pill button{background:none;border:0;padding:8px 15px;border-radius:999px;color:var(--nm);font:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:color .2s,background .2s}
+.n-pill button:hover{color:var(--nt);background:rgba(255,255,255,.06)}
+.n-right{justify-self:end;display:flex;gap:8px;align-items:center}
+.n-chip{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:13px;background:var(--nb);border:1px solid var(--nl);color:var(--nt);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
+.n-chip:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+.n-chip svg{width:18px;height:18px;flex:none}
+.n-chip.sm{height:38px;padding:0 13px;font-size:13.5px;border-radius:11px}
+.n-chip .sep{width:1px;height:16px;background:var(--nl)}
+@media (max-width:860px){.n-nav{grid-template-columns:auto 1fr}.n-pill{display:none}.n-right .n-gh{display:none}}
+/* hero */
+.n-hero{position:relative;text-align:center;padding:clamp(54px,10vh,110px) 20px 30px;display:grid;justify-items:center;gap:20px}
+.n-hero h1{font-size:clamp(40px,6.6vw,78px);line-height:1.03;letter-spacing:-.04em;font-weight:800;max-width:920px;animation:nUp .8s cubic-bezier(.2,.8,.2,1) both}
+.n-hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--sa),var(--sa2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.n-hero>p{color:var(--nm);font-size:clamp(16px,1.6vw,19px);max-width:640px;line-height:1.55;animation:nUp .8s .08s cubic-bezier(.2,.8,.2,1) both}
+.n-cta{position:relative;z-index:25;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;animation:nUp .8s .16s cubic-bezier(.2,.8,.2,1) both}
+.n-small{color:var(--nm);font-size:13px;animation:nUp .8s .22s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* the split download button: the main part downloads for your computer, the arrow lists the others */
+.n-split{position:relative;display:inline-flex;height:50px;border-radius:14px;box-shadow:0 14px 40px -18px color-mix(in srgb,var(--sa) 70%,transparent)}
+.n-split>.n-dl{display:inline-flex;align-items:center;gap:10px;padding:0 20px;border-radius:14px 0 0 14px;background:var(--sa);color:#031018;font-weight:800;font-size:15px;cursor:pointer;border:0;font-family:inherit}
+.n-split>.n-dl svg{width:19px;height:19px}
+.n-split>.n-more{width:46px;border:0;border-left:1px solid rgba(0,0,0,.2);border-radius:0 14px 14px 0;background:var(--sa);color:#031018;display:grid;place-items:center;cursor:pointer;padding:0}
+.n-split>.n-more svg{width:18px;height:18px;transition:transform .2s}
+.n-split.open>.n-more svg{transform:rotate(180deg)}
+.n-split>.n-dl:hover,.n-split>.n-more:hover{filter:brightness(1.07)}
+.n-split.off>.n-dl{background:#2a3146;color:var(--nm);cursor:default}
+.n-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:350px;padding:6px;border-radius:16px;background:rgba(13,16,27,.97);border:1px solid var(--nl);box-shadow:0 30px 70px -24px #000;display:none;z-index:40;text-align:left;gap:2px}
+.n-split.open .n-menu{display:grid;animation:nUp .18s ease both}
+.n-menu .mi{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;color:var(--nt);font-size:14px;font-weight:700;cursor:pointer;border:0;background:none;font-family:inherit;text-align:left}
+.n-menu .mi:hover{background:rgba(255,255,255,.06)}
+.n-menu .mi .pi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--nl);flex:none}
+.n-menu .mi small{display:block;color:var(--nm);font-size:12px;font-weight:500;margin-top:1px}
+.n-menu .mi.me{background:color-mix(in srgb,var(--sa) 9%,transparent)}
+.n-menu .mi.off{opacity:.45;cursor:default}.n-menu .mi.off:hover{background:none}
+.n-menu .mi em{margin-left:auto;white-space:nowrap;font-style:normal;font-size:11px;font-weight:800;color:var(--sa)}
+.n-hint{max-width:560px;color:var(--nm);font-size:13px;line-height:1.55;min-height:20px}
+.n-hint b{color:var(--nt)}
+.n-phone{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--nb);border:1px solid var(--nl);color:var(--nt);font-size:14px;font-weight:600}
+/* the app, in a window, in front of the black hole */
+.n-shot{position:relative;padding:170px clamp(14px,4vw,48px) 10px;display:grid;justify-items:center}
+.n-shot .s-hole{position:absolute;left:50%;top:170px;width:min(62vw,800px);aspect-ratio:2/1;transform:translate(-50%,-50%);pointer-events:none}
+.n-shot.ph{padding:0;height:min(84vw,440px)}
+.n-shot.ph .s-hole{top:50%;width:min(92vw,560px)}
+.n-glow{position:absolute;left:50%;top:50%;width:min(110vw,1400px);height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--sa2) 30%,transparent),transparent 70%),radial-gradient(closest-side at 30% 60%,color-mix(in srgb,var(--sa) 20%,transparent),transparent 70%);filter:blur(30px);pointer-events:none;opacity:.8}
+.n-win{position:relative;width:min(1200px,100%);border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(6,8,15,.9);box-shadow:0 50px 140px -40px rgba(0,0,0,.95);overflow:hidden}
+.n-bar{height:40px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.07);color:var(--nm);font-size:12.5px;font-weight:600}
+.n-dots{display:flex;gap:7px}.n-dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.14)}
+.n-bar .ctl{justify-self:end;display:flex;gap:16px;opacity:.6}.n-bar .ctl svg{width:14px;height:14px}
+.n-win .dm-wrap{max-width:none;border:0;border-radius:0;box-shadow:none}
+/* sections */
+.n-sec{position:relative;max-width:1160px;margin:0 auto;padding:clamp(80px,13vh,140px) clamp(16px,4vw,40px) 0}
+.n-head{text-align:center;display:grid;justify-items:center;gap:14px;margin-bottom:40px}
+.n-kick{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sa);padding:6px 11px;border-radius:999px;background:color-mix(in srgb,var(--sa) 9%,transparent);border:1px solid color-mix(in srgb,var(--sa) 22%,transparent)}
+.n-head h2{font-size:clamp(30px,4.2vw,50px);letter-spacing:-.035em;line-height:1.06;font-weight:800;max-width:780px}
+.n-head p{color:var(--nm);max-width:620px;line-height:1.6;font-size:16px}
+/* the feature cards */
+.n-bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.n-card{grid-column:span 3;position:relative;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--nl);padding:26px;overflow:hidden;display:grid;gap:8px;align-content:start}
+.n-card.w4{grid-column:span 4}.n-card.w2{grid-column:span 2}.n-card.full{grid-column:1/-1}
+.n-card .tg{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sa)}
+.n-card h3{font-size:21px;letter-spacing:-.02em;line-height:1.2}
+.n-card>p{color:var(--nm);font-size:14.5px;line-height:1.6}
+.n-card .vis{display:grid;place-items:center;min-height:230px;margin-top:12px;position:relative}
+.n-card .vis .ft-files,.n-card .vis .wg{margin:0 auto}
+.n-card.full .ft-ownrow{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+@media (max-width:960px){.n-bento{grid-template-columns:1fr}.n-card,.n-card.w4,.n-card.w2{grid-column:1/-1}.n-card.full .ft-ownrow{grid-template-columns:1fr}}
+/* the small list of everything else */
+.n-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 34px;margin-top:60px}
+.n-f{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;align-content:start}
+.n-f .ic{grid-row:span 2;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.045);border:1px solid var(--nl);color:var(--sa)}
+.n-f .ic svg{width:20px;height:20px}
+.n-f b{font-size:15.5px}.n-f span{color:var(--nm);font-size:14px;line-height:1.55}
+@media (max-width:900px){.n-list{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.n-list{grid-template-columns:1fr}}
+/* private */
+.n-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.n-trio .n-card{grid-column:auto}
+.n-trio .big{font-size:clamp(34px,3.6vw,44px);font-weight:800;letter-spacing:-.04em;background:linear-gradient(90deg,var(--sa),var(--sa2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+@media (max-width:860px){.n-trio{grid-template-columns:1fr}}
+/* downloads */
+.n-plats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.n-plat{border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--nl);padding:22px;display:grid;gap:12px;align-content:start}
+.n-plat.me{border-color:color-mix(in srgb,var(--sa) 50%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--sa) 25%,transparent) inset}
+.n-plat .hd{display:flex;align-items:center;gap:12px}
+.n-plat .hd .pi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--nl);flex:none}
+.n-plat .hd b{font-size:18px;display:block}.n-plat .hd small{color:var(--nm);font-size:13px}
+.n-plat .hd em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sa);padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--sa) 12%,transparent)}
+.n-plat ol{margin:0;padding-left:20px;color:var(--nm);font-size:13.5px;line-height:1.6;display:grid;gap:3px}
+.n-plat ol b{color:var(--nt)}
+.n-plat code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px;color:var(--nt);-webkit-user-select:all;user-select:all}
+.n-btns{display:flex;gap:8px;flex-wrap:wrap}
+.n-go{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:12px;background:var(--sa);color:#031018;font-weight:800;font-size:14px;border:0;cursor:pointer;font-family:inherit}
+.n-go.alt{background:var(--nb);color:var(--nt);border:1px solid var(--nl)}
+.n-go[aria-disabled=true]{background:#232a3d;color:var(--nm);cursor:default;pointer-events:none}
+.n-go svg{width:17px;height:17px}
+@media (max-width:760px){.n-plats{grid-template-columns:1fr}}
+/* the end of the page */
+.n-final{text-align:center;display:grid;justify-items:center;gap:18px;padding-bottom:20px}
+.n-final h2{font-size:clamp(34px,5vw,60px);letter-spacing:-.04em;font-weight:800;line-height:1.05}
+.n-final p{color:var(--nm)}
+.n-foot{max-width:1160px;margin:clamp(70px,11vh,120px) auto 0;padding:40px clamp(16px,4vw,40px) 28px;display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:26px}
+.n-foot .about p{color:var(--nm);font-size:14px;line-height:1.55;margin-top:10px;max-width:300px}
+.n-foot h4{font-size:13px;margin-bottom:10px;color:var(--nt)}
+.n-foot .col button,.n-foot .col a{display:block;background:none;border:0;padding:4px 0;color:var(--nm);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.n-foot .col button:hover,.n-foot .col a:hover{color:var(--nt)}
+.n-copy{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--nm);font-size:12.5px;padding-top:20px;}
+@media (max-width:760px){.n-foot{grid-template-columns:1fr 1fr}.n-foot .about{grid-column:1/-1}}
+@media (max-width:700px){.n-foot{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}.n-final{padding-bottom:0}}
 
 /* ---------- the Wave look-alike used by the story and the demo ---------- */
 .wm{--a:var(--sa);--a2:var(--sa2);position:relative;border-radius:18px;background:linear-gradient(160deg,#0a0e1c,#04060d);border:1px solid rgba(255,255,255,.1);box-shadow:0 50px 100px -40px #000,0 0 0 1px rgba(0,0,0,.4);overflow:hidden;display:grid;grid-template-columns:168px minmax(0,1fr);color:#eef2ff;font-size:13px;transition:font-family 0s}
@@ -125,42 +212,6 @@ html.siteon #big{display:none}
 .wg .vol{display:flex;align-items:center;gap:4px;flex:1;margin-left:6px}
 .wg .seek{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:rgba(238,242,255,.6);font-variant-numeric:tabular-nums}
 .wg .corner{position:absolute;top:8px;right:8px;display:flex;gap:2px}.wg .corner .wm-ib{width:26px;height:26px}.wg .corner svg{width:15px;height:15px}
-
-/* ---------- the story: scroll down and Wave does it in front of you ---------- */
-.st{position:relative;height:560vh}
-.st-pin{position:sticky;top:64px;overflow-x:clip;overflow-y:visible;height:calc(100vh - 64px);height:calc(100dvh - 64px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(20px,4vw,60px);align-items:center;max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-.st-caps{position:relative;height:300px}
-.st-cap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.st-cap.on{opacity:1;transform:none}
-.st-cap.gone{transform:translateY(-30px)}
-.st-dots{display:flex;gap:8px;margin-top:26px}
-.st-dots i{width:26px;height:4px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden;position:relative}
-.st-dots i b{position:absolute;inset:0;background:var(--sa);transform-origin:left;transform:scaleX(var(--f,0))}
-.st-stage{position:relative;height:min(470px,62vh);perspective:1400px}
-.st-stage .wm{position:absolute;inset:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s}
-.st-stage .wm-main{display:flex;flex-direction:column;gap:10px;overflow:hidden}
-.st-head{display:flex;gap:14px;align-items:center;max-height:0;opacity:0;transition:max-height .7s ease,opacity .6s ease,margin .7s}
-.st-head .cov{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--a),#3a56ff);display:grid;place-items:center;color:#fff;flex:none}
-.st-head small{font-size:10px;font-weight:800;letter-spacing:.14em;color:rgba(238,242,255,.55)}.st-head h4{font-size:24px;letter-spacing:-.02em}.st-head p{font-size:12px;color:rgba(238,242,255,.55)}
-.st-q{font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-.st-rows .wm-row{opacity:0;transform:translateX(30px)}
-.st-rows .wm-row.in{opacity:1;transform:none}
-.st-np{position:absolute;left:16px;right:16px;bottom:14px;background:#111729;box-shadow:0 -14px 30px -6px #05070d,0 34px 0 14px #04060d;transform:translateY(30px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s}
-.st-files{position:absolute;inset:0;pointer-events:none}
-.st-file{position:absolute;right:-10px;padding:8px 12px;border-radius:10px;background:#141a2e;border:1px solid rgba(255,255,255,.12);font-size:12.5px;font-weight:600;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px -10px #000;opacity:0;white-space:nowrap}
-.st-file svg{width:15px;height:15px;color:var(--sa)}
-.st-desk{position:absolute;inset:-6%;border-radius:24px;background:radial-gradient(120% 90% at 70% 0%,#2e5bd8,#0d1a4a 55%,#050816);opacity:0;transition:opacity .9s ease}
-.st-stage .wg{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%) scale(.7);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
-.st-cursor{position:absolute;left:0;top:0;width:22px;height:22px;opacity:0;transition:opacity .5s;pointer-events:none;z-index:3}
-.st-cursor svg{width:22px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
-.st-spark{position:absolute;inset:0;pointer-events:none;z-index:2}
-.st[data-s="1"] .st-head,.st[data-s="2"] .st-head{max-height:90px;opacity:1}
-.st[data-s="2"] .st-np{transform:none;opacity:1}
-.st[data-s="3"] .st-desk,.st[data-s="4"] .st-desk{opacity:1}
-.st[data-s="3"] .wm,.st[data-s="4"] .wm{transform:translateY(-6%) scale(.62) rotateX(8deg);opacity:.0;filter:blur(4px)}
-.st[data-s="3"] .wg,.st[data-s="4"] .wg{transform:translate(-50%,-50%) scale(1.05);opacity:1}
-.st[data-s="4"] .st-cursor{opacity:1}
-@media (max-width:900px){.st{height:520vh}.st-pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:center;gap:14px}.st-caps{height:170px}.st-cap h2{font-size:28px}.st-stage{height:min(380px,48vh)}.st-stage .wm{grid-template-columns:minmax(0,1fr)}.st-stage .wm-side{display:none}}
 
 /* ---------- the live preview: the real Wave in a frame ---------- */
 .dm-wrap{position:relative;max-width:1180px;margin:0 auto;border-radius:20px;overflow:hidden;background:#01020a;border:1px solid rgba(255,255,255,.12);box-shadow:0 50px 100px -40px #000}
@@ -234,42 +285,15 @@ html.siteon #big{display:none}
 .cine-flash.go{animation:cFlash .7s ease-out}
 @keyframes cFlash{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.3)}}
 @media (max-width:520px){.cine-pill button span{display:none}.cine-pill button{padding:0 8px}.cine-vol{max-width:110px}.cine-row [data-c=rew],.cine-row [data-c=fwd]{display:none}}
-.s-extra{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.s-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-18px 0 26px}
-.s-chips button{border:1px solid var(--line);background:var(--hover);color:var(--text);font:inherit;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.s-chips button.on{background:var(--sa);color:#061018;border-color:transparent}
-.s-card.pop{animation:sPop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
-@keyframes sPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-.s-card .tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.s-card{padding:22px;border-radius:calc(18px*var(--rk));transition:transform .3s,border-color .3s}.s-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--sa) 40%,var(--line))}
-.s-card .ci{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--sa) 14%,transparent);color:var(--sa);margin-bottom:14px}
-.s-card h3{font-size:17px;margin-bottom:6px}.s-card p{font-size:14.5px;line-height:1.55}
-.s-final{text-align:center}.s-final .s-cta{animation:none}
-.s-foot{padding:30px 20px 50px;text-align:center;display:grid;gap:8px;justify-items:center}
-@media (max-width:700px){.s-final{padding-bottom:26px}.s-foot{padding:18px 20px calc(22px + env(safe-area-inset-bottom,0px))}}
-.s-foot-brand{display:flex;align-items:center;gap:10px}.s-foot-brand img{width:30px;height:30px;border-radius:8px}.s-foot-brand .brand{font-size:19px}
-.s-foot p{color:var(--muted);font-size:13.5px}.s-foot a{color:var(--sa);font-weight:700}
-/* download page */
-.s-dl{position:relative;max-width:1000px;margin:0 auto;padding:34px clamp(18px,4vw,40px) 90px;animation:sUp .7s cubic-bezier(.2,.8,.2,1) both}
-.s-dlhole{position:absolute;right:clamp(0px,4vw,40px);top:30px;width:clamp(150px,24vw,260px);aspect-ratio:2/1;pointer-events:none}
-.s-back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--muted);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;padding:6px 0;margin-bottom:18px}
-.s-back:hover{color:var(--text)}.s-back svg{width:18px;height:18px}
-.s-dl h1{font-size:clamp(38px,6vw,62px);font-weight:800;letter-spacing:-.02em}
-.s-dl .s-lead{margin:10px 0 0}
-.s-plats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
-.s-plat{padding:22px;border-radius:calc(18px*var(--rk));display:flex;flex-direction:column;gap:6px;min-height:220px;opacity:0;animation:sUp .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
-.s-plat .pi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--hover);color:var(--text);margin-bottom:8px}
-.s-plat.main{grid-column:1/-1;min-height:0;padding:26px}.s-plat.main .pi{background:color-mix(in srgb,var(--sa) 16%,transparent);color:var(--sa)}
-.s-plat h3{font-size:19px}.s-plat.main h3{font-size:22px}
-.s-plat small{color:var(--muted);font-size:13px;line-height:1.5}
-.s-pbody{margin-top:auto;display:grid;gap:8px}
-.s-plat .btn{width:100%;white-space:nowrap}
-.s-plat.main .s-pbody{margin-top:14px;justify-items:start}
-.s-plat.main .btn{width:auto;min-width:260px}
-.s-plat.off{filter:saturate(.4)}.s-plat.off .btn{opacity:.55;pointer-events:none}
-.s-plat .inst-note{text-align:left;margin-top:8px;max-width:560px}
-.s-dl-dc{margin-top:22px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;flex-wrap:wrap}
-@media (max-width:640px){.s-plats{grid-template-columns:1fr}.s-plat{min-height:0}}
+.n-plat.flash{animation:nFlash 1.2s ease}
+.n-plat[data-plat="mac"]{grid-column:1/-1;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.n-plat[data-plat="mac"] .hd{margin:0;min-width:220px}
+.n-plat[data-plat="mac"] .n-btns{margin:0}
+.n-plat[data-plat="mac"] ol{display:none}
+
+@keyframes nFlash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 2px var(--sa)}}
+.ft-ownbox{position:relative}
+.n-dl span{white-space:nowrap}
 `;
 
 /* =========================== page =========================== */
@@ -284,88 +308,64 @@ const widgetHTML = (id, s, playing) => `<div class="wg" ${id ? `id="${id}"` : ''
   <div class="corner"><button class="wm-ib" data-w="list">${ic('rows', 15)}</button><button class="wm-ib" data-w="full">${ic('expand', 15)}</button></div>
   <div class="seek"><span data-w="tc">1:14</span><span class="wm-sl" data-w="seek"><i class="f" style="width:37%"></i><i class="k" style="left:37%"></i></span><span data-w="td">${fmt(s.d)}</span></div></div>`;
 
-function markup(){
-  const ph = A.phone();
-  const tick = t => `<li>${ic('check', 20)}<span>${t}</span></li>`;
-  return `<header class="s-nav" id="sNav">
-    <button class="s-logo" data-sgo="home" aria-label="Wave.mp4 — top of the page"><img src="icon-192.png" alt=""><span class="brand">Wave<b>.mp4</b></span></button>
-    <nav class="s-links"><button data-sgo="s-story">How it works</button>${ph ? '' : '<button data-sgo="s-demo">Try it</button>'}<button data-sgo="s-features">Features</button>
-      <a class="btn sm s-dc" href="${DISCORD}" target="_blank" rel="noopener noreferrer" id="sNavDc">${DC_ICON}<span class="t">Discord</span></a>
-      <button class="btn primary sm" data-sdl>Download</button></nav>
-  </header>
-  <div id="siteHome">
-    <section class="s-hero" id="s-top">
-      <div id="sHoleSlot"></div>
-      <div class="s-hero-in" id="sHeroIn">
-        <p class="s-pill" id="sPhonePill" ${ph ? '' : 'hidden'}>Wave is on PC only right now</p>
-        <h1 class="brand">Wave<b>.mp4</b></h1>
-        <p class="s-tag">Your music and movies. No Wi-Fi, no data, no ads.</p>
-        <p class="s-lead">Wave plays the songs and videos you already have, straight from your computer — no streaming service, no internet. Then it lets you make every part of it your own.</p>
-        <div class="s-cta"><button class="btn primary" data-sdl>${ic('download', 18)}Download Wave</button>${ph ? '' : `<button class="btn ghost" data-sgo="s-demo">${ic('play', 16)}Try the demo</button>`}<a class="btn ghost" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON.replace('<svg', '<svg width="18" height="18"')}Join the Discord</a></div>
-      </div>
-    </section>
-
-    <section class="st" id="s-story" data-s="0">
-      <div class="st-pin">
-        <div>
-          <div class="st-caps">
-            <div class="st-cap on"><p class="s-kicker">Step 1</p><h2>Drop in your music</h2><p>Songs, whole folders, even videos. They stay on your computer — nothing is uploaded and nothing streams.</p></div>
-            <div class="st-cap"><p class="s-kicker">Step 2</p><h2>Make it a playlist</h2><p>Give it a name and a picture, pin it, drag songs into the order you want.</p></div>
-            <div class="st-cap"><p class="s-kicker">Step 3</p><h2>Press play</h2><p>Gapless, offline, never interrupted. Shuffle, repeat, a sleep timer — and it keeps going when you switch apps.</p></div>
-            <div class="st-cap"><p class="s-kicker">Step 4</p><h2>Shrink it to a widget</h2><p>A little player that floats on top of your games and windows, with every button you need.</p></div>
-            <div class="st-cap"><p class="s-kicker">Step 5</p><h2>Make it yours</h2><p>Colours, fonts, your own pointer with sparkles, a black hole start-up with your own sound… change anything.</p></div>
-          </div>
-          <div class="st-dots">${'<i><b></b></i>'.repeat(5)}</div>
-        </div>
-        <div class="st-stage" id="stStage">
-          <div class="st-desk"></div>
-          <div class="wm" id="stWin">
-            <div class="wm-side"><div class="wm-brand">Wave<i>.mp4</i></div>${sideTabs('Playlists')}</div>
-            <div class="wm-main">
-              <div class="st-head"><span class="cov">${ic('music', 30)}</span><div><small>PLAYLIST</small><h4>Late Night Drive</h4><p>6 songs · 22 min</p></div></div>
-              <div class="st-q"><span>Your songs</span><span class="wm-btn" style="pointer-events:none">${ic('upload', 14)}Add songs</span></div>
-              <div class="st-rows">${SONGS.slice(0, 6).map((s, i) => `<div class="wm-row" data-i="${i}">${art(s)}<span class="m"><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span>${i === 0 ? eq : ''}<span class="tm">${fmt(s.d)}</span></div>`).join('')}</div>
-              <div class="wm-np st-np"><div class="top">${art(SONGS[0], 40)}<span class="m"><span class="now">NOW PLAYING</span><b>${esc(SONGS[0].t)}</b><small>${esc(SONGS[0].a)}</small></span><span class="ctl"><span class="wm-ib">${ic('prev', 16)}</span><span class="wm-ib big">${ic('pause', 18)}</span><span class="wm-ib">${ic('next', 16)}</span></span></div>
-                <div class="tl"><span id="stT">0:00</span><span class="wm-sl" style="pointer-events:none"><i class="f" id="stF"></i><i class="k" id="stK"></i></span><span>${fmt(SONGS[0].d)}</span></div></div>
-            </div>
-          </div>
-          <div class="st-files">${FILES.map((f, i) => `<div class="st-file" data-f="${i}">${ic('music', 15)}${esc(f)}</div>`).join('')}</div>
-          ${widgetHTML('stWg', SONGS[0], true)}
-          <canvas class="st-spark" id="stSpark"></canvas>
-          <div class="st-cursor" id="stCur">${PTR}</div>
-        </div>
-      </div>
-    </section>
-
-    ${ph ? '' : `<section class="s-sec" id="s-demo">
-      <div class="s-center rv"><p class="s-kicker">Try it</p><h2>Click around. It's live.</h2><p>This is the real Wave, running right here. Play songs, open the playlists, the big view, Cinema and Usage — everything works like in the app. Settings are locked in the preview.</p></div>
-      <div class="dm-wrap rv" id="dmWrap"><div class="dm-load" id="dmLoad"><span class="dm-spin"></span>Loading Wave…</div></div>
-    </section>`}
-
-    <section class="s-sec" id="s-features">
-      <div class="s-center rv"><p class="s-kicker">Why Wave</p><h2>The stuff you won't find anywhere else</h2></div>
-      <div class="ft flip">
-        <div class="rv fr"><p class="s-kicker">Widget mode</p><h2>A player that floats over everything</h2><p>Press one key and Wave shrinks into a small player that stays on top — perfect while gaming. Shuffle, repeat, volume, the song bar, your playlists: all there.</p><ul>${tick('Drag it anywhere, it remembers the spot')}${tick('Keyboard shortcuts work in it too')}${tick('Can open as a widget when your PC starts')}</ul></div>
-        <div class="ft-vis rv fl">${widgetHTML('ftWg', SONGS[0], true)}</div>
-      </div>
-      <div class="ft">
-        <div class="rv fl"><p class="s-kicker">Any file</p><h2>Plays the files other players won't</h2><p>MP3, M4A, WAV, FLAC and OGG play straight away. Everything else — WMA, AIFF, AVI, MKV, movies with Dolby or DTS sound — the Windows app converts by itself. Your original file is never touched.</p></div>
-        <div class="ft-vis rv fr"><div class="ft-files" id="ftFiles">${[['Old mix.wma', 'WMA'], ['Studio take.aiff', 'AIFF'], ['Concert.mkv', 'MKV · Dolby'], ['Home video.avi', 'AVI'], ['Lossless.flac', 'FLAC']].map(([n, x]) => `<div class="ft-file">${ic('music', 18)}<span>${n}</span><span class="x" data-x="${x}">${x}</span></div>`).join('')}</div></div>
-      </div>
-      <div class="ft flip">
-        <div class="rv fr"><p class="s-kicker">Make it yours</p><h2>Change literally everything</h2><p>Colours — even the button colours — the background, dozens of fonts or your own font file, your own mouse pointer with sparkles, or your own picture trailing behind it. Rename the tabs, move things around, give every shortcut its own sound.</p><p style="margin-top:10px">Go on, try it — it changes this page.</p></div>
-        <div class="ft-vis rv fl" id="ftOwn"><canvas class="ft-spark" id="ftSpark"></canvas><div class="ft-own"><h3>Pick a colour</h3><p>Move your mouse around in here too.</p>
-          <div class="ft-sw">${[['#5ee7ff', '#7b5cff'], ['#ff5fa2', '#ffb35c'], ['#3ddc84', '#16a3ff'], ['#ffd34d', '#ff6b4a'], ['#b48cff', '#5ee7ff'], ['#ffffff', '#9aa4c2']].map(([a, b], i) => `<button data-acc="${a}" data-acc2="${b}" class="${i ? '' : 'on'}" style="background:linear-gradient(135deg,${a},${b})" aria-label="Use this colour"></button>`).join('')}</div>
-          <div class="ft-fonts">${[['Standard', ''], ['Rounded', '"Arial Rounded MT Bold","Nunito","Varela Round",sans-serif'], ['Serif', 'Georgia,"Times New Roman",serif'], ['Mono', 'ui-monospace,Consolas,Menlo,monospace']].map(([n, f], i) => `<button data-font="${esc(f)}" class="${i ? '' : 'on'}" style="font-family:${f ? f.replace(/"/g, "'") : 'inherit'}">${n}</button>`).join('')}</div></div></div>
-      </div>
-      <div class="ft">
-        <div class="rv fl"><p class="s-kicker">Panic keys</p><h2>Someone walks in? One key.</h2><p>Ctrl + Alt + P pauses everything and hides Wave instantly — even from inside a game. Press it again and it's back. There's a panic mute too, and you can change any of these keys to the ones you want.</p>${ph ? '' : '<p style="margin-top:10px">Try it: press Ctrl + Alt + P.</p>'}</div>
-        <div class="ft-vis rv fr"><div style="display:grid;justify-items:center"><div class="ft-keys" id="ftKeys"><kbd>Ctrl</kbd><b>+</b><kbd>Alt</kbd><b>+</b><kbd>P</kbd></div>
-          <div class="ft-screen" id="ftScreen"><div class="wm-np"><div class="top">${art(SONGS[2], 40)}<span class="m"><span class="now">NOW PLAYING</span><b>${esc(SONGS[2].t)}</b><small>${esc(SONGS[2].a)}</small></span></div><div class="tl"><span>1:02</span><span class="wm-sl"><i class="f" style="width:28%"></i><i class="k" style="left:28%"></i></span><span>${fmt(SONGS[2].d)}</span></div></div><span class="msg">Hidden. Press it again to come back.</span></div></div></div>
-      </div>
-      <div class="ft flip">
-        <div class="rv fr"><p class="s-kicker">Cinema</p><h2>Your movies, with the sound turned up</h2><p>Drop in your own videos and watch them right in Wave. Quiet movie? Turn the volume past 100% — all the way to 200%.</p><ul>${tick('Volume up to 200% for quiet videos')}${tick('Jump back or forward 10 seconds, scrub anywhere')}${tick('A sleep timer that stops after a time or at the end of the video')}${tick('Full screen, repeat and shuffle')}</ul></div>
-        <div class="ft-vis cv rv fl">
+/* =========================== page =========================== */
+const GH = `https://github.com/${A.REPO}`;
+const CODE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/></svg>';
+const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+const SVG = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const OS_ICON = {
+  win: () => ic('pc', 20), mac: () => ic('pc', 20),
+  appimage: () => SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/>'),
+  deb: () => SVG('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>'),
+  chromeos: () => SVG('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>')
+};
+/* which computer is looking at the page */
+const PL = (() => {
+  const ua = navigator.userAgent, pf = navigator.platform || '', arm = /aarch64|arm64|armv8|armv7|\barm/i.test(ua + ' ' + pf);
+  if (/CrOS/.test(ua)) return { os: 'chromeos', arm };
+  if (/Win/i.test(pf) || /Windows/.test(ua)) return { os: 'windows', arm: false };
+  if (/Mac/i.test(pf)) return { os: 'mac', arm: false };
+  if (/Linux|X11/i.test(pf + ' ' + ua)) return { os: 'linux', arm };
+  return { os: 'windows', arm: false };
+})();
+const OPTS = [
+  { id: 'win', name: 'Windows', sub: 'Windows 10 and 11', file: 'exe', btn: 'Download for Windows' },
+  { id: 'appimage', name: 'Linux', sub: 'AppImage — runs on almost any Linux', file: 'appimage', btn: 'Download for Linux' },
+  { id: 'deb', name: 'Linux (.deb)', sub: 'Ubuntu, Debian, Mint, Pop!_OS, Zorin', file: 'deb', btn: 'Download the .deb' },
+  { id: 'chromeos', name: 'ChromeOS', sub: 'Chromebooks, with Linux turned on', file: 'deb', btn: 'Download for ChromeOS' },
+  { id: 'mac', name: 'Mac', sub: 'Coming soon', file: null, btn: 'Coming soon for Mac' }
+];
+const MINE = { windows: 'win', linux: 'appimage', chromeos: 'chromeos', mac: 'mac' }[PL.os] || 'win';
+const optOf = id => OPTS.find(o => o.id === id);
+// the file for an option: null = still asking GitHub · '' = not there (yet)
+function urlOf(id, arm = PL.arm){
+  const d = A.desktop(), o = optOf(id); if (d === null) return null; if (!o.file || !d) return d && d.page ? d.page : '';
+  if (o.file === 'exe') return d.exe || d.page || '';
+  if (o.file === 'appimage') return (arm ? d.appimageArm : d.appimage) || d.page || '';
+  return (arm ? d.debArm : d.deb) || d.page || '';
+}
+const HINTS = {
+  win: 'Open <b>Wave Setup.exe</b>. If Windows says it protected your PC, click <b>More info</b> → <b>Run anyway</b>.',
+  appimage: 'Right-click the file → <b>Properties</b> → allow it to run as a program, then double-click it.',
+  deb: 'Open the file to install it with your software app — or run <b>sudo apt install ./</b> and the file name.',
+  chromeos: 'Turn on Linux first (Settings → About ChromeOS → Developers), then open the file in <b>Files</b> and click <b>Install</b>.'
+};
+const STEPS = {
+  win: ['Download and open <b>Wave Setup.exe</b>.', 'If Windows says it protected your PC, click <b>More info</b> → <b>Run anyway</b>.', 'Wave opens when it’s installed (if Wave is already open, the installer closes it for you) — and updates itself after that.'],
+  appimage: ['Download the AppImage.', 'Right-click it → <b>Properties</b> → turn on <b>Allow executing as program</b> (or run <code>chmod +x Wave-x64.AppImage</code>).', 'Double-click it to open Wave. Nothing happens? Install FUSE 2 (<code>sudo apt install libfuse2t64</code> on Ubuntu 24.04+, <code>libfuse2</code> on older) — or use the .deb.'],
+  deb: ['Download the .deb.', 'Open it to install it with your software app, or run <code>sudo apt install ./Wave-x64.deb</code>.', 'Find Wave with your other apps.'],
+  chromeos: ['Turn on Linux: <b>Settings → About ChromeOS → Developers → Linux development environment</b>.', 'Download the .deb, open it in <b>Files</b> and click <b>Install</b>.', 'Wave shows up in your launcher, with your Linux apps.'],
+  mac: ['Wave for Mac is on the way.', 'Join the Discord to hear the moment it’s out.']
+};
+const splitHTML = n => {
+  const me = optOf(MINE);
+  return `<div class="n-split${MINE === 'mac' ? ' off' : ''}" data-split="${n}"><a class="n-dl" data-get="${MINE}" href="#s-download">${ic('download', 19)}<span>${esc(me.btn)}</span></a><button class="n-more" data-more aria-label="Other downloads" aria-expanded="false">${CHEV}</button>
+    <div class="n-menu" role="menu">${OPTS.map(o => `<a class="mi${o.id === MINE ? ' me' : ''}${o.file ? '' : ' off'}" data-get="${o.id}" href="#s-download" role="menuitem"><span class="pi">${OS_ICON[o.id]()}</span><span>${esc(o.name)}<small>${esc(o.sub)}</small></span>${o.id === MINE ? '<em>This computer</em>' : ''}</a>`).join('')}</div></div>`;
+};
+const KEYS_VIS = `<div style="display:grid;justify-items:center"><div class="ft-keys" id="ftKeys"><kbd>Ctrl</kbd><b>+</b><kbd>Alt</kbd><b>+</b><kbd>P</kbd></div>
+          <div class="ft-screen" id="ftScreen"><div class="wm-np"><div class="top">${art(SONGS[2], 40)}<span class="m"><span class="now">NOW PLAYING</span><b>${esc(SONGS[2].t)}</b><small>${esc(SONGS[2].a)}</small></span></div><div class="tl"><span>1:02</span><span class="wm-sl"><i class="f" style="width:28%"></i><i class="k" style="left:28%"></i></span><span>${fmt(SONGS[2].d)}</span></div></div><span class="msg">Hidden. Press it again to come back.</span></div></div>`;
+const FILES_VIS = `<div class="ft-files" id="ftFiles">${[['Old mix.wma', 'WMA'], ['Studio take.aiff', 'AIFF'], ['Concert.mkv', 'MKV · Dolby'], ['Home video.avi', 'AVI'], ['Lossless.flac', 'FLAC']].map(([n, x]) => `<div class="ft-file">${ic('music', 18)}<span>${n}</span><span class="x" data-x="${x}">${x}</span></div>`).join('')}</div>`;
+const CINE_VIS = `
           <div class="cine" id="cine">
             <div class="cine-scene">
               <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -401,51 +401,82 @@ function markup(){
               </div>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="s-center rv" style="margin-top:20px"><h2 style="font-size:clamp(26px,3vw,36px)">And a lot more</h2><p>Pick a group, or look through all of it.</p></div>
-      <div class="s-chips rv" id="sChips">${[['all', 'Everything'], ['listen', 'Listening'], ['look', 'Make it yours'], ['pc', 'PC app'], ['you', 'Your stuff']].map(([g, n], i) => `<button data-g="${g}" class="${i ? '' : 'on'}">${n}</button>`).join('')}</div>
-      <div class="s-extra" id="sGrid">${[
-        ['listen', 'rows', 'Setlist mode', 'Line songs up in any order for tonight without touching your playlists.'],
-        ['listen', 'edit', 'Trim like an editor', 'Start a song later, stop it earlier, or cut a part out of the middle.'],
-        ['listen', 'moon', 'Sleep timer', 'The music fades out slowly and stops when you want it to.'],
-        ['listen', 'sliders', 'Equalizer & speed', 'Bass, mids and treble presets, and 50–200% speed that can keep the pitch.'],
-        ['listen', 'wave', 'Crossfade', 'Blend the end of one song into the next — up to 12 seconds.'],
-        ['listen', 'reset', 'Picks up where you left off', 'Open Wave again and it’s on the same song, at the same spot.'],
-        ['listen', 'vol', 'Up to 200% volume', 'Quiet song? Turn it past 100% — all the way to 200%.'],
-        ['look', 'palette', 'Colours & buttons', 'Accent, background, text — and the colour of the buttons too.'],
-        ['look', 'image', 'Your own background', 'Any picture behind Wave, darkened or blurred the way you like.'],
-        ['look', 'edit', 'Dozens of fonts', 'Pick one from the list, or upload your own font file.'],
-        ['look', 'orbit', 'Black hole your way', 'Its colour, size, spin and stars — it can even follow your mouse.'],
-        ['look', 'grid', 'Your layout', 'Move and resize the boxes on Home, rename and reorder the tabs.'],
-        ['look', 'key', 'Your own key sounds', 'Give every keyboard shortcut its own sound — a click, a beat, a voice.'],
-        ['pc', 'download', 'Updates itself', 'New features arrive on their own — no reinstalling.'],
-        ['pc', 'pc', 'Opens with your PC', 'As the full window, as the widget, or minimized — your choice.'],
-        ['pc', 'mute', 'Panic mute', 'Silence everything in one press, even from inside a game.'],
-        ['you', 'chart', 'Usage & streaks', 'Milestones, a login streak and how much you listen.'],
-        ['you', 'user', 'Just a username', 'No email and no password — everything stays on your computer.'],
-        ['you', 'box', 'One-file backup', 'Save everything to one file and bring it all back any time.']
-      ].map(([g, i, t, p], n) => `<div class="s-card glass rv" data-g="${g}" style="--d:${(n % 3) * .08}s"><span class="ci">${ic(i, 22)}</span><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>
-    </section>
+        `;
+const OWN_VIS = `<div class="ft-ownbox" id="ftOwn"><canvas class="ft-spark" id="ftSpark"></canvas><div class="ft-own"><h3>Pick a colour</h3><p>Move your mouse around in here too.</p>
+          <div class="ft-sw">${[['#5ee7ff', '#7b5cff'], ['#ff5fa2', '#ffb35c'], ['#3ddc84', '#16a3ff'], ['#ffd34d', '#ff6b4a'], ['#b48cff', '#5ee7ff'], ['#ffffff', '#9aa4c2']].map(([a, b], i) => `<button data-acc="${a}" data-acc2="${b}" class="${i ? '' : 'on'}" style="background:linear-gradient(135deg,${a},${b})" aria-label="Use this colour"></button>`).join('')}</div>
+          <div class="ft-fonts">${[['Standard', ''], ['Rounded', '"Arial Rounded MT Bold","Nunito","Varela Round",sans-serif'], ['Serif', 'Georgia,"Times New Roman",serif'], ['Mono', 'ui-monospace,Consolas,Menlo,monospace']].map(([n, f], i) => `<button data-font="${esc(f)}" class="${i ? '' : 'on'}" style="font-family:${f ? f.replace(/"/g, "'") : 'inherit'}">${n}</button>`).join('')}</div></div></div>`;
+function markup(){
+  const ph = A.phone();
+  const feat = [
+    ['list', 'Playlists your way', 'Pin them, shuffle them, build a setlist — and give each one its own speed, pitch, reverb or 8D sound.'],
+    ['expand', 'A big player and a bottom bar', 'Cover art up close, scroll to skip, and a Spotify-style bar that’s always there.'],
+    ['vol', 'Up to 200% volume', 'Quiet song? Turn it past 100% — all the way to 200%, without the crackle.'],
+    ['people', 'Your profile', 'A banner, two-colour or picture backgrounds, a bio and your favourite songs.'],
+    ['orbit', 'A start-up of your own', 'The black hole, or your own video and sound every time Wave opens.'],
+    ['download', 'Updates itself', 'New features arrive on their own. No reinstalling, ever.'],
+    ['key', 'Shortcuts and key sounds', 'Every action on a key you choose, with a little sound if you like.'],
+    ['chart', 'Usage', 'See how much you listen, and on which days.'],
+    ['upload', 'Back up everything', 'Your songs, playlists and settings in one file — move to a new PC in a minute.']
+  ];
+  return `<div id="siteHome">
+  <header class="n-nav" id="sNav">
+    <button class="n-logo" data-sgo="top"><img src="icon-192.png" alt=""><span class="brand">Wave<i>.mp4</i></span></button>
+    <nav class="n-pill s-links"><button data-sgo="s-features">Features</button>${ph ? '' : '<button data-sgo="s-demo">Try it</button>'}<button data-sgo="s-private">Private</button><button data-sgo="s-download">Download</button></nav>
+    <div class="n-right"><a class="n-chip sm n-gh" href="${GH}" target="_blank" rel="noopener noreferrer">${CODE_ICON}GitHub</a><a class="n-chip sm s-dc" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}<span class="t">Discord</span></a></div>
+  </header>
+  <section class="n-hero" id="s-top">
+    <h1>Your music. Your files.<br><em>One player.</em></h1>
+    <p>Wave plays the songs and videos on your computer — no account, no internet, no ads. Playlists, a big player, Cinema, 8D and speed &amp; pitch, and a look you make yourself.</p>
+    <div class="n-cta">${ph ? `<span class="n-phone" id="sPhonePill">${ic('pc', 16)}PC only — open this page on a computer to download Wave</span>` : splitHTML(1)}
+      <a class="n-chip" href="${GH}" target="_blank" rel="noopener noreferrer">${CODE_ICON}GitHub</a>
+      <a class="n-chip" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}Discord</a></div>
+    <p class="n-hint" id="nHint"></p>
+    <p class="n-small">Free · Release ${esc(A.RELEASE)} · Windows, Linux and ChromeOS</p>
+  </section>
+  <section class="n-shot${ph ? ' ph' : ''}" id="s-shot">
+    <div class="n-glow" aria-hidden="true"></div><div id="sHoleSlot"></div>
+    ${ph ? '' : `<div class="n-win rv" id="s-demo"><div class="n-bar"><span class="n-dots"><i></i><i></i><i></i></span><span>Wave — live preview, click around</span><span class="ctl">${ic('x', 14)}</span></div>
+      <div class="dm-wrap" id="dmWrap"><div class="dm-load" id="dmLoad"><span class="dm-spin"></span>Loading Wave…</div></div></div>`}
+  </section>
 
-    <section class="s-sec s-final">
-      <div class="s-center rv"><h2>Ready when you are</h2><p>Free, offline and yours.</p>
-        <div class="s-cta"><button class="btn primary" data-sdl>${ic('download', 18)}Download Wave</button><a class="btn ghost" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON.replace('<svg', '<svg width="18" height="18"')}Join the Discord</a></div></div>
-    </section>
-    <footer class="s-foot">
-      <div class="s-foot-brand"><img src="icon-192.png" alt=""><span class="brand">Wave<b>.mp4</b></span></div>
-      <p>Made by lightskinsuicide</p>
-    </footer>
-  </div>
-  <div id="siteDL" hidden>
-    <section class="s-dl">
-      <div class="hole s-dlhole" aria-hidden="true"></div>
-      <button class="s-back" data-sgo="home">${ic('back', 18)}Back</button>
-      <h1>Download Wave</h1>
-      <p class="s-lead">Pick your device. More are on the way.</p>
-      <div class="s-plats" id="sPlats"></div>
-      <div class="s-dl-dc">Questions, updates, or just want to hang out? <a class="btn sm s-dc" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON.replace('<svg', '<svg width="18" height="18"')}Join the Discord</a></div>
-    </section>
+  <section class="n-sec" id="s-features">
+    <div class="n-head rv"><span class="n-kick">Features</span><h2>Built for the music you already have</h2><p>Everything plays from your own computer. Here are a few things other players don’t do.</p></div>
+    <div class="n-bento">
+      <div class="n-card w4 rv"><span class="tg">Widget mode</span><h3>A player that floats over everything</h3><p>One key and Wave shrinks into a small player that stays on top — perfect while gaming or working.</p><div class="vis">${widgetHTML('ftWg', SONGS[0], true)}</div></div>
+      <div class="n-card w2 rv"><span class="tg">Panic keys</span><h3>Someone walks in? One key.</h3><p>Ctrl + Alt + P pauses everything and hides Wave instantly — even from inside a game. Press it again and it’s back. There’s a panic mute too, and you can change any of these keys to the ones you want.</p>${ph ? '' : '<p style="margin-top:2px">Try it: press Ctrl + Alt + P.</p>'}<div class="vis">${KEYS_VIS}</div></div>
+      <div class="n-card w2 rv"><span class="tg">Any file</span><h3>Plays the files other players won’t</h3><p>MP3, M4A, WAV, FLAC and OGG play straight away. WMA, AIFF, AVI, MKV and more are converted for you.</p><div class="vis">${FILES_VIS}</div></div>
+      <div class="n-card w4 rv"><span class="tg">Cinema</span><h3>Your movies, with the sound turned up</h3><p>Drop in your own videos and watch them right in Wave. Quiet movie? Turn the volume past 100% — up to 200%.</p><div class="vis">${CINE_VIS}</div></div>
+      <div class="n-card full rv"><div class="ft-ownrow"><div><span class="tg">Make it yours</span><h3>Change literally everything</h3><p>Colours — even the button colours — the background, dozens of fonts or your own font file, your mouse pointer, the black hole, and a start-up video of your own.</p></div>${OWN_VIS}</div></div>
+    </div>
+    <div class="n-list">${feat.map(([i, t, d]) => `<div class="n-f rv"><span class="ic">${ic(i, 20)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div>
+  </section>
+
+  <section class="n-sec" id="s-private">
+    <div class="n-head rv"><span class="n-kick">Private</span><h2>Everything stays on your computer</h2><p>Your music never leaves your PC. Wave doesn’t need an account, doesn’t watch what you play and doesn’t show ads.</p></div>
+    <div class="n-trio">
+      <div class="n-card rv"><span class="big">0</span><h3>accounts needed</h3><p>Pick a name and go. Your profile lives on your computer.</p></div>
+      <div class="n-card rv"><span class="big">Offline</span><h3>no internet needed</h3><p>Everything plays from your own files — on a plane, in the car, anywhere.</p></div>
+      <div class="n-card rv"><span class="big">No ads</span><h3>and no tracking</h3><p>Nothing about what you play is collected or sent anywhere.</p></div>
+    </div>
+  </section>
+
+  <section class="n-sec" id="s-download">
+    <div class="n-head rv"><span class="n-kick">Download</span><h2>Get Wave</h2><p>${ph ? 'Wave is for computers right now. Open this page on a PC or a Chromebook to download it.' : 'Free, for Windows, Linux and Chromebooks. A Mac version is on the way.'}</p></div>
+    <div class="n-plats" id="sPlats">${OPTS.map(o => `<div class="n-plat rv${o.id === MINE ? ' me' : ''}" data-plat="${o.id}"><div class="hd"><span class="pi">${OS_ICON[o.id]()}</span><span><b>${esc(o.name)}</b><small>${esc(o.sub)}</small></span>${o.id === MINE && !ph ? '<em>This computer</em>' : ''}</div><div class="n-btns" data-btns="${o.id}"></div><ol>${STEPS[o.id].map(s => `<li>${s}</li>`).join('')}</ol></div>`).join('')}</div>
+  </section>
+
+  <section class="n-sec n-final s-final">
+    <h2 class="rv">Ready when you are.</h2><p class="rv">Free on Windows, Linux and ChromeOS — and it keeps itself up to date.</p>
+    <div class="n-cta rv">${ph ? '' : splitHTML(2)}<a class="n-chip" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}Join the Discord</a></div>
+    <p class="n-hint" id="nHint2"></p>
+  </section>
+  <footer class="n-foot s-foot">
+    <div class="about"><span class="brand">Wave<i>.mp4</i></span><p>Your music and videos, offline, in one player. Made by lightskinsuicide.</p></div>
+    <div class="col"><h4>Wave</h4><button data-sgo="s-features">Features</button>${ph ? '' : '<button data-sgo="s-demo">Try it</button>'}<button data-sgo="s-download">Download</button></div>
+    <div class="col"><h4>Community</h4><a href="${DISCORD}" target="_blank" rel="noopener noreferrer">Discord</a><a href="${GH}" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    <div class="col"><h4>Get it for</h4><button data-get="win">Windows</button><button data-get="appimage">Linux</button><button data-get="chromeos">ChromeOS</button></div>
+    <p class="n-copy"><span>© 2026 lightskinsuicide</span><span>Release ${esc(A.RELEASE)}</span></p>
+  </footer>
   </div>`;
 }
 
@@ -458,9 +489,12 @@ function build(){
   const hole = document.getElementById('holeSpotI'); if (hole) hole.remove();
   root.classList.add('site'); root.innerHTML = markup();
   const slot = $('#sHoleSlot'); const h = hole || document.createElement('div'); h.id = 'holeSpotI'; h.className = 'hole s-hole'; slot.replaceWith(h);
-  reveal(); story(); demo(); toys(); cinema(); extras(); covers(); edges();
+  reveal(); demo(); toys(); cinema(); covers(); edges(); paintDL();
+  if (A.desktop() === null) A.findDesktop(paintDL);
   root.addEventListener('scroll', onScroll, { passive: true });
   root.addEventListener('click', onClick);
+  document.addEventListener('click', e => { if (!e.target.closest('.n-split')) closeMenus(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
   addEventListener('hashchange', route); addEventListener('popstate', route);
   addEventListener('resize', onScroll);
 }
@@ -468,46 +502,47 @@ function build(){
 let io = null;
 function reveal(){
   if (!('IntersectionObserver' in window)) { $$('.rv', root).forEach(e => e.classList.add('in')); return; }
-  io = new IntersectionObserver(es => es.forEach(en => { en.target.classList.toggle('in', en.isIntersecting); en.target.dispatchEvent(new CustomEvent('seen', { detail: en.isIntersecting })); }), { root, threshold: .16 });
+  io = new IntersectionObserver(es => es.forEach(en => { en.target.classList.toggle('in', en.isIntersecting); en.target.dispatchEvent(new CustomEvent('seen', { detail: en.isIntersecting })); }), { root, threshold: .12 });
   $$('.rv', root).forEach(e => io.observe(e));
 }
 let ticking = false;
-function onScroll(){ if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; const y = root.scrollTop, hi = $('#sHeroIn'); $('#sNav').classList.toggle('solid', y > 24); if (hi && !$('#siteHome').hidden) { const k = Math.min(1, y / 560); hi.style.transform = y ? `translateY(${(y * .28).toFixed(1)}px)` : ''; hi.style.opacity = (1 - k * .92).toFixed(3); } storyFrame(); }); }
+function onScroll(){ if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; $('#sNav').classList.toggle('solid', root.scrollTop > 24); }); }
+const closeMenus = () => $$('.n-split.open', root).forEach(s => { s.classList.remove('open'); s.querySelector('[data-more]').setAttribute('aria-expanded', 'false'); });
+function goTo(id, smooth = true){
+  if (id === 'top' || id === 's-top') return root.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+}
 function onClick(e){
-  if (e.target.closest('[data-sdl]')) { e.preventDefault(); if (location.hash !== '#download') location.hash = 'download'; else view('download'); return; }
-  const g = e.target.closest('[data-sgo]'); if (!g) return; const t = g.dataset.sgo;
-  if (t === 'home') { const was = curView; home(); view('home'); if (was === 'home') root.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-  if (!$('#siteDL').hidden) { home(); view('home'); }
-  const el = document.getElementById(t); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const m = e.target.closest('[data-more]');
+  if (m) { e.preventDefault(); const sp = m.closest('.n-split'), open = !sp.classList.contains('open'); closeMenus(); sp.classList.toggle('open', open); m.setAttribute('aria-expanded', String(open)); return; }
+  const g = e.target.closest('[data-get]');
+  if (g) {
+    const id = g.dataset.get, u = urlOf(id, g.dataset.arch ? g.dataset.arch === 'arm64' : PL.arm); closeMenus();
+    if (!u || id === 'mac' || A.phone()) { e.preventDefault(); goTo('s-download'); flash(id); return; }
+    stopAudio();   // downloading: the live preview's music stops
+    if (g.tagName !== 'A' || g.getAttribute('href') !== u) { e.preventDefault(); location.href = u; }   // (lets the browser download it)
+    const hint = HINTS[id] || ''; ['#nHint', '#nHint2'].forEach(s => { const h = $(s); if (h) h.innerHTML = hint; });
+    return;
+  }
+  const s = e.target.closest('[data-sgo]'); if (!s) return;
+  e.preventDefault(); goTo(s.dataset.sgo);
 }
-const home = () => { if (location.hash) history.pushState(null, '', location.pathname + location.search); };
-function route(){ if (root.classList.contains('on')) view(location.hash === '#download' ? 'download' : 'home'); }
-// switching pages happens once (the back button, the link and the address can all ask for the same page at the same moment)
-let curView = '';
-function view(v, quiet){
-  if (v === curView) return; curView = v;
-  const dl = v === 'download';
-  $('#siteHome').hidden = dl; $('#siteDL').hidden = !dl;
-  if (dl) { plats(); stopAudio(); }
-  if (!quiet || dl) root.scrollTop = 0;
-  onScroll();
-}
-function plats(){
+const flash = id => { const c = $(`[data-plat="${id}"]`); if (!c) return; c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); };
+// #download (the Discord button links here) goes straight to the downloads
+function route(){ if (root.classList.contains('on') && location.hash === '#download') setTimeout(() => goTo('s-download', false), 30); }
+// the download buttons, once GitHub says where the files are
+function paintDL(){
   const ph = A.phone(), d = A.desktop();
-  const card = (cls, icn, name, sub, body, dl, id) => `<div class="s-plat glass ${cls}" style="--d:${dl}s"><span class="pi">${icn}</span><h3>${name}</h3><small>${sub}</small><div class="s-pbody"${id ? ` id="${id}"` : ''}>${body}</div></div>`;
-  const soon = '<button class="btn ghost" disabled>Coming soon</button>';
-  if (!$('#sWinBody')) $('#sPlats').innerHTML = card('main', ic('pc', 26), 'Windows', `Windows 10 and 11 · Release ${A.RELEASE}`, '', 0, 'sWinBody')
-    + card('off', ic('pc', 26), 'Mac', 'Coming soon', soon, .08) + card('off', ic('pc', 26), 'Linux', 'Coming soon', soon, .16)
-    + card('off', ic('phone', 26), 'iPhone & Android', 'Not yet — Wave is on PC only right now', '<button class="btn ghost" disabled>Not available</button>', .24);
-  const fill = () => {   // only the Windows button changes once the download is found — the cards don't flash again
-    const d = A.desktop(), exe = d ? d.exe || d.page : '';
-    $('#sWinBody').innerHTML = ph ? `<p class="inst-note">Open this page on a Windows computer to download it.</p>`
-      : exe ? `<a class="btn primary" id="instDL" href="${esc(exe)}" ${d.page && exe === d.page ? 'target="_blank" rel="noopener"' : ''}>${ic('download', 18)}Download for Windows</a><p class="inst-note">Open the file you downloaded to install Wave. If Windows shows “Windows protected your PC”, click <b>More info</b> → <b>Run anyway</b>. If Wave is open, the installer closes it for you.</p>`
-      : d === null ? `<button class="btn primary" disabled>Looking for the download…</button>`
-      : `<a class="btn primary" href="https://github.com/${A.REPO}/releases/tag/desktop" target="_blank" rel="noopener">${ic('download', 18)}Open the download page</a>`;
-  };
-  fill();
-  if (d === null) A.findDesktop(() => { if ($('#sWinBody')) fill(); });
+  $$('[data-get]', root).forEach(a => { if (a.tagName !== 'A') return; const u = urlOf(a.dataset.get, a.dataset.arch ? a.dataset.arch === 'arm64' : PL.arm); a.setAttribute('href', u ? u : '#s-download'); a.classList.toggle('na', u === ''); });
+  $$('[data-btns]', root).forEach(box => {
+    const id = box.dataset.btns, o = optOf(id);
+    if (!o.file) { box.innerHTML = `<span class="n-go" aria-disabled="true">Coming soon</span><a class="n-go alt" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}Get told on Discord</a>`; return; }
+    if (ph) { box.innerHTML = '<span class="n-go" aria-disabled="true">Open this page on a computer</span>'; return; }
+    if (d === null) { box.innerHTML = '<span class="n-go" aria-disabled="true">Looking for the download…</span>'; return; }
+    if (!d) { box.innerHTML = `<a class="n-go" href="${GH}/releases/tag/desktop" target="_blank" rel="noopener noreferrer">${ic('download', 17)}Open the download page</a>`; return; }
+    const one = (arm, label, alt) => { const u = urlOf(id, arm); return u ? `<a class="n-go${alt ? ' alt' : ''}" data-get="${id}" data-arch="${arm ? 'arm64' : 'x64'}" href="${esc(u)}">${ic('download', 17)}${label}</a>` : `<span class="n-go${alt ? ' alt' : ''}" aria-disabled="true">${label} — not ready yet</span>`; };
+    box.innerHTML = id === 'win' ? one(false, 'Download for Windows') : one(PL.arm, `Download (${PL.arm ? 'ARM' : 'x64'})`) + one(!PL.arm, PL.arm ? 'x64 version' : 'ARM version (arm64)', true);
+  });
 }
 
 /* phones: no stretching past the top or the bottom of the page (some phones ignore overscroll-behavior) */
@@ -521,41 +556,6 @@ function edges(){
     if ((end && dy < 0) || (top && dy > 0)) e.preventDefault();
   }, { passive: false });
 }
-/* ---------- the story: Wave does it as you scroll ---------- */
-let stEl, stPrev = -1, sparkSt = null;
-function story(){ stEl = $('#s-story'); sparkSt = sparkler($('#stSpark')); storyFrame(); }
-function storyFrame(){
-  if (!stEl || $('#siteHome').hidden) return;
-  const rr = root.getBoundingClientRect(), r = stEl.getBoundingClientRect(), span = r.height - (rr.height - 64);
-  const p = clamp((rr.top + 64 - r.top) / Math.max(1, span), 0, 1), f = p * 5, s = Math.min(4, Math.floor(f)), k = f - s;
-  if (s !== stPrev) {
-    stEl.dataset.s = s;
-    $$('.st-cap', stEl).forEach((c, i) => { c.classList.toggle('on', i === s); c.classList.toggle('gone', i < s); });
-    stPrev = s;
-  }
-  $$('.st-dots i b', stEl).forEach((b, i) => b.style.setProperty('--f', i < s ? 1 : i === s ? k.toFixed(3) : 0));
-  // 1: the files fly in and turn into songs
-  const files = $$('.st-file', stEl), rows = $$('.st-rows .wm-row', stEl), stage = $('#stStage').getBoundingClientRect();
-  files.forEach((el, i) => {
-    const q = s > 0 ? 1 : clamp(k * 7.5 - i, 0, 1), row = rows[i];
-    const rb = row.getBoundingClientRect(), ty = rb.top - stage.top + 4;
-    el.style.top = ty + 'px';
-    el.style.transform = `translateX(${((1 - q) * 120 + 10).toFixed(1)}px) translateX(${q >= 1 ? -40 : 0}px)`;
-    el.style.opacity = s > 0 ? 0 : q <= 0 ? 0 : q < 1 ? (Math.min(1, q * 3)).toFixed(2) : 0;
-    row.classList.toggle('in', s > 0 || q >= 1);
-  });
-  // 3: the song plays
-  const pr = s === 2 ? k * .5 : s > 2 ? .5 : 0, t = SONGS[0].d * pr;
-  $('#stF').style.width = (pr * 100) + '%'; $('#stK').style.left = (pr * 100) + '%'; $('#stT').textContent = fmt(t);
-  $$('.st-rows .wm-row', stEl).forEach((rw, i) => { rw.classList.toggle('cur', i === 0 && s >= 2); rw.classList.toggle('playing', i === 0 && s >= 2); });
-  const wgF = $('#stWg [data-w="seek"] .f'), wgK = $('#stWg [data-w="seek"] .k'), wp = .37 + (s >= 3 ? k * .2 : 0);
-  if (wgF) { wgF.style.width = (wp * 100) + '%'; wgK.style.left = (wp * 100) + '%'; $('#stWg [data-w="tc"]').textContent = fmt(SONGS[0].d * wp); }
-  // 5: colours and the pointer with sparkles
-  const SW = ['#5ee7ff', '#ff5fa2', '#3ddc84', '#ffd34d', '#b48cff'];
-  if (s === 4) { const a = SW[Math.min(SW.length - 1, Math.floor(k * SW.length))]; stEl.style.setProperty('--sa', a); const cx = stage.width * (.25 + .5 * k), cy = stage.height * (.5 + .22 * Math.sin(k * Math.PI * 2)); const c = $('#stCur'); c.style.transform = `translate(${cx}px,${cy}px)`; sparkSt.at(cx + 4, cy + 4, a); }
-  else stEl.style.removeProperty('--sa');
-}
-
 /* ---------- sparkles that follow a point (the pointer effect, as in the app) ---------- */
 function sparkler(cv){
   if (!cv) return { at(){}, };
@@ -624,21 +624,6 @@ function cinema(){   // just a preview that plays by itself — nothing to click
   paint();
 }
 
-/* ---------- “And a lot more”: pick a group ---------- */
-function extras(){
-  const chips = $('#sChips'), grid = $('#sGrid'); if (!chips) return;
-  chips.addEventListener('click', e => {
-    const b = e.target.closest('[data-g]'); if (!b) return; const g = b.dataset.g;
-    $$('[data-g]', chips).forEach(x => x.classList.toggle('on', x === b));
-    let n = 0;
-    $$('.s-card', grid).forEach(card => {
-      const show = g === 'all' || card.dataset.g === g;
-      card.hidden = !show;
-      if (show) { card.style.setProperty('--d', (n++ % 8) * .045 + 's'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
-    });
-  });
-}
-
 /* ---------- the feature toys ---------- */
 function toys(){
   // files turn into "plays" one after another while in view
@@ -659,6 +644,6 @@ function toys(){
   let wt = 74; setInterval(() => { const w = $('#ftWg'); if (!w || !w.closest('.rv').classList.contains('in')) return; wt = (wt + 1) % SONGS[0].d; const f = wt / SONGS[0].d; w.querySelector('[data-w="seek"] .f').style.width = f * 100 + '%'; w.querySelector('[data-w="seek"] .k').style.left = f * 100 + '%'; w.querySelector('[data-w="tc"]').textContent = fmt(wt); }, 1000);
 }
 
-window.WaveSiteRender = () => { if (!built) build(); $('#sPhonePill').hidden = !A.phone(); view(location.hash === '#download' ? 'download' : 'home', true); };
+window.WaveSiteRender = () => { if (!built) build(); route(); };
 window.WaveSiteRender();
 })();
