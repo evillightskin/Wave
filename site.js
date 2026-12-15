@@ -90,9 +90,9 @@ html.siteon #big{display:none}
 .n-split.off>.n-dl{background:#2a3146;color:var(--nm);cursor:default}
 .n-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:350px;padding:6px;border-radius:16px;background:rgba(13,16,27,.97);border:1px solid var(--nl);box-shadow:0 30px 70px -24px #000;display:none;z-index:40;text-align:left;gap:2px}
 .n-split.open .n-menu{display:grid;animation:nUp .18s ease both}
-.n-menu .mi{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;color:var(--nt);font-size:14px;font-weight:700;cursor:pointer;border:0;background:none;font-family:inherit;text-align:left}
+.n-menu .mi{display:flex;align-items:center;gap:12px;padding:7px 12px;border-radius:11px;color:var(--nt);font-size:14px;font-weight:700;cursor:pointer;border:0;background:none;font-family:inherit;text-align:left}
 .n-menu .mi:hover{background:rgba(255,255,255,.06)}
-.n-menu .mi .pi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--nl);flex:none}
+.n-menu .mi .pi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--nl);flex:none}
 .n-menu .mi small{display:block;color:var(--nm);font-size:12px;font-weight:500;margin-top:1px}
 .n-menu .mi.me{background:color-mix(in srgb,var(--sa) 9%,transparent)}
 .n-menu .mi.off{opacity:.45;cursor:default}.n-menu .mi.off:hover{background:none}
@@ -286,6 +286,12 @@ html.siteon #big{display:none}
 @keyframes cFlash{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.3)}}
 @media (max-width:520px){.cine-pill button span{display:none}.cine-pill button{padding:0 8px}.cine-vol{max-width:110px}.cine-row [data-c=rew],.cine-row [data-c=fwd]{display:none}}
 .n-plat.flash{animation:nFlash 1.2s ease}
+.n-plat .hd em{white-space:nowrap;flex:none}
+.n-cmd{display:flex;align-items:center;gap:8px;padding:7px 7px 7px 12px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid var(--nl);min-width:0}
+.n-cmd code{flex:1;min-width:0;font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e6f3ff;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.n-cmd code::-webkit-scrollbar{display:none}
+.n-cmd button{flex:none;height:30px;padding:0 12px;border-radius:9px;background:rgba(255,255,255,.1);border:1px solid var(--nl);color:var(--nt);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.n-cmd button:hover{background:rgba(255,255,255,.16)}
 .n-plat[data-plat="mac"]{grid-column:1/-1;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .n-plat[data-plat="mac"] .hd{margin:0;min-width:220px}
 .n-plat[data-plat="mac"] .n-btns{margin:0}
@@ -317,7 +323,9 @@ const OS_ICON = {
   win: () => ic('pc', 20), mac: () => ic('pc', 20),
   appimage: () => SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/>'),
   deb: () => SVG('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>'),
-  chromeos: () => SVG('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>')
+  chromeos: () => SVG('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>'),
+  rpm: () => SVG('<path d="M12 3 4 7v10l8 4 8-4V7z"/><circle cx="12" cy="12" r="3"/>'),
+  tar: () => SVG('<path d="M4 7h16v13H4z"/><path d="M4 7l2-3h12l2 3"/><path d="M10 11h4"/>')
 };
 /* which computer is looking at the page */
 const PL = (() => {
@@ -332,7 +340,9 @@ const OPTS = [
   { id: 'win', name: 'Windows', sub: 'Windows 10 and 11', file: 'exe', btn: 'Download for Windows' },
   { id: 'appimage', name: 'Linux', sub: 'AppImage — runs on almost any Linux', file: 'appimage', btn: 'Download for Linux' },
   { id: 'deb', name: 'Linux (.deb)', sub: 'Ubuntu, Debian, Mint, Pop!_OS, Zorin', file: 'deb', btn: 'Download the .deb' },
-  { id: 'chromeos', name: 'ChromeOS', sub: 'Chromebooks, with Linux turned on', file: 'deb', btn: 'Download for ChromeOS' },
+  { id: 'rpm', name: 'Linux (.rpm)', sub: 'Fedora, openSUSE, Nobara', file: 'rpm', btn: 'Download the .rpm' },
+  { id: 'tar', name: 'Linux (.tar.gz)', sub: 'Any Linux — unpack and run, no installing', file: 'tar', btn: 'Download the .tar.gz' },
+  { id: 'chromeos', name: 'ChromeOS', sub: 'Chromebooks, installed with one Terminal command', file: 'deb', btn: 'Download for ChromeOS' },
   { id: 'mac', name: 'Mac', sub: 'Coming soon', file: null, btn: 'Coming soon for Mac' }
 ];
 const MINE = { windows: 'win', linux: 'appimage', chromeos: 'chromeos', mac: 'mac' }[PL.os] || 'win';
@@ -342,19 +352,29 @@ function urlOf(id, arm = PL.arm){
   const d = A.desktop(), o = optOf(id); if (d === null) return null; if (!o.file || !d) return d && d.page ? d.page : '';
   if (o.file === 'exe') return d.exe || d.page || '';
   if (o.file === 'appimage') return (arm ? d.appimageArm : d.appimage) || d.page || '';
+  if (o.file === 'rpm') return (arm ? d.rpmArm : d.rpm) || d.page || '';
+  if (o.file === 'tar') return (arm ? d.tarArm : d.tar) || d.page || '';
   return (arm ? d.debArm : d.deb) || d.page || '';
 }
+// the file names (normal PCs: x64 · ARM: arm64) and the commands that install them
+const fileOf = (ext, arm = PL.arm) => `Wave-${arm ? 'arm64' : 'x64'}.${ext}`;
+const CMDS = { deb: () => `sudo apt install ./${fileOf('deb')}`, chromeos: () => `sudo apt install ./${fileOf('deb')}`, rpm: () => `sudo dnf install ./${fileOf('rpm')}`, tar: () => `tar -xzf ${fileOf('tar.gz')}` };
+const cmdHTML = id => CMDS[id] ? `<div class="n-cmd"><code>${esc(CMDS[id]())}</code><button type="button" data-copy="${esc(CMDS[id]())}">Copy</button></div>` : '';
 const HINTS = {
   win: 'Open <b>Wave Setup.exe</b>. If Windows says it protected your PC, click <b>More info</b> → <b>Run anyway</b>.',
   appimage: 'Right-click the file → <b>Properties</b> → allow it to run as a program, then double-click it.',
-  deb: 'Open the file to install it with your software app — or run <b>sudo apt install ./</b> and the file name.',
-  chromeos: 'Turn on Linux first (Settings → About ChromeOS → Developers), then open the file in <b>Files</b> and click <b>Install</b>.'
+  deb: 'In a terminal in your Downloads folder, run <b>sudo apt install ./</b> and the file name — or open it with your software app.',
+  rpm: 'In a terminal in your Downloads folder, run <b>sudo dnf install ./</b> and the file name (openSUSE: <b>sudo zypper install</b>).',
+  tar: 'Unpack it, open the folder and run <b>./wave</b>.',
+  chromeos: 'In Files, drag it into <b>Linux files</b>, then open the <b>Terminal</b> app and run the command shown under ChromeOS below.'
 };
 const STEPS = {
   win: ['Download and open <b>Wave Setup.exe</b>.', 'If Windows says it protected your PC, click <b>More info</b> → <b>Run anyway</b>.', 'Wave opens when it’s installed (if Wave is already open, the installer closes it for you) — and updates itself after that.'],
   appimage: ['Download the AppImage.', 'Right-click it → <b>Properties</b> → turn on <b>Allow executing as program</b> (or run <code>chmod +x Wave-x64.AppImage</code>).', 'Double-click it to open Wave. Nothing happens? Install FUSE 2 (<code>sudo apt install libfuse2t64</code> on Ubuntu 24.04+, <code>libfuse2</code> on older) — or use the .deb.'],
-  deb: ['Download the .deb.', 'Open it to install it with your software app, or run <code>sudo apt install ./Wave-x64.deb</code>.', 'Find Wave with your other apps.'],
-  chromeos: ['Turn on Linux: <b>Settings → About ChromeOS → Developers → Linux development environment</b>.', 'Download the .deb, open it in <b>Files</b> and click <b>Install</b>.', 'Wave shows up in your launcher, with your Linux apps.'],
+  deb: ['Download the .deb.', 'Open a terminal in your Downloads folder and run the command below (or open the file with your software app).', 'Find Wave with your other apps.'],
+  rpm: ['Download the .rpm.', 'Open a terminal in your Downloads folder and run the command below (openSUSE: <code>sudo zypper install</code> instead of <code>sudo dnf install</code>).', 'Find Wave with your other apps.'],
+  tar: ['Download it and unpack it (right-click → <b>Extract here</b>, or the command below).', 'Open the folder and run <code>./wave</code> — or double-click <b>wave</b>.', 'Nothing to install: it runs from that folder. Delete the folder to remove it.'],
+  chromeos: ['Turn on Linux: <b>Settings → About ChromeOS → Developers → Linux development environment → Set up</b>.', 'Download the .deb, then in the <b>Files</b> app drag it into <b>Linux files</b>.', 'Open the <b>Terminal</b> app, pick <b>penguin</b> (your Linux), and run the command below. Wave then shows up in your launcher with your Linux apps. (Newer ChromeOS no longer installs .deb files from the Files app, so this one command does it.)'],
   mac: ['Wave for Mac is on the way.', 'Join the Discord to hear the moment it’s out.']
 };
 const splitHTML = n => {
@@ -462,7 +482,7 @@ function markup(){
 
   <section class="n-sec" id="s-download">
     <div class="n-head rv"><span class="n-kick">Download</span><h2>Get Wave</h2><p>${ph ? 'Wave is for computers right now. Open this page on a PC or a Chromebook to download it.' : 'Free, for Windows, Linux and Chromebooks. A Mac version is on the way.'}</p></div>
-    <div class="n-plats" id="sPlats">${OPTS.map(o => `<div class="n-plat rv${o.id === MINE ? ' me' : ''}" data-plat="${o.id}"><div class="hd"><span class="pi">${OS_ICON[o.id]()}</span><span><b>${esc(o.name)}</b><small>${esc(o.sub)}</small></span>${o.id === MINE && !ph ? '<em>This computer</em>' : ''}</div><div class="n-btns" data-btns="${o.id}"></div><ol>${STEPS[o.id].map(s => `<li>${s}</li>`).join('')}</ol></div>`).join('')}</div>
+    <div class="n-plats" id="sPlats">${OPTS.map(o => `<div class="n-plat rv${o.id === MINE ? ' me' : ''}" data-plat="${o.id}"><div class="hd"><span class="pi">${OS_ICON[o.id]()}</span><span><b>${esc(o.name)}</b><small>${esc(o.sub)}</small></span>${o.id === MINE && !ph ? '<em>This computer</em>' : ''}</div><div class="n-btns" data-btns="${o.id}"></div><ol>${STEPS[o.id].map(s => `<li>${s}</li>`).join('')}</ol>${ph ? '' : cmdHTML(o.id)}</div>`).join('')}</div>
   </section>
 
   <section class="n-sec n-final s-final">
@@ -513,12 +533,17 @@ function goTo(id, smooth = true){
   const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
 }
 function onClick(e){
+  const cp = e.target.closest('[data-copy]');
+  if (cp) { e.preventDefault(); const t = cp.dataset.copy, done = ok => { cp.textContent = ok ? 'Copied' : 'Select and copy it'; setTimeout(() => { cp.textContent = 'Copy'; }, 1600); };
+    try { navigator.clipboard.writeText(t).then(() => done(true), () => done(false)); } catch (er) { done(false); } return; }
   const m = e.target.closest('[data-more]');
-  if (m) { e.preventDefault(); const sp = m.closest('.n-split'), open = !sp.classList.contains('open'); closeMenus(); sp.classList.toggle('open', open); m.setAttribute('aria-expanded', String(open)); return; }
+  if (m) { e.preventDefault(); const sp = m.closest('.n-split'), open = !sp.classList.contains('open'); closeMenus(); sp.classList.toggle('open', open); m.setAttribute('aria-expanded', String(open));
+    if (open) { const mn = sp.querySelector('.n-menu'), r = mn.getBoundingClientRect(), bot = root.getBoundingClientRect().bottom - 12; if (r.bottom > bot) root.scrollBy({ top: r.bottom - bot, behavior: 'smooth' }); }   // (a short screen: scroll so the whole list shows)
+    return; }
   const g = e.target.closest('[data-get]');
   if (g) {
     const id = g.dataset.get, u = urlOf(id, g.dataset.arch ? g.dataset.arch === 'arm64' : PL.arm); closeMenus();
-    if (!u || id === 'mac' || A.phone()) { e.preventDefault(); goTo('s-download'); flash(id); return; }
+    if (!u || id === 'mac' || A.phone()) { e.preventDefault(); const card = $(`[data-plat="${id}"]`); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); else goTo('s-download'); flash(id); return; }
     stopAudio();   // downloading: the live preview's music stops
     if (g.tagName !== 'A' || g.getAttribute('href') !== u) { e.preventDefault(); location.href = u; }   // (lets the browser download it)
     const hint = HINTS[id] || ''; ['#nHint', '#nHint2'].forEach(s => { const h = $(s); if (h) h.innerHTML = hint; });

@@ -54,7 +54,7 @@ body.rm *{transition:none!important;animation:none!important}
 
 /* ---------- background layers ---------- */
 #bgImg{position:absolute;inset:-40px;background:center/cover no-repeat;z-index:0;display:none}
-#bh{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#bh{position:absolute;top:0;left:0;width:100%;height:100%;min-height:100lvh;z-index:1;pointer-events:none}   /* (min-height: on phones it also reaches under the browser's bars) */
 #fps{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:90;font:600 11px ui-monospace,Menlo,monospace;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:6px;color:#9fe;pointer-events:none}
 .screen{position:absolute;inset:0;display:none;z-index:2}
 .screen.on{display:flex}
@@ -692,7 +692,7 @@ html.hud-off #app,html.hud-off #big,html.hud-off #fps,html.hud-off #toast{opacit
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #dropAll{position:absolute;inset:12px;z-index:60;border:2px dashed var(--accent);border-radius:24px;background:rgba(0,0,0,.6);display:none;place-items:center;font-weight:800;font-size:20px;color:var(--accent);pointer-events:none;text-align:center;padding:20px}
 #dropAll.on{display:grid}
-html.demo #addFiles,html.demo #addFolder,html.demo [data-hb="ver"],html.demo #dropAll,html.demo [data-c="add"]{display:none!important}
+html.demo .mv-row,html.demo .amb-mv,html.demo #addFiles,html.demo #addFolder,html.demo [data-hb="ver"],html.demo #dropAll,html.demo [data-c="add"]{display:none!important}
 html.demo #setList{opacity:.6;filter:saturate(.7)}
 .demo-note{margin-top:14px;padding:12px 14px;border-radius:calc(14px*var(--rk));background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:700;font-size:14px}
 
@@ -826,20 +826,20 @@ html.th-glass .glass{background:linear-gradient(150deg,rgba(255,255,255,.15),rgb
 html.th-glass .panel{border-radius:calc(var(--gr)*var(--rk))}
 html.th-glass .page{max-width:1180px}
 /* buttons: glossy */
-html.th-glass .btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--btn,var(--accent)) 82%,#fff 18%),var(--btn,var(--accent)) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px -12px color-mix(in srgb,var(--btn,var(--accent)) 85%,transparent)}
+html.th-glass .btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--btn,var(--accent)) 86%,#fff 14%),var(--btn,var(--accent)) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 html.th-glass .btn.ghost{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03));border-color:var(--gedge);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
-html.th-glass .playbtn{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 22px -8px color-mix(in srgb,var(--accent) 80%,transparent)}
+html.th-glass .playbtn{box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 /* the icon rail */
 html.th-glass .nav button{position:relative}
 html.th-glass .nav button .ic-tile{display:contents}
 @media (min-width:900px){
-  html.th-glass .nav{position:relative;z-index:6;width:calc(96px + var(--sal));padding:calc(20px + var(--sat)) 0 20px var(--sal);align-items:center;gap:10px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-right:1px solid rgba(255,255,255,.06)}
+  html.th-glass .nav{position:relative;z-index:6;width:calc(96px + var(--sal));padding:calc(24px + var(--sat)) 0 20px var(--sal);align-items:center;gap:10px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-right:1px solid rgba(255,255,255,.06)}
   html.th-glass .nav .side-brand{display:none}
-  html.th-glass .nav .g-logo{display:block;width:46px;height:46px;border-radius:15px;margin:0 0 20px;box-shadow:0 10px 28px -8px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 0 0 1px rgba(255,255,255,.2)}
+  html.th-glass .nav .g-logo{display:none}
   html.th-glass .nav button{width:56px;height:56px;padding:0;gap:0;justify-content:center;border-radius:19px;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:background .2s,color .2s,box-shadow .2s,transform .15s}
   html.th-glass .nav button .tl{display:none}
   html.th-glass .nav button:hover{background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.05));color:var(--text);transform:translateY(-1px)}
-  html.th-glass .nav button.on{color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 80%,#fff 20%),color-mix(in srgb,var(--accent2) 85%,transparent));border-color:rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 30px -10px color-mix(in srgb,var(--accent) 80%,transparent)}
+  html.th-glass .nav button.on{color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 80%,#fff 20%),color-mix(in srgb,var(--accent2) 85%,transparent));border-color:rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
   html.th-glass .nav button::after{content:attr(data-tip);position:absolute;left:calc(100% + 14px);top:50%;transform:translate(-6px,-50%);padding:7px 11px;border-radius:11px;background:rgba(10,13,22,.88);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:30;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
   html.th-glass .nav button:hover::after{opacity:1;transform:translate(0,-50%)}
   html.th-glass .nav .navw{margin-top:auto;font-size:0}
@@ -851,18 +851,15 @@ html.th-glass .nav button .ic-tile{display:contents}
   html.th-glass .nav button.on{color:var(--accent)}
 }
 /* home: the “My Wave” hero and playlist rows */
-html.th-glass .hb[data-hb="greet"] .greet{position:relative;overflow:hidden;padding:clamp(26px,3.4vw,42px);padding-right:clamp(26px,30%,300px);border-radius:calc(32px*var(--rk));min-height:310px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;
-  background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--accent2) 60%,transparent),transparent 60%),radial-gradient(70% 90% at 0% 100%,color-mix(in srgb,var(--accent) 45%,transparent),transparent 65%),linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),color-mix(in srgb,var(--panel) 60%,transparent);
-  border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 40px 80px -40px rgba(0,0,0,.85)}
-html.th-glass .hb[data-hb="greet"] .greet::before{content:"My Wave";order:-1;margin-bottom:auto;align-self:flex-start;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff}
-html.th-glass .hb[data-hb="greet"] .greet::after{content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-120px;bottom:-200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);filter:blur(10px)}
-html.th-glass .hb[data-hb="greet"] .greet small{margin-top:22px}
+html.th-glass .hb[data-hb="greet"] .greet{position:relative;overflow:hidden;padding:clamp(26px,3.2vw,40px);padding-right:clamp(26px,30%,300px);border-radius:calc(30px*var(--rk));min-height:272px;display:flex;flex-direction:column;justify-content:center;isolation:isolate;
+  background:radial-gradient(55% 75% at 80% 38%,color-mix(in srgb,var(--accent2) 30%,transparent),transparent 72%),radial-gradient(45% 65% at 28% 78%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 72%),linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 45%,rgba(255,255,255,.05)),color-mix(in srgb,var(--panel) 60%,transparent);background-clip:padding-box;
+  border:1px solid var(--gedge);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 70px -36px rgba(0,0,0,.85)}
 html.th-glass .g-hero{display:block}
 html.th-glass .gh-sub{margin-top:8px;color:var(--muted);font-weight:600}
 html.th-glass .gh-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 html.th-glass .gh-btns .btn{height:46px;padding:0 20px;font-size:15px}
-html.th-glass .gh-np{position:absolute;right:clamp(20px,2.6vw,36px);top:50%;transform:translateY(-50%);width:min(24%,224px);padding:12px;border-radius:24px;text-align:left;color:var(--text);background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 24px 50px -24px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);cursor:pointer}
-html.th-glass .gh-np .qicon{width:100%;height:auto;aspect-ratio:1;border-radius:16px;font-size:54px;max-height:176px}
+html.th-glass .gh-np{position:absolute;right:clamp(20px,2.6vw,36px);top:50%;transform:translateY(-50%);width:min(22%,196px);padding:11px;border-radius:24px;text-align:left;color:var(--text);background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05));background-clip:padding-box;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 24px 50px -24px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);cursor:pointer}
+html.th-glass .gh-np .qicon{width:100%;height:auto;aspect-ratio:1;border-radius:16px;font-size:54px;max-height:150px}
 html.th-glass .gh-np .qicon img{width:100%;height:100%;object-fit:cover}
 html.th-glass .gh-np small{display:block;margin-top:12px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 html.th-glass .gh-np b{display:block;font-size:16px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -896,10 +893,14 @@ html.th-glass .pl-card:hover{transform:translateY(-4px);background:linear-gradie
 .g-card.g-new .gpc{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px dashed rgba(255,255,255,.28);color:var(--accent);box-shadow:none}
 @media (max-width:760px){html.th-glass .hb[data-hb="greet"] .greet{padding-right:clamp(22px,4vw,40px)}html.th-glass .gh-np,html.th-glass .gh-stack{display:none}}
 /* the player bar: a compact floating glass bar */
-html.th-glass .pbar{width:min(900px,calc(100% - 28px));margin:0 auto 14px;padding:8px 16px 8px 8px;border-radius:calc(26px*var(--rk));grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.85fr);gap:14px}
+html.th-glass .main-col{position:relative}
+html.th-glass .pbar{position:absolute;z-index:8;left:0;right:0;bottom:14px;width:min(900px,calc(100% - 28px));margin:0 auto;padding:8px 16px 8px 8px;border-radius:calc(26px*var(--rk));grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.85fr);gap:14px}
 html.th-glass .pb-who .qicon{width:48px;height:48px;border-radius:15px}
 html.th-glass .pb-ctl .playbtn{width:40px;height:40px}
-@media (max-width:899px){html.th-glass .pbar{width:calc(100% - 24px);margin:0 auto 10px}}
+@media (max-width:899px){html.th-glass .pbar{width:calc(100% - 24px);bottom:calc(var(--navh) + var(--sab) + 30px)}}
+html.th-glass .main-col:has(>.pbar:not([hidden])) .page{padding-bottom:130px}
+html.th-glass .main-col:has(>.pbar:not([hidden])) #page-settings.on{height:calc(100% - 124px - var(--sat))}
+html.th-glass .main-col:has(>.pbar:not([hidden])) .selbar{margin-bottom:96px}
 /* pop-ups */
 html.th-glass .m-card{border-radius:calc(30px*var(--rk));padding:24px}
 html.th-glass #modal .m-bg{background:rgba(3,5,12,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -943,6 +944,59 @@ html.th-glass .gs-close:hover{background:rgba(255,255,255,.2)}
 .help-list .help-it b{display:block;font-size:15px}
 .help-list .help-it small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 @media (max-width:899px){html.th-glass #page-settings.on{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);height:calc(100% - 20px);margin:10px}html.th-glass #setNav{grid-row:1;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);max-height:38vh}html.th-glass #setList{grid-column:1;grid-row:3;padding:18px 18px 36px}}
+/* ================= Theme: Ambient (Settings → Themes) — built on Glass: the song's music video or cover fills the background ================= */
+#ambBg{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s ease;overflow:hidden;background:#05060b}
+#ambBg.on{opacity:1}
+#ambArt,#ambVid{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(calc(var(--ambBlur,10px) + 28px)) saturate(1.25) brightness(.8);transform:scale(1.04);transition:opacity .6s ease}
+#ambVid{filter:blur(var(--ambBlur,10px)) saturate(1.05);opacity:0}
+#ambVid.vis{opacity:1}
+#ambVid.vis+#ambArt,#ambArt.off{opacity:0}
+#ambBg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,calc(var(--ambDim,.45) * .6)),rgba(0,0,0,var(--ambDim,.45)) 55%,rgba(0,0,0,calc(var(--ambDim,.45) + .15)))}
+.amb-stage{display:none}
+html.th-amb .glass{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 45%,rgba(255,255,255,.07)),rgba(24,26,34,.42);border-color:rgba(255,255,255,.16)}
+html.th-amb.amb-live .nav{background:rgba(10,12,18,.28)}
+html.th-amb.amb-live .hb[data-hb="greet"] .greet{display:none}
+html.th-amb.amb-live .amb-stage{display:grid}
+html.th-amb.amb-live .page{--text-shadow:0 1px 14px rgba(0,0,0,.45)}
+html.th-amb.amb-live .content .page-title,html.th-amb.amb-live .g-row-h h2{text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.amb-stage{grid-template-columns:minmax(250px,320px) minmax(0,1fr) minmax(0,260px);gap:22px;align-items:center;min-height:max(420px,calc(100vh - 300px));padding:6px 0 10px}
+.amb-up{align-self:stretch;max-height:min(560px,calc(100vh - 260px));display:flex;flex-direction:column;padding:16px 10px 10px;border-radius:calc(26px*var(--rk));overflow:hidden}
+.amb-up-h{padding:0 10px 10px}
+.amb-up-h b{display:block;font-size:16px;font-weight:800}
+.amb-up-h small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amb-list{overflow-y:auto;scrollbar-width:none;display:grid;gap:4px;padding-bottom:4px}
+.amb-list::-webkit-scrollbar{display:none}
+.amb-it{display:flex;align-items:center;gap:11px;padding:7px 9px;border-radius:14px;text-align:left;color:var(--text);min-width:0}
+.amb-it:hover{background:rgba(255,255,255,.08)}
+.amb-it.now{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px rgba(255,255,255,.12)}
+.amb-it .qicon{width:42px;height:42px;border-radius:11px;font-size:16px;flex:none}
+.amb-it .qicon img{width:100%;height:100%;object-fit:cover}
+.amb-it .m{min-width:0}
+.amb-it b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amb-it small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amb-card{justify-self:center;width:min(340px,100%);padding:14px 14px 16px;border-radius:calc(28px*var(--rk));text-align:center;cursor:pointer}
+.amb-card .qicon{width:100%;height:auto;aspect-ratio:1;border-radius:20px;font-size:84px}
+.amb-card .qicon img{width:100%;height:100%;object-fit:cover}
+.amb-card b{display:block;font-size:19px;font-weight:800;margin-top:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amb-card span{display:block;font-size:14px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amb-card .amb-mv{margin-top:12px;height:34px;padding:0 14px;font-size:13px}
+.amb-side{align-self:start;text-align:right;padding-top:10px}
+.amb-clock{font-size:clamp(64px,8vw,118px);font-weight:300;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--accent) 70%,#fff);text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.amb-date{font-size:15px;font-weight:700;color:var(--muted);margin-top:10px}
+@media (max-width:1180px){.amb-stage{grid-template-columns:minmax(240px,300px) minmax(0,1fr)}.amb-side{display:none}}
+@media (max-width:760px){.amb-stage{grid-template-columns:1fr;min-height:0}.amb-up{order:2;max-height:360px}}
+.mv-row{display:flex;align-items:center;gap:12px;margin:4px 0 12px;padding:10px 12px;border-radius:calc(12px*var(--rk));background:var(--field);border:1px solid var(--line)}
+.mv-row .mv-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--hover);color:var(--accent);flex:none}
+.mv-row .lbl{flex:1;min-width:0}.mv-row .lbl b{display:block;font-size:14px}.mv-row .lbl small{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-row .btn{height:34px;padding:0 12px;font-size:13px}
+.th-prev.amb{background:radial-gradient(60% 70% at 30% 40%,#7a4a3a,transparent 70%),radial-gradient(60% 70% at 75% 60%,#2d4f7a,transparent 70%),#1a1d26}
+.th-prev.amb .a{left:5%;top:10%;bottom:16%;width:26%;border-radius:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25)}
+.th-prev.amb .b{left:41%;top:16%;width:22%;height:48%;border-radius:8px;background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.2))}
+.th-prev.amb .c{left:72%;top:10%;width:20%;height:14%;background:rgba(150,200,255,.85)}
+.th-prev.amb .d{left:44%;top:68%;width:16%;height:5%;background:rgba(255,255,255,.7)}
+.th-prev.amb .e{display:none}
+.th-prev.amb .f{left:26%;right:12%;bottom:6%;height:9%;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)}
+.th-prev.amb .g{display:none}
 </style>
 <script>
 /* Runs before the page is drawn: on iPhone/iPad home-screen apps, stretch the page to the real screen right away
@@ -1134,6 +1188,7 @@ window.WaveBoot = (() => {
 <div id="panicCover" hidden></div>
 <div id="bgImg"></div>
 <canvas id="bh" aria-hidden="true"></canvas>
+<div id="ambBg" aria-hidden="true"><video id="ambVid" muted playsinline disablepictureinpicture preload="auto"></video><div id="ambArt"></div></div>
 <div id="fps" hidden></div>
 
 <!-- ============ INSTALL (required before using the app) ============ -->
@@ -1224,6 +1279,7 @@ window.WaveBoot = (() => {
             <button class="avatar" data-gopage="settings" aria-label="Your account"></button>
           </div>
         </div>
+        <div class="amb-stage" id="ambStage"></div>
         <div id="homeBoxes">
         <div class="hb" data-hb="greet"><div class="greet">
           <small id="dateLine"><span id="dateText"></span><span class="dot" id="dateDot">·</span><span id="timeText"></span></small>
@@ -1484,7 +1540,7 @@ const DEFAULTS = {
   speed: 100, keepPitch: true, eqPreset: 'flat', eqBass: 0, eqMid: 0, eqTreble: 0, shuffle: false, repeat: 'all',
   fxEngine: !isIOS, sleepFade: 30, keepReady: -1, autoResume: true, vizStyle: 'bars',
   playerBar: true, plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, tabCommunity: false, lockHold: true, font: 'system', bgOverNav: false,
-  theme: 'og',
+  theme: 'og', ambBlur: 10, ambDim: 50,
   bootOn: true, bootStyle: 'hole', bootVideo: null, bootSound: null, bootVol: 80, myFont: null, tabNames: {},
   cursor: null, cursorSize: 32, cursorPoint: 'tip', cursorFx: 'none', cursorFxColor: '#5ee7ff', cursorFxPic: null, cursorFxSize: 26,
   keySoundsOn: true, keySoundVol: 70, keySounds: {}, soundLib: [], globalKeys: true, panicResume: false,
@@ -1711,7 +1767,7 @@ const BH = (() => {
   }
   function frame(now){
     requestAnimationFrame(frame);
-    if (demoHidden) return;
+    if (demoHidden || window.__ambCover) return;
     const st = S.settings;
     if (st.fps > 0 && now - last < 1000 / st.fps - 2) return;
     const dt = Math.min(3, (now - last) / 16.67 || 1); last = now;
@@ -2689,7 +2745,7 @@ const Player = (() => {
     const m = cur();
     document.body.classList.toggle('is-playing', playing());
     const nc = $('#plNow');
-    try { renderGHero(); } catch (e) {}
+    try { renderGHero(); renderAmbStage(); ambUpdate(); } catch (e) {}
     if (!m) { P.renderedId = null; if (nc) nc.hidden = true; $('#big').innerHTML = ''; paintBar(null); renderBanner(); markPlaying(); return; }
     paintBar(m, force);
     if (force || P.renderedId !== m.id) {
@@ -2833,7 +2889,7 @@ const Player = (() => {
     if (P.hold) setHold(false);   // you opened Wave: it may take the sound back
     kick(); P.progAt = Date.now(); if (P.stuckAt) P.nextTry = Date.now() + 1200; refresh();
   };
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); else { P.hidAt = Date.now(); saveResume(); if (SIMPLE) sHidden(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); else { P.hidAt = Date.now(); P.thawAt = 0; saveResume(); if (SIMPLE) sHidden(); } });   // (thawAt: a press after Wave went to the background again is a real one, not a stale one from the freeze)
   addEventListener('pagehide', () => saveResume());
   addEventListener('pageshow', resync); addEventListener('focus', resync);
   try { const ms = navigator.mediaSession;
@@ -2878,7 +2934,7 @@ async function findDesktop(){
     if (r.ok) {   // Windows .exe, Mac .dmg, and for Linux / ChromeOS an AppImage and a .deb for normal (x64) and ARM (arm64) computers
       const j = await r.json(), as = j.assets || [], arm = n => /arm64|aarch64/i.test(n);
       const pick = (ext, wantArm) => ((as.find(a => { const n = String(a.name).toLowerCase(); return n.endsWith(ext) && (wantArm === undefined || arm(n) === wantArm); }) || {}).browser_download_url) || '';
-      found = { exe: pick('.exe'), dmg: pick('.dmg'), appimage: pick('.appimage', false), appimageArm: pick('.appimage', true), deb: pick('.deb', false), debArm: pick('.deb', true) };
+      found = { exe: pick('.exe'), dmg: pick('.dmg'), appimage: pick('.appimage', false), appimageArm: pick('.appimage', true), deb: pick('.deb', false), debArm: pick('.deb', true), rpm: pick('.rpm', false), rpmArm: pick('.rpm', true), tar: pick('.tar.gz', false), tarArm: pick('.tar.gz', true) };
     }
     else if (r.status !== 404) found = { page: `https://github.com/${REPO}/releases/tag/desktop` };   // (GitHub is busy: send people to the page instead)
   } catch (e) {}
@@ -3050,7 +3106,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 35;
+const APP_VERSION = 1, BUILD = 36;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 const FEATURES = [
   'A black hole start-up animation — or your own video, trimmed in Wave — and your own start-up sound',
@@ -3074,7 +3130,8 @@ const FEATURES = [
   '8D audio for any playlist',
   'Speed, pitch and reverb for any playlist (with Slowed + reverb and Nightcore presets)',
   'Discord status: Download and Discord buttons',
-  'Themes (Settings → Themes): keep the OG look or switch to the new Glass look — an icon sidebar, a big “My Wave” home, glassy panels and a two-pane Settings',
+  'Themes (Settings → Themes): OG, Glass (an icon sidebar, a big home, glassy panels and a two-pane Settings) and Ambient (Glass with the song’s music video or cover behind everything, an up-next list and a clock)',
+  'Music videos: add a video to any song (the pencil button) and it plays, muted and in time, behind Wave in the Ambient theme',
   'Wave for Linux and ChromeOS (AppImage and .deb, also for ARM computers)',
   'A new website, with a download button for your computer and a menu for the others',
   'Profiles say “Member since” and the date (“Joined today” only on the day you joined)',
@@ -3172,6 +3229,7 @@ function updateClock(){
   $('#dateText').textContent = st.showDate ? now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) : '';
   $('#timeText').textContent = st.showTime ? now.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', second: st.showSeconds ? '2-digit' : undefined, hour12: !st.clock24 }) : '';
   $('#dateDot').hidden = !(st.showDate && st.showTime);
+  const ac = document.getElementById('ambClock'); if (ac) { ac.textContent = ambTime(now); document.getElementById('ambDate').textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }); }
   $('#dateLine').hidden = !(st.showDate || st.showTime);
 }
 function setPage(p){
@@ -3182,7 +3240,8 @@ function setPage(p){
   $('#content').scrollTop = 0;
   if (p === 'settings') { S.snapshot = JSON.stringify(S.settings); renderSettings(); }
   if (p === 'playlists') renderPlaylistsPage();
-  if (p === 'home') { renderMilestones(); renderGHome(); }
+  if (p === 'home') { renderMilestones(); renderGHome(); renderAmbStage(true); }
+  try { ambUpdate(); } catch (e) {}
   if (p === 'wrapped') renderWrapped();
   if (p === 'community') renderCommunity();
   if (p === 'cinema') { if (window.WaveCinema) WaveCinema.render(); else $('#page-cinema').innerHTML = `<h1 class="page-title">Cinema</h1><div class="empty"><div class="big">${ic('film', 30)}</div><b>Cinema isn\'t installed</b>The file cinema.js is missing next to index.html. Upload it and reopen Wave.</div>`; }
@@ -3295,7 +3354,7 @@ async function cleanup(ids){
     const m = mediaById(id); if (!m) continue;
     if (m.inQueue !== false || S.playlists.some(p => p.songs.includes(id))) continue;
     Player.removeIds([id]);
-    S.media = S.media.filter(x => x.id !== id); await DB.del('media', id);
+    S.media = S.media.filter(x => x.id !== id); await DB.del('media', id); if (m.mv) await DB.del('kv', 'mv.' + id);
     if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id); }
   }
 }
@@ -3868,10 +3927,11 @@ async function exportEverything(){
   const acc = accounts()[S.user] || {}, blobs = [], add = b => { blobs.push(b); return blobs.length - 1; };
   Stats.save();
   const bg = await DB.get('kv', 'bg').catch(() => null), banner = acc.banner ? await DB.get('kv', 'banner.' + S.user).catch(() => null) : null, pbg = acc.pbg ? await DB.get('kv', 'pbg.' + S.user).catch(() => null) : null;
+  const mvs = {}; for (const m of S.media) if (m.mv) { const b = await DB.get('kv', 'mv.' + m.id).catch(() => null); if (b instanceof Blob) mvs[m.id] = b; }   // music videos
   const meta = { kind: 'backup', version: 1, app: 'Wave.mp4', exported: Date.now(),
     profile: { name: acc.name, avatar: acc.avatar || null, tos: !!acc.tos, created: acc.created || Date.now(), bio: acc.bio || '', favs: acc.favs || [], banner: banner instanceof Blob ? add(banner) : null, pstyle: acc.pstyle || '', pcol: acc.pcol || null, pbg: pbg instanceof Blob ? add(pbg) : null },
     settings: S.settings, bg: bg instanceof Blob ? add(bg) : null, stats: Stats.data || null, resume: store.get('resume.' + S.user) || null,
-    media: S.media.filter(m => m.blob).map(m => ({ id: m.id, order: m.order, title: m.title, artist: m.artist, icon: m.icon || null, fileName: m.fileName, ext: m.ext, type: m.type, kind: m.kind, size: m.size, duration: m.duration, trim: m.trim || null, inQueue: !!m.inQueue, added: m.added, file: add(m.blob) })),
+    media: S.media.filter(m => m.blob).map(m => ({ id: m.id, order: m.order, title: m.title, artist: m.artist, icon: m.icon || null, fileName: m.fileName, ext: m.ext, type: m.type, kind: m.kind, size: m.size, duration: m.duration, trim: m.trim || null, mv: mvs[m.id] ? add(mvs[m.id]) : null, inQueue: !!m.inQueue, added: m.added, file: add(m.blob) })),
     playlists: S.playlists.map(pl => ({ id: pl.id, name: pl.name, songs: pl.songs, fx: pl.fx || null, pinned: pl.pinned || 0, created: pl.created, iconType: pl.iconType || '', icon: pl.icon ? add(pl.icon) : null })) };
   deliver(pack(meta, blobs), safeName(acc.name || 'Wave') + ' Wave backup.wave', `Your whole library: ${plural(meta.media.length, 'song')} and ${plural(meta.playlists.length, 'playlist')}. Keep it somewhere safe — after reinstalling Wave, tap <b>Restore it</b> on the first screen.`,
     () => { const all = accounts(); if (all[S.user]) { all[S.user].lastBackup = Date.now(); saveAccounts(all); } if ($('#page-settings').classList.contains('on')) renderSettings(); });
@@ -3893,7 +3953,8 @@ async function restoreBackup(head, blobs, fresh, tell){
     n++; if (tell && (n === 1 || n % 5 === 0 || n === list.length)) tell(`Restoring song ${n} of ${list.length}…`);
     if (x.id && mine.has(x.id)) { map[x.id] = x.id; continue; }   // already here
     const nid = x.id && !taken.has(x.id) ? x.id : uid(); map[x.id] = nid;
-    await DB.put('media', { id: nid, user: id, order: fresh ? (x.order || ++order) : ++order, title: x.title, artist: x.artist, icon: x.icon || null, fileName: x.fileName, ext: x.ext, type: x.type, kind: x.kind, size: x.size, duration: x.duration, ...(x.trim ? { trim: x.trim } : {}), inQueue: !!x.inQueue, added: x.added || Date.now(), blob: new Blob([blobs[x.file]], { type: x.type || '' }) });
+    if (x.mv != null && blobs[x.mv]) await DB.put('kv', new Blob([blobs[x.mv]], { type: blobs[x.mv].type || 'video/mp4' }), 'mv.' + nid);   // its music video
+    await DB.put('media', { id: nid, user: id, order: fresh ? (x.order || ++order) : ++order, title: x.title, artist: x.artist, icon: x.icon || null, fileName: x.fileName, ext: x.ext, type: x.type, kind: x.kind, size: x.size, duration: x.duration, ...(x.trim ? { trim: x.trim } : {}), ...(x.mv != null && blobs[x.mv] ? { mv: Date.now() } : {}), inQueue: !!x.inQueue, added: x.added || Date.now(), blob: new Blob([blobs[x.file]], { type: x.type || '' }) });
   }
   const plMine = new Set(oldP.filter(q => q.user === id).map(q => q.id)), plTaken = new Set(oldP.map(q => q.id)), pmap = {};
   for (const q of head.playlists || []) {
@@ -4093,10 +4154,14 @@ function openEditSong(m){
       <div class="tr-btns"><button type="button" class="btn sm ghost" id="trSplit">Split</button><button type="button" class="btn sm ghost" id="trCut">Cut out</button><button type="button" class="btn sm ghost" id="trReset">Reset</button></div>
       <p class="note">Slide the white line to a spot (or play and pause there) and press <b>Split</b>. Put the line on a part and press <b>Cut out</b>. Drag the blue ends to trim the start and end.</p>
     </details>
+    <div class="mv-row"><span class="mv-ic">${ic('film', 18)}</span><span class="lbl"><b>Music video</b><small id="eMvState">${mvState(m)}</small></span><button type="button" class="btn sm ghost" id="eMvAdd">${m.mv ? 'Change' : 'Upload'}</button><button type="button" class="btn sm ghost" id="eMvDel"${m.mv ? '' : ' hidden'}>Remove</button></div>
     <p class="filemeta">${esc(m.fileName)} · ${fmtBytes(m.size)}${m.kind === 'video' ? ' · video file, plays as audio' : ''}</p>
     <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="eSave">Save</button></div>`);
   /* ----- trim, the way video editors do it: slide the white line, Split there, then Cut out the part the line is on.
      The song between the two blue ends is a row of parts [a, …splits, b]; each part is either kept or cut out. Parts cannot overlap, by construction. ----- */
+  const mvPaint = () => { const st = $('#eMvState'); if (!st) return; st.textContent = mvState(m); $('#eMvAdd').textContent = m.mv ? 'Change' : 'Upload'; $('#eMvDel').hidden = !m.mv; };
+  $('#eMvAdd').onclick = () => setMusicVideo(m, mvPaint);
+  $('#eMvDel').onclick = async () => { await removeMusicVideo(m); mvPaint(); };
   const pv = new Audio(); pv.preload = 'metadata'; pv.src = mediaURL(m); $('#eTrim').appendChild(pv); pv.hidden = true;
   const MINP = .3, r1 = v => Math.round(v * 10) / 10, tfmt = v => fmtTime(Math.max(0, v));
   const TR = { d: m.duration > 0 ? m.duration : 0, a: m.trim?.a || 0, b: m.trim?.b || 0, pts: [], off: [false], ph: m.trim?.a || 0 };
@@ -4264,7 +4329,7 @@ const R = (k, l, min, max, u, s, step) => ({ k, t: 'range', l, min, max, u, s, s
 const T = (k, l, s, extra) => ({ k, t: 'toggle', l, s, ...extra });
 const UI = [
   { id: 'account', g: 'Account', icon: 'user', items: [{ t: 'account' }] },
-  { id: 'themes', g: 'Themes', icon: 'theme', items: [{ t: 'themes' }] },
+  { id: 'themes', g: 'Themes', icon: 'theme', items: [{ t: 'themes' }, { ...R('ambBlur', 'Background blur', 0, 30, 'px', 'How soft the music video or cover looks behind Wave'), when: s => s.theme === 'amb' }, { ...R('ambDim', 'Darken background', 0, 85, '%', 'Makes text easier to read over bright videos'), when: s => s.theme === 'amb' }] },
   { id: 'appearance', g: 'Appearance', icon: 'palette', items: [
     { t: 'sub', l: 'Font' },
     { k: 'font', t: 'font', l: 'Text font', s: 'Changes the lettering everywhere in Wave. Tap one to try it. Only fonts this device has are shown' },
@@ -4443,16 +4508,22 @@ function ctrlHTML(o){
   return '';
 }
 /* ---------- Themes: OG (the original look) and Glass ---------- */
-const THEMES = [['og', 'OG', 'The original Wave look: sidebar with names, panels and the big black hole.'], ['glass', 'Glass', 'An icon sidebar, a big “My Wave” home, glassy panels and a two-pane Settings.']];
-const isGlass = () => S.settings.theme === 'glass' && !DEMO;
+const THEMES = [['og', 'OG'], ['glass', 'Glass'], ['amb', 'Ambient']];
+const isGlass = () => ['glass', 'amb'].includes(S.settings.theme) && !DEMO;   // (Ambient is Glass plus the song's video or cover behind everything)
+const isAmb = () => S.settings.theme === 'amb' && !DEMO;
 function applyTheme(){
   document.documentElement.classList.toggle('th-glass', isGlass());
+  document.documentElement.classList.toggle('th-amb', isAmb());
+  document.documentElement.style.setProperty('--ambBlur', clamp(+S.settings.ambBlur || 0, 0, 30) + 'px');
+  document.documentElement.style.setProperty('--ambDim', (clamp(+S.settings.ambDim || 0, 0, 85) / 100).toFixed(2));
+  if (!isAmb()) document.documentElement.classList.remove('amb-live');
+  try { ambUpdate(); } catch (e) {}
   $$('.nav button[data-page]').forEach(b => { b.dataset.tip = b.querySelector('.tl')?.textContent || ''; });
   const w = $('.nav .navw'); if (w) w.dataset.tip = 'Widget mode';
 }
 function themesHTML(){
-  const cur = isGlass() ? 'glass' : 'og';
-  return `<div class="th-cards">${THEMES.map(([id, name, d]) => `<button class="th-card${cur === id ? ' on' : ''}" data-theme-pick="${id}" aria-pressed="${cur === id}"><span class="th-prev ${id}"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="f"></i><i class="g"></i></span><b>${name}${cur === id ? '<em>In use</em>' : ''}</b><small>${d}</small></button>`).join('')}</div>`;
+  const cur = DEMO ? 'og' : THEMES.some(t => t[0] === S.settings.theme) ? S.settings.theme : 'og';
+  return `<div class="th-cards">${THEMES.map(([id, name]) => `<button class="th-card${cur === id ? ' on' : ''}" data-theme-pick="${id}" aria-pressed="${cur === id}"><span class="th-prev ${id}"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="f"></i><i class="g"></i></span><b>${name}${cur === id ? '<em>In use</em>' : ''}</b></button>`).join('')}</div>`;
 }
 // Glass Settings: categories grouped on the left (with a search), one category on the right
 const SET_SECTIONS = [['Account', ['account']], ['Player', ['playback', 'keys']], ['Interface', ['themes', 'appearance', 'background', 'blackhole', 'startup']], ['Integrations', ['desktop']], ['Application', ['performance', 'backup', 'reset', 'dev']], ['Help', ['help']]];
@@ -4495,12 +4566,102 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('keydown', e => { if (e.target.id === 'gsSearch' && e.key === 'Enter') { const b = $('#setNav .gs-item:not([hidden])'); if (b) showSetGroup(b.dataset.jump); } });
 
+/* ---------- Ambient: the song's music video (or its cover) behind everything, an "up next" list, a big cover and a clock ---------- */
+var AMB = null, ambKey = '';
+const ambTime = (now = new Date()) => now.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', hour12: !S.settings.clock24 }).replace(/\s*[AP]\.?M\.?$/i, '');
+const mvState = m => m.mv ? 'Plays behind Wave in the Ambient theme (muted, in time with the song)' : m.kind === 'video' ? 'This song is a video, so it already shows behind Wave in the Ambient theme' : 'Upload this song’s video to see it behind Wave in the Ambient theme';
+function videoOK(f){   // can this browser play it? (looks at the file itself, not just its name)
+  return new Promise(res => { const v = document.createElement('video'), u = URL.createObjectURL(f); let done = false; const end = ok => { if (done) return; done = true; clearTimeout(t); v.removeAttribute('src'); try { v.load(); } catch (e) {} URL.revokeObjectURL(u); res(ok); };
+    const t = setTimeout(() => end(true), 9000); v.muted = true; v.preload = 'metadata'; v.onloadedmetadata = () => end(v.videoWidth > 0); v.onerror = () => end(false); v.src = u; });
+}
+function setMusicVideo(m, after){
+  if (DEMO) return toast('This is just a preview — download Wave to add music videos');
+  pickFile('video/*,.mp4,.m4v,.webm,.mov,.mkv', async f => {
+    if (!(f.type || '').startsWith('video/') && !/\.(mp4|m4v|webm|mov|mkv)$/i.test(f.name)) return toast('Pick a video file');
+    toast('Checking the video…', 1500);
+    if (!await videoOK(f)) return toast('This video can’t play here — try an MP4 (H.264) or WebM file', 4600);
+    if (!await DB.put('kv', new Blob([f], { type: f.type || 'video/mp4' }), 'mv.' + m.id)) return toast('Couldn’t save it — this device may be out of space');
+    m.mv = Date.now(); await DB.put('media', m);
+    toast(isAmb() ? `Music video added to “${m.title}”` : `Music video added to “${m.title}” — it plays behind Wave with the Ambient theme (Settings → Themes)`, 4200);
+    ambUpdate(true); renderAmbStage(true); if (after) after();
+  });
+}
+async function removeMusicVideo(m){ await DB.del('kv', 'mv.' + m.id); delete m.mv; await DB.put('media', m); ambUpdate(true); renderAmbStage(true); toast('Music video removed'); }
+function ambStopVid(){
+  const v = $('#ambVid'); if (!v) return;
+  v.classList.remove('vis'); v.onloadeddata = v.onerror = null; try { v.pause(); } catch (e) {} if (v.getAttribute('src')) { v.removeAttribute('src'); try { v.load(); } catch (e) {} }
+  if (AMB && AMB.url) { URL.revokeObjectURL(AMB.url); AMB.url = null; }
+}
+function ambUpdate(force){
+  const A = AMB || (AMB = { id: null, mv: 0, url: null, tok: 0, cov: 0, art: '' }), bg = $('#ambBg'), vid = $('#ambVid'), art = $('#ambArt'); if (!bg || !vid) return;
+  const cine = $('#page-cinema')?.classList.contains('on') && !!document.getElementById('cineVid');   // watching a movie in Cinema: the background steps aside
+  const m = isAmb() && S.user && !cine ? Player.cur() : null;
+  document.documentElement.classList.toggle('amb-live', isAmb() && !!(S.user && Player.cur()));
+  if (!m) {
+    if (bg.classList.contains('on')) { bg.classList.remove('on'); clearTimeout(A.cov); window.__ambCover = false; }
+    if (A.id) { ambStopVid(); A.id = null; } return;
+  }
+  const a = m.icon ? `center/cover no-repeat url("${m.icon}")` : grad(m.title + m.artist); if (a !== A.art) { A.art = a; art.style.background = a; }
+  vid.muted = true;
+  if (force || A.id !== m.id || A.mv !== (m.mv || 0)) {
+    A.id = m.id; A.mv = m.mv || 0; const t = ++A.tok; ambStopVid();
+    (async () => {
+      let url = null;
+      if (m.mv) { const b = await DB.get('kv', 'mv.' + m.id).catch(() => null); if (b instanceof Blob) url = URL.createObjectURL(b); }
+      if (t !== A.tok) { if (url) URL.revokeObjectURL(url); return; }
+      if (url) A.url = url; else if (m.kind === 'video') url = mediaURL(m);   // a song that is a video shows its own picture
+      if (!url) return;
+      vid.onloadeddata = () => { if (t === A.tok) { vid.classList.add('vis'); ambSync(); } };
+      vid.onerror = () => { if (t === A.tok) vid.classList.remove('vis'); };
+      vid.src = url;
+    })();
+  }
+  if (!bg.classList.contains('on')) { bg.classList.add('on'); clearTimeout(A.cov); A.cov = setTimeout(() => { if (bg.classList.contains('on')) window.__ambCover = true; }, 900); }
+  ambSync();
+}
+function ambSync(){   // keep the music video in time with the song (same speed, same spot, paused together)
+  const v = $('#ambVid'); if (!v || !AMB || !AMB.id || !v.getAttribute('src') || v.readyState < 1) return;
+  const m = Player.cur(); if (!m || m.id !== AMB.id) return;
+  const p = Player.pos(), on = Player.isPlaying(), rate = Player.soundState ? (Player.soundState().rate || 1) : 1;
+  if (Math.abs(v.playbackRate - rate) > .001) v.playbackRate = rate;
+  if (isFinite(v.duration) && p.t > v.duration - .05) { if (!v.paused) v.pause(); return; }   // the video is shorter than the song: it stops on its last picture
+  if (Math.abs(v.currentTime - p.t) > .3) { try { v.currentTime = p.t; } catch (e) {} }
+  if (on && v.paused) v.play().catch(() => {}); else if (!on && !v.paused) v.pause();
+}
+function renderAmbStage(force){
+  const box = $('#ambStage'); if (!box) return;
+  const m = isAmb() && S.user ? Player.cur() : null;
+  if (!m) { if (box.innerHTML) box.innerHTML = ''; ambKey = ''; return; }
+  const order = Player.order, i = Math.max(0, order.indexOf(m.id)), rep = S.settings.repeat === 'all';
+  const list = order.slice(i).concat(rep ? order.slice(0, i) : []).slice(0, 40), on = Player.isPlaying();
+  const key = [m.id, m.title, m.artist, m.icon ? m.icon.length : 0, m.mv || 0, on, list.join(), Player.src?.id, S.settings.clock24].join('|');
+  if (!force && key === ambKey) return; ambKey = key;
+  const now = new Date();
+  box.innerHTML = `<div class="amb-up glass"><div class="amb-up-h"><b>Continue playing</b><small>Up next from ${esc(Player.srcName())}</small></div>
+      <div class="amb-list">${list.map((id, k) => { const x = mediaById(id); return x ? `<button class="amb-it${k === 0 ? ' now' : ''}" data-ambplay="${id}">${songIcon(x)}<span class="m"><b>${esc(x.title)}</b><small>${esc(x.artist)}</small></span></button>` : ''; }).join('')}</div></div>
+    <div class="amb-card glass" data-amb="big" role="button" tabindex="0">${songIcon(m)}<b>${esc(m.title)}</b><span>${esc(m.artist)}</span>${m.kind === 'video' && !m.mv ? '' : `<button class="btn sm ghost amb-mv" data-amb="mv">${ic('film', 15)}${m.mv ? 'Change music video' : 'Add music video'}</button>`}</div>
+    <div class="amb-side"><div class="amb-clock" id="ambClock">${ambTime(now)}</div><div class="amb-date" id="ambDate">${now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</div></div>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-ambplay],[data-amb]'); if (!t || !isAmb()) return;
+  if (t.dataset.ambplay) {
+    const id = t.dataset.ambplay; if (Player.cur()?.id === id) { Player.toggle(); return; }
+    const src = Player.src; if (!src) return; const ids = src.type === 'setlist' ? Setlist.ids() : (plById(src.id)?.songs || Player.order);
+    Player.start(ids, src, id); return;
+  }
+  if (t.dataset.amb === 'mv') { e.stopPropagation(); const m = Player.cur(); if (m) setMusicVideo(m); return; }
+  if (t.dataset.amb === 'big') Player.openBig();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('.amb-card')) Player.openBig(); });
+// a light check a few times a second: keeps the video in time and the home picture up to date (also when a song's picture is changed)
+setInterval(() => { if (!S.user) return; if (isGlass()) { try { renderGHero(); } catch (e) {} } if (isAmb() || (AMB && AMB.id)) { try { ambUpdate(); renderAmbStage(); } catch (e) {} } }, 400);
+
 /* ---------- Glass Home: the “My Wave” hero and the playlist row ---------- */
 let gHeroKey = '';
 function renderGHero(){
   const box = $('#gHero'); if (!box || !isGlass() || !S.user) { gHeroKey = ''; return; }
   const m = Player.cur(), pls = sortedPls(), songs = S.media.length, on = !!m && Player.isPlaying();
-  const key = [m?.id, on, songs, pls.length, pls.slice(0, 3).map(p => p.id + p.updated).join()].join('|'); if (key === gHeroKey) return; gHeroKey = key;
+  const key = [m?.id, m?.title, m?.artist, m?.icon ? m.icon.length + m.icon.slice(-32) : '', on, songs, pls.length, pls.slice(0, 3).map(p => p.id + p.updated + (p.icon ? p.icon.size : '')).join()].join('|'); if (key === gHeroKey) return; gHeroKey = key;
   const top = pls.find(p => p.songs.some(mediaById));
   const stat = [songs ? plural(songs, 'song') : 'No songs yet', pls.length ? plural(pls.length, 'playlist') : ''].filter(Boolean).join(' · ');
   const right = m ? `<div class="gh-np" data-gh="big" role="button" tabindex="0" title="Open big view">${songIcon(m)}<small>${on ? 'Now playing' : 'Paused'}</small><b>${esc(m.title)}</b><span>${esc(m.artist)}</span></div>`
@@ -4511,9 +4672,9 @@ function renderGHero(){
 function renderGHome(){
   if (!isGlass() || !S.user) { const r = $('#gRows'); if (r && r.innerHTML) r.innerHTML = ''; gHeroKey = ''; const h = $('#gHero'); if (h) h.innerHTML = ''; return; }
   renderGHero();
-  const pls = sortedPls(), cur = Player.src?.type === 'playlist' ? Player.src.id : null, on = Player.isPlaying();
+  const pls = sortedPls();
   $('#gRows').innerHTML = `<div class="g-row"><div class="g-row-h"><h2>Your playlists</h2><button data-gopage="playlists">See all</button></div><div class="g-scroll">
-    ${pls.map(p => { const n = p.songs.filter(mediaById).length, here = cur === p.id; return `<div class="g-card glass" data-gopen="${p.id}" role="button" tabindex="0"><div class="gpw">${plIcon(p, 'gpc')}${n ? `<button class="gplay${here ? ' on' : ''}" data-gplay="${p.id}" aria-label="${here && on ? 'Pause' : 'Play'} ${esc(p.name)}">${ic(here && on ? 'pause' : 'play', 18)}</button>` : ''}</div><b>${esc(p.name)}</b><small>${p.pinned ? 'Pinned · ' : ''}${plural(n, 'song')}</small></div>`; }).join('')}
+    ${pls.map(p => { const n = p.songs.filter(mediaById).length; return `<div class="g-card glass" data-gopen="${p.id}" role="button" tabindex="0"><div class="gpw">${plIcon(p, 'gpc')}</div><b>${esc(p.name)}</b><small>${p.pinned ? 'Pinned · ' : ''}${plural(n, 'song')}</small></div>`; }).join('')}
     <div class="g-card g-new glass" data-gnew role="button" tabindex="0"><div class="gpw"><div class="gpc">${ic('plus', 34)}</div></div><b>New playlist</b><small>Make one</small></div></div></div>`;
 }
 document.addEventListener('click', e => {
@@ -4554,7 +4715,7 @@ function setSetting(k, v){
   if (k === 'volume') Player.setVolume(v);
   if (['songDensity', 'nowPlayingBanner'].includes(k)) renderPlaylistsPage();
   if (k === 'playerBar') Player.render(true);
-  if (k === 'theme') { renderGHome(); Player.render(true); }
+  if (k === 'theme') { renderGHome(); Player.render(true); ambUpdate(true); renderAmbStage(true); }
   if (k === 'autoStart' || k === 'autoStartAs') syncAutoStart();
   if (k === 'globalKeys' || k === 'keysOn') syncGlobalKeys();
   if (k === 'widgetTop' || k === 'widgetAlpha' || k === 'font') Widget.sync();
@@ -4571,7 +4732,7 @@ list.addEventListener('input', e => {
 });
 list.addEventListener('change', e => { if (e.target.matches('[data-color="btnColor"]')) rerenderKeepScroll(); });   // (shows “Use the accent” once you've picked a colour)
 list.addEventListener('click', e => {
-  const tp = e.target.closest('[data-theme-pick]'); if (tp) { if (S.settings.theme !== tp.dataset.themePick) { setSetting('theme', tp.dataset.themePick); S.setCur = 'themes'; rerenderKeepScroll(); toast(tp.dataset.themePick === 'glass' ? 'Glass theme on — everything works the same, it just looks new' : 'Back to the OG look'); } return; }
+  const tp = e.target.closest('[data-theme-pick]'); if (tp) { if (S.settings.theme !== tp.dataset.themePick) { setSetting('theme', tp.dataset.themePick); S.setCur = 'themes'; rerenderKeepScroll(); toast({ glass: 'Glass theme on — everything works the same, it just looks new', amb: 'Ambient theme on — the song’s music video or cover fills the background' }[tp.dataset.themePick] || 'Back to the OG look'); } return; }
   const kb = e.target.closest('[data-kb]'); if (kb) { capturing = capturing === kb.dataset.kb ? null : kb.dataset.kb; paintKeys(); return; }
   const hm = e.target.closest('[data-hbmove]'); if (hm) { const [id, d] = hm.dataset.hbmove.split(':'), ord = homeOrder(), i = ord.indexOf(id), j = i + +d; if (i >= 0 && j >= 0 && j < ord.length) { [ord[i], ord[j]] = [ord[j], ord[i]]; S.settings.homeOrder = ord; saveSettings(); applyLayout(); rerenderKeepScroll(); } return; }
   const hs = e.target.closest('[data-hbset]'); if (hs) { const [what, id] = hs.dataset.hbset.split(':'), key = what === 'size' ? 'homeHalf' : 'homeHide'; S.settings[key] = { ...(S.settings[key] || {}), [id]: !(S.settings[key] || {})[id] }; saveSettings(); applyLayout(); rerenderKeepScroll(); return; }
