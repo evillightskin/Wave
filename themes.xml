@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Wave" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/wave_bg</item>
+        <item name="android:colorBackground">@color/wave_bg</item>
+        <item name="android:statusBarColor">@color/wave_bg</item>
+        <item name="android:navigationBarColor">@color/wave_bg</item>
+    </style>
+</resources>

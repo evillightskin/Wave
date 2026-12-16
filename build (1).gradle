@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Each build gets a higher number, so a new APK installs over the old one (your songs and settings stay).
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+def keystore = rootProject.file('wave.jks')
+
+android {
+    namespace 'com.lightskinsuicide.wave'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.lightskinsuicide.wave'
+        minSdk 24
+        targetSdk 35
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    signingConfigs {
+        release {
+            // The same key every time, or Android refuses to install an update over the app. The workflow writes it
+            // from the repository's secrets (ANDROID_KEYSTORE and ANDROID_KEYSTORE_PASSWORD) — it's never in the repository.
+            if (keystore.exists()) {
+                storeFile keystore
+                storeType 'pkcs12'
+                storePassword System.getenv('WAVE_KS_PASS')
+                keyAlias 'wave'
+                keyPassword System.getenv('WAVE_KS_PASS')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.media:media:1.7.0'
+}

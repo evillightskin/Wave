@@ -1,0 +1,245 @@
+package com.lightskinsuicide.wave;
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.view.View;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Wave for Android: Wave's page in a full-screen WebView, plus what a phone needs that a web page can't do —
+ * music that keeps playing in the background with a player on the lock screen (PlaybackService), picking songs from the
+ * phone, saving backups into Downloads, the microphone for karaoke, the Back button, and keeping Wave up to date.
+ */
+public class MainActivity extends Activity {
+    private static final int PICK_FILES = 41, MIC = 42, STORAGE = 43;
+    private static MainActivity current;
+    private static final Handler main = new Handler(Looper.getMainLooper());
+
+    private WebView web;
+    private WebFiles files;
+    private ValueCallback<Uri[]> fileCb;
+    private PermissionRequest micRequest;
+    private String version = "";
+
+    // a file being saved from the page (a backup can be big, so it comes in pieces)
+    private File saving;
+    private OutputStream savingOut;
+    private String savingName, savingMime;
+
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        current = this;
+        try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { version = ""; }
+        getWindow().setStatusBarColor(Color.rgb(1, 2, 10));
+        getWindow().setNavigationBarColor(Color.rgb(1, 2, 10));
+        files = new WebFiles(this);
+
+        web = new WebView(this);
+        web.setBackgroundColor(Color.rgb(1, 2, 10));
+        web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        setContentView(web);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(true);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setTextZoom(100);   // (Wave has its own size setting; a big system font would break the layout)
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setUserAgentString(s.getUserAgentString() + " WaveAndroid/" + version);
+        // music must keep going when Wave isn't on screen: never treat the page as unimportant in the background
+        if (Build.VERSION.SDK_INT >= 26) web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
+        web.addJavascriptInterface(new Bridge(), "WaveAndroid");
+
+        web.setWebViewClient(new WebViewClient() {
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                return files.answer(r.getUrl(), r.getMethod());
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (WebFiles.HOST.equalsIgnoreCase(u.getHost()) && u.getPath() != null && u.getPath().startsWith(WebFiles.BASE)) return false;   // (Wave itself)
+                try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { /* nothing to open it with */ }
+                return true;   // links (Discord, GitHub, Donate…) open in the phone's browser or app
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (fileCb != null) fileCb.onReceiveValue(null);
+                fileCb = cb;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                List<String> mimes = new ArrayList<>();
+                for (String a : p.getAcceptTypes()) for (String t : a.split(",")) { t = t.trim(); if (t.contains("/")) mimes.add(t); else if (!t.isEmpty()) { mimes.clear(); break; } }
+                if (mimes.size() == 1) i.setType(mimes.get(0));
+                else { i.setType("*/*"); if (!mimes.isEmpty()) i.putExtra(Intent.EXTRA_MIME_TYPES, mimes.toArray(new String[0])); }
+                if (p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                try { startActivityForResult(Intent.createChooser(i, "Choose files"), PICK_FILES); } catch (Exception e) { fileCb = null; cb.onReceiveValue(null); return false; }
+                return true;
+            }
+            @Override public void onPermissionRequest(PermissionRequest r) {   // karaoke: the microphone
+                boolean audio = false;
+                for (String res : r.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(res)) audio = true;
+                if (!audio) { r.deny(); return; }
+                if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) { r.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE }); return; }
+                micRequest = r;
+                requestPermissions(new String[] { Manifest.permission.RECORD_AUDIO }, MIC);
+            }
+        });
+
+        if (state != null) web.restoreState(state);
+        if (web.getUrl() == null) web.loadUrl(WebFiles.SITE);
+        // a newer Wave is looked for quietly; it's used the next time Wave opens
+        main.postDelayed(() -> files.check((updated, build) -> { if (updated) command("updated", String.valueOf(build)); }), 8000);
+    }
+
+    /** A button from the notification, the lock screen or headphones → Wave's page. */
+    static void command(String cmd, String arg) {
+        main.post(() -> {
+            MainActivity a = current;
+            if (a == null || a.web == null) return;
+            String js = "window.__waveNative && window.__waveNative(" + JSONObject.quote(cmd) + (arg == null ? "" : ", " + JSONObject.quote(arg)) + ")";
+            a.web.evaluateJavascript(js, null);
+        });
+    }
+
+    @Override public void onBackPressed() {
+        if (web == null) { super.onBackPressed(); return; }
+        web.evaluateJavascript("window.__waveBack ? window.__waveBack() : false", v -> { if (!"true".equals(v)) moveTaskToBack(true); });   // (on Home: Wave goes to the background, still playing)
+    }
+
+    @Override protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != PICK_FILES || fileCb == null) return;
+        Uri[] out = null;
+        if (res == RESULT_OK && data != null) {
+            if (data.getClipData() != null) {
+                int n = data.getClipData().getItemCount();
+                out = new Uri[n];
+                for (int i = 0; i < n; i++) out[i] = data.getClipData().getItemAt(i).getUri();
+            } else if (data.getData() != null) out = new Uri[] { data.getData() };
+        }
+        fileCb.onReceiveValue(out);
+        fileCb = null;
+    }
+
+    @Override public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(req, perms, res);
+        if (req == MIC && micRequest != null) {
+            if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) micRequest.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE });
+            else micRequest.deny();
+            micRequest = null;
+        }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); if (web != null) web.saveState(out); }
+
+    // Note: no web.onPause() / pauseTimers() here — Wave keeps playing when it's in the background.
+
+    @Override protected void onDestroy() {
+        if (current == this) current = null;
+        PlaybackService.stopAll();
+        if (web != null) { web.destroy(); web = null; }
+        super.onDestroy();
+    }
+
+    /** What Wave's page can ask of the phone (window.WaveAndroid). */
+    private class Bridge {
+        @JavascriptInterface public String version() { return version; }
+        @JavascriptInterface public void state(String json) { PlaybackService.update(MainActivity.this, json); }
+        @JavascriptInterface public void update() {   // Settings → About → Update now
+            files.check((updated, build) -> main.post(() -> {
+                files.refresh();
+                if (web != null) web.reload();
+            }));
+        }
+        @JavascriptInterface public boolean saveBegin(String name, String mime) {
+            try {
+                cancelSave();
+                savingName = name == null || name.trim().isEmpty() ? "Wave" : name.replaceAll("[\\\\/:*?\"<>|]", "_");
+                savingMime = mime == null || mime.isEmpty() ? "application/octet-stream" : mime;
+                saving = File.createTempFile("wave-save", ".part", getCacheDir());
+                savingOut = new FileOutputStream(saving);
+                return true;
+            } catch (Exception e) { cancelSave(); return false; }
+        }
+        @JavascriptInterface public boolean saveChunk(String b64) {
+            try { savingOut.write(Base64.decode(b64, Base64.DEFAULT)); return true; } catch (Exception e) { cancelSave(); return false; }
+        }
+        @JavascriptInterface public String saveEnd() {
+            try {
+                savingOut.close(); savingOut = null;
+                String where;
+                if (Build.VERSION.SDK_INT >= 29) {   // into Downloads, where the Files app finds it
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.Downloads.DISPLAY_NAME, savingName);
+                    v.put(MediaStore.Downloads.MIME_TYPE, savingMime);
+                    Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                    if (u == null) throw new Exception("no Downloads");
+                    try (InputStream in = new FileInputStream(saving); OutputStream o = getContentResolver().openOutputStream(u)) { copy(in, o); }
+                    where = "Downloads";
+                } else {
+                    File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                    if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                        main.post(() -> requestPermissions(new String[] { Manifest.permission.WRITE_EXTERNAL_STORAGE }, STORAGE));
+                        dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                    }
+                    if (dir == null) throw new Exception("no folder");
+                    dir.mkdirs();
+                    File out = new File(dir, savingName);
+                    try (InputStream in = new FileInputStream(saving); OutputStream o = new FileOutputStream(out)) { copy(in, o); }
+                    where = out.getParent();
+                }
+                saving.delete(); saving = null;
+                return where;
+            } catch (Exception e) { cancelSave(); return ""; }
+        }
+        @JavascriptInterface public void saveCancel() { cancelSave(); }
+    }
+
+    private void cancelSave() {
+        try { if (savingOut != null) savingOut.close(); } catch (Exception e) { /* closed */ }
+        savingOut = null;
+        if (saving != null) { saving.delete(); saving = null; }
+    }
+
+    private static void copy(InputStream in, OutputStream o) throws java.io.IOException {
+        byte[] b = new byte[1 << 16];
+        int n;
+        while ((n = in.read(b)) > 0) o.write(b, 0, n);
+    }
+}

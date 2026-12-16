@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the small white icon in the status bar: a music note -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M9,17.5A3.5,3.5 0,1 1,5.5 14A3.4,3.4 0,0 1,7 14.35V5.2L19,3V15.5A3.5,3.5 0,1 1,15.5 12A3.4,3.4 0,0 1,17 12.35V7.6L9,9.1Z" />
+</vector>

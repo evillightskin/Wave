@@ -1,0 +1,4 @@
+// Wave for Android — built by the "Build Wave for Android" workflow (see README.md next to this file).
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}
