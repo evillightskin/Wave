@@ -272,9 +272,12 @@ details.trim .note{font-size:12px;color:var(--muted);line-height:1.4;margin-bott
 .ab-ver i{width:8px;height:8px;border-radius:50%;background:#2ad47a}
 .ab-name{display:block;margin-top:12px;font-size:24px;letter-spacing:-.02em}.ab-name i{font-style:normal;color:var(--accent)}
 .ab-desc{margin:3px 0 0;color:var(--muted);font-size:13.5px}
-.ab-shell{margin:16px 0 8px;font-size:13px;color:var(--muted)}
+.ab-shell{margin:18px 0 10px;font-size:13px;color:var(--muted)}
 .ab-upd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.ab-check{background:var(--text);color:var(--bg);border:0}.ab-check:hover{filter:brightness(.92)}
+.ab-check{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:40px;padding:0 16px;border-radius:12px;border:1px solid transparent;background:#e7e8ee;color:#121318;font:inherit;font-size:14px;font-weight:700;line-height:1;cursor:pointer}
+.ab-check svg{flex:none;display:block}.ab-check span{display:block;line-height:1}
+.ab-check:hover{background:#fff}.ab-check:disabled{opacity:.7;cursor:default}
+.ab-mini{display:inline-flex;align-items:center;height:28px;margin-left:8px;padding:0 12px;border-radius:9px;border:0;background:var(--text);color:var(--bg);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;text-decoration:none;vertical-align:middle}
 .ab-out{font-size:13px;color:var(--muted)}.ab-out.ok{color:var(--ok)}.ab-out.bad{color:#ff8f8f}.ab-out.new{color:var(--text)}.ab-out .linkbtn{display:inline;margin:0 0 0 6px}
 .ab-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .ab-chip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--text);text-decoration:none}
@@ -354,6 +357,31 @@ body.is-playing .song.playing .eqm{display:flex}
 /* choosing several songs at once */
 .selbar{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 clamp(10px,2vw,24px) 10px;padding:10px 14px;border-radius:calc(16px*var(--rk));animation:pbIn .3s ease}
 .selbar[hidden]{display:none}
+/* the player bar's extras: X when paused, the volume number, buttons from the playlist page */
+.pbar{position:relative}
+.pb-close{position:absolute;z-index:3;top:-9px;right:-9px;width:24px;height:24px;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:#16161d;color:var(--text);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.pb-close:hover{background:#26262f}
+body.is-playing .pb-close{display:none}
+html.th-obs .pb-close{background:#141414;border-color:rgba(255,255,255,.2)}
+.pb-right .volpct{min-width:40px}
+.pb-opt.pb-8d{width:auto;min-width:34px;padding:0 7px;font-size:12px;font-weight:800;letter-spacing:.02em}
+.pb-opt.on{color:var(--accent)}
+/* picture widgets on Home */
+.wg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:150px;grid-auto-flow:dense;gap:12px;margin-top:14px}
+.wg-tile{position:relative;border-radius:calc(16px*var(--rk));overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.wg-tile.wide{grid-column:span 2}.wg-tile.tall{grid-row:span 2}
+.wg-tile img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
+.wg-tools{position:absolute;top:8px;right:8px;display:flex;gap:6px;opacity:0;transition:opacity .2s}
+.wg-tile:hover .wg-tools,.wg-tile:focus-within .wg-tools{opacity:1}
+@media (hover:none){.wg-tools{opacity:1}}
+.wg-tools button{width:30px;height:30px;padding:0;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(0,0,0,.62);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.wg-tools button:hover{background:rgba(0,0,0,.82)}.wg-tools button[disabled]{opacity:.35;cursor:default}
+.wg-shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+.wg-shape{display:grid;justify-items:center;align-content:center;gap:10px;min-height:110px;padding:14px 8px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--text);font:inherit;cursor:pointer}
+.wg-shape:hover{background:var(--hover)}
+.wg-shape i{display:block;border-radius:6px;border:2px solid currentColor;opacity:.85}
+.wg-shape i.square{width:42px;height:42px}.wg-shape i.wide{width:64px;height:32px}.wg-shape i.tall{width:30px;height:58px}
+html.th-obs .wg-tile{border-color:rgba(255,255,255,.12)}
 .selbar #selCount{font-weight:800}.selbar .sp{flex:1}
 .selbar #selAll{display:inline-flex;align-items:center;height:32px;margin:0;padding:0 13px;border-radius:999px;background:var(--field);border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:700;text-decoration:none;opacity:1}
 .selbar #selAll:hover{background:var(--hover)}
@@ -440,7 +468,7 @@ body.is-playing .song.playing .eqm{display:flex}
 .crop-zoom{display:flex;align-items:center;gap:12px;margin:0 2px 16px;color:var(--muted)}
 .crop-zoom svg{flex:none}
 .volpct.boost{color:var(--accent)}
-/* ---- online: the sign-in screens, Settings → Account, Community lists, profiles and the karaoke room ---- */
+/* ---- online: the sign-in screens, Settings → Account, Community lists and profiles ---- */
 .auth-links{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
 /* sign in / sign up: the boxes sit close together; a hint line only takes space when it says something */
 .launch label.f{margin-bottom:10px}.launch label.f>span{margin-bottom:5px}
@@ -463,14 +491,13 @@ body.is-playing .song.playing .eqm{display:flex}
 .cm-tabs button:hover{color:var(--text)}
 .cm-tabs button.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
 .cm-tabs .cnt{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ff4d5e;color:#fff;font-size:11px;line-height:18px}
-.cm-tabs .live{font-style:normal;font-size:9.5px;letter-spacing:.08em;padding:2px 6px;border-radius:999px;background:#ff4d5e;color:#fff}
 #cmBody{position:relative;min-height:240px}
 #cmBody .cm-list{min-height:0;padding:6px 10px 14px}
 .cm-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit}
 .cm-row-p{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:calc(14px*var(--rk));cursor:pointer;transition:background .15s}
 .cm-row-p:hover{background:var(--hover)}
-.cm-row-p .av,.kr-p .av{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800}
-.cm-row-p .av img,.kr-p .av img{width:100%;height:100%;object-fit:cover}
+.cm-row-p .av{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800}
+.cm-row-p .av img{width:100%;height:100%;object-fit:cover}
 .cm-row-p .who{flex:1;min-width:0;display:grid;gap:1px}.cm-row-p .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cm-row-p .who small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cm-row-p .acts{display:flex;gap:6px;flex:none;align-items:center}.cm-row-p .acts small{color:var(--muted)}
@@ -483,86 +510,10 @@ body.is-playing .song.playing .eqm{display:flex}
 .pc-artist{font-size:15px}
 .pc-acts{margin-top:14px;flex-wrap:wrap}
 .ol-claim .soon{position:static;padding:34px 20px}
-.kr-start{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:14px 18px 4px;padding:16px;border-radius:calc(18px*var(--rk));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,transparent),color-mix(in srgb,var(--accent2) 16%,transparent));border:1px solid var(--line)}
-.kr-start>div{display:grid;gap:4px;max-width:440px}.kr-start b{font-size:17px}.kr-start small{color:var(--muted);line-height:1.45}
-.kr-room{padding:14px 16px 18px;display:grid;gap:14px}
 #cmBody{container-type:inline-size}
-.kr-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.kr-head>div:first-child{flex:1;min-width:180px;display:grid;gap:2px}.kr-head b{font-size:18px}.kr-head small{color:var(--muted)}
-.kr-mode button[disabled]{opacity:.55;cursor:default}
 /* the room: the stage, the player and the audience on the left; the queue / your songs on the right */
-.kr-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
-@container (max-width:700px){.kr-grid{grid-template-columns:minmax(0,1fr)}}
-.kr-main{display:grid;gap:12px;min-width:0}
-.kr-sec>small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 2px}
-.kr-stage-ppl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;min-height:118px;padding:14px;border-radius:calc(18px*var(--rk));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,transparent),color-mix(in srgb,var(--accent2) 13%,transparent));border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line))}
-.kr-empty{margin:0;color:var(--muted);font-size:13.5px;text-align:center}
-.kr-p{position:relative;width:84px;display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 4px;border-radius:16px;text-align:center}
-.kr-p .av{transition:box-shadow .2s}
-.kr-p b{font-size:12.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr-p small{font-size:10.5px;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kr-p.big{width:108px}.kr-p.big .av{width:64px;height:64px;font-size:24px}
-.kr-p.live .av{box-shadow:0 0 0 3px var(--bg,#05070d),0 0 0 5px var(--accent)}
-.kr-p.away{opacity:.45}
-.kr-p.add{cursor:pointer}.kr-p.add .av{background:var(--field);color:var(--accent);border:1.5px dashed var(--line)}
-.kr-mic,.kr-hand{position:absolute;top:4px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent)}
-.kr-p.big .kr-mic{right:14px}
-.kr-hand{left:10px;right:auto;background:#ffb547;color:#1b1205}
-.kr-mv{margin-top:3px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--field);border:1px solid var(--line);color:var(--muted)}
-.kr-mv:hover{color:var(--text)}.kr-mv.up{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}.kr-mv.hand{background:var(--accent);color:var(--on-accent);border-color:transparent}
-.kr-aud{display:flex;gap:6px;flex-wrap:wrap}
-.kr-aud .kr-p .av{width:44px;height:44px}
-.kr-turn{padding:10px 12px 10px 14px;border-radius:14px;background:var(--hover);font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.kr-turn>span{flex:1;min-width:160px}.kr-turn>svg{color:var(--accent)}
-.kr-turn.me{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
-.kr-note{margin:0;color:#ffb46b;font-size:13px}
-.kr-vote{padding:14px 16px;border-radius:16px;background:var(--hover);border:1px solid var(--line);display:grid;gap:10px;justify-items:start}
-.kr-vote ol{margin:0;padding-left:20px;display:grid;gap:4px}.kr-vote ol small{color:var(--muted)}
 /* now playing: the song, its words and the player */
-.kr-now{border-radius:calc(18px*var(--rk));background:var(--field);border:1px solid var(--line);overflow:hidden}
-.kr-np{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
-.kr-np .meta{flex:1;min-width:0;display:grid;gap:1px}.kr-np .meta b,.kr-np .meta small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr-np .meta small{color:var(--muted);font-size:12.5px}
-.kr-np .qicon{width:44px;height:44px;flex:none}
-.kr-np-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--hover);color:var(--muted);flex:none}
-.kr-gen{flex:none;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none}
-.kr-gen:hover{color:#ffef5f;border-color:#ffef5f}
-.kr-words{height:250px;overflow-y:auto;padding:95px 18px;text-align:center;scrollbar-width:none;mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
-.kr-words::-webkit-scrollbar{display:none}
-.kr-words p{margin:0;padding:6px 0;font-size:19px;font-weight:700;color:var(--muted);transition:color .25s,transform .25s;line-height:1.35}
-.kr-words p.on{color:var(--text);transform:scale(1.06)}
-.kr-words.plain{padding:18px;mask-image:none;-webkit-mask-image:none}.kr-words.plain p{color:var(--text);font-size:16px;font-weight:600}
-.kr-words.none{height:auto;padding:26px 18px;mask-image:none;-webkit-mask-image:none;display:grid;justify-items:center;gap:12px}.kr-words.none p{font-size:14px;font-weight:500;padding:0}
-.kr-player{display:grid;gap:8px;padding:12px 14px 14px;border-top:1px solid var(--line)}
-.kr-seek{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.kr-seek span{min-width:34px}.kr-seek span:last-child{text-align:right}
-.kr-player input[type=range][disabled]{cursor:default;opacity:.55}
-.kr-btns{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;min-height:48px}
-.kr-playbtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);transition:transform .12s}
-.kr-playbtn:active{transform:scale(.94)}
-.kr-btns .iconbtn.on{color:var(--accent)}
-.kr-btns [disabled]{opacity:.35;cursor:default}
-.kr-vol{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:7px;color:var(--muted)}.kr-vol input{width:92px}
-@container (max-width:520px){.kr-btns{flex-wrap:wrap}.kr-vol{position:static;transform:none;flex-basis:100%;justify-content:center}.kr-vol input{width:min(220px,60%)}}
-.kr-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.kr-foot .off{opacity:.65}
-.kr-tip{margin:0;color:var(--muted);font-size:12px}
 /* the side: the queue (or the turns) and your songs */
-.kr-side{border-radius:calc(18px*var(--rk));background:var(--field);border:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr);max-height:660px;min-height:320px;overflow:hidden;position:sticky;top:10px}
-@container (max-width:700px){.kr-side{position:static;max-height:460px}}
-.kr-stabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line)}
-.kr-stabs button{flex:1;padding:8px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted)}.kr-stabs button:hover{color:var(--text)}
-.kr-stabs button.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
-.kr-list{overflow-y:auto;padding:6px;display:grid;align-content:start;gap:2px}
-.kr-lbl{display:block;padding:8px 8px 4px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.kr-q{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;text-align:left;min-width:0}
-.kr-q[role=button]{cursor:pointer}.kr-q[role=button]:hover{background:var(--hover)}
-.kr-q.now{background:color-mix(in srgb,var(--accent) 12%,transparent)}
-.kr-q.off{opacity:.55}
-.kr-q .qicon{width:38px;height:38px;flex:none}
-.kr-q .av{width:34px;height:34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;flex:none}.kr-q .av img{width:100%;height:100%;object-fit:cover}
-.kr-q .meta{flex:1;min-width:0;display:grid}.kr-q .meta b{font-size:13.5px}.kr-q .meta b,.kr-q .meta small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr-q .meta small{color:var(--muted);font-size:12px}
-.kr-q .iconbtn{width:30px;height:30px;flex:none}
-.kr-eq,.kr-done{color:var(--accent);flex:none;display:grid;place-items:center;width:30px}
-.kr-hint{margin:0;padding:8px 10px;font-size:12.5px;color:var(--muted);line-height:1.4}
-.kr-search{margin:4px 4px 0;opacity:1;cursor:text;height:36px;min-width:0}
-.kr-inv{max-height:min(52vh,420px);overflow-y:auto;display:grid;gap:4px}
 /* Community: your profile button at the top, the people on Wave */
 .cm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cm-bar .page-title{margin:0}
@@ -658,6 +609,8 @@ html.hud-off #app,html.hud-off #big,html.hud-off #fps,html.hud-off #toast{opacit
 .head-btns{display:flex;gap:8px;flex-wrap:wrap}
 .pl-toolbar{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
 .pl-toolbar .seg button{min-width:44px}
+.seg.wrap{flex-wrap:wrap}.seg.wrap button{flex:1 0 calc(25% - 3px)}   /* (many choices: 4 to a row) */
+@media (max-width:560px){.seg.wrap button{flex-basis:calc(50% - 3px)}}
 .pl-grid{display:grid;gap:16px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(var(--card),1fr))}
 .pl-grid.s{--card:115px}.pl-grid.m{--card:155px}.pl-grid.l{--card:215px}
 .pl-card{position:relative;text-align:left;min-width:0;padding:10px;border-radius:calc(20px*var(--rk));transition:background .15s;cursor:pointer}
@@ -1053,7 +1006,9 @@ html.th-glass .pb-ctl .playbtn{width:40px;height:40px}
 @media (max-width:899px){html.th-glass .pbar{width:calc(100% - 24px);bottom:calc(var(--navh) + var(--sab) + 30px)}}
 html.th-glass .main-col:has(>.pbar:not([hidden])) .page{padding-bottom:130px}
 html.th-glass .main-col:has(>.pbar:not([hidden])) #page-settings.on{height:calc(100% - 124px - var(--sat))}
-html.th-glass .main-col:has(>.pbar:not([hidden])) .selbar{margin-bottom:96px}
+html.th-glass .selbar{position:absolute;z-index:9;left:0;right:0;bottom:calc(14px + var(--pbh,0px));width:min(900px,calc(100% - 28px));margin:0 auto;padding:10px 12px 10px 18px;border-radius:calc(22px*var(--rk))}
+html.th-obs .selbar{width:calc(100% - 28px);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012)),rgba(8,8,8,.9);border:1px solid rgba(255,255,255,.12)}
+@media (max-width:899px){html.th-glass .selbar{width:calc(100% - 24px);bottom:calc(var(--navh) + var(--sab) + 30px + var(--pbh,0px))}}
 /* pop-ups */
 html.th-glass .m-card{border-radius:calc(30px*var(--rk));padding:24px}
 html.th-glass #modal .m-bg{background:rgba(3,5,12,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -1097,82 +1052,121 @@ html.th-glass .gs-close:hover{background:rgba(255,255,255,.2)}
 .help-list .help-it b{display:block;font-size:15px}
 .help-list .help-it small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 @media (max-width:899px){html.th-glass #page-settings.on{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);height:calc(100% - 20px);margin:10px}html.th-glass #setNav{grid-row:1;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);max-height:38vh}html.th-glass #setList{grid-column:1;grid-row:3;padding:18px 18px 36px}}
-/* ============ Snowfall: Glass's layout, a snowy night look ============ */
-html.th-snow{--accent:#c9c6ff!important;--accent2:#8f9bff!important;--on-accent:#12152e!important;--btn:#eceaff!important;--on-btn:#12152e!important;--gedge:rgba(214,218,255,.2);--snowc:linear-gradient(150deg,rgba(186,192,255,.17),rgba(120,128,210,.07) 45%,rgba(90,96,180,.1))}   /* (Snowfall has its own colours) */
-html.th-snow body{background:#070b1c}
-html.th-snow .glass{background:var(--snowc),rgba(14,18,44,.42);border-color:var(--gedge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 26px 60px -30px rgba(0,0,0,.7)}
-html.th-snow .btn.primary{background:linear-gradient(180deg,#ffffff,#dcdcff);color:#12152e;box-shadow:none}
-html.th-snow .btn.ghost{background:rgba(255,255,255,.07);border-color:rgba(214,218,255,.32);color:#fff}
-html.th-snow .btn.ghost:hover{background:rgba(255,255,255,.13)}
-html.th-snow .playbtn{background:#fff;color:#12152e;box-shadow:none}
-/* the icon rail: soft tiles, the open one lit */
+/* ============ Obsidian: Glass's layout in black and white, with soft snow falling ============ */
+html.th-obs{--accent:#ececec!important;--accent2:#9a9a9a!important;--on-accent:#0b0b0b!important;--btn:#e6e6e6!important;--on-btn:#0b0b0b!important;--text:#f4f4f4;--muted:#8e8e8e;--gedge:rgba(255,255,255,.12);--line:rgba(255,255,255,.1);--field:rgba(255,255,255,.05);--hover:rgba(255,255,255,.08);--ok:#d8d8d8}
+html.th-obs body{background:#000}
+html.th-obs .glass{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015)),rgba(10,10,10,.72);border-color:rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 60px -34px rgba(0,0,0,.95)}
+html.th-obs .btn.primary{background:#e3e3e3;color:#0b0b0b;box-shadow:none;border-color:transparent}
+html.th-obs .btn.primary:hover{background:#fff}
+html.th-obs .btn.ghost{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.2);color:#f2f2f2}
+html.th-obs .btn.ghost:hover{background:rgba(255,255,255,.09)}
+html.th-obs .playbtn{background:#efefef;color:#0b0b0b;box-shadow:none}
+html.th-obs input[type=range]{--fill:#f0f0f0;--track:rgba(255,255,255,.16)}
+/* the icon rail: dark rounded tiles, the open one lighter */
 @media (min-width:900px){
-  html.th-snow .nav{background:linear-gradient(180deg,rgba(18,23,54,.55),rgba(12,16,40,.4));border-right:1px solid rgba(214,218,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-  html.th-snow .nav button{background:transparent;border-color:transparent;box-shadow:none;color:rgba(222,224,255,.82)}
-  html.th-snow .nav button:hover{background:rgba(255,255,255,.08);color:#fff}
-  html.th-snow .nav button.on{background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(200,204,255,.1));color:#fff;border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+  html.th-obs .nav{background:#050505;border-right:1px solid rgba(255,255,255,.07);-webkit-backdrop-filter:none;backdrop-filter:none}
+  html.th-obs .nav button{background:#111;border:1px solid rgba(255,255,255,.07);box-shadow:none;color:#d4d4d4}
+  html.th-obs .nav button:hover{background:#1b1b1b;color:#fff}
+  html.th-obs .nav button.on{background:#262626;color:#fff;border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 }
-@media (max-width:899px){html.th-snow .nav{background:rgba(14,18,44,.72)}html.th-snow .nav button.on{color:#fff}}
-/* the top buttons: glass pills, the first one bright */
-html.th-snow .topbar .me .links .donate,html.th-snow .topbar .tlink,html.th-snow .topbar .logout{height:44px;padding:0 20px;font-size:15px;font-weight:700;border-radius:999px;background:rgba(18,22,52,.42);border:1px solid rgba(214,218,255,.28);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-html.th-snow .topbar .me .links .donate{background:linear-gradient(180deg,#e9e7ff,#c9c7f2);color:#141838;border-color:transparent}
-html.th-snow .topbar .tlink:hover,html.th-snow .topbar .logout:hover{background:rgba(255,255,255,.14)}
-html.th-snow .topbar .avatar{width:48px;height:48px;border:2px solid rgba(255,255,255,.7)}
-/* the welcome box */
-html.th-snow .hb[data-hb="greet"] .greet{min-height:300px;background:linear-gradient(150deg,rgba(176,182,255,.16),rgba(110,118,200,.05) 50%,rgba(150,156,230,.1)),rgba(14,18,44,.34);border:1px solid rgba(214,218,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 70px -36px rgba(0,0,0,.7);padding-right:clamp(26px,32%,340px)}
-html.th-snow #greetH{font-size:clamp(40px,5.2vw,74px);line-height:1.02;letter-spacing:-.025em}
-html.th-snow #greetWord,html.th-snow #greetSep{background:linear-gradient(90deg,#b9b5f0,#d9d7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-html.th-snow #greetName{display:block;color:#fff;-webkit-text-fill-color:#fff;background:none}
-html.th-snow .gh-sub{font-size:17px;color:#b4b2e6}
-html.th-snow .gh-btns .btn{height:52px;padding:0 26px;font-size:16px;border-radius:999px}
-html.th-snow .gh-np{width:min(26%,250px);padding:12px;border-radius:24px;background:rgba(20,24,58,.45);border:1px solid rgba(214,218,255,.22)}
-html.th-snow .gh-np .qicon{border-radius:18px;max-height:180px}
-html.th-snow .gh-np small{color:#b4b2e6}
+@media (max-width:899px){html.th-obs .nav{background:rgba(6,6,6,.9);border-top:1px solid rgba(255,255,255,.08)}html.th-obs .nav button.on{color:#fff}}
+/* the top buttons: dark pills, the first one light */
+html.th-obs .topbar .me .links .donate,html.th-obs .topbar .tlink,html.th-obs .topbar .logout{height:44px;padding:0 20px;font-size:15px;font-weight:600;border-radius:999px;background:rgba(14,14,14,.82);border:1px solid rgba(255,255,255,.16);color:#f2f2f2}
+html.th-obs .topbar .me .links .donate{background:#dcdcdc;color:#0b0b0b;border-color:transparent;font-weight:700}
+html.th-obs .topbar .tlink:hover,html.th-obs .topbar .logout:hover{background:rgba(255,255,255,.1)}
+html.th-obs .topbar .avatar{width:48px;height:48px;border:1px solid rgba(255,255,255,.4)}
+/* Home: the welcome box, then the queue strip, then the rows */
+html.th-obs #homeBoxes{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:18px}
+html.th-obs #homeBoxes>.hb{width:auto!important;flex:none;order:9!important}
+html.th-obs .hb[data-hb="greet"]:not([hidden]){display:contents}
+html.th-obs .hb[data-hb="greet"] .greet{order:1;min-height:250px;margin:0;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012)),rgba(8,8,8,.7);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 70px -40px rgba(0,0,0,.95);padding-right:clamp(26px,30%,320px);border-radius:calc(28px*var(--rk))}
+html.th-obs #homeBoxes>.hb[data-hb="queue"]{order:2!important}
+html.th-obs #gRows{order:3}
+html.th-obs #homeBoxes>.hb[data-hb="widgets"]{order:4!important}
+html.th-obs #greetH{font-size:clamp(40px,5vw,70px);line-height:1.02;letter-spacing:-.03em;font-weight:800}
+html.th-obs #greetWord,html.th-obs #greetSep{background:none;-webkit-text-fill-color:#8a8a8a;color:#8a8a8a}
+html.th-obs #greetName{display:block;color:#fff;-webkit-text-fill-color:#fff;background:none}
+html.th-obs #dateLine{color:#7a7a7a}
+html.th-obs .gh-sub{font-size:17px;color:#9a9a9a;font-weight:600}
+html.th-obs .gh-btns .btn{height:50px;padding:0 24px;font-size:16px;border-radius:999px}
+html.th-obs .gh-np{width:min(26%,260px);padding:12px;border-radius:22px;background:rgba(14,14,14,.86);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 50px -24px rgba(0,0,0,.95)}
+html.th-obs .gh-np .qicon{border-radius:14px;max-height:136px;aspect-ratio:16/9;filter:grayscale(1) contrast(1.05)}
+html.th-obs .gh-np small{color:#a3a3a3;letter-spacing:.06em}
+html.th-obs .gh-np span{color:#9a9a9a}
+html.th-obs .gh-stack>div{filter:grayscale(1);border-color:rgba(255,255,255,.18)}
+/* the queue strip (opens to show the queue) */
+.q-ico,.q-drop,.q-more{display:none}
+html.th-obs #qPanel{padding:14px 16px;border-radius:calc(22px*var(--rk))}
+html.th-obs #qPanel .q-head{display:flex;align-items:center;gap:16px;flex-wrap:nowrap;margin:0}
+html.th-obs #qPanel .q-head>div:not(.q-actions){min-width:120px;padding-right:18px;border-right:1px solid rgba(255,255,255,.1)}
+html.th-obs #qPanel .q-head h2{font-size:17px}
+html.th-obs #qPanel .q-head .sub{margin:2px 0 0;font-size:14px;color:#9a9a9a}
+html.th-obs .q-ico{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:15px;background:#141414;border:1px solid rgba(255,255,255,.1);color:#e6e6e6}
+html.th-obs .q-drop{display:flex;align-items:center;justify-content:center;gap:14px;flex:1;min-width:0;height:64px;padding:0 16px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.2);background:transparent;color:#e6e6e6;font:inherit;cursor:pointer}
+html.th-obs .q-drop:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.32)}
+html.th-obs .q-drop span:last-child{display:grid;text-align:left}html.th-obs .q-drop b{font-size:15px;font-weight:700}html.th-obs .q-drop small{font-size:13px;color:#8e8e8e}
+html.th-obs #qPanel .q-actions{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+html.th-obs #qPanel .q-actions .btn{height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.18);color:#f2f2f2}
+html.th-obs #qPanel .q-actions .btn:hover{background:rgba(255,255,255,.09)}
+html.th-obs .q-more{display:grid;width:44px;height:44px;color:#e6e6e6;transition:transform .25s}
+html.th-obs #qPanel.q-open .q-more{transform:rotate(180deg)}
+html.th-obs #qPanel:not(.q-open) #qList,html.th-obs #qPanel:not(.q-open) .q-foot{display:none}
+html.th-obs #qPanel.q-open #qList{margin-top:14px}
+@media (max-width:1100px){html.th-obs .q-drop{display:none}}
+html.th-obs #page-home.page{max-width:1600px}
+html.th-obs .qicon{filter:grayscale(1) contrast(1.05)}
+html.th-obs .q-drop{min-width:240px}
+html.th-obs #qPanel .q-head .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+html.th-obs #qPanel:not(.q-open) #addAllPl,html.th-obs #qPanel:not(.q-open) #selBtn{display:none}
+@media (max-width:640px){html.th-obs .q-ico{display:none}html.th-obs #qPanel .q-head>div:not(.q-actions){border-right:0;padding-right:0;flex:1}html.th-obs #qPanel .q-actions .btn{padding:0 12px}html.th-obs #qPanel .q-actions .btn span{display:none}}
 /* the rows: playlists as pictures, the songs you come back to, daily mixes */
-html.th-snow .g-row-h h2{font-size:23px}
-html.th-snow .g-row-h button{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:#e6e5ff}
+html.th-obs .g-row-h h2{font-size:24px;font-weight:800;color:#fff}
+html.th-obs .g-row-h button{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:600;color:#f0f0f0}
 .s-note{font-size:13px;font-weight:700;color:var(--muted)}
 .s-empty{margin:0 4px;color:var(--muted);font-size:14px}
-.s-scroll{display:grid;grid-auto-flow:column;gap:16px;overflow-x:auto;padding:4px 4px 18px;scroll-snap-type:x proximity;scrollbar-width:none}
+.s-scroll{display:grid;grid-auto-flow:column;gap:18px;overflow-x:auto;padding:4px 4px 18px;scroll-snap-type:x proximity;scrollbar-width:none}
 .s-scroll::-webkit-scrollbar{display:none}
-.s-scroll.pls{grid-auto-columns:minmax(220px,272px)}
+.s-scroll.pls{grid-auto-columns:minmax(230px,262px)}
 .s-scroll.songs{grid-auto-columns:150px}
 .s-scroll.mixes{grid-auto-columns:200px}
-.s-pl{position:relative;scroll-snap-align:start;height:176px;border-radius:20px;overflow:hidden;border:1px solid rgba(214,218,255,.22);box-shadow:0 18px 40px -24px rgba(0,0,0,.8);transition:transform .2s;cursor:pointer;color:#fff}
+.s-pl{position:relative;scroll-snap-align:start;height:150px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px -24px rgba(0,0,0,.9);transition:transform .2s;cursor:pointer;color:#fff;background:#0c0c0c}
 .s-pl:hover,.s-song:hover,.s-mix:hover{transform:translateY(-4px)}
-.s-pl .s-img{position:absolute;inset:0;background-size:cover;background-position:center;display:grid;place-items:center;color:#fff}
+.s-pl .s-img{position:absolute;inset:0;background-size:cover;background-position:center;display:grid;place-items:center;color:#fff;filter:grayscale(1) contrast(1.04)}
 .s-pl .s-img img,.s-pl .s-img video{width:100%;height:100%;object-fit:cover}
-.s-pl .s-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(5,8,24,.78));display:grid}
-.s-pl .s-cap b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-pl .s-cap small{font-size:13.5px;color:#cfcdf2}
-.s-pl.s-new .s-img{background:rgba(20,24,58,.45);border:1px dashed rgba(214,218,255,.3)}
+.s-pl .s-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 13px;background:linear-gradient(transparent,rgba(0,0,0,.82));display:grid}
+.s-pl .s-cap b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-pl .s-cap small{font-size:13.5px;color:#c8c8c8}
+.s-pl.s-new .s-img{background:#0e0e0e;border:1px dashed rgba(255,255,255,.24);filter:none}
 .s-song,.s-mix{scroll-snap-align:start;display:grid;gap:2px;min-width:0;cursor:pointer;transition:transform .2s;color:#fff}
-.s-song .s-cov{width:150px;height:150px;border-radius:16px;overflow:hidden;display:grid;place-items:center;font-size:46px;font-weight:800;color:#fff;margin-bottom:8px;border:1px solid rgba(214,218,255,.18)}
+.s-song .s-cov{width:150px;height:150px;border-radius:12px;overflow:hidden;display:grid;place-items:center;font-size:46px;font-weight:800;color:#fff;margin-bottom:8px;border:1px solid rgba(255,255,255,.12);filter:grayscale(1) contrast(1.05)}
 .s-song .s-cov img{width:100%;height:100%;object-fit:cover}.s-song .s-cov .eqm,.s-mix .eqm{display:none}
 .s-song b,.s-mix b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s-song small,.s-mix small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s-song em{font-style:normal;font-size:12px;font-weight:800;color:#c9c6ff;margin-top:2px}
-.s-mixart{position:relative;width:200px;height:200px;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px;border:1px solid rgba(214,218,255,.18)}
+.s-song em{font-style:normal;font-size:12px;font-weight:800;color:#d6d6d6;margin-top:2px}
+.s-mixart{position:relative;width:200px;height:200px;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px;border:1px solid rgba(255,255,255,.12);filter:grayscale(1) contrast(1.05)}
 .s-mixart .s-mc{display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff;overflow:hidden}.s-mixart .s-mc img{width:100%;height:100%;object-fit:cover}
 .s-mixart .s-mc:only-child{grid-column:1/-1}
-.s-mixname{position:absolute;left:10px;bottom:10px;padding:6px 11px;border-radius:999px;background:rgba(8,11,30,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;font-weight:800}
+.s-mixname{position:absolute;left:10px;bottom:10px;padding:6px 11px;border-radius:999px;background:rgba(0,0,0,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;font-weight:800}
 /* the player bar: the full width at the bottom */
-html.th-snow .pbar{width:calc(100% - 28px);bottom:14px;padding:10px 22px 10px 10px;border-radius:24px;background:linear-gradient(150deg,rgba(176,182,255,.14),rgba(110,118,200,.05)),rgba(12,15,38,.62);border:1px solid rgba(214,218,255,.22);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-html.th-snow .pb-who .qicon{width:58px;height:58px;border-radius:14px}
-html.th-snow .pb-ctl .playbtn{width:46px;height:46px}
-html.th-snow .pb-ctl .iconbtn{color:#e6e5ff}
-@media (max-width:899px){html.th-snow .pbar{width:calc(100% - 24px)}}
-/* Settings, modals */
-html.th-snow #page-settings.on{background:linear-gradient(150deg,rgba(176,182,255,.13),rgba(110,118,200,.04)),rgba(12,15,38,.5)}
-html.th-snow #setNav .gs-item.on svg{color:#fff}
+html.th-obs .pbar{width:calc(100% - 28px);bottom:14px;padding:10px 22px 10px 10px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012)),rgba(8,8,8,.88);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html.th-obs .pb-who .qicon{width:58px;height:58px;border-radius:12px;filter:grayscale(1) contrast(1.05)}
+html.th-obs .pb-ctl .playbtn{width:48px;height:48px}
+html.th-obs .pb-ctl .iconbtn,html.th-obs .pb-right .iconbtn{color:#e8e8e8}
+html.th-obs .iconbtn.on{color:#fff}
+@media (max-width:899px){html.th-obs .pbar{width:calc(100% - 24px)}}
+/* Settings, pop-ups */
+html.th-obs #page-settings.on{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012)),rgba(8,8,8,.86)}
+html.th-obs #setNav .gs-item.on{background:#202020;color:#fff}html.th-obs #setNav .gs-item.on svg{color:#fff}
+html.th-obs .m-card{background:#0d0d0d;border-color:rgba(255,255,255,.12)}
+html.th-obs .tog input:checked+span,html.th-obs .seg button.on{background:#e6e6e6;color:#0b0b0b}
+@media (max-width:600px){html.th-obs #greetH{font-size:clamp(34px,10.5vw,46px)}html.th-obs .hb[data-hb="greet"] .greet{min-height:0}.s-scroll.songs{grid-auto-columns:128px}.s-song .s-cov{width:128px;height:128px}.s-scroll.mixes{grid-auto-columns:164px}.s-mixart{width:164px;height:164px}.s-pl{height:136px}html.th-obs .topbar .me .links .donate,html.th-obs .topbar .tlink,html.th-obs .topbar .logout{height:38px;padding:0 14px;font-size:13.5px}}
 /* the theme picker card */
-@media (max-width:600px){html.th-snow #greetH{font-size:clamp(34px,10.5vw,46px)}html.th-snow .hb[data-hb="greet"] .greet{min-height:0}.s-scroll.songs{grid-auto-columns:128px}.s-song .s-cov{width:128px;height:128px}.s-scroll.mixes{grid-auto-columns:164px}.s-mixart{width:164px;height:164px}.s-pl{height:150px}html.th-snow .topbar .me .links .donate,html.th-snow .topbar .tlink,html.th-snow .topbar .logout{height:38px;padding:0 15px;font-size:13.5px}}
-.th-prev.snow{background:linear-gradient(180deg,#0a0f26,#27305f 70%,#c9cdee)}
-.th-prev.snow .a{left:4%;top:8%;bottom:8%;width:9%;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
-.th-prev.snow .b{left:18%;top:9%;right:5%;height:40%;border-radius:10px;background:rgba(190,196,255,.16);border:1px solid rgba(255,255,255,.24)}
-.th-prev.snow .g{left:23%;top:19%;width:26%;height:8%;background:#fff}
-.th-prev.snow .c,.th-prev.snow .d,.th-prev.snow .e{top:56%;width:20%;height:22%;border-radius:7px;background:linear-gradient(180deg,#3a4277,#141a3c);border:1px solid rgba(255,255,255,.2)}
-.th-prev.snow .c{left:18%}.th-prev.snow .d{left:41%}.th-prev.snow .e{left:64%}
-.th-prev.snow .f{left:18%;right:5%;bottom:5%;height:9%;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24)}
+.th-prev.obsidian{background:#000}
+.th-prev.obsidian .a{left:3%;top:8%;bottom:8%;width:8%;border-radius:6px;background:#161616;border:1px solid rgba(255,255,255,.14)}
+.th-prev.obsidian .b{left:15%;top:9%;right:4%;height:36%;border-radius:9px;background:#0f0f0f;border:1px solid rgba(255,255,255,.2)}
+.th-prev.obsidian .g{left:20%;top:18%;width:24%;height:8%;background:#e9e9e9}
+.th-prev.obsidian .c,.th-prev.obsidian .d,.th-prev.obsidian .e{top:52%;width:21%;height:24%;border-radius:6px;background:linear-gradient(180deg,#5a5a5a,#141414);border:1px solid rgba(255,255,255,.18)}
+.th-prev.obsidian .c{left:15%}.th-prev.obsidian .d{left:38.5%}.th-prev.obsidian .e{left:62%}
+.th-prev.obsidian .f{left:15%;right:4%;bottom:5%;height:9%;border-radius:999px;background:#151515;border:1px solid rgba(255,255,255,.2)}
 </style>
 <script>
 /* Runs before the page is drawn: on iPhone/iPad home-screen apps, stretch the page to the real screen right away
@@ -1381,7 +1375,7 @@ window.WaveBoot = (() => {
 
     <form class="card glass view" id="loginForm" novalidate>
       <h2>Sign in</h2>
-      <p class="sub">Your music stays on this device. Your Wave account is for friends, profiles and karaoke.</p>
+      <p class="sub">Your music stays on this device. Your Wave account is for friends and profiles.</p>
       <div class="err" id="loginErr"></div>
       <label class="f"><span>Username</span>
         <div class="inp" id="userBox"><input id="lUser" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="yourname"></div>
@@ -1449,7 +1443,7 @@ window.WaveBoot = (() => {
 <section class="screen launch" id="linkPage">
   <div class="auth-wrap"><div class="hero"><div class="brand">Wave<b>.mp4</b></div></div><div class="card glass view" id="linkCard"></div></div>
 </section>
-<div id="karaAudio" hidden></div>
+
 
 <!-- ============ TERMS OF SERVICE ============ -->
 <section class="screen" id="tos">
@@ -1507,19 +1501,23 @@ window.WaveBoot = (() => {
           <h1 id="greetH"><span id="greetWord">Good morning</span><span id="greetSep">, </span><bdi id="greetName"></bdi></h1>
           <div class="g-hero" id="gHero"></div>
         </div><div class="g-rows" id="gRows"></div></div>
-        <div class="hb" data-hb="queue"><section class="panel glass">
+        <div class="hb" data-hb="queue"><section class="panel glass" id="qPanel">
           <div class="q-head">
+            <span class="q-ico" aria-hidden="true"><span data-ic="list" data-s="24"></span></span>
             <div><h2>Queue</h2><p class="sub" id="qCount">Nothing here yet</p></div>
+            <button class="q-drop" id="qDrop" type="button"><span data-ic="upload" data-s="22"></span><span><b>Drop songs or folders here</b><small>or add files / a folder</small></span></button>
             <div class="q-actions">
               <button class="btn sm primary" id="addFiles"><span data-ic="plus" data-s="16"></span>Add files</button>
               <button class="btn sm ghost" id="addFolder"><span data-ic="folder" data-s="16"></span>Add folder</button>
               <button class="btn sm ghost" id="addAllPl" hidden><span data-ic="list" data-s="16"></span>Add all to playlist</button>
               <button class="btn sm ghost" id="selBtn" hidden><span data-ic="check" data-s="16"></span>Select</button>
+              <button class="iconbtn q-more" id="qMore" type="button" aria-label="Show the queue" aria-expanded="false"><span data-ic="down" data-s="20"></span></button>
             </div>
           </div>
           <div id="qList" class="songs"></div>
           <div class="q-foot" id="qFoot" hidden><span id="qTotal"></span><button class="linkbtn" id="clearQ">Clear queue</button></div>
         </section></div>
+        <div class="hb" data-hb="widgets"><section class="panel glass" id="wgBox"></section></div>
         <div class="hb" data-hb="miles"><section class="panel glass" id="mileBox"></section></div>
         <div class="hb" data-hb="ver"><section class="panel glass" id="verBox"></section></div>
         </div>
@@ -1662,7 +1660,12 @@ const PHONE_VOLUME = isIOS || (matchMedia('(pointer: coarse)').matches && !match
 // iPhone/iPad ignore volume changes from web pages, so fades there aren't possible without Web Audio
 const CAN_SET_VOLUME = (() => { try { const a = document.createElement('audio'); a.volume = .5; return Math.abs(a.volume - .5) < .01; } catch (e) { return false; } })();
 let toastT;
-function toast(msg, ms = 2400){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+let lastInputAt = 0;
+['pointerdown', 'keydown', 'touchstart', 'drop', 'change'].forEach(ev => addEventListener(ev, () => { lastInputAt = Date.now(); }, true));
+function toast(msg, ms = 2400){
+  let quiet = false; try { quiet = S.settings.notify === false && Date.now() - lastInputAt > 4000; } catch (e) {}
+  if (quiet) return;   // Settings → Notifications off: only messages about something you just did
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
 
 /* =====================================================================
    Storage: small things in localStorage, files in IndexedDB
@@ -1756,24 +1759,25 @@ const KEY_ACTIONS = [
 const SPECIAL_KEYS = ['panic', 'panicMute', 'widget', 'widgetHide'];   // these work with no song on, during a video, and (desktop app) even when Wave is hidden
 const DEFAULT_KEYS = Object.fromEntries(KEY_ACTIONS.map(([k, , d]) => [k, d]));
 const DEFAULTS = {
-  v: 7,
+  v: 8,
   accent: '#5ee7ff', accent2: '#7b5cff', btnColor: '', bgColor: '#01020a', autoText: true, textColor: '#eef2ff',
   textTransp: 0, btnTransp: 0, boxTransp: 55, panelBlur: 20, blur: true,
   oled: false, noGlow: false,
   fontScale: 100, radius: 100,
   greetCaps: false, showDate: true, showTime: true, clock24: false, showSeconds: false,
   songDensity: 'comfy',
-  volume: 80, autoplay: true, crossfade: 0, smoothPause: true, prevRestarts: true, resume: true,
+  volume: 100, autoplay: true, crossfade: 0, smoothPause: true, prevRestarts: true, resume: true,
   speed: 100, keepPitch: true, eqPreset: 'flat', eqBass: 0, eqMid: 0, eqTreble: 0, shuffle: false, repeat: 'all',
   fxEngine: !isIOS, sleepFade: 30, keepReady: -1, autoResume: true, vizStyle: 'bars',
   playerBar: true, plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, tabCommunity: true, lockHold: true, font: 'system', bgOverNav: false,
   theme: 'og', lang: 'en',
-  rpcOn: true, rpcLine: 'name', rpcTimeline: true, rpcArt: true, rpcPaused: true, rpcBtnDiscord: true, rpcBtnDownload: true,
+  rpcOn: true, rpcArt: true, rpcPaused: true,
+  fallFx: 'theme', fallAmount: 100, fallSpeed: 100, fallSize: 100, fallColor: '', fallPic: null, notify: true, pb8d: false, pbFlow: false, pbSound: false,
   bootOn: true, bootStyle: 'hole', bootVideo: null, bootSound: null, bootVol: 80, myFont: null, tabNames: {},
   cursor: null, cursorSize: 32, cursorPoint: 'tip', cursorFx: 'none', cursorFxColor: '#5ee7ff', cursorFxPic: null, cursorFxSize: 26,
   keySoundsOn: true, keySoundVol: 70, keySounds: {}, soundLib: [], globalKeys: true, panicResume: false,
   widgetTop: true, widgetAlpha: 92, autoStart: false, autoStartAs: 'full',
-  homeOrder: ['greet', 'queue', 'miles', 'ver'], homeHalf: {}, homeHide: {}, tabOrder: ['home', 'playlists', 'cinema', 'community', 'wrapped', 'settings'],
+  homeOrder: ['greet', 'queue', 'widgets', 'miles', 'ver'], homeHalf: {}, homeHide: {}, tabOrder: ['home', 'playlists', 'cinema', 'community', 'wrapped', 'settings'],
   keysOn: true, keys: { ...DEFAULT_KEYS },
   bhOn: true, bhColor: '#3a8bff', bhSize: 100, bhSpeed: 100, bhBright: 100, bhInteractive: true,
   stars: true, starDensity: 100, lensing: true, particles: true,
@@ -1789,10 +1793,13 @@ function loadSettings(){
     st.greetCaps = false; st.v = 6;
   }
   if (st && (st.v || 0) < 7) { if (!st.repeat || st.repeat === 'off') st.repeat = 'all'; st.keepReady = -1; st.v = 7; }   // music keeps going like other music apps
+  if (st && (st.v || 0) < 8) { if (st.volume === 80) st.volume = 100; st.v = 8; }   // (the volume starts at 100 now; 80 was the old starting point)
   if (st.bootOn === undefined && st.bootAnim) st.bootOn = st.bootAnim !== 'none';   // build 24 had many animations; now it's on or off
   delete st.bootAnim; delete st.bootLen;
   if (['trail', 'comet', 'glow'].includes(st.cursorFx)) st.cursorFx = 'sparkle';   // those effects were removed
   if (st.theme === 'amb') st.theme = 'glass'; delete st.ambBlur; delete st.ambDim;
+  if (st.theme === 'snow') st.theme = 'obsidian';   // (Snowfall became Obsidian)
+  if (st.theme && !['og', 'glass', 'obsidian'].includes(st.theme)) st.theme = 'og';   // never a look that doesn't exist
   if (!st.comm39) { st.tabCommunity = true; st.comm39 = true; }   // (the Community tab is on for everyone from build 39; it can still be hidden in Settings)   // (the Ambient theme was taken out again)
   delete st.cursorClick; delete st.discordCovers; try { localStorage.removeItem('wave.covers'); } catch (e) {}   // (song covers on Discord were taken out again)
   if ('btnColorOn' in st) { if (!st.btnColorOn) st.btnColor = ''; delete st.btnColorOn; }   // the button colour is just a colour now (empty = same as the accent)
@@ -2013,8 +2020,9 @@ const BH = (() => {
     clock += dt;
     const bgOn = st.bgImage && bgURL;
     if (bgOn) { ctx.fillStyle = `rgba(0,0,0,${st.bgDim / 100})`; ctx.fillRect(0, 0, W, H); }
-    if (isSnow() && !document.documentElement.classList.contains('siteon')) { Snow.draw(ctx, W, H, dt, st, !bgOn); return; }   // (Snowfall: a snowy night, snow falling)
-    if (bgOn || !st.bhOn || !pos.ready) { if (st.particles) particles(SP); return; }
+    const site = document.documentElement.classList.contains('siteon');
+    if (isObs() && !site) { Fall.draw(ctx, W, H, dt, st); return; }   // (Obsidian: black, with soft snow — or your own falling effect)
+    if (bgOn || !st.bhOn || !pos.ready) { if (st.particles) particles(SP); if (!site) Fall.draw(ctx, W, H, dt, st); return; }
 
     if (!st.bhInteractive || clock - ptr.moved > 180) { ptr.tx = .5 + .18 * Math.sin(clock * .004); ptr.ty = .5 + .14 * Math.cos(clock * .003); }
     ptr.x += (ptr.tx - ptr.x) * .04; ptr.y += (ptr.ty - ptr.y) * .04;
@@ -2074,6 +2082,7 @@ const BH = (() => {
     ctx.beginPath(); ctx.arc(cx, cy, R * 1.1, 0, 6.2832); ctx.stroke();
     drawDisk(cx, cy, R, tilt, rot, true, 0, bright, cols);
     ctx.globalCompositeOperation = 'source-over';
+    if (!document.documentElement.classList.contains('siteon')) Fall.draw(ctx, W, H, dt, st);
   }
   build(); requestAnimationFrame(frame);
   return { refresh };
@@ -2451,7 +2460,8 @@ const Player = (() => {
     const s = st(); s.repeat = s.repeat === 'off' ? 'all' : s.repeat === 'all' ? 'one' : 'off'; saveSettings();
     toast({ off: 'Repeat off', all: 'Repeat all', one: 'Repeat this song' }[s.repeat]); refresh();
   }
-  function setVolume(v){ if (PHONE_VOLUME) return; S.settings.volume = clamp(Math.round(v), 0, volMax()); saveSettings(); applyAudio(); syncVol(); }
+  function setVolume(v){ if (PHONE_VOLUME) return; const was = S.settings.volume; S.settings.volume = clamp(Math.round(v), 0, volMax()); saveSettings(); applyAudio(); syncVol();
+    if (was <= 100 && S.settings.volume > 100) toast('Past 100% — this boosts the sound and can crackle. Careful with headphones', 3600); }
   let lastVol = 80;
   function toggleMute(){ const s = S.settings; if (s.volume) { lastVol = s.volume; setVolume(0); } else setVolume(lastVol || 80); refresh(); }
   function syncVol(){ const v = S.settings.volume, M = volMax(), pc = Math.min(100, v / M * 100).toFixed(1) + '%'; $$('.volr').forEach(r => { if (+r.max !== M) r.max = M; if (document.activeElement !== r) r.value = v; r.style.setProperty('--p', pc); }); const sv = document.querySelector('[data-range="volume"]'); if (sv) { if (+sv.max !== M) sv.max = M; sv.value = v; sv.style.setProperty('--p', pc); const lab = document.querySelector('[data-val="volume"]'); if (lab) lab.textContent = v + '%'; } $$('[data-pl-act="mute"]').forEach(b => b.innerHTML = ic(v ? 'vol' : 'mute', 19)); $$('[data-volpct]').forEach(x => { x.textContent = v + '%'; x.classList.toggle('boost', v > 100); }); }
@@ -2903,16 +2913,25 @@ const Player = (() => {
   // the bar at the bottom of every page, like other music apps
   function paintBar(m, force){
     const b = $('#pbar'); if (!b) return;
-    const on = !!m && !!S.settings.playerBar && !!S.user;
+    const on = !!m && !!S.settings.playerBar && !!S.user && !(P.barHidden && !playing());
     b.hidden = !on; document.body.classList.toggle('has-pbar', on);
     if (!on) { b.innerHTML = ''; b.dataset.id = ''; return; }
-    const fxk = String(!!P.is8d) + (plFx() ? +plFx().speed || 1 : 1);
+    const so = S.settings, fxk = String(!!P.is8d) + (plFx() ? +plFx().speed || 1 : 1) + [so.pb8d, so.pbFlow, so.pbSound, so.autoplay].map(Number).join('');
     if (!force && b.dataset.id === m.id && b.dataset.e8 === fxk && b.innerHTML) return;
     b.dataset.id = m.id; b.dataset.e8 = fxk; const s = st(), vol = s.volume;
     b.innerHTML = `<div class="pb-who" data-pl-act="big" title="Open big view">${songIcon(m)}<div class="meta"><div class="t">${esc(m.title)}${P.is8d ? '<span class="chip8d">8D</span>' : ''}${(() => { const fx = plFx(), sp = fx && +fx.speed > 0 ? +fx.speed : 1; return Math.abs(sp - 1) > .001 ? `<span class="chip8d">${sp.toFixed(2).replace(/0$/, '')}×</span>` : ''; })()}</div><div class="r">${esc(m.artist)}</div></div></div>
       <div class="pb-mid"><div class="pb-ctl"><button class="iconbtn pb-x${s.shuffle ? ' on' : ''}" data-pl-act="shuffle" title="Shuffle">${ic('shuffle', 17)}</button><button class="iconbtn" data-pl-act="prev" title="Previous">${ic('prev', 19)}</button><button class="playbtn" data-pl-act="toggle" title="Play or pause">${ic(playing() ? 'pause' : 'play', 20)}</button><button class="iconbtn" data-pl-act="next" title="Next">${ic('next', 19)}</button>${repBtn(17).replace('class="iconbtn', 'class="iconbtn pb-x')}</div>
         <div class="seekrow"><span data-t="cur">0:00</span><div class="seekwrap"><input type="range" class="seek" min="0" max="1000" value="0" aria-label="Seek"></div><span data-t="dur">${fmtDur(m.duration)}</span></div></div>
-      <div class="pb-right">${PHONE_VOLUME ? '' : `<button class="iconbtn" data-pl-act="mute" title="Mute">${ic(vol ? 'vol' : 'mute', 18)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume">`}<button class="iconbtn" data-pl-act="big" title="Open big view">${ic('expand', 18)}</button></div>`;
+      <div class="pb-right">${pbExtras()}${PHONE_VOLUME ? '' : `<button class="iconbtn" data-pl-act="mute" aria-label="Mute">${ic(vol ? 'vol' : 'mute', 18)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}" data-volpct>${vol}%</span>`}<button class="iconbtn" data-pl-act="big" aria-label="Open big view">${ic('expand', 18)}</button></div>
+      <button class="pb-close" data-pl-act="hidebar" aria-label="Hide the player bar">${ic('x', 14)}</button>`;
+  }
+  // Settings → Player bar: buttons from the playlist page you can add to the bar
+  function pbExtras(){
+    const so = S.settings, pl = P.src?.type === 'playlist' ? plById(P.src.id) : null, out = [];
+    if (so.pbFlow) out.push(`<button class="iconbtn pb-x pb-opt${so.autoplay ? ' on' : ''}" data-pl-act="flow" aria-label="${so.autoplay ? 'Whole playlist' : 'One song'}">${ic(so.autoplay ? 'list' : 'note', 17)}</button>`);
+    if (so.pbSound) out.push(`<button class="iconbtn pb-x pb-opt${pl && soundSet(pl) ? ' on' : ''}" data-pl-act="sound" aria-label="Speed and pitch">${ic('sliders', 17)}</button>`);
+    if (so.pb8d) out.push(`<button class="iconbtn pb-x pb-opt pb-8d${P.is8d ? ' on' : ''}" data-pl-act="e8d" aria-label="8D audio">8D</button>`);
+    return out.join('');
   }
   function bigHTML(m){
     const s = st(), vol = s.volume;
@@ -2930,7 +2949,7 @@ const Player = (() => {
             <button class="iconbtn" data-pl-act="next" title="Next">${ic('next', 28)}</button>
             ${repBtn(22)}
           </div>
-          ${PHONE_VOLUME ? '' : `<div class="nc-vol" style="max-width:none;width:100%;margin-top:12px"><button class="iconbtn" data-pl-act="mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}" data-volpct>${vol}%</span></div>`}
+          ${PHONE_VOLUME ? '' : `<div class="nc-vol" style="max-width:none;width:100%;margin-top:12px"><button class="iconbtn" data-pl-act="mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}" data-volpct>${vol}%</span><span class="volpct${vol > 100 ? ' boost' : ''}" data-volpct>${vol}%</span></div>`}
           <div class="big-extra">${sleepPill()}${castPill()}${PHONE_VOLUME ? `<span class="phone-vol">${ic('vol', 14)}Use your phone’s volume buttons</span>` : ''}</div>
           ${PHONE_VOLUME ? `<p class="big-hint">Swipe up or down to change song</p>` : ''}
         </div>
@@ -2992,6 +3011,7 @@ const Player = (() => {
   function refresh(){
     P.lbl = stateLabel();
     const m = cur(), s = st();
+    if (P.barHidden && playing()) { P.barHidden = false; paintBar(m, true); }
     document.body.classList.toggle('is-playing', playing());
     $$('[data-pl-act="toggle"]').forEach(b => { const big = b.closest('.big-ctrl'); b.innerHTML = ic(playing() ? 'pause' : 'play', big ? 28 : 20); });
     $$('[data-pl-act="shuffle"]').forEach(b => b.classList.toggle('on', s.shuffle));
@@ -3034,6 +3054,10 @@ const Player = (() => {
     ({ toggle, next: () => next(false), prev, shuffle: toggleShuffle, repeat: cycleRepeat, mute: toggleMute,
        big: openBig, close: closeBig, sleep: sleepMenu, cast: castMenu,
        fx: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) openFx(p); },
+       hidebar: () => { P.barHidden = true; paintBar(cur(), true); },
+       flow: () => { S.settings.autoplay = !S.settings.autoplay; saveSettings(); paintBar(cur(), true); toast(S.settings.autoplay ? 'Plays the whole playlist, one song after another' : 'One song at a time: the music stops when a song ends', 2800); },
+       sound: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) openSound(p); else toast('Speed & pitch is for playlists — play a playlist first'); },
+       e8d: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) toggle8D(p).then?.(() => paintBar(cur(), true)); else toast('8D audio is for playlists — play a playlist first'); },
        edit: () => { const m = cur(); if (m) openEditSong(m); } })[a]?.();
   });
   /* ----- play on another device: TV, speaker, headphones -----
@@ -3108,10 +3132,10 @@ const Player = (() => {
       : !S.user ? { playing: false, idle: true, status: 'launcher', since: P.idleAt }
       : vid ? { playing: false, idle: true, status: 'cinema', title: vid.title, since: vid.since }
       : { playing: false, idle: true, since: P.idleAt };
-    // Settings → Discord RPC: the status line, the progress bar, the song's cover and the buttons people see under your status
-    info.line = so.rpcLine || 'name'; info.timeline = so.rpcTimeline !== false;
+    // Settings → Discord RPC: the song's own cover (or the Wave picture), and the Discord and Download buttons under your status
+    info.line = 'name'; info.timeline = true;
     if (m && (on || paused) && so.rpcArt !== false) { const a = PresArt.get(m); if (a) info.art = a; }
-    info.buttons = PRESENCE_BUTTONS.filter(b => b.label === 'Discord' ? so.rpcBtnDiscord !== false : so.rpcBtnDownload !== false);
+    info.buttons = PRESENCE_BUTTONS;
     const key = info.off ? 'off' : (on || paused) ? [on ? 'on' : 'paused', info.title, info.artist, info.playlist, on ? Math.round((Date.now() / 1000 - info.position / info.rate) / 3) : 0, Math.round(info.duration), info.rate, info.line, info.timeline, info.art || '', info.buttons.length].join('|') : (info.idle ? (info.status || 'idle') + (info.title || '') + info.since + info.buttons.length : 'off');
     if (key === lastPresence) return; lastPresence = key;
     try { d.presence(info); } catch (er) {}
@@ -3256,9 +3280,9 @@ function resume(id){
 }
 
 /* ---------- pictures ---------- */
-let imgCb = null, imgAnimated = false;
+let imgCb = null, imgAnimated = false, imgOpts = {};
 function pickImage(cb, opts = {}){
-  imgCb = cb; imgAnimated = !!opts.animated;
+  imgCb = cb; imgAnimated = !!opts.animated; imgOpts = opts;
   $('#imgIn').accept = opts.animated ? 'image/*,video/mp4,video/webm,.gif,.webp,.apng' : 'image/*';
   $('#imgIn').click();
 }
@@ -3270,7 +3294,12 @@ $('#imgIn').addEventListener('change', async e => {
     return cb(f, null);
   }
   if (!t.startsWith('image/') && !/\.(jpe?g|png|gif|webp|heic|heif|bmp|avif)$/i.test(f.name)) return cb(null, "That file isn't a picture. Choose a JPG, PNG or similar.");
-  try { cb(await cropSquare(f, imgAnimated ? 512 : 320), null); } catch (err) { cb(null, "Couldn't open that picture on this device. Try a JPG or PNG."); }
+  // move and zoom it the way you want before it's used
+  const u = URL.createObjectURL(f), img = await loadImg(u);
+  if (!img || !img.naturalWidth) { URL.revokeObjectURL(u); return cb(null, "Couldn't open that picture on this device. Try a JPG or PNG."); }
+  const sz = imgAnimated ? 512 : 400, o = imgOpts || {};
+  const c = await cropImage(img, { W: sz, H: sz, round: !!o.round, title: o.title || 'Adjust the picture' }); URL.revokeObjectURL(u);
+  if (c) cb(c.toDataURL('image/jpeg', .88), null);   // (cancelled: nothing changes)
 });
 function cropSquare(file, size){ return new Promise((res, rej) => {
   const u = URL.createObjectURL(file), img = new Image();
@@ -3302,7 +3331,7 @@ $('#pickAvatar').onclick = $('#changeAvatar').onclick = () => pickImage((data, e
   $('#pickAvatar').innerHTML = `<img src="${data}" alt="Your profile picture">`;
   $('#pickAvatar').classList.add('has');
   $('#avatarNext').disabled = false; $('#changeAvatar').hidden = false;
-});
+}, { round: true, title: 'Your profile picture' });
 $('#avatarNext').addEventListener('click', () => {
   const all = accounts(), acc = all[pendingUser]; if (!acc || !avatarData) return;
   acc.avatar = avatarData; if (acc.online) acc.sendPic = true; saveAccounts(all); resume(pendingUser);
@@ -3325,9 +3354,7 @@ function tosHTML(){ return `
     <li>any copyright claims, damages or losses arising from what users do with their files.</li>
   </ul>
   <h3>4. Your account and profile</h3>
-  <p>To use Wave.mp4 you sign in with a Wave account: a username and a password, and if you choose, a recovery email. Your account, the profile you choose to show (name, picture, banner, colors, bio, favorite artist and favorite songs), your friends and your karaoke rooms are kept on Wave's server (Supabase) so other people can see your profile and add you as a friend. Your password is stored only as a scrambled one-way code. Your recovery email is only used to send you password reset links, and is never shown to anyone. Your music, playlists, settings and usage numbers stay on your device. Be kind: you are responsible for what you put in your profile and for what you say or sing to others.</p>
-  <h3>4b. Karaoke</h3>
-  <p>In a karaoke room, your microphone and any song you play are sent straight to the other people in that room (person to person, using WebRTC), not stored by Wave. Only friends you invite can join, and a room holds up to 6 people. People in the audience only listen: their microphone isn't opened until they're on stage. To show the words, Wave sends the name and artist of the song you play (nothing else) to LRCLIB, a free lyrics library, unless the song file already has its words. Only share songs you have the right to share, and don't record other people without asking them.</p>
+  <p>To use Wave.mp4 you sign in with a Wave account: a username and a password, and if you choose, a recovery email. Your account, the profile you choose to show (name, picture, banner, colors, bio, favorite artist and favorite songs) and your friends are kept on Wave's server (Supabase) so other people can see your profile and add you as a friend. Your password is stored only as a scrambled one-way code. Your recovery email is only used to send you password reset links, and is never shown to anyone. Your music, playlists, settings and usage numbers stay on your device. Be kind: you are responsible for what you put in your profile.</p>
   <h3>5. Your files stay on your device</h3>
   <p>Your media is stored on the device you use, not on any server. If you clear your browser or app data, remove the app, reset Wave.mp4 or lose your device, your files may be lost. Backups are your responsibility: you can save a backup file in Settings, and a backup contains copies of your music, so only share it with people who have the right to those files.</p>
   <h3>6. Usage numbers</h3>
@@ -3348,7 +3375,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 41;
+const APP_VERSION = 1, BUILD = 42;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
    loaded only when a language other than English is picked. Song names, playlists and what people type are never changed. ---------- */
@@ -3427,10 +3454,10 @@ function shellName(){
 }
 function aboutHTML(){
   return `<div class="stack"><div class="ab-card">
-      <div class="ab-top"><img class="ab-logo" src="icon-192.png" alt=""><span class="ab-ver"><i></i>Release ${esc(RELEASE)} · build ${BUILD}</span></div>
+      <div class="ab-top"><img class="ab-logo" src="icon-192.png" alt=""><span class="ab-ver"><i></i>Release ${esc(RELEASE)}</span></div>
       <b class="ab-name">Wave<i>.mp4</i></b><p class="ab-desc">Your music and videos, offline, in one player.</p>
       <p class="ab-shell">${esc(shellName())}</p>
-      <div class="ab-upd"><button class="btn sm ab-check" data-act="checkUpd">${ic('refresh', 16)}<span>Check for updates</span></button><span class="ab-out" id="updOut"></span></div>
+      <div class="ab-upd"><button class="ab-check" data-act="checkUpd">${ic('refresh', 16)}<span>Check for updates</span></button><span class="ab-out" id="updOut"></span></div>
       <div class="ab-links"><a class="ab-chip" href="${SITE_URL}" target="_blank" rel="noopener noreferrer">${ic('globe', 16)}Website</a><a class="ab-chip" href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">${ic('code', 16)}GitHub</a><a class="ab-chip" href="${DISCORD_URL}" target="_blank" rel="noopener noreferrer">${ic('people', 16)}Discord</a></div>
     </div></div>
     <div class="stack"><div class="top"><span>More about Wave<small>How Wave works, what you agreed to, and who made it</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="how">How it works</button><button class="btn sm ghost" data-act="terms">Terms</button><button class="btn sm ghost" data-act="credits">Credits</button></div></div>`;
@@ -3441,25 +3468,38 @@ async function checkUpdates(){
   const say = (html, cls) => { out.innerHTML = html; out.className = 'ab-out' + (cls ? ' ' + cls : ''); };
   if (btn) btn.disabled = true; say('Checking…');
   try {
-    if (DESKTOP && DESKTOP.app && DESKTOP.app.checkUpdate) {   // the computer app downloads the newer copy itself
-      const r = await DESKTOP.app.checkUpdate() || {};
-      if (r.build > BUILD) say(`Build ${r.build} is ready. <button class="linkbtn" data-act="restartApp">Restart Wave</button>`, 'new');
-      else say(`You’re up to date — build ${BUILD}`, 'ok');
+    if (DESKTOP && DESKTOP.app && DESKTOP.app.checkUpdate) {   // the computer app downloads newer versions itself
+      const r = await DESKTOP.app.checkUpdate() || {}, a = r.app || {};
+      if (a.ready) say(`Wave ${esc(a.version)} is ready. <button class="ab-mini" data-act="installApp">Install now</button>`, 'new');   // a new installer: all the new features
+      else if (a.newer && a.manual) say(`Wave ${esc(a.version)} is out. <a class="ab-mini" href="${SITE_URL}" target="_blank" rel="noopener noreferrer">Get it</a>`, 'new');
+      else if (r.build > BUILD) say(`A new version is ready. <button class="ab-mini" data-act="restartApp">Restart Wave</button>`, 'new');
+      else if (!(DESKTOP.api >= 6) && await oldAppBehind()) say(`A new version of the app is out. <a class="ab-mini" href="${SITE_URL}" target="_blank" rel="noopener noreferrer">Download it</a>`, 'new');
+      else say('You’re up to date', 'ok');
     } else {
       const here = location.origin === new URL(SITE_URL).origin;   // (the website, the installed web app and the Android app load Wave from there)
       const res = await fetch((here ? 'index.html' : SITE_URL + 'index.html') + '?fresh=' + Date.now(), { cache: 'no-store' });
       const b = res.ok ? buildIn(await res.text()) : 0; if (!b) throw new Error('no build');
-      if (b > BUILD) say(DESKTOP ? `Build ${b} is out — close Wave and open it again to get it.` : `Build ${b} is out. <button class="linkbtn" data-act="applyUpd">Update now</button>`, 'new');
-      else say(`You’re up to date — build ${BUILD}`, 'ok');
+      if (b > BUILD) say(DESKTOP ? 'A new version is out — close Wave and open it again to get it.' : `A new version is out. <button class="ab-mini" data-act="applyUpd">Update now</button>`, 'new');
+      else say('You’re up to date', 'ok');
     }
   } catch (e) { say('Couldn’t check — are you online?', 'bad'); }
   if (btn) btn.disabled = false;
 }
+// an older computer app (before 1.6.6) can't install a new version by itself: is there one?
+async function oldAppBehind(){
+  try {
+    const r = await fetch(SITE_URL + 'desktop/package.json?fresh=' + Date.now(), { cache: 'no-store' }), v = r.ok ? String((await r.json()).version || '') : '';
+    const n = x => String(x || '').split('.').map(y => parseInt(y, 10) || 0), a = n(v), b = n(DESKTOP.version);
+    for (let i = 0; i < 3; i++) if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0);
+  } catch (e) {}
+  return false;
+}
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-act="checkUpd"],[data-act="applyUpd"],[data-act="restartApp"]'); if (!t) return;
+  const t = e.target.closest('[data-act="checkUpd"],[data-act="applyUpd"],[data-act="restartApp"],[data-act="installApp"]'); if (!t) return;
   const a = t.dataset.act;
   if (a === 'checkUpd') checkUpdates();
   if (a === 'restartApp' && DESKTOP && DESKTOP.app) DESKTOP.app.restart();
+  if (a === 'installApp' && DESKTOP && DESKTOP.app && DESKTOP.app.install) { t.disabled = true; t.textContent = 'Installing…'; DESKTOP.app.install().then(ok => { if (!ok) { toast('Couldn’t start the installer — get it from the website'); t.disabled = false; t.textContent = 'Install now'; } }); }
   if (a === 'applyUpd') { if (window.WaveAndroid) { try { window.WaveAndroid.update(); toast('Updating Wave…'); } catch (er) { location.reload(); } } else location.reload(); }
 });
 const FEATURES = [
@@ -3476,16 +3516,20 @@ const FEATURES = [
   'Hide everything to look at just your background (press H)',
   'Light bending: stars now bend into arcs and rings around the black hole',
   'Your profile in the Community tab: picture, banner, two-color or picture background, bio, favorite songs and how long you’ve been a member',
-  'Crop and zoom your profile picture, banner and background',
+  'Move and zoom every picture you add: your profile picture, banner, background, playlist covers and song covers',
+  'Picture widgets: pin your own pictures to Home — square, wide or tall',
+  'A falling effect over the background: snow, rain, stars, petals, hearts or your own picture (Settings → Falling effect)',
+  'Add 8D audio, Speed & pitch and Whole playlist / One song buttons to the player bar (Settings → Player bar)',
+  'Hide a paused player bar with its X; turn notifications off in Settings → Notifications',
   'Music volume up to 200% for quiet songs',
   'Wave accounts: sign in with a username and password, an optional recovery email, and “Forgot password?”',
   'Community: everyone on Wave, profiles, friends and friend requests',
-  'Karaoke like a stage: invite friends (up to 6), take turns (picked at random) or sing along, a shared queue and player, the words found by themselves, and a vote for the best singer',
   '8D audio for any playlist',
   'Speed, pitch and reverb for any playlist (with Slowed + reverb and Nightcore presets)',
-  'Discord RPC settings (Settings → Discord RPC): what your status line shows, the progress bar, the song’s cover, a “Paused” sign, and Discord and Download buttons',
-  'Themes (Settings → Themes): OG, Glass — an icon sidebar, a big home with the playing song’s cover, glassy panels and a two-pane Settings — or Snowfall, a snowy night with “Jump back in” and a Daily mix that changes every day',
-  'Use Wave as a guest, without an account — make one any time for friends and karaoke',
+  'Discord RPC (Settings → Discord RPC): turn it on or off, keep it up while paused (“Song name – Paused”), and show the cover you gave the song',
+  'The computer app updates itself: Settings → About → Check for updates downloads a new version and installs it',
+  'Themes (Settings → Themes): OG, Glass — an icon sidebar, a big home with the playing song’s cover, glassy panels and a two-pane Settings — or Obsidian, black and white with soft snow, “Jump back in” and a Daily mix that changes every day',
+  'Use Wave as a guest, without an account — make one any time for friends and profiles',
   'Wave for Android phones and tablets (download the APK on the website)',
   'Wave in 20 languages (Settings → Appearance → Language)',
   'Settings → About: your version, links and “Check for updates”',
@@ -3565,7 +3609,8 @@ async function enterApp(id){
   try { navigator.storage?.persist?.(); } catch (e) {}
   if (!db && !DEMO) setTimeout(() => toast("This browser isn't letting Wave save — your music won't stay after closing", 5000), 800);
   await loadLibrary();
-  Player.restore(); renderMilestones();
+  Player.restore(); renderMilestones(); Wg.render();
+  { const qp = $('#qPanel'); if (qp) { const open = !!store.get('qOpen'); qp.classList.toggle('q-open', open); $('#qMore')?.setAttribute('aria-expanded', open); } }
   if (Online.on && !DEMO) { const a = curAcc(); if (a.sendPic) { setAcc({ sendPic: undefined }); pushPic('avatar'); pushProfile(true); } checkInbox(); }
   if (S.welcome && S.welcome === S.user) { S.welcome = null; setTimeout(openInvite, 700); }   // a brand-new profile gets an invitation to the Discord server
 }
@@ -3592,10 +3637,6 @@ function updateClock(){
 }
 function setPage(p, sure){
   const was = ($('.page.on')?.id || '').slice(5);
-  if (was === 'community' && p !== 'community' && Kara.room && !sure) {   // in a karaoke room: going to another tab takes you out of it
-    confirmBox('Leave karaoke?', 'Going to another tab takes you out of the room.', 'Leave', true).then(ok => { if (ok) { Kara.leave(true); setPage(p, true); } });
-    return;
-  }
   Sel.stop();
   if (was && was !== p && p === 'settings') S.lastPage = was;
   if (was === 'community' && p !== 'community' && !DEMO) Net.sleep();   // (Community is the only part of Wave that uses the internet)
@@ -3614,7 +3655,7 @@ function setPage(p, sure){
 $$('.nav button[data-page]').forEach(b => b.addEventListener('click', () => { if (b.dataset.page === 'playlists') { S.openPl = null; S.setView = false; S.songSearch = ''; } if (b.dataset.page === 'community') { S.cmView = 'home'; S.profEdit = false; } setPage(b.dataset.page); }));
 function logout(){
   if (window.WaveCinema) WaveCinema.leave(true);
-  if (Online.on && !DEMO) { if (Kara.room) Kara.leave(true); Net.signOut(); }
+  if (Online.on && !DEMO) Net.signOut();
   Object.assign(CM, { tab: 'people', q: '', list: null, page: 0, more: false, friends: null, invites: null, person: null, err: '' }); Online.inbox = { invites: 0, requests: 0 }; paintInbox(); S.cmView = null;
   Player.stop(); Stats.save(); Stats.data = null;
   store.del('session'); ss.del(); clearInterval(clockT); S.user = null; S.media = []; S.playlists = [];
@@ -3939,7 +3980,7 @@ function changePlIcon(p){
     if (err) return toast(err);
     p.icon = data instanceof Blob ? data : dataToBlob(data); p.iconType = data instanceof Blob ? (data.type || 'image/gif') : 'image/jpeg';
     await savePl(p); renderPlaylistsPage(); toast('Playlist icon updated');
-  }, { animated: true });
+  }, { animated: true, title: 'The playlist’s cover' });
 }
 function openPlaylistEditor(p){
   const isNew = !p; let icon = p?.icon || null, iconType = p?.iconType || '';
@@ -3950,7 +3991,7 @@ function openPlaylistEditor(p){
     <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="plSave">${isNew ? 'Create' : 'Save'}</button></div>`);
   $('#plName').value = p?.name || '';
   const paint = () => { $('#plIconWrap').innerHTML = preview(); $('#plIcon').onclick = change; $('#plIconReset').hidden = !icon; };
-  const change = () => pickImage((data, err) => { if (err) return toast(err); icon = data; iconType = data instanceof Blob ? (data.type || 'image/gif') : 'image/jpeg'; paint(); }, { animated: true });
+  const change = () => pickImage((data, err) => { if (err) return toast(err); icon = data; iconType = data instanceof Blob ? (data.type || 'image/gif') : 'image/jpeg'; paint(); }, { animated: true, title: 'The playlist’s cover' });
   paint(); $('#plIconChange').onclick = change; $('#plIconReset').onclick = () => { icon = null; iconType = ''; paint(); };
   setTimeout(() => isNew && !TOUCH && $('#plName')?.focus(), 80);
   const save = async () => {
@@ -4242,6 +4283,52 @@ function mileNumbers(saved){
   return { songs: S.media.length, pls: S.playlists.length, inPl: S.playlists.some(p => p.songs.some(id => mediaById(id))) ? 1 : 0,
     plays: Math.max(plays, pk.plays || 0), hours: Math.max(listen / 3600, pk.hours || 0), best: Math.max(best, pk.best || 0), logged: Math.max(keys.length, pk.logged || 0), streak };
 }
+/* ----- Picture widgets on Home: your own pictures — square, wide or tall — moved and zoomed the way you want.
+   Kept on this device (the pictures in Wave's storage, the list with your profile). ----- */
+const Wg = (() => {
+  const SHAPES = { square: { W: 700, H: 700, l: 'Square' }, wide: { W: 1400, H: 700, l: 'Wide' }, tall: { W: 700, H: 1400, l: 'Tall' } };
+  const key = () => 'widgets.' + S.user, list = () => (store.get(key()) || []).filter(w => w && w.id && SHAPES[w.shape]), save = l => store.set(key(), l);
+  const urls = new Map();
+  async function url(id){
+    if (urls.has(id)) return urls.get(id);
+    const b = await DB.get('kv', 'wg.' + id).catch(() => null), u = b instanceof Blob ? URL.createObjectURL(b) : ''; urls.set(id, u); return u;
+  }
+  async function render(){
+    const box = $('#wgBox'); if (!box || !S.user) return;
+    const ws = list(), tiles = await Promise.all(ws.map(async (w, i) => { const u = await url(w.id); return u ? `<div class="wg-tile ${w.shape}" data-wg="${w.id}"><img src="${u}" alt="" draggable="false">
+      <div class="wg-tools"><button data-wga="left" ${i ? '' : 'disabled'} aria-label="Move it left">${ic('back', 14)}</button><button data-wga="right" ${i < ws.length - 1 ? '' : 'disabled'} aria-label="Move it right">${ic('fwd', 14)}</button><button data-wga="redo" aria-label="Change the picture">${ic('image', 14)}</button><button data-wga="del" aria-label="Remove it">${ic('x', 14)}</button></div></div>` : ''; }));
+    box.innerHTML = `<div class="q-head"><div><h2>Widgets</h2><p class="sub">${ws.length ? 'Your pictures, right on Home' : 'Pin your own pictures here — photos, art, anything'}</p></div><div class="q-actions"><button class="btn sm ${ws.length ? 'ghost' : 'primary'}" data-wga="add">${ic('plus', 16)}Add a picture</button></div></div>${ws.length ? `<div class="wg-grid">${tiles.join('')}</div>` : ''}`;
+  }
+  const shape = () => new Promise(res => {
+    openModal(`<h3>Add a picture widget</h3><p class="sub">Pick its shape, then the picture. You can move and zoom it next.</p>
+      <div class="wg-shapes">${Object.entries(SHAPES).map(([k, v]) => `<button class="wg-shape" data-shape="${k}"><i class="${k}"></i><b>${v.l}</b></button>`).join('')}</div>
+      <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button></div>`);
+    let got = false; $$('#modal [data-shape]').forEach(b => b.onclick = () => { got = true; closeModal(); res(b.dataset.shape); });
+    const mo = new MutationObserver(() => { if (!document.querySelector('#modal .wg-shapes')) { mo.disconnect(); if (!got) res(null); } }); mo.observe($('#modal'), { childList: true });
+  });
+  // pick a picture and fit it to the shape; resolves to the picture (a Blob), or null if you changed your mind
+  const picture = sh => new Promise(res => pickFile('image/*', async f => {
+    if (!f) return res(null);
+    if (f.size > 30 * 1048576) { toast('That picture is too big (30 MB at most)'); return res(null); }
+    const u = URL.createObjectURL(f), img = await loadImg(u); if (!img || !img.naturalWidth) { URL.revokeObjectURL(u); toast("That picture can't be used"); return res(null); }
+    const c = await cropImage(img, { ...SHAPES[sh], title: 'Your widget' }); URL.revokeObjectURL(u); if (!c) return res(null);
+    let b = null; try { b = dataToBlob(c.toDataURL('image/jpeg', .88)); } catch (e) {} res(b);
+  }));
+  async function act(a, id){
+    const ws = list(), i = ws.findIndex(w => w.id === id);
+    if (a === 'add') {
+      const sh = await shape(); if (!sh) return; const b = await picture(sh); if (!b) return;
+      const nid = uid(); if (!await DB.put('kv', b, 'wg.' + nid)) return toast("Couldn't save it — this device may be out of space");
+      save([...list(), { id: nid, shape: sh }]); render(); toast('Widget added');
+    }
+    if (i < 0) return;
+    if (a === 'left' || a === 'right') { const j = a === 'left' ? i - 1 : i + 1; if (j < 0 || j >= ws.length) return; [ws[i], ws[j]] = [ws[j], ws[i]]; save(ws); render(); }
+    if (a === 'redo') { const b = await picture(ws[i].shape); if (!b) return; await DB.put('kv', b, 'wg.' + id); const old = urls.get(id); if (old) URL.revokeObjectURL(old); urls.delete(id); render(); }
+    if (a === 'del') { if (!await confirmBox('Remove this widget?', 'The picture is taken off Home.', 'Remove', true)) return; await DB.del('kv', 'wg.' + id).catch(() => {}); const old = urls.get(id); if (old) URL.revokeObjectURL(old); urls.delete(id); save(ws.filter(w => w.id !== id)); render(); }
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-wga]'); if (!b || !b.closest('#wgBox')) return; act(b.dataset.wga, b.closest('[data-wg]')?.dataset.wg); });
+  return { render, list };
+})();
 function renderMilestones(){
   const box = $('#mileBox'); if (!box || !S.user || !Stats.data) return;
   const saved = store.get('miles.' + S.user), n = mileNumbers(saved), got = { ...(saved?.got || {}) }, fresh = [];
@@ -4637,7 +4724,7 @@ function openEditSong(m){
   };
   $('#eName').value = m.title; $('#eArtist').value = m.artist;
   const paint = () => { $('#eIconWrap').innerHTML = songIcon({ ...m, icon, title: $('#eName').value || m.title }).replace('class="qicon"', 'class="qicon" id="eIcon"'); $('#eIcon').onclick = change; $('#eIconReset').hidden = !icon; };
-  const change = () => pickImage((data, err) => { if (err) return toast(err); icon = data; paint(); });
+  const change = () => pickImage((data, err) => { if (err) return toast(err); icon = data; paint(); }, { title: 'The song’s cover' });
   paint(); $('#eIconChange').onclick = change; $('#eIconReset').onclick = () => { icon = null; paint(); };
   const save = async () => {
     const tr = readTrim(); if (tr.trim) m.trim = tr.trim; else delete m.trim;
@@ -4742,7 +4829,7 @@ const UI = [
     { t: 'layout' },
     { t: 'sub', l: 'Tabs' },
     T('tabCinema', 'Show the Cinema tab', 'Turn off to take it out of the tab bar. Your videos are kept'), T('tabUsage', 'Show the Usage tab', 'Turn off to take it out of the tab bar. The numbers are still counted'),
-    T('tabCommunity', 'Show the Community tab', 'Your profile, friends and karaoke'),
+    T('tabCommunity', 'Show the Community tab', 'Your profile and friends'),
     { t: 'sub', l: 'Home screen' },
     T('greetCaps', 'Greeting in capitals'), T('showDate', 'Show date'), T('showTime', 'Show time'), T('clock24', '24-hour clock'), T('showSeconds', 'Show seconds')]},
   { id: 'startup', g: 'Start-up', icon: 'spark', items: [
@@ -4789,15 +4876,9 @@ const UI = [
   { id: 'discord', g: 'Discord RPC', icon: 'game', items: [
     { t: 'rpcnote' },
     { t: 'deskold', when: () => !!DESK2 && !(DESKTOP.api >= 5) },
-    T('rpcOn', 'Discord app', 'Show what you’re listening to on Discord', { rerender: true }),
-    { t: 'sub', l: 'Display', when: st => st.rpcOn },
-    { k: 'rpcLine', t: 'seg', l: 'Status line', s: 'What shows after “Listening to” in your Discord status and the member list', opts: [['name', 'Wave.mp4'], ['artist', 'Artist'], ['song', 'Song']], when: st => st.rpcOn },
-    { ...T('rpcTimeline', 'Playback timeline', 'The progress bar with the time gone and the time left'), when: st => st.rpcOn },
-    { ...T('rpcArt', 'Track artwork', 'The song’s cover in the Discord card. It’s found online by the song’s name and artist; the Wave picture is used when none is found'), when: st => st.rpcOn },
-    { ...T('rpcPaused', 'Show when paused', 'Keeps your status up with a “Paused” sign while the music is paused'), when: st => st.rpcOn },
-    { t: 'sub', l: 'Profile buttons', when: st => st.rpcOn },
-    { ...T('rpcBtnDiscord', '“Discord” button', 'Invites people to the Wave Discord server'), when: st => st.rpcOn },
-    { ...T('rpcBtnDownload', '“Download” button', 'Takes people to the Wave website'), when: st => st.rpcOn }] },
+    T('rpcOn', 'Discord RPC', 'Show what you’re listening to on Discord', { rerender: true }),
+    { ...T('rpcPaused', 'Show when paused', 'Keeps your status up while the music is paused: “Song name – Paused”'), when: st => st.rpcOn },
+    { ...T('rpcArt', 'Track artwork', 'The cover you gave the song in Wave. Songs without one show the Wave picture. Discord can only show a picture that’s online, so with a Wave account the cover is put on Wave’s server (only the picture, nothing else); as a guest you always get the Wave picture'), when: st => st.rpcOn }] },
   { id: 'desktop', g: 'Widget & PC', icon: 'pc', items: [
     { t: 'desk' },
     { t: 'sub', l: 'Widget', when: () => !!DESK2 },
@@ -4806,6 +4887,20 @@ const UI = [
     { t: 'sub', l: 'Start with your PC', when: () => !!DESK2 },
     { ...T('autoStart', 'Open Wave when the computer starts', 'Wave opens by itself after you sign in to Windows', { rerender: true }), when: () => !!DESK2 },
     { k: 'autoStartAs', t: 'seg', l: 'Open as', opts: [['full', 'Full window'], ['widget', 'Widget'], ['min', 'Minimized']], when: st => !!DESK2 && st.autoStart }] },
+  { id: 'fall', g: 'Falling effect', icon: 'spark', items: [
+    { k: 'fallFx', t: 'seg', l: 'What falls', s: 'Drifts down over the background, in every theme. “Theme’s own” is snow in Obsidian and nothing in the others', opts: [['theme', 'Theme’s own'], ['none', 'Nothing'], ['snow', 'Snow'], ['rain', 'Rain'], ['stars', 'Stars'], ['petals', 'Petals'], ['hearts', 'Hearts'], ['mine', 'My own picture']], rerender: true },
+    { t: 'fallpic', when: st => st.fallFx === 'mine' },
+    { ...R('fallAmount', 'Amount', 10, 250, '%'), when: st => Fall.which(st) !== 'none' },
+    { ...R('fallSpeed', 'Speed', 20, 300, '%'), when: st => Fall.which(st) !== 'none' },
+    { ...R('fallSize', 'Size', 40, 300, '%'), when: st => Fall.which(st) !== 'none' },
+    { k: 'fallColor', t: 'color', l: 'Color', s: 'Leave it as it is for the usual color', when: st => ['snow', 'rain', 'stars', 'petals', 'hearts'].includes(Fall.which(st)) }] },
+  { id: 'notify', g: 'Notifications', icon: 'info', items: [
+    T('notify', 'Show notifications', 'The little messages that pop up by themselves: milestones, friend requests, a new version. Off: they stay quiet. Messages about something you just did still show')] },
+  { id: 'pbar', g: 'Player bar', icon: 'list', items: [
+    { t: 'info', l: 'Add buttons from the playlist page to the bar at the bottom. They work on the playlist that’s playing.' },
+    T('pbFlow', 'Whole playlist or one song', 'Whether the music carries on to the next song by itself'),
+    T('pbSound', 'Speed & pitch', 'Change the speed, pitch and reverb of the playlist that’s playing'),
+    T('pb8d', '8D audio', 'The music circles around your head — best with headphones')] },
   { id: 'blackhole', g: 'Black hole', icon: 'orbit', items: [
     T('bhOn', 'Show black hole'),
     { k: 'bhColor', t: 'color', l: 'Black hole color', s: 'Pick any color you want' },
@@ -4829,7 +4924,7 @@ const UI = [
 const isTouchOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
 /* ---------- layout: the order of the tabs, and the Home boxes (order, half width, hidden) ---------- */
 const TAB_IDS = ['home', 'playlists', 'cinema', 'community', 'wrapped', 'settings'], TAB_NAMES = { home: 'Home', playlists: 'Playlists', cinema: 'Cinema', wrapped: 'Usage', community: 'Community', settings: 'Settings' };
-const HB_IDS = ['greet', 'queue', 'miles', 'ver'], HB_NAMES = { greet: 'Greeting and clock', queue: 'Queue', miles: 'Milestones', ver: 'Version' };
+const HB_IDS = ['greet', 'queue', 'widgets', 'miles', 'ver'], HB_NAMES = { greet: 'Greeting and clock', queue: 'Queue', widgets: 'Picture widgets', miles: 'Milestones', ver: 'Version' };
 const ordered = (saved, all) => { const a = (Array.isArray(saved) ? saved : []).filter((x, i, arr) => all.includes(x) && arr.indexOf(x) === i); return [...a, ...all.filter(x => !a.includes(x))]; };
 const tabOrder = () => { const o = ordered(S.settings.tabOrder, TAB_IDS); if (!(S.settings.tabOrder || []).includes('community')) { o.splice(o.indexOf('community'), 1); o.splice(o.indexOf('cinema') + 1, 0, 'community'); } return o; }, homeOrder = () => ordered(S.settings.homeOrder, HB_IDS);
 function tabName(id){ const n = String((S.settings.tabNames || {})[id] || '').trim(); return n || TAB_NAMES[id] || id; }
@@ -4860,6 +4955,7 @@ function ctrlHTML(o){
     case 'myfont': { const f = S.settings.myFont; return `<div class="stack"><div class="top"><span>Your own font<small>Use a font file you have: TTF, OTF, WOFF or WOFF2. It stays on this device</small></span></div>${f ? `<div class="sndbox"><span class="sn">${esc(f.name)}<small>Your font</small></span></div>` : ''}<div class="btnrow"><button class="btn sm ghost" data-act="fontUpload">${ic('upload', 16)}${f ? 'Use a different font file' : 'Upload a font file'}</button>${f ? '<button class="btn sm ghost" data-act="fontRemove">Remove it</button>' : ''}</div></div>`; }
     case 'bootvideo': { const v = S.settings.bootVideo; return `<div class="stack"><div class="top"><span>Your video<small>${v ? `${esc(v.name)} · ${fmtCut(v.a)} to ${fmtCut(v.b)} · ${(v.b - v.a).toFixed(1)} seconds` : 'Pick a video, then choose the part that plays and how it fits the screen. Until then the black hole plays'}</small></span></div><div class="btnrow">${v ? `<button class="btn sm primary" data-act="bootVidEdit">${ic('edit', 16)}Edit it</button><button class="btn sm ghost" data-act="bootVidUpload">${ic('upload', 16)}Use a different video</button><button class="btn sm ghost" data-act="bootVidRemove">Remove it</button>` : `<button class="btn sm primary" data-act="bootVidUpload">${ic('upload', 16)}Upload a video</button>`}</div></div>`; }
     case 'cursor': { const c = S.settings.cursor; return `<div class="stack"><div class="top"><span>Your own pointer<small>Use any picture as the mouse pointer — PNG, GIF, SVG, ICO or CUR. A see-through background works best</small></span></div>${c ? `<div class="sndbox"><span class="curprev">${curURL ? `<img src="${curURL}" alt="">` : ''}</span><span class="sn">${esc(c.name)}<small>Your pointer</small></span></div>` : ''}<div class="btnrow"><button class="btn sm ${c ? 'ghost' : 'primary'}" data-act="curUpload">${ic('upload', 16)}${c ? 'Use a different picture' : 'Upload a pointer'}</button>${c ? '<button class="btn sm ghost" data-act="curRemove">Back to the normal pointer</button>' : ''}</div></div>`; }
+    case 'fallpic': { const c = S.settings.fallPic; return `<div class="stack"><div class="top"><span>Your falling picture<small>A small picture that drifts down — a snowflake, a leaf, a logo. PNG, GIF, SVG or WEBP; a see-through background works best</small></span></div>${c ? `<div class="sndbox"><span class="curprev">${fallURL ? `<img src="${fallURL}" alt="">` : ''}</span><span class="sn">${esc(c.name)}<small>Falling now</small></span></div>` : ''}<div class="btnrow"><button class="btn sm ${c ? 'ghost' : 'primary'}" data-act="fallUpload">${ic('upload', 16)}${c ? 'Use a different picture' : 'Upload a picture'}</button>${c ? '<button class="btn sm ghost" data-act="fallRemove">Remove it</button>' : ''}</div></div>`; }
     case 'curfxpic': { const c = S.settings.cursorFxPic; return `<div class="stack"><div class="top"><span>Your effect picture<small>A small picture that trails behind your mouse — a star, a heart, a logo. PNG, GIF, SVG or WEBP; a see-through background works best</small></span></div>${c ? `<div class="sndbox"><span class="curprev">${curFxURL ? `<img src="${curFxURL}" alt="">` : ''}</span><span class="sn">${esc(c.name)}<small>Your effect</small></span></div>` : ''}<div class="btnrow"><button class="btn sm ${c ? 'ghost' : 'primary'}" data-act="curFxUpload">${ic('upload', 16)}${c ? 'Use a different picture' : 'Upload a picture'}</button>${c ? '<button class="btn sm ghost" data-act="curFxRemove">Remove it</button>' : ''}</div></div>`; }
     case 'bootpreview': return `<div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="bootPreview">${ic('play', 15)}Watch the start-up${S.settings.bootSound ? ' with its sound' : ''}</button></div></div>`;
     case 'bootsound': { const b = S.settings.bootSound; return `<div class="stack"><div class="top"><span>Start-up sound<small>Plays as Wave opens, and Wave opens when it ends. Up to 10 seconds of it is played</small></span></div>${b ? `<div class="sndbox"><span class="sn">${esc(b.name)}<small>Start-up sound${b.dur ? ' · ' + Math.min(10, b.dur).toFixed(1) + ' seconds' : ''}</small></span><button class="btn sm ghost" data-act="bootPlay">${bootSnd ? ic('pause', 15) + 'Playing' : ic('play', 15) + 'Play'}</button></div>` : ''}<div class="btnrow"><button class="btn sm ${b ? 'ghost' : 'primary'}" data-act="bootUpload">${ic('upload', 16)}${b ? 'Use a different sound' : 'Upload a sound'}</button>${b ? '<button class="btn sm ghost" data-act="bootRemove">Remove it</button>' : ''}</div></div>`; }
@@ -4882,7 +4978,7 @@ function ctrlHTML(o){
     case 'btncolor': { const mine = /^#[0-9a-f]{6}$/i.test(v || ''), c = mine ? v : S.settings.accent;   // no colour of your own = it follows the accent
       return `<label class="item"><span class="lbl">${esc(o.l)}<small>${mine ? esc(o.s) : 'Same as the accent — pick a color to change it'}</small></span>${mine ? '<button class="btn sm ghost" data-act="btnColorReset">Use the accent</button>' : ''}<span class="colorpick"><span class="hex">${esc(c)}</span><input type="color" data-color="${o.k}" value="${esc(c)}"></span></label>`; }
     case 'range': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span><span class="val" data-val="${o.k}">${v}${o.u}</span></div><input type="range" data-range="${o.k}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${v}" style="--p:${rangeP(o, v)}" aria-label="${esc(o.l)}"></div>`;
-    case 'seg': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="seg">${o.opts.map(([val, lab]) => `<button data-seg="${o.k}" data-v="${val}" class="${String(v) === String(val) ? 'on' : ''}">${lab}</button>`).join('')}</div></div>`;
+    case 'seg': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="seg${o.opts.length > 5 ? ' wrap' : ''}">${o.opts.map(([val, lab]) => `<button data-seg="${o.k}" data-v="${val}" class="${String(v) === String(val) ? 'on' : ''}">${lab}</button>`).join('')}</div></div>`;
     case 'keys': return KEY_ACTIONS.map(([k, l]) => `<div class="kb"><span class="kbl">${esc(l)}<small data-kbnote="${k}"></small></span><button class="ksnd" data-ksnd="${k}"></button><button class="kbd" data-kb="${k}"></button></div>`).join('') + `<div class="stack"><button class="btn sm ghost full" data-act="resetKeys">Reset shortcuts</button><p class="note" style="margin-top:8px">Press Backspace while setting a shortcut to clear it, or Esc to cancel.</p></div>`;
     case 'hud': return `<div class="stack"><div class="top"><span>Hide everything<small>Just your background and the black hole — no buttons, no boxes. Click anywhere or press Esc to bring Wave back. Shortcut: ${esc(prettyKey(S.settings.keys.hud))}</small></span><button class="btn sm primary" data-act="hudOff">Hide it</button></div></div>`;
     case 'bg': return `<div class="stack"><div class="bgprev" id="bgPrev"></div><div class="btnrow"><button class="btn sm primary" data-act="bgUpload">${ic('upload', 16)}Upload background</button><button class="btn sm ghost" data-act="bgRemove" id="bgRemoveBtn">Remove</button></div><p class="note" style="margin-top:10px">JPG, PNG, GIF or WEBP. It stays on this device. The black hole is hidden while a custom background is on.</p></div>`;
@@ -4897,11 +4993,11 @@ function ctrlHTML(o){
   return '';
 }
 /* =====================================================================
-   Snowfall theme: a snowy night forest with snow falling over it, a big welcome box, playlists as pictures, the songs you
-   come back to (with how many times you played them), and Daily mixes that change every day.
-   The pictures are painted here (nothing is downloaded), the same every time for the same playlist.
+   Obsidian theme: black and white, with soft snow falling; a big welcome box, the queue strip, playlists as pictures,
+   the songs you come back to (with how many times you played them), and Daily mixes that change every day.
+   The playlist pictures are painted here (nothing is downloaded), the same every time for the same playlist.
    ===================================================================== */
-function isSnow(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'snow' && !DEMO); }
+function isObs(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'obsidian' && !DEMO); }
 const Snow = (() => {
   const rnd = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const lin = (c, y0, y1, stops) => { const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; };
@@ -4987,45 +5083,79 @@ const Snow = (() => {
     const v = c.createRadialGradient(w / 2, h * .45, Math.min(w, h) * .3, w / 2, h * .5, Math.max(w, h) * .8); v.addColorStop(0, 'rgba(4,6,18,0)'); v.addColorStop(1, 'rgba(4,6,18,.55)');
     c.fillStyle = v; c.fillRect(0, 0, w, h);
   }
-  // the background picture, painted once for the window's size
-  let scene = null, sceneKey = '';
-  function sceneFor(W, H){
-    const w = Math.min(W, 2200), h = Math.round(w * H / W), key = w + 'x' + h;
-    if (scene && sceneKey === key) return scene;
-    scene = scene || document.createElement('canvas'); scene.width = w; scene.height = h; sceneKey = key;
-    paint(scene.getContext('2d'), w, h, 'night', 1207);
-    return scene;
-  }
-  // falling snow: three depths, slow and soft
-  let flakes = [], want = 0, t = 0;
-  function make(W, H, n){
-    flakes = Array.from({ length: n }, (_, i) => { const d = i % 3; return { x: Math.random() * W, y: Math.random() * H, r: [.7, 1.2, 2][d] + Math.random() * [.5, .8, 1.3][d], vy: [.25, .45, .8][d] + Math.random() * .25, sw: .3 + Math.random() * .8, ph: Math.random() * 6.3, a: [.45, .65, .85][d] }; });
-    want = n;
-  }
-  function draw(ctx, W, H, dt, st, withScene){
-    if (withScene) ctx.drawImage(sceneFor(W, H), 0, 0, W, H);
-    const n = Math.round((W * H / 9000) * (st.starDensity / 100) * (st.reduceMotion ? .4 : 1));
-    if (Math.abs(n - want) > 8 || !flakes.length) make(W, H, Math.max(20, Math.min(n, 420)));
-    const sp = st.reduceMotion ? .35 : 1; t += dt;
-    ctx.fillStyle = '#fff';
-    for (const f of flakes) {
-      f.y += f.vy * dt * sp; f.x += Math.sin(f.ph + t * .012 * f.sw) * .35 * dt * sp + .08 * dt * sp;
-      if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } if (f.x > W + 4) f.x = -4;
-      ctx.globalAlpha = f.a;
-      if (f.r < 1.4) ctx.fillRect(f.x, f.y, f.r, f.r); else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill(); }
-    }
-    ctx.globalAlpha = 1;
-  }
-  // a picture for a playlist without its own: one of five snowy scenes, always the same one for the same playlist
+  // a picture for a playlist without its own: one of five night scenes in black and white (a forest under the moon, the sea,
+  // a street lamp, power lines, mountains), always the same one for the same playlist
   const thumbs = new Map(), KINDS = ['forest', 'sea', 'road', 'lines', 'peaks'];
   function thumb(id){
     if (thumbs.has(id)) return thumbs.get(id);
-    const c = document.createElement('canvas'); c.width = 480; c.height = 320;
-    const h = hash(String(id)); paint(c.getContext('2d'), 480, 320, KINDS[h % KINDS.length], h);
-    const u = c.toDataURL('image/jpeg', .82); thumbs.set(id, u); return u;
+    const c = document.createElement('canvas'); c.width = 480; c.height = 320; const g = c.getContext('2d');
+    const h = hash(String(id)), kind = KINDS[h % KINDS.length]; paint(g, 480, 320, kind, h);
+    if (kind === 'forest' || kind === 'peaks') {   // the moon
+      const mx = 330 + (h % 90), my = 52 + (h % 30), glow = g.createRadialGradient(mx, my, 0, mx, my, 70); glow.addColorStop(0, 'rgba(255,255,255,.35)'); glow.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = glow; g.fillRect(0, 0, 480, 200); g.fillStyle = '#f4f4f4'; g.beginPath(); g.arc(mx, my, 14, 0, 6.2832); g.fill();
+    }
+    try {   // black and white, a little more contrast
+      const d = g.getImageData(0, 0, 480, 320), px = d.data;
+      for (let i = 0; i < px.length; i += 4) { let y = .3 * px[i] + .59 * px[i + 1] + .11 * px[i + 2]; y = Math.max(0, Math.min(255, (y - 118) * 1.22 + 118)); px[i] = px[i + 1] = px[i + 2] = y; }
+      g.putImageData(d, 0, 0);
+    } catch (e) {}
+    const u = c.toDataURL('image/jpeg', .84); thumbs.set(id, u); return u;
   }
-  return { draw, thumb, paint };
+  return { thumb, paint };
 })();
+
+/* ----- The falling effect (Settings → Falling effect): snow, rain, stars, petals, hearts or your own picture, drifting down
+   over the background. Obsidian has soft snow unless you pick something else. ----- */
+const Fall = (() => {
+  let parts = [], kind = '', want = 0, t = 0, pic = null;
+  const COLORS = { snow: '#ffffff', rain: '#a9c3e6', stars: '#ffffff', petals: '#f6b4c6', hearts: '#ff6b98' };
+  const sprites = new Map();   // soft round flakes, drawn once per colour
+  function soft(col){
+    if (sprites.has(col)) return sprites.get(col);
+    const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, col); gr.addColorStop(.35, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    const g2 = document.createElement('canvas'); g2.width = g2.height = 64; const x = g2.getContext('2d'); x.globalAlpha = 1; x.drawImage(c, 0, 0);
+    sprites.set(col, g2); return g2;
+  }
+  const which = st => { const k = st.fallFx || 'theme'; return k === 'theme' ? (isObs() ? 'snow' : 'none') : k; };
+  function spawn(W, H, k, anywhere){
+    const d = Math.random(), near = d * d;   // most far away and small, a few close and big
+    return { x: Math.random() * W, y: anywhere ? Math.random() * H : -30 - Math.random() * H * .3, d,
+      r: k === 'rain' ? 9 + near * 16 : k === 'stars' ? .7 + near * 2.2 : k === 'snow' ? 1 + near * (isObs() ? 7 : 4.5) : 7 + near * 10,
+      vy: k === 'rain' ? 9 + d * 9 : k === 'stars' ? .15 + d * .35 : .35 + d * 1.05, sw: .3 + Math.random() * .9, ph: Math.random() * 6.2832,
+      rot: Math.random() * 6.2832, vr: (Math.random() - .5) * .03, a: k === 'rain' ? .18 + d * .32 : k === 'snow' ? .25 + (1 - near) * .45 : .45 + d * .5, tw: Math.random() * 6.2832 };
+  }
+  function heart(g, s){ g.beginPath(); g.moveTo(0, s * .35); g.bezierCurveTo(-s * .9, -s * .25, -s * .45, -s * .95, 0, -s * .42); g.bezierCurveTo(s * .45, -s * .95, s * .9, -s * .25, 0, s * .35); g.fill(); }
+  function draw(ctx, W, H, dt, st){
+    const k = which(st); if (k === 'none' || (k === 'mine' && !pic)) { parts = []; kind = ''; return; }
+    const amt = (st.fallAmount ?? 100) / 100, sp = (st.fallSpeed ?? 100) / 100 * (st.reduceMotion ? .35 : 1), sz = (st.fallSize ?? 100) / 100;
+    const base = W * H / (k === 'rain' ? 6500 : k === 'snow' ? 9000 : k === 'stars' ? 7000 : 30000);
+    const n = Math.max(6, Math.min(700, Math.round(base * amt)));
+    if (k !== kind || Math.abs(n - want) > 6 || !parts.length) { parts = Array.from({ length: n }, () => spawn(W, H, k, true)); want = n; kind = k; }
+    t += dt;
+    const col = st.fallColor || COLORS[k] || '#ffffff';
+    ctx.save();
+    for (const p of parts) {
+      p.y += p.vy * dt * sp; p.x += (k === 'rain' ? 1.6 * p.vy / 10 : Math.sin(p.ph + t * .012 * p.sw) * .35 + .06) * dt * sp; p.rot += p.vr * dt * sp;
+      if (p.y > H + 40 || p.x > W + 40) Object.assign(p, spawn(W, H, k, false));
+      const r = p.r * sz;
+      if (k === 'snow') { ctx.globalAlpha = p.a; const s = r * (p.d > .6 ? 3.4 : 2.4); ctx.drawImage(soft(col), p.x - s / 2, p.y - s / 2, s, s); }
+      else if (k === 'rain') { ctx.globalAlpha = p.a; ctx.strokeStyle = col; ctx.lineWidth = .8 + p.d * .9; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - r * .16, p.y - r); ctx.stroke(); }
+      else if (k === 'stars') { ctx.globalAlpha = p.a * (.45 + .55 * Math.abs(Math.sin(t * .03 + p.tw))); ctx.fillStyle = col; if (p.d > .85) { const s = r * 2.6; ctx.fillRect(p.x - s, p.y - .5, s * 2, 1); ctx.fillRect(p.x - .5, p.y - s, 1, s * 2); } ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.fill(); }
+      else {
+        ctx.globalAlpha = Math.min(1, p.a + .2); ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.sin(p.rot) * (k === 'mine' ? .6 : 1.2));
+        if (k === 'petals') { ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, r * .55, r * .28 * (.6 + .4 * Math.abs(Math.cos(p.rot * 2))), 0, 0, 6.2832); ctx.fill(); }
+        else if (k === 'hearts') { ctx.fillStyle = col; heart(ctx, r * .7); }
+        else if (pic) { const s = r * 2.4, w = pic.width >= pic.height ? s : s * pic.width / pic.height, h = pic.width >= pic.height ? s * pic.height / pic.width : s; ctx.drawImage(pic, -w / 2, -h / 2, w, h); }
+        ctx.restore();
+      }
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  return { draw, setPic(img){ pic = img || null; kind = ''; }, which };
+})();
+let fallURL = null;
+async function loadFallPic(){ const b = S.settings.fallPic ? await DB.get('kv', 'fallpic').catch(() => null) : null; fallURL = b instanceof Blob ? await blobToDataURL(b) : null; Fall.setPic(fallURL ? await loadImg(fallURL) : null); }
 
 /* ----- Jump back in: every song you've played, most recent first, with how many times ----- */
 function jumpBack(){
@@ -5059,18 +5189,18 @@ function snowRowsHTML(){
     <div class="g-row s-row"><div class="g-row-h"><h2>Daily mix</h2><small class="s-note">New every day</small></div>${mixes.length ? `<div class="s-scroll mixes">${mixes.map(mixCard).join('')}</div>` : '<p class="s-empty">Add a few songs and Wave makes you a new mix every day.</p>'}</div>`;
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-sjump],[data-smix]'); if (!t || !isSnow()) return;
+  const t = e.target.closest('[data-sjump],[data-smix]'); if (!t || !isObs()) return;
   if (t.dataset.sjump) { const ids = jumpBack().map(x => x.id); Player.start(ids, { type: 'mix', id: 'jump', name: 'Jump back in' }, t.dataset.sjump); }
   else { const m = dailyMixes()[+t.dataset.smix]; if (m) Player.start(m.ids, { type: 'mix', id: m.id, name: m.name }); }
   setTimeout(renderGHero, 60);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('[data-sjump],[data-smix]')) e.target.click(); });
-/* ---------- Themes: OG (the original look), Glass, and Snowfall (Glass's layout with its own look) ---------- */
-const THEMES = [['og', 'OG'], ['glass', 'Glass'], ['snow', 'Snowfall']];
-const isGlass = () => (S.settings.theme === 'glass' || S.settings.theme === 'snow') && !DEMO;
+/* ---------- Themes: OG (the original look), Glass, and Obsidian (Glass's layout in black and white) ---------- */
+const THEMES = [['og', 'OG'], ['glass', 'Glass'], ['obsidian', 'Obsidian']];
+const isGlass = () => (S.settings.theme === 'glass' || S.settings.theme === 'obsidian') && !DEMO;
 function applyTheme(){
   document.documentElement.classList.toggle('th-glass', isGlass());
-  document.documentElement.classList.toggle('th-snow', isSnow());
+  document.documentElement.classList.toggle('th-obs', isObs());
   $$('.nav button[data-page]').forEach(b => { b.dataset.tip = b.querySelector('.tl')?.textContent || ''; });
   const w = $('.nav .navw'); if (w) w.dataset.tip = 'Widget mode';
 }
@@ -5079,7 +5209,7 @@ function themesHTML(){
   return `<div class="th-cards">${THEMES.map(([id, name]) => `<button class="th-card${cur === id ? ' on' : ''}" data-theme-pick="${id}" aria-pressed="${cur === id}"><span class="th-prev ${id}"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="f"></i><i class="g"></i></span><b>${name}${cur === id ? '<em>In use</em>' : ''}</b></button>`).join('')}</div>`;
 }
 // Glass Settings: categories grouped on the left (with a search), one category on the right
-const SET_SECTIONS = [['Account', ['account']], ['Player', ['playback', 'keys']], ['Interface', ['themes', 'appearance', 'background', 'blackhole', 'startup']], ['Integrations', ['discord', 'desktop']], ['Application', ['about', 'performance', 'backup', 'reset']]];
+const SET_SECTIONS = [['Account', ['account']], ['Player', ['playback', 'pbar', 'keys']], ['Interface', ['themes', 'appearance', 'fall', 'background', 'blackhole', 'startup', 'notify']], ['Integrations', ['discord', 'desktop']], ['Application', ['about', 'performance', 'backup', 'reset']]];
 const DISCORD_URL = 'https://discord.gg/nFFr3zE9Dg', SITE_URL = 'https://evillightskin.github.io/Wave/', GITHUB_URL = 'https://github.com/evillightskin/Wave';
 const supportLink = cls => `<a class="${cls}" href="${DISCORD_URL}" target="_blank" rel="noopener noreferrer">${ic('help', cls === 'gs-item' ? 18 : 16)}<span>Support</span></a>`;
 function setGroups(){ return visibleUI().map(x => ({ id: x.id, name: x.g, icon: x.icon })); }
@@ -5113,13 +5243,19 @@ setInterval(() => { if (S.user && isGlass()) { try { renderGHero(); } catch (e) 
 
 /* ---------- Glass Home: the hero and the playlist row ---------- */
 let gHeroKey = '';
+document.addEventListener('click', e => {
+  if (e.target.closest('#qDrop')) { $('#fileIn').click(); return; }
+  if (e.target.closest('#qMore')) { const p = $('#qPanel'), open = !p.classList.contains('q-open'); p.classList.toggle('q-open', open); $('#qMore').setAttribute('aria-expanded', open); $('#qMore').setAttribute('aria-label', open ? 'Hide the queue' : 'Show the queue'); store.set('qOpen', open); }
+});
+{ const pb = $('#pbar'), setH = () => document.documentElement.style.setProperty('--pbh', pb && !pb.hidden && pb.offsetHeight ? pb.offsetHeight + 10 + 'px' : '0px');
+  if (pb && 'ResizeObserver' in window) new ResizeObserver(setH).observe(pb); }   // (the select bar sits just above the player bar)
 function renderGHero(){
   const box = $('#gHero'); if (!box || !isGlass() || !S.user) { gHeroKey = ''; return; }
   const m = Player.cur(), pls = sortedPls(), songs = S.media.length, on = !!m && Player.isPlaying();
   const key = [m?.id, m?.title, m?.artist, m?.icon ? m.icon.length + m.icon.slice(-32) : '', on, songs, pls.length, pls.slice(0, 3).map(p => p.id + p.updated + (p.icon ? p.icon.size : '')).join()].join('|'); if (key === gHeroKey) return; gHeroKey = key;
   const top = pls.find(p => p.songs.some(mediaById));
   const stat = [songs ? plural(songs, 'song') : 'No songs yet', pls.length ? plural(pls.length, 'playlist') : ''].filter(Boolean).join(' · ');
-  const right = m ? `<div class="gh-np" data-gh="big" role="button" tabindex="0" title="Open big view">${songIcon(m)}<small>${on ? 'Now playing' : 'Paused'}</small><b>${esc(m.title)}</b><span>${esc(m.artist)}</span></div>`
+  const right = m ? `<div class="gh-np" data-gh="big" role="button" tabindex="0" aria-label="Open big view">${songIcon(m)}<small>${on ? 'Now playing' : 'Paused'}</small><b>${esc(m.title)}</b><span>${esc(m.artist)}</span></div>`
     : pls.length ? `<div class="gh-stack" aria-hidden="true">${pls.slice(0, 3).reverse().map(p => plIcon(p, 'gs-c')).join('')}</div>` : '';
   box.innerHTML = `<p class="gh-sub">${stat}</p><div class="gh-btns">${m ? `<button class="btn primary" data-gh="toggle">${ic(on ? 'pause' : 'play', 18)}${on ? 'Pause' : 'Resume'}</button>` : top ? `<button class="btn primary" data-gh="play" data-id="${top.id}">${ic('play', 18)}Play ${esc(top.name)}</button>` : ''}
     <button class="btn ghost" data-gh="add">${ic('plus', 18)}Add music</button></div>${right}`;
@@ -5127,7 +5263,7 @@ function renderGHero(){
 function renderGHome(){
   if (!isGlass() || !S.user) { const r = $('#gRows'); if (r && r.innerHTML) r.innerHTML = ''; gHeroKey = ''; const h = $('#gHero'); if (h) h.innerHTML = ''; return; }
   renderGHero();
-  if (isSnow()) { $('#gRows').innerHTML = snowRowsHTML(); return; }
+  if (isObs()) { $('#gRows').innerHTML = snowRowsHTML(); return; }
   const pls = sortedPls();
   $('#gRows').innerHTML = `<div class="g-row"><div class="g-row-h"><h2>Your playlists</h2><button data-gopage="playlists">See all</button></div><div class="g-scroll">
     ${pls.map(p => { const n = p.songs.filter(mediaById).length; return `<div class="g-card glass" data-gopen="${p.id}" role="button" tabindex="0"><div class="gpw">${plIcon(p, 'gpc')}</div><b>${esc(p.name)}</b><small>${p.pinned ? 'Pinned · ' : ''}${plural(n, 'song')}</small></div>`; }).join('')}
@@ -5171,7 +5307,7 @@ function setSetting(k, v){
   saveSettings(); applySettings(); updateUndo();
   if (k === 'volume') Player.setVolume(v);
   if (['songDensity', 'nowPlayingBanner'].includes(k)) renderPlaylistsPage();
-  if (k === 'playerBar') Player.render(true);
+  if (k === 'playerBar' || /^pb(8d|Flow|Sound)$/.test(k)) Player.render(true);
   if (k === 'theme') { renderGHome(); Player.render(true); }
   if (k === 'autoStart' || k === 'autoStartAs') syncAutoStart();
   if (k === 'globalKeys' || k === 'keysOn') syncGlobalKeys();
@@ -5192,7 +5328,7 @@ list.addEventListener('change', e => {
   if (e.target.matches('[data-lang]')) { setSetting('lang', e.target.value); Lang.set(e.target.value); }
 });   // (shows “Use the accent” once you've picked a colour)
 list.addEventListener('click', e => {
-  const tp = e.target.closest('[data-theme-pick]'); if (tp) { if (S.settings.theme !== tp.dataset.themePick) { setSetting('theme', tp.dataset.themePick); S.setCur = 'themes'; rerenderKeepScroll(); toast(tp.dataset.themePick === 'glass' ? 'Glass theme on — everything works the same, it just looks new' : tp.dataset.themePick === 'snow' ? 'Snowfall theme on — let it snow' : 'Back to the OG look'); } return; }
+  const tp = e.target.closest('[data-theme-pick]'); if (tp) { if (S.settings.theme !== tp.dataset.themePick) { setSetting('theme', tp.dataset.themePick); S.setCur = 'themes'; rerenderKeepScroll(); toast(tp.dataset.themePick === 'glass' ? 'Glass theme on — everything works the same, it just looks new' : tp.dataset.themePick === 'obsidian' ? 'Obsidian theme on' : 'Back to the OG look'); } return; }
   const kb = e.target.closest('[data-kb]'); if (kb) { capturing = capturing === kb.dataset.kb ? null : kb.dataset.kb; paintKeys(); return; }
   const hm = e.target.closest('[data-hbmove]'); if (hm) { const [id, d] = hm.dataset.hbmove.split(':'), ord = homeOrder(), i = ord.indexOf(id), j = i + +d; if (i >= 0 && j >= 0 && j < ord.length) { [ord[i], ord[j]] = [ord[j], ord[i]]; S.settings.homeOrder = ord; saveSettings(); applyLayout(); rerenderKeepScroll(); } return; }
   const hs = e.target.closest('[data-hbset]'); if (hs) { const [what, id] = hs.dataset.hbset.split(':'), key = what === 'size' ? 'homeHalf' : 'homeHide'; S.settings[key] = { ...(S.settings[key] || {}), [id]: !(S.settings[key] || {})[id] }; saveSettings(); applyLayout(); rerenderKeepScroll(); return; }
@@ -5258,6 +5394,13 @@ document.addEventListener('click', async e => {
       if (!await DB.put('kv', new Blob([await f.arrayBuffer()], { type: f.type || 'image/png' }), 'curfx')) return toast("Couldn't save it — this device may be out of space");
       curFxURL = url; CurFx.pic(img); S.settings.cursorFxPic = { name: baseName(f.name) }; saveSettings(); CurFx.apply(); rerenderKeepScroll(); toast('Your effect is on — move your mouse');
     }); break;
+    case 'fallUpload': pickFile('image/*,.png,.gif,.svg,.webp', async f => {
+      if (f.size > 3 * 1048576) return toast('That picture is too big (3 MB at most)');
+      const url = await blobToDataURL(f), img = url && await loadImg(url); if (!img || !img.width) return toast("That picture can't be used");
+      if (!await DB.put('kv', new Blob([await f.arrayBuffer()], { type: f.type || 'image/png' }), 'fallpic')) return toast("Couldn't save it — this device may be out of space");
+      fallURL = url; Fall.setPic(img); S.settings.fallPic = { name: baseName(f.name) }; saveSettings(); rerenderKeepScroll(); toast('Your picture is falling now');
+    }); break;
+    case 'fallRemove': await DB.del('kv', 'fallpic'); fallURL = null; Fall.setPic(null); S.settings.fallPic = null; saveSettings(); rerenderKeepScroll(); toast('Falling picture removed'); break;
     case 'curFxRemove': await DB.del('kv', 'curfx'); curFxURL = null; CurFx.pic(null); S.settings.cursorFxPic = null; saveSettings(); CurFx.apply(); rerenderKeepScroll(); toast('Effect picture removed'); break;
     case 'hudOff': Hud.hide(); break;
     case 'btnColorReset': setSetting('btnColor', ''); rerenderKeepScroll(); break;
@@ -5298,7 +5441,7 @@ document.addEventListener('click', async e => {
       try { const m = await Snd.add(f); S.settings.keySounds = Object.fromEntries(KEY_ACTIONS.map(([k]) => [k, m.id])); S.settings.keySoundsOn = true; saveSettings(); await Snd.gc(); rerenderKeepScroll(); toast('Every shortcut now plays “' + m.name + '”'); } catch (er) { toast(String(er)); }
     }); break;
     case 'ksndClear': S.settings.keySounds = {}; saveSettings(); await Snd.gc(); rerenderKeepScroll(); toast('Key sounds removed'); break;
-    case 'changePic': pickImage((data, err) => { if (err) return toast(err); const all = accounts(); all[S.user].avatar = data; saveAccounts(all); paintAvatar(); toast('Profile picture updated'); }); break;
+    case 'changePic': pickImage((data, err) => { if (err) return toast(err); const all = accounts(); all[S.user].avatar = data; saveAccounts(all); paintAvatar(); toast('Profile picture updated'); }, { round: true, title: 'Your profile picture' }); break;
     case 'expPl':
       if (!S.playlists.length) { toast('Make a playlist first'); break; }
       openModal(`<h3>Export a playlist</h3><p class="sub">Pick one. The file includes the songs, so it can be big.</p><div class="pick-list">${sortedPls().map(p => { const sz = p.songs.map(mediaById).filter(Boolean).reduce((s, m) => s + (m.size || 0), 0); return `<button class="pick-row" data-exp="${p.id}">${plIcon(p)}<div class="meta"><div class="t">${esc(p.name)}</div><div class="r">${plural(p.songs.length, 'song')} · ${fmtBytes(sz)}</div></div>${ic('upload', 18)}</button>`; }).join('')}</div><div class="m-row"><button class="btn ghost" data-m="close">Cancel</button></div>`);
@@ -5321,7 +5464,11 @@ document.body.appendChild(bgIn);
 bgIn.addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   if (!(f.type || '').startsWith('image/')) return toast("That file isn't a picture");
-  await DB.put('kv', f, 'bg'); if (bgURL) URL.revokeObjectURL(bgURL); bgURL = URL.createObjectURL(f);
+  const u = URL.createObjectURL(f), img = await loadImg(u); if (!img || !img.naturalWidth) { URL.revokeObjectURL(u); return toast("That picture can't be used"); }
+  const k = Math.min(1, 2400 / Math.max(innerWidth, innerHeight)), W = Math.round(innerWidth * Math.max(1, devicePixelRatio || 1) * k) || 1920, H = Math.round(innerHeight * Math.max(1, devicePixelRatio || 1) * k) || 1080;
+  const c = await cropImage(img, { W, H, title: 'Your background' }); URL.revokeObjectURL(u); if (!c) return;   // (cancelled)
+  let blob = null; try { blob = dataToBlob(c.toDataURL('image/jpeg', .9)); } catch (er) {} if (!blob) return toast("That picture can't be used");
+  await DB.put('kv', blob, 'bg'); if (bgURL) URL.revokeObjectURL(bgURL); bgURL = URL.createObjectURL(blob);
   setSetting('bgImage', true); paintBgPreview(); toast('Background updated');
 });
 async function factoryReset(){
@@ -5890,7 +6037,7 @@ function renderCommunity(){
       <div class="cm-ptop"><span><b>People on Wave</b><small>Everyone who has Wave</small></span><span class="cm-search" aria-disabled="true">${ic('search', 16)}Search people</span></div>
       <div class="cm-tabs"><span class="on">Everyone</span><span>Friends</span><span>Requests</span></div>
       <div class="cm-list"><div class="cm-ghosts">${[46, 34, 52, 40, 30, 44].map(ghost).join('')}</div>
-        <div class="soon small"><div class="soon-ic">${ic('people', 30)}</div><b>Make your Wave account</b><p>See everyone on Wave, add friends and sing karaoke together. Your music stays on this device.</p>${DEMO ? '' : `<div class="btnrow" style="justify-content:center;margin-top:12px"><button class="btn primary" data-ol="claim">Make your account</button><button class="btn ghost" data-ol="claimIn">Sign in</button></div>`}</div></div>
+        <div class="soon small"><div class="soon-ic">${ic('people', 30)}</div><b>Make your Wave account</b><p>See everyone on Wave and add friends. Your music stays on this device.</p>${DEMO ? '' : `<div class="btnrow" style="justify-content:center;margin-top:12px"><button class="btn primary" data-ol="claim">Make your account</button><button class="btn ghost" data-ol="claimIn">Sign in</button></div>`}</div></div>
     </div>`;
 }
 function refreshProfile(){ const p = $('#page-community'); if (!p || !p.classList.contains('on')) return; const c = $('#content'), y = c.scrollTop; renderCommunity(); c.scrollTop = y; }
@@ -5917,6 +6064,8 @@ async function profPicture(kind, f){
 // Zooming out further than the frame is fine: the empty space gets a blurred copy of the picture. Resolves to a canvas, or null.
 function cropImage(img, o){ return new Promise(done => {
   const W = o.W, H = o.H, iw = img.naturalWidth, ih = img.naturalHeight;
+  const md = $('#modal'), under = md.classList.contains('on') ? [...md.childNodes] : null;   // (a box that's already open waits underneath)
+  if (under) under.forEach(n => n.remove());
   const cover = Math.max(W / iw, H / ih), fit = Math.min(W / iw, H / ih), most = cover * 4, span = Math.log(most / fit);
   let s = cover, ox = 0, oy = 0, over = false, raf = 0;
   const toV = x => Math.round(Math.log(x / fit) / span * 1000), fromV = v => fit * Math.exp(v / 1000 * span);
@@ -5926,7 +6075,9 @@ function cropImage(img, o){ return new Promise(done => {
     <div class="m-row"><button class="btn ghost" id="cropReset">${ic('reset', 16)}Reset</button><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="cropSave">Save</button></div>`);
   if (W / H > 1.2) $('#modal .m-card').classList.add('wide');
   const box = $('#cropBox'), cv = $('#cropCv'), zoom = $('#cropZoom');
-  const finish = v => { if (over) return; over = true; mo.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); done(v); };
+  const finish = v => { if (over) return; over = true; mo.disconnect(); ro.disconnect(); cancelAnimationFrame(raf);
+    if (under) { md.innerHTML = ''; under.forEach(n => md.appendChild(n)); md.classList.add('on'); placeModal(); }   // the box underneath comes back as it was
+    done(v); };
   const mo = new MutationObserver(() => { if (!document.getElementById('cropBox')) finish(null); }); mo.observe($('#modal'), { childList: true, subtree: true });   // closed some other way = cancelled
   const keep = () => { const mx = Math.max(0, (iw * s - W) / 2), my = Math.max(0, (ih * s - H) / 2); ox = clamp(ox, -mx, mx); oy = clamp(oy, -my, my); };
   function draw(g, k){
@@ -5945,7 +6096,7 @@ function cropImage(img, o){ return new Promise(done => {
   const up = () => { drag = null; box.classList.remove('drag'); }; box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
   box.addEventListener('wheel', e => { e.preventDefault(); const b = box.getBoundingClientRect(), k = W / b.width; zoomTo(s * Math.exp(-e.deltaY * .0015), (e.clientX - b.left - b.width / 2) * k, (e.clientY - b.top - b.height / 2) * k); }, { passive: false });
   $('#cropReset').onclick = () => { s = cover; ox = oy = 0; zoom.value = toV(s); paint(); };
-  $('#cropSave').onclick = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; draw(c.getContext('2d'), 1); finish(c); closeModal(); };
+  $('#cropSave').onclick = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; draw(c.getContext('2d'), 1); closeModal(); finish(c); };
   paint();
 }); }
 function pickFavs(){
@@ -6107,9 +6258,8 @@ const Lyrics = (() => {
 })();
 
 /* =====================================================================
-   Online: accounts, Community and Karaoke (Supabase)
-   Your music never leaves this device. The server keeps accounts, profiles, friends and karaoke rooms. In a karaoke room,
-   microphones and the song being sung go straight between the people in it (WebRTC), not through the server.
+   Online: accounts and Community (Supabase)
+   Your music never leaves this device. The server keeps accounts, profiles and friends.
    Nothing is checked on a timer: everything is fetched when you open it or do something, and if the server can't be
    reached, everything that plays music keeps working.
    ===================================================================== */
@@ -6173,6 +6323,12 @@ const Net = (() => {
   async function setPassword(pass){ try { const c = await client(); const { error } = await c.auth.updateUser({ password: pass }); return error ? { error: /different|same/i.test(error.message) ? 'Use a password you haven’t used before.' : why(error) } : {}; } catch (e) { return { error: why(e) }; } }
   async function saveProfile(fields){ const c = await client(), id = await myId(); if (!id) return; const { error } = await c.from('profiles').update(fields).eq('id', id); if (error) throw error; }
   // pictures go to the "avatars" storage folder named after your account; at most 512 KB each
+  async function uploadCover(key, blob){   // a song's cover for your Discord status (Settings → Discord RPC → Track artwork)
+    const c = await client(), id = await myId(); if (!id || !blob) return null;
+    const path = `${id}/rpc/${key}.jpg`, { error } = await c.storage.from('avatars').upload(path, blob, { upsert: true, contentType: 'image/jpeg', cacheControl: '31536000' });
+    if (error) throw error;
+    return c.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+  }
   async function uploadPic(kind, blob){
     const c = await client(), id = await myId(); if (!id || !blob) return null;
     const path = `${id}/${kind}.jpg`, { error } = await c.storage.from('avatars').upload(path, blob, { upsert: true, contentType: 'image/jpeg', cacheControl: '60' });
@@ -6188,12 +6344,8 @@ const Net = (() => {
   }
   async function person(id){ const c = await client(); const { data, error } = await c.from('profiles').select('*').eq('id', id).single(); if (error) throw error; return data; }
   return {
-    client, rpc, sleep, session, myId, me, available, signIn, signUp, signOut, emailInfo, addEmail, forgot, setPassword, saveProfile, uploadPic, people, person, why, PAGE,
+    client, rpc, sleep, session, myId, me, available, signIn, signUp, signOut, emailInfo, addEmail, forgot, setPassword, uploadCover, saveProfile, uploadPic, people, person, why, PAGE,
     friends: () => rpc('my_friends'), addFriend: id => rpc('send_friend_request', { p_to: id }), accept: id => rpc('accept_friend_request', { p_from: id }), unfriend: id => rpc('remove_friend', { p_other: id }),
-    kCreate: mode => rpc('karaoke_create', { p_mode: mode }), kInvite: (room, id) => rpc('karaoke_invite', { p_room: room, p_friend: id }), kInvites: () => rpc('karaoke_my_invites'),
-    kRespond: (inv, yes) => rpc('karaoke_respond', { p_invite: inv, p_accept: yes }), kRoom: room => rpc('karaoke_room', { p_room: room }), kLeave: room => rpc('karaoke_leave', { p_room: room }),
-    kMode: (room, mode) => rpc('karaoke_set_mode', { p_room: room, p_mode: mode }), kSave: (room, state, round) => rpc('karaoke_save_state', { p_room: room, p_state: state, p_round: round }),
-    kVote: (room, round, singer) => rpc('karaoke_vote', { p_room: room, p_round: round, p_singer: singer }), kTally: (room, round) => rpc('karaoke_tally', { p_room: room, p_round: round })
   };
 })();
 
@@ -6267,7 +6419,7 @@ $('#loginForm').addEventListener('submit', async e => {
 $('#lUser').addEventListener('input', () => { $('#loginErr').classList.remove('on'); const n = $('#lUser').value.trim(); hint('#userHint', '#userBox', !n || nameOk(n) ? '' : 'Usernames are 3–20 letters, numbers, _ or .', n && !nameOk(n) ? 'bad' : ''); });
 $('#toSignUp').onclick = () => { $('#suUser').value = $('#lUser').value.trim(); go('signup'); suCheck(); };
 // Continue as a guest: your music, playlists and settings on this device, no account (make one any time later — the same
-// profile carries on). Community and Karaoke need an account.
+// profile carries on). Community needs an account.
 $('#guestBtn').onclick = () => {
   const all = accounts(); let id = Object.keys(all).find(k => all[k].guest && !all[k].online);
   if (!id) { id = uid(); all[id] = { name: 'Guest', avatar: null, tos: false, created: Date.now(), guest: true }; saveAccounts(all); }
@@ -6331,7 +6483,7 @@ $('#forgotForm').addEventListener('submit', async e => {
 /* ---------- Settings → Account: your Wave account ---------- */
 function onlineAccountHTML(){
   const o = Online.acc;
-  if (!o) return `<div class="stack"><div class="top"><span>Wave account<small>Make one (or sign in) to use Community and Karaoke. Your music stays on this device.</small></span></div><div class="btnrow"><button class="btn sm primary" data-ol="claim">${ic('user', 16)}Make your Wave account</button><button class="btn sm ghost" data-ol="claimIn">I already have one</button></div></div>`;
+  if (!o) return `<div class="stack"><div class="top"><span>Wave account<small>Make one (or sign in) to use Community. Your music stays on this device.</small></span></div><div class="btnrow"><button class="btn sm primary" data-ol="claim">${ic('user', 16)}Make your Wave account</button><button class="btn sm ghost" data-ol="claimIn">I already have one</button></div></div>`;
   return `<div class="stack"><div class="top"><span>Wave account<small>You sign in as <b>@${esc(o.username)}</b>. Usernames can't be changed.</small></span></div>
     <div class="ol-rows"><div class="ol-row"><span>Recovery email<small id="olEmail">Checking…</small></span><button class="btn sm ghost" data-ol="email">Change</button></div>
     <div class="ol-row"><span>Password<small>At least ${PASS_MIN} characters</small></span><button class="btn sm ghost" data-ol="pass">Change</button></div></div></div>`;
@@ -6387,7 +6539,7 @@ function claimModal(signIn){
     all[S.user].online = { uid: r.profile.id, username: r.profile.username };
     if (all[S.user].guest) { delete all[S.user].guest; all[S.user].name = r.profile.display_name || r.profile.username; $('#greetName').textContent = all[S.user].name; }   // (a guest becomes this account)
     saveAccounts(all);
-    closeModal(); toast(signIn ? 'Signed in — Community and Karaoke are on' : 'Account made — add a recovery email in Settings → Account', 4200);
+    closeModal(); toast(signIn ? 'Signed in — Community is on' : 'Account made — add a recovery email in Settings → Account', 4200);
     pushProfile(true); pushPic('avatar'); pushPic('banner'); refreshOnlineViews();
   };
 }
@@ -6427,17 +6579,16 @@ async function checkInbox(){
   if (!Online.on || DEMO) return;
   if (!(await Net.session())) return;   // (signed out on the server: Community asks you to sign in again)
   try {
-    const [inv, fr, me] = await Promise.all([Net.kInvites(), Net.friends(), Net.me().catch(() => null)]);
+    const [fr, me] = await Promise.all([Net.friends(), Net.me().catch(() => null)]);
     if (me) setMyBadges(me.badges);   // (your badges as the server has them — given only there)
-    Online.inbox = { invites: (inv || []).length, requests: (fr || []).filter(f => f.status === 'pending' && f.direction === 'in').length };
+    Online.inbox = { invites: 0, requests: (fr || []).filter(f => f.status === 'pending' && f.direction === 'in').length };
     paintInbox();
-    if (Online.inbox.invites) { const i = inv[0]; toast(`${i.from_display_name || i.from_username} invited you to karaoke — open Community`, 5200); }
   } catch (e) {}
 }
 function paintInbox(){ const n = Online.inbox.invites + Online.inbox.requests, b = document.querySelector('.nav button[data-page="community"]'); if (!b) return; let d = b.querySelector('.ol-dot'); if (!n) { if (d) d.remove(); return; } if (!d) { d = document.createElement('i'); d.className = 'ol-dot'; b.appendChild(d); } d.textContent = n > 9 ? '9+' : n; }
 
 /* =====================================================================
-   Community: people on Wave, profiles, friends, requests and karaoke
+   Community: people on Wave, profiles, friends and requests
    ===================================================================== */
 const CM = { tab: 'people', q: '', list: null, page: 0, more: false, friends: null, invites: null, person: null, loading: false, err: '' };
 const pAv = (p, cls = 'av') => `<span class="${cls}">${p && p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="" loading="lazy">` : esc(initial((p && (p.display_name || p.username)) || '?'))}</span>`;
@@ -6446,12 +6597,11 @@ async function cmLoad(what){
   CM.loading = true; CM.err = ''; paintCM();
   try {
     if (!(await Net.session())) throw new Error('signin');
-    if (CM.friends === null && what !== 'friends' && what !== 'karaoke') CM.friends = await Net.friends() || [];
+    if (CM.friends === null && what !== 'friends') CM.friends = await Net.friends() || [];
     if (what === 'people' || what === 'more') { const rows = await Net.people(CM.q, what === 'more' ? CM.page + 1 : 0); if (what === 'more') { CM.page++; CM.list = (CM.list || []).concat(rows); } else { CM.page = 0; CM.list = rows; } CM.more = rows.length === Net.PAGE; }
     if (what === 'friends') CM.friends = await Net.friends() || [];
     { const me = (CM.list || []).find(x => x.id === Online.acc?.uid); if (me) setMyBadges(me.badges); else if (!CM.meChecked) { CM.meChecked = true; Net.me().then(p => p && setMyBadges(p.badges)).catch(() => {}); } }   // (your badges, as the server has them)
-    if (what === 'karaoke') { [CM.invites, CM.friends] = await Promise.all([Net.kInvites(), Net.friends()]); CM.invites = CM.invites || []; CM.friends = CM.friends || []; }
-    Online.inbox.requests = (CM.friends || []).filter(f => f.status === 'pending' && f.direction === 'in').length; if (CM.invites) Online.inbox.invites = CM.invites.length; paintInbox();
+    Online.inbox.requests = (CM.friends || []).filter(f => f.status === 'pending' && f.direction === 'in').length; paintInbox();
   } catch (e) { CM.err = /signin|permission denied|jwt|not_signed_in|401/i.test(String(e && (e.message || e))) ? 'signin' : Net.why(e); }
   CM.loading = false; paintCM();
 }
@@ -6469,7 +6619,7 @@ function personRow(p, extra){
   if (id && id === Online.acc?.uid) { const a = curAcc() || {}; p = { ...p, display_name: a.name || p.display_name, avatar_url: a.avatar || p.avatar_url }; }
   return `<div class="cm-row-p" data-cm="open" data-id="${id}">${pAv(p)}<span class="who"><b>${pName(p)}</b><small>@${esc(p.username)}${p.favorite_artist ? ` · loves ${esc(p.favorite_artist)}` : ''}</small></span><span class="acts">${extra != null ? extra : relBtn(p.id || p.user_id, true)}</span></div>`; }
 function cmNotOnline(){
-  return `<div class="cm-people glass ol-claim"><div class="soon small"><div class="soon-ic">${ic('people', 30)}</div><b>Make your Wave account</b><p>Add friends, see everyone's profiles and sing karaoke together. Your music stays on this device.</p>
+  return `<div class="cm-people glass ol-claim"><div class="soon small"><div class="soon-ic">${ic('people', 30)}</div><b>Make your Wave account</b><p>Add friends and see everyone's profiles. Your music stays on this device.</p>
     <div class="btnrow" style="justify-content:center;margin-top:12px"><button class="btn primary" data-ol="claim">Make your account</button><button class="btn ghost" data-ol="claimIn">Sign in</button></div></div></div>`;
 }
 function cmPeopleHTML(){
@@ -6484,17 +6634,9 @@ function cmFriendsHTML(){
   const f = CM.friends || [], acc = f.filter(x => x.status === 'accepted'), inc = f.filter(x => x.status === 'pending' && x.direction === 'in'), out = f.filter(x => x.status === 'pending' && x.direction === 'out');
   const sec = (t, list, extra) => list.length ? `<div class="cm-sec"><small>${t} · ${list.length}</small>${list.map(p => personRow(p, extra(p))).join('')}</div>` : '';
   return `<div class="cm-list">${sec('Friend requests', inc, p => `<button class="btn sm primary" data-cm="accept" data-id="${p.user_id}">Accept</button><button class="btn sm ghost" data-cm="decline" data-id="${p.user_id}">Decline</button>`)}
-    ${sec('Friends', acc, p => `<button class="btn sm ghost" data-cm="invite" data-id="${p.user_id}">${ic('mic', 15)}Invite</button>`)}
+    ${sec('Friends', acc, p => '')}
     ${sec('Requests you sent', out, p => `<button class="btn sm ghost" data-cm="cancel" data-id="${p.user_id}">Cancel</button>`)}
     ${!f.length && !CM.loading ? `<p class="cm-empty">No friends yet. Find people on the Everyone tab and add them.</p>` : ''}</div>`;
-}
-function cmKaraokeHTML(){
-  if (Kara.room) return Kara.html();
-  if (CM.invites === null && !CM.loading && !CM.err) setTimeout(() => cmLoad('karaoke'));
-  const inv = CM.invites || [];
-  return `<div class="kr-start"><div><b>Karaoke</b><small>Sing with your friends — up to 6 in a room, like a stage: people on stage are heard, everyone else listens. Take turns: Wave picks who sings at random. Sing-along: the host brings people up. The words show up by themselves.</small></div>
-      <div class="btnrow"><button class="btn primary" data-kr="new" data-mode="rounds">${ic('mic', 16)}Start a room — take turns</button><button class="btn ghost" data-kr="new" data-mode="free">Start a sing-along</button></div></div>
-    <div class="cm-sec"><small>Invites${inv.length ? ' · ' + inv.length : ''}</small>${inv.map(i => `<div class="cm-row-p">${pAv({ avatar_url: i.from_avatar_url, display_name: i.from_display_name, username: i.from_username })}<span class="who"><b>${esc(i.from_display_name || i.from_username)}</b><small>${i.mode === 'free' ? 'Sing-along' : 'Taking turns'} · ${i.people} in the room</small></span><span class="acts"><button class="btn sm primary" data-kr="join" data-id="${i.invite_id}">Join</button><button class="btn sm ghost" data-kr="decline" data-id="${i.invite_id}">Decline</button></span></div>`).join('') || `<p class="cm-empty">No invites right now. Friends can invite you from your profile.</p>`}</div>`;
 }
 function cmPersonHTML(){
   const p = CM.person; if (!p) return `<p class="cm-empty">Loading…</p>`;
@@ -6508,7 +6650,7 @@ function cmPersonHTML(){
       ${p.favorite_artist ? `<div class="pc-sec"><small>Favorite artist</small><b class="pc-artist">${esc(p.favorite_artist)}</b></div>` : ''}
       ${favs.length ? `<div class="pc-sec"><small>Favorite songs</small><div class="pc-favs">${favs.map(m => `<div class="pc-fav">${songIcon({ title: m.title || '?', artist: m.artist || '' })}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist)}</small></span></div>`).join('')}</div></div>` : ''}
       ${since ? `<div class="pc-sec pc-since">${ic('people', 16)}<span>${since}</span></div>` : ''}
-      <div class="btnrow pc-acts">${relBtn(p.id)}${relOf(p.id) === 'friends' ? `<button class="btn ghost" data-cm="invite" data-id="${p.id}">${ic('mic', 16)}Invite to karaoke</button>` : ''}</div>
+      <div class="btnrow pc-acts">${relBtn(p.id)}</div>
     </div></div>`;
 }
 // The Community page (signed in). Your own profile and its editor stay as they were (S.cmView === 'me').
@@ -6521,11 +6663,11 @@ function renderCommunityOnline(pg){
   pg.innerHTML = `<div class="cm-bar"><h1 class="page-title">${esc(tabName('community'))}</h1>
       <button class="cm-mebtn glass" data-act="myProfile"><span class="av">${acc.avatar ? `<img src="${esc(acc.avatar)}" alt="">` : esc(initial(acc.name || '?'))}</span><span><b>${esc(acc.name || '')}</b><small>@${esc(Online.acc.username)} · your profile</small></span>${ic('fwd', 18)}</button></div>
     <div class="cm-people glass">
-      <div class="cm-tabs" role="tablist">${[['people', 'Everyone'], ['friends', 'Friends', n.requests], ['karaoke', 'Karaoke', n.invites + (Kara.room ? 0 : 0)]].map(([k, l, c]) => `<button class="${t === k ? 'on' : ''}" data-cm="tab" data-tab="${k}" role="tab" aria-selected="${t === k}">${l}${c ? `<i class="cnt">${c}</i>` : ''}${k === 'karaoke' && Kara.room ? '<i class="live">LIVE</i>' : ''}</button>`).join('')}</div>
-      <div id="cmBody">${CM.err === 'signin' ? `<div class="cm-err">Your sign-in ran out on this device. <button class="btn sm primary" data-ol="claimIn">Sign in again</button></div>` : CM.err ? `<div class="cm-err">${esc(CM.err)} <button class="btn sm ghost" data-cm="retry">Try again</button></div>` : ''}${t === 'friends' ? cmFriendsHTML() : t === 'karaoke' ? cmKaraokeHTML() : cmPeopleHTML()}${CM.loading ? '<div class="cm-load"><i></i><i></i><i></i></div>' : ''}</div>
+      <div class="cm-tabs" role="tablist">${[['people', 'Everyone'], ['friends', 'Friends', n.requests]].map(([k, l, c]) => `<button class="${t === k ? 'on' : ''}" data-cm="tab" data-tab="${k}" role="tab" aria-selected="${t === k}">${l}${c ? `<i class="cnt">${c}</i>` : ''}</button>`).join('')}</div>
+      <div id="cmBody">${CM.err === 'signin' ? `<div class="cm-err">Your sign-in ran out on this device. <button class="btn sm primary" data-ol="claimIn">Sign in again</button></div>` : CM.err ? `<div class="cm-err">${esc(CM.err)} <button class="btn sm ghost" data-cm="retry">Try again</button></div>` : ''}${t === 'friends' ? cmFriendsHTML() : cmPeopleHTML()}${CM.loading ? '<div class="cm-load"><i></i><i></i><i></i></div>' : ''}</div>
     </div>`;
 }
-function paintCM(){ const pg = $('#page-community'); if (!pg || !pg.classList.contains('on')) return; const c = $('#content'), y = c.scrollTop; renderCommunity(); c.scrollTop = y; const q = $('#cmQ'); if (q && CM.typing) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } if (Kara.room) Kara.tick(); }
+function paintCM(){ const pg = $('#page-community'); if (!pg || !pg.classList.contains('on')) return; const c = $('#content'), y = c.scrollTop; renderCommunity(); c.scrollTop = y; const q = $('#cmQ'); if (q && CM.typing) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
 async function openPerson(id){ S.cmView = 'user:' + id; CM.person = null; paintCM(); $('#content').scrollTop = 0; try { const [p] = await Promise.all([Net.person(id), CM.friends ? null : Net.friends().then(f => { CM.friends = f || []; })]); CM.person = p; } catch (e) { CM.person = null; toast(Net.why(e)); S.cmView = null; } paintCM(); }
 async function friendAct(kind, id){
   try {
@@ -6543,519 +6685,15 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-cm]'); if (!b) return;
   const k = b.dataset.cm, id = b.dataset.id;
   if (k !== 'open') e.stopPropagation();
-  if (k === 'tab') { CM.tab = b.dataset.tab; CM.err = ''; if (CM.tab === 'karaoke' && !Kara.room) CM.invites = null; if (CM.tab === 'friends') CM.friends = null; paintCM(); return; }
+  if (k === 'tab') { CM.tab = b.dataset.tab; CM.err = ''; if (CM.tab === 'friends') CM.friends = null; paintCM(); return; }
   if (k === 'open') { if (e.target.closest('button')) return; if (id === Online.acc?.uid) { S.cmView = 'me'; S.profEdit = false; refreshProfile(); $('#content').scrollTop = 0; return; } return openPerson(id); }
   if (k === 'back') { S.cmView = null; CM.person = null; paintCM(); return; }
   if (k === 'more') return cmLoad('more');
-  if (k === 'retry') { CM.err = ''; CM.list = CM.tab === 'people' ? null : CM.list; CM.friends = CM.tab === 'friends' ? null : CM.friends; CM.invites = CM.tab === 'karaoke' ? null : CM.invites; paintCM(); return; }
+  if (k === 'retry') { CM.err = ''; CM.list = CM.tab === 'people' ? null : CM.list; CM.friends = CM.tab === 'friends' ? null : CM.friends; paintCM(); return; }
   if (k === 'unfriend' && !(await confirmBox('Remove friend?', 'You can add each other again later.', 'Remove', true))) return;
   if (['add', 'accept', 'decline', 'cancel', 'unfriend'].includes(k)) return friendAct(k, id);
-  if (k === 'invite') return Kara.invite(id);
 });
 
-/* =====================================================================
-   Karaoke — like a stage. The people on stage are heard; everyone else is the audience and only listens.
-   Take turns: Wave picks someone at random and puts them on stage; they play one of their songs and sing it, then the
-   next person is picked, until everyone has had a turn. Then everyone votes for who sang best.
-   Sing-along: the host brings people up to the stage (the audience can raise a hand). Everyone on stage is heard and
-   can add songs to the queue. People who join are in the audience until the host brings them up.
-   The room's state is kept by the host and saved on the server only when it changes; everything live (who's here,
-   the queue, the words, the connection setup) goes through the room's private channel; sound goes person to person.
-   ===================================================================== */
-// The words: from the song file if it has them, otherwise looked up on LRCLIB — a free, open library of song words
-// with timings, made for music players. Looked up once per song and kept on this device.
-const LyricsNet = (() => {
-  const API = 'https://lrclib.net/api/', HDR = { 'Lrclib-Client': 'Wave.mp4 (https://evillightskin.github.io/Wave/)' };
-  const clean = t => String(t || '').replace(/\.(mp3|m4a|aac|flac|wav|ogg|opus|webm|mp4)$/i, '')
-    .replace(/\s*[\(\[][^\)\]]*\b(official|lyrics?|audio|video|visuali[sz]er|explicit|clean|remaster(ed)?|hd|4k|mv)\b[^\)\]]*[\)\]]/ig, '')
-    .replace(/\s*[\(\[]?\b(feat\.?|ft\.?|featuring)\s[^\)\]]*[\)\]]?/i, '').replace(/\s+/g, ' ').trim();
-  async function get(path){
-    const go = async headers => { const c = new AbortController(), t = setTimeout(() => c.abort(), 9000); try { return await fetch(API + path, { headers, signal: c.signal, cache: 'no-store' }); } finally { clearTimeout(t); } };
-    let r; try { r = await go(HDR); } catch (e) { r = await go({}); }   // (if the name header isn't allowed, ask without it)
-    if (r.status === 404) return null; if (!r.ok) throw new Error('lyrics ' + r.status); return r.json();
-  }
-  const toLines = rec => !rec ? null : rec.instrumental ? { lines: [], synced: false, instrumental: true }
-    : (rec.syncedLyrics && Lyrics.parseText(rec.syncedLyrics)) || (rec.plainLyrics && Lyrics.parseText(rec.plainLyrics)) || null;
-  async function find(m, dur){
-    const key = 'lyr.' + m.id; let c = null; try { c = await DB.get('kv', key); } catch (e) {}
-    if (c && (c.lines || Date.now() - c.at < 3 * 864e5)) return c.lines ? c : null;   // (nothing found last time: look again after 3 days)
-    const title = clean(m.title), artist = m.artist === 'Unknown artist' ? '' : clean(m.artist), d = Math.round(dur || m.duration || 0); if (!title) return null;
-    let rec = null;
-    try {
-      if (artist) rec = await get('get?' + new URLSearchParams({ track_name: title, artist_name: artist, ...(d > 0 && d <= 3600 ? { duration: d } : {}) }));
-      if (!rec || (!rec.syncedLyrics && !rec.instrumental)) {
-        const list = await get('search?' + new URLSearchParams(artist ? { track_name: title, artist_name: artist } : { q: title })) || [];
-        const near = x => !d || !x.duration || Math.abs(x.duration - d) <= 4;
-        rec = list.find(x => x.syncedLyrics && near(x)) || (rec && rec.plainLyrics ? rec : null) || list.find(x => x.plainLyrics && near(x)) || rec;
-      }
-    } catch (e) { return null; }   // (offline, or the library didn't answer: not remembered, so it's tried again next time)
-    const l = toLines(rec), save = l ? { lines: l.lines.slice(0, 400), synced: !!l.synced, instrumental: !!l.instrumental, src: 'lrclib', at: Date.now() } : { at: Date.now() };
-    try { await DB.put('kv', save, key); } catch (e) {}
-    return l ? save : null;
-  }
-  const genius = m => 'https://genius.com/search?q=' + encodeURIComponent((clean(m.title) + ' ' + (m.artist === 'Unknown artist' ? '' : clean(m.artist))).trim());
-  return { find, genius, clean };
-})();
-
-const Kara = (() => {
-  const K = { room: null, host: null, mode: 'rounds', members: [], here: {}, ch: null, live: false, me: null, peers: new Map(), mic: null, micAsk: null, micOn: true, micErr: '',
-    song: null, pos: { t: 0, at: 0, playing: false }, share: null, starting: null, state: {}, round: 0, ctx: null, raf: 0, voted: null, results: null, streams: {},
-    side: 'queue', q: '', vol: 0.9, seeking: false, joinedAt: 0, meta: '' };
-  try { const v = +store.get('karaVol'); if (isFinite(v) && v >= 0 && v <= 1 && store.get('karaVol') !== null) K.vol = v; } catch (e) {}
-  const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
-  const myName = () => (curAcc() || {}).name || Online.acc?.username || '';
-  const member = id => id === K.me ? { id, display_name: myName(), avatar_url: (curAcc() || {}).avatar || null }
-    : K.members.find(m => m.id === id) || (K.here[id] ? { id, display_name: K.here[id].name, username: K.here[id].name } : { id, display_name: '…' });
-  const nameOf = id => id === K.me ? 'You' : member(id).display_name || member(id).username || '…';
-  const isHost = () => !!K.host && K.host === K.me;
-  const present = id => !!id && (id === K.me || !!K.here[id]);
-  const everyone = () => [...new Set([K.host, ...K.members.map(m => m.id)])].filter(Boolean);
-  const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-  const pick = a => a[crypto.getRandomValues(new Uint32Array(1))[0] % a.length];
-  const send = (event, payload) => { if (K.ch && K.live) try { K.ch.send({ type: 'broadcast', event, payload: { ...payload, from: K.me } }); } catch (e) {} };
-  async function audioCtx(){ if (!K.ctx) K.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (K.ctx.state === 'suspended') try { await K.ctx.resume(); } catch (e) {} return K.ctx; }
-  const blank = mode => ({ stage: [], hands: [], queue: [], now: null, repeat: false, ...(mode === 'free' ? {} : { phase: 'idle', singer: null, sung: [] }) });
-  function norm(st, mode){
-    const o = { ...blank(mode), ...(st && typeof st === 'object' ? st : {}) };
-    ['stage', 'hands', 'queue', 'sung'].forEach(k => { if (k in o && !Array.isArray(o[k])) o[k] = []; });
-    if (o.now && typeof o.now !== 'object') o.now = null;
-    return o;
-  }
-  // who's heard, who may use the player
-  const onStage = id => K.mode === 'free' ? K.state.stage.includes(id) : K.state.phase === 'singing' && K.state.singer === id;
-  const canControl = id => !!id && (id === K.host || (K.mode === 'free' ? K.state.stage.includes(id) : K.state.singer === id));
-  const canPlay = () => K.mode === 'free' ? K.state.stage.includes(K.me) : K.state.phase === 'singing' && K.state.singer === K.me;
-
-  // repainting keeps your place in the side list and in the search box
-  function paint(){
-    const pg = $('#page-community'), v = S.cmView || ''; if (!pg || !pg.classList.contains('on') || CM.tab !== 'karaoke' || v === 'me' || v.startsWith('user:')) return;
-    const list = $('.kr-list'), y = list ? list.scrollTop : 0, q = document.activeElement && document.activeElement.id === 'krQ' ? $('#krQ').selectionStart : -1;
-    paintCM();
-    const l2 = $('.kr-list'); if (l2) l2.scrollTop = y;
-    if (q >= 0 && $('#krQ')) { $('#krQ').focus(); $('#krQ').setSelectionRange(q, q); }
-  }
-
-  // ---- joining and leaving ----
-  async function enter(room){
-    if (K.room === room) { CM.tab = 'karaoke'; paintCM(); return; }
-    if (K.room) await leave(true);
-    const info = await Net.kRoom(room); if (!info) { toast("That room isn't there any more"); return; }
-    const s = await Net.session(); if (!s) return toast('Sign in again to use Karaoke');
-    try { Player.pause(); } catch (e) {}   // (your own music stops while you're in a room)
-    Object.assign(K, { room, me: s.user.id, host: info.host, mode: info.mode, members: info.members || [], round: info.round || 0, state: norm(info.state, info.mode),
-      song: null, results: null, voted: null, here: {}, micErr: '', joinedAt: 0, side: 'queue', q: '', live: false, meta: '', streams: {} });
-    if (isHost() && K.mode === 'free' && !K.state.stage.length) K.state.stage = [K.me];   // a new sing-along: the host starts on stage
-    CM.tab = 'karaoke'; paint();
-    const c = await Net.client(); try { c.realtime.setAuth(s.access_token); } catch (e) {} try { c.auth.startAutoRefresh(); } catch (e) {}
-    const ch = c.channel('karaoke:' + room, { config: { private: true, broadcast: { self: false }, presence: { key: K.me } } }); K.ch = ch;
-    ch.on('presence', { event: 'sync' }, () => { K.here = {}; const st = ch.presenceState(); for (const id in st) K.here[id] = st[id][0] || {}; syncPeers(); hostTidy(); paint(); });
-    ch.on('broadcast', { event: 'rtc' }, ({ payload }) => onSignal(payload));
-    ch.on('broadcast', { event: 'room' }, ({ payload }) => onRoom(payload));
-    ch.on('broadcast', { event: 'song' }, ({ payload }) => onSong(payload));
-    ch.on('broadcast', { event: 'req' }, ({ payload }) => { if (payload.to === K.me) handle(payload.from, payload); });
-    ch.on('broadcast', { event: 'ctl' }, ({ payload }) => { if (payload.to === K.me) control(payload, payload.from); });
-    ch.on('broadcast', { event: 'pos' }, ({ payload }) => { if (K.song && payload.from === K.song.by) { K.pos = { t: payload.t, at: performance.now(), playing: payload.playing }; tick(); } });
-    ch.on('broadcast', { event: 'hello' }, ({ payload }) => {
-      if (payload.to === K.me || !payload.to) { K.streams[payload.from] = payload.streams || {}; applyMutes(); }
-      if (!payload.to) {   // someone new: tell them what you send, the song you're playing, and (host) the room
-        sayHello(payload.from);
-        if (K.share && K.share.a && K.song && K.song.by === K.me) { send('song', { song: K.song }); send('pos', { t: K.share.a.currentTime, playing: !K.share.a.paused }); }
-        if (isHost()) pushRoom();
-      }
-    });
-    ch.subscribe(async st => {
-      if (st === 'SUBSCRIBED') { K.live = true; K.joinedAt = Date.now(); setTimeout(hostTidy, 3200); trackMe(true); sayHello(); if (isHost()) pushRoom(true); }
-      if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { toast("Couldn't connect to the room — check your internet"); }
-    });
-    window.addEventListener('pagehide', leaveOnClose);
-    applyStage();
-  }
-  async function leave(quiet){
-    const room = K.room; if (!room) return;
-    stopShare(true);
-    for (const id of [...K.peers.keys()]) dropPeer(id);
-    dropMic();
-    if (K.ch) { try { await K.ch.untrack(); } catch (e) {} try { const c = await Net.client(); await c.removeChannel(K.ch); } catch (e) {} } K.ch = null; K.live = false;
-    Net.sleep();   // (nothing stays connected)
-    window.removeEventListener('pagehide', leaveOnClose);
-    Object.assign(K, { room: null, host: null, members: [], here: {}, song: null, state: {}, results: null, voted: null, streams: {}, starting: null });
-    cancelAnimationFrame(K.raf);
-    try { await Net.kLeave(room); } catch (e) {}
-    CM.invites = null; if (!quiet) { toast('You left the room'); paintCM(); }
-  }
-  function leaveOnClose(){   // closing Wave while in a room: leave it (one small request that is allowed to finish after closing)
-    const room = K.room; if (!room) return;
-    try { const raw = JSON.parse(localStorage.getItem('wavenet-auth') || 'null'), tok = raw && (raw.access_token || (raw.currentSession && raw.currentSession.access_token));
-      if (tok) fetch(SB.url + '/rest/v1/rpc/karaoke_leave', { method: 'POST', keepalive: true, headers: { apikey: SB.key, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_room: room }) }); } catch (e) {}
-  }
-
-  // ---- the room: kept by the host; everyone else asks the host ----
-  function onRoom(p){
-    if (p.from !== K.host && p.host !== p.from) return;
-    if (p.host) K.host = p.host; if (p.mode) K.mode = p.mode; if (p.round != null) K.round = p.round;
-    if (p.state) K.state = norm(p.state, K.mode);
-    if (p.results !== undefined) K.results = p.results;
-    if (p.members) K.members = p.members;
-    react();
-  }
-  function pushRoom(save){
-    if (!isHost()) return;
-    send('room', { host: K.host, mode: K.mode, state: K.state, round: K.round, results: K.results, members: K.members });
-    if (save) Net.kSave(K.room, K.state, K.round).catch(() => {});
-    react();
-  }
-  function react(){
-    const n = K.state.now;
-    if (n && n.by === K.me) { if ((!K.share || K.share.q !== n.q) && K.starting !== n.q) startShare(n); }
-    else if (K.share || K.starting) stopShare(true);
-    if (!n) K.song = null;
-    if (K.state.phase !== 'vote') K.voted = null;
-    applyStage(); paint(); tick();
-  }
-  function request(kind, data){ const r = { kind, ...(data || {}) }; if (isHost()) handle(K.me, r); else if (K.host) send('req', { ...r, to: K.host }); }
-  function handle(from, r){
-    if (!isHost() || !from) return;
-    const st = K.state, free = K.mode === 'free', it = r.item;
-    const item = it && { q: String(it.q || rid()).slice(0, 16), by: from, id: String(it.id || '').slice(0, 80), title: String(it.title || '').slice(0, 120), artist: String(it.artist || '').slice(0, 120), dur: +it.dur || 0 };
-    const qi = st.queue.findIndex(x => x.q === r.q);
-    let ch = true;
-    switch (r.kind) {
-      case 'add': if (free && st.stage.includes(from) && item && st.queue.length < 30) { if (!st.now) st.now = item; else st.queue.push(item); } else ch = false; break;
-      case 'playnow': if (item && (free ? st.stage.includes(from) : st.phase === 'singing' && st.singer === from)) st.now = item; else ch = false; break;
-      case 'playq': if (qi >= 0 && free && canControl(from)) st.now = st.queue.splice(qi, 1)[0]; else ch = false; break;
-      case 'unq': if (qi >= 0 && (from === K.host || st.queue[qi].by === from)) st.queue.splice(qi, 1); else ch = false; break;
-      case 'next': if (canControl(from)) advance(); else ch = false; break;
-      case 'ended': if (st.now && st.now.q === r.q && st.now.by === from) advance(); else ch = false; break;
-      case 'repeat': if (canControl(from)) st.repeat = !!r.on; else ch = false; break;
-      case 'hand': if (free && !st.stage.includes(from)) { st.hands = st.hands.filter(x => x !== from); if (r.up) st.hands.push(from); } else ch = false; break;
-      default: ch = false;
-    }
-    if (ch) pushRoom(true);
-  }
-  function advance(){   // a song finished (or Next): in a sing-along the queue moves on; taking turns, the next person is up
-    if (K.mode === 'free') { K.state.now = K.state.queue.shift() || null; return; }
-    nextTurn();
-  }
-  function nextTurn(){
-    const st = K.state, left = everyone().filter(id => present(id) && !st.sung.includes(id));
-    st.now = null; st.repeat = false;
-    if (left.length) { const who = pick(left); Object.assign(st, { phase: 'singing', singer: who, stage: [who], sung: [...st.sung, who] }); }
-    else { Object.assign(st, { singer: null, stage: [], phase: st.sung.length >= 2 ? 'vote' : 'idle' }); if (st.phase === 'idle') st.sung = []; }
-  }
-  // the host's own buttons
-  function startRound(){ if (!isHost()) return; K.results = null; K.state.sung = []; nextTurn(); pushRoom(true); }
-  function stageSet(id, up){
-    if (!isHost() || K.mode !== 'free') return; const st = K.state;
-    st.stage = st.stage.filter(x => x !== id); st.hands = st.hands.filter(x => x !== id); if (up) st.stage.push(id);
-    st.queue = st.queue.filter(x => up || x.by !== id);   // (moved to the audience: their songs come off the queue)
-    pushRoom(true);
-  }
-  function allUp(){ if (!isHost() || K.mode !== 'free') return; K.state.stage = everyone().filter(present); K.state.hands = []; pushRoom(true); }
-  function hostTidy(){   // the host notices people who left: off the stage, their songs off the queue, the next person up
-    if (!isHost() || !K.joinedAt || Date.now() - K.joinedAt < 3000) return;
-    const st = K.state, gone = id => !present(id); let ch = false;
-    for (const k of ['stage', 'hands']) { const b = st[k].filter(x => !gone(x)); if (b.length !== st[k].length) { st[k] = b; ch = true; } }
-    const q = st.queue.filter(x => !gone(x.by)); if (q.length !== st.queue.length) { st.queue = q; ch = true; }
-    if (st.now && gone(st.now.by)) { advance(); ch = true; }
-    else if (K.mode === 'rounds' && st.phase === 'singing' && gone(st.singer)) { advance(); ch = true; }
-    if (ch) pushRoom(true);
-  }
-  async function refreshMembers(){
-    try {
-      const info = await Net.kRoom(K.room); if (!info) return;
-      const was = isHost(); K.members = info.members || []; K.host = info.host;
-      if (!was && isHost()) { K.mode = info.mode; K.round = info.round || 0; K.state = norm(info.state, K.mode); K.joinedAt = Date.now() - 3000; hostTidy(); pushRoom(true); toast("You're the host now"); }
-    } catch (e) {}
-    paint();
-  }
-  async function setMode(mode){
-    if (!isHost() || mode === K.mode) return;
-    try { const r = await Net.kMode(K.room, mode); if (r !== 'ok') return toast('Only the host can change this'); } catch (e) { return toast(Net.why(e)); }
-    K.mode = mode; K.state = blank(mode); if (mode === 'free') K.state.stage = [K.me]; K.results = null; pushRoom(true);
-  }
-
-  // ---- microphones: only people on stage send theirs (the audience's mic isn't even opened) ----
-  function applyStage(){
-    if (!K.room) return;
-    if (onStage(K.me)) { if (!K.mic && !K.micAsk) K.micAsk = getMic(); else if (K.mic) K.mic.getAudioTracks().forEach(t => { t.enabled = K.micOn; }); }
-    else dropMic();
-    applyMutes(); trackMe();
-  }
-  async function getMic(){
-    try {
-      const m = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-      if (!K.room || !onStage(K.me)) { m.getTracks().forEach(t => t.stop()); return; }   // (off the stage again meanwhile)
-      K.mic = m; K.micErr = ''; m.getAudioTracks().forEach(t => { t.enabled = K.micOn; });
-      for (const p of K.peers.values()) for (const t of m.getAudioTracks()) { try { p.senders.mic = p.pc.addTrack(t, m); } catch (e) {} }
-      sayHello();
-    } catch (e) { K.mic = null; K.micErr = /denied|NotAllowed/i.test(String(e && (e.name || e.message))) ? 'Microphone blocked — allow it for Wave to sing' : 'No microphone found — people can still hear the song'; }
-    finally { K.micAsk = null; trackMe(); paint(); }
-  }
-  function dropMic(){
-    const m = K.mic; if (!m) return; K.mic = null;
-    for (const p of K.peers.values()) if (p.senders.mic) { try { p.pc.removeTrack(p.senders.mic); } catch (e) {} delete p.senders.mic; }
-    m.getTracks().forEach(t => t.stop()); sayHello();
-  }
-  function trackMe(force){
-    if (!K.ch || !K.live) return;
-    const meta = { name: myName(), mic: !!K.mic && K.micOn && onStage(K.me) }, j = JSON.stringify(meta);
-    if (j === K.meta && !force) return; K.meta = j; try { K.ch.track(meta); } catch (e) {}
-  }
-  function applyMutes(){
-    for (const [id, p] of K.peers) for (const [sid, el] of Object.entries(p.audios)) {
-      const kind = (K.streams[id] || {})[sid] || 'mic';
-      if (kind === 'song') { el.muted = false; el.volume = K.vol; } else el.muted = !onStage(id);
-    }
-    if (K.share && K.share.gain) K.share.gain.gain.value = K.vol;
-  }
-  // ---- connections, person to person (each pair of people has one) ----
-  function myStreams(){ const s = {}; if (K.mic) s[K.mic.id] = 'mic'; if (K.share && K.share.stream) s[K.share.stream.id] = 'song'; return s; }
-  function sayHello(to){ send('hello', { to: to || null, streams: myStreams() }); }
-  function syncPeers(){
-    const ids = Object.keys(K.here).filter(id => id !== K.me);
-    for (const id of ids) if (!K.peers.has(id)) makePeer(id);
-    for (const id of [...K.peers.keys()]) if (!ids.includes(id)) dropPeer(id);
-    if (!K.members.every(m => ids.includes(m.id) || m.id === K.me) || ids.some(id => !K.members.find(m => m.id === id))) refreshMembers();
-  }
-  function makePeer(id){
-    const pc = new RTCPeerConnection({ iceServers: ICE }), p = { pc, polite: K.me > id, making: false, ignore: false, audios: {}, senders: {} };
-    K.peers.set(id, p);
-    p.dc = pc.createDataChannel('wave', { negotiated: true, id: 0 });   // (connects the two right away, so sound starts at once later)
-    if (K.mic) for (const t of K.mic.getAudioTracks()) p.senders.mic = pc.addTrack(t, K.mic);
-    if (K.share && K.share.track) p.senders.song = pc.addTrack(K.share.track, K.share.stream);
-    pc.onnegotiationneeded = async () => { try { p.making = true; await pc.setLocalDescription(); send('rtc', { to: id, desc: pc.localDescription }); } catch (e) {} finally { p.making = false; } };
-    pc.onicecandidate = ({ candidate }) => { if (candidate) send('rtc', { to: id, cand: candidate }); };
-    pc.ontrack = ev => {
-      const st = ev.streams[0] || new MediaStream([ev.track]); if (p.audios[st.id]) return;
-      const el = document.createElement('audio'); el.autoplay = true; el.srcObject = st; $('#karaAudio').appendChild(el); p.audios[st.id] = el;
-      el.play().catch(() => {}); applyMutes();
-    };
-    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') { try { pc.restartIce(); } catch (e) {} } paint(); };
-  }
-  function dropPeer(id){ const p = K.peers.get(id); if (!p) return; try { p.pc.close(); } catch (e) {} Object.values(p.audios).forEach(el => { el.srcObject = null; el.remove(); }); K.peers.delete(id); delete K.streams[id]; }
-  async function onSignal(m){
-    if (m.to !== K.me || !K.room) return;
-    let p = K.peers.get(m.from); if (!p) { makePeer(m.from); p = K.peers.get(m.from); }
-    const pc = p.pc;
-    try {
-      if (m.desc) {
-        const collision = m.desc.type === 'offer' && (p.making || pc.signalingState !== 'stable');
-        p.ignore = !p.polite && collision; if (p.ignore) return;
-        await pc.setRemoteDescription(m.desc);
-        if (m.desc.type === 'offer') { await pc.setLocalDescription(); send('rtc', { to: m.from, desc: pc.localDescription }); }
-      } else if (m.cand) { try { await pc.addIceCandidate(m.cand); } catch (e) { if (!p.ignore) throw e; } }
-    } catch (e) {}
-  }
-
-  // ---- the song: it plays on the device of whoever it belongs to, and goes from there to everyone ----
-  async function startShare(n){
-    const m = S.media.find(x => x.id === n.id);
-    if (!m || !m.blob) { toast("That song isn't on this device any more"); return request('ended', { q: n.q }); }
-    K.starting = n.q; if (K.share) stopShare(true); K.starting = n.q;
-    try { Player.pause(); } catch (e) {}
-    const ctx = await audioCtx(); if (K.starting !== n.q) return;
-    const a = new Audio(); a.src = mediaURL(m); a.preload = 'auto';
-    const src = ctx.createMediaElementSource(a), dest = ctx.createMediaStreamDestination(), gain = ctx.createGain(); gain.gain.value = K.vol;
-    src.connect(dest); src.connect(gain); gain.connect(ctx.destination);   // (your volume changes what you hear, not what others get)
-    const sh = K.share = { q: n.q, a, src, gain, dest, stream: dest.stream, track: dest.stream.getAudioTracks()[0], id: m.id }; K.starting = null;
-    for (const p of K.peers.values()) { try { p.senders.song = p.pc.addTrack(sh.track, sh.stream); } catch (e) {} }
-    sayHello();
-    const pos = () => { if (K.share !== sh) return; K.pos = { t: a.currentTime, at: performance.now(), playing: !a.paused }; send('pos', { t: a.currentTime, playing: !a.paused }); tick(); };
-    a.onplay = a.onpause = a.onseeked = pos;
-    a.onended = () => { if (K.share !== sh) return; if (K.state.repeat) { a.currentTime = 0; a.play().catch(() => {}); return; } pos(); request('ended', { q: n.q }); };
-    await new Promise(r => { if (a.readyState >= 1) r(); else { a.onloadedmetadata = r; a.onerror = r; setTimeout(r, 4000); } });
-    if (K.share !== sh) return;
-    const dur = isFinite(a.duration) ? a.duration : (m.duration || n.dur || 0);
-    K.song = { q: n.q, by: K.me, id: m.id, title: m.title, artist: m.artist || '', lines: [], synced: false, dur, words: 'look' };
-    send('song', { song: K.song });
-    try { await a.play(); } catch (e) { toast('Press play to start the song'); }
-    paint();
-    // the words: timed words from the file win, then the lyrics library, then plain words from the file
-    let w = null; try { w = await Lyrics.fromBlob(m.blob); } catch (e) {}
-    if (!(w && w.synced)) { const net = await LyricsNet.find(m, dur); if (net && (net.synced || net.instrumental || !w)) w = net; }
-    if (K.share !== sh) return;
-    K.song = { ...K.song, lines: w ? (w.lines || []).slice(0, 400) : [], synced: !!(w && w.synced), instrumental: !!(w && w.instrumental), words: w ? (w.src || 'file') : 'none' };
-    send('song', { song: K.song }); send('pos', { t: a.currentTime, playing: !a.paused }); paint();
-  }
-  function stopShare(silent){
-    K.starting = null;
-    const s = K.share; if (!s) return; K.share = null;
-    try { s.a.pause(); s.a.removeAttribute('src'); s.a.load(); } catch (e) {}
-    try { s.src.disconnect(); s.gain.disconnect(); } catch (e) {}
-    for (const p of K.peers.values()) if (p.senders.song) { try { p.pc.removeTrack(p.senders.song); } catch (e) {} delete p.senders.song; }
-    if (K.song && K.song.by === K.me) { K.song = null; if (!silent) send('song', { song: null }); }
-    sayHello();
-  }
-  function onSong(p){
-    if (K.share && p.song && p.song.by !== K.me) stopShare(true);   // (someone else's song is playing now)
-    const same = K.song && p.song && K.song.q === p.song.q;
-    K.song = p.song || null; if (!same) K.pos = { t: 0, at: performance.now(), playing: false };
-    paint(); tick();
-  }
-  // the player: whoever's song it is applies the buttons, so everyone hears the same
-  function control(c, from){
-    const sh = K.share; if (!sh || !canControl(from) || (c.q && c.q !== sh.q)) return;
-    if (c.act === 'toggle') { if (sh.a.paused) sh.a.play().catch(() => {}); else sh.a.pause(); }
-    if (c.act === 'seek' && isFinite(c.t)) sh.a.currentTime = Math.max(0, Math.min(+c.t, (isFinite(sh.a.duration) ? sh.a.duration : 1e6) - .25));
-  }
-  function ctl(act, t){
-    const n = K.state.now; if (!n || !canControl(K.me)) return;
-    const c = { act, t, q: n.q };
-    if (n.by === K.me) control(c, K.me); else send('ctl', { ...c, to: n.by });
-    if (act === 'seek') { K.pos = { t: +t, at: performance.now(), playing: K.pos.playing }; tick(); }
-  }
-  const itemOf = m => ({ q: rid(), id: m.id, title: m.title, artist: m.artist || '', dur: m.duration || 0 });
-
-  // ---- voting (taking turns) ----
-  async function vote(singer){
-    try { const r = await Net.kVote(K.room, K.round, singer); if (r === 'ok') { K.voted = singer; toast('Vote sent'); } else toast(r === 'self' ? "You can't vote for yourself" : 'That vote didn’t count'); } catch (e) { toast(Net.why(e)); }
-    paint();
-  }
-  async function results(){
-    try { const t = await Net.kTally(K.room, K.round) || []; K.results = t.map(r => ({ singer: r.singer, votes: r.votes })); K.state = { ...K.state, phase: 'results' }; pushRoom(true); } catch (e) { toast(Net.why(e)); }
-  }
-  function nextRound(){ K.round++; startRound(); }
-
-  // ---- the words and the player, in time with the song ----
-  const now = () => K.pos.t + (K.pos.playing ? (performance.now() - K.pos.at) / 1000 : 0);
-  function lineAt(t){ const L = K.song ? K.song.lines : []; if (!K.song || !K.song.synced) return -1; let i = -1; for (let k = 0; k < L.length; k++) { if (L[k].t <= t + .15) i = k; else break; } return i; }
-  function tick(){
-    cancelAnimationFrame(K.raf);
-    if (!K.room) return;
-    const s = K.song, n = K.state.now, t = s ? now() : 0, dur = (s && s.dur) || (n && n.dur) || 0;
-    const pb = $('#krPlay'); if (pb) { const pl = !!(s && K.pos.playing); if (pb.dataset.p !== String(pl)) { pb.dataset.p = pl; pb.innerHTML = ic(pl ? 'pause' : 'play', 22); pb.setAttribute('aria-label', pl ? 'Pause' : 'Play'); } }
-    const sk = $('#krSeek'); if (sk && !K.seeking) { sk.max = Math.max(1, dur); sk.value = Math.min(t, dur || t); sk.style.setProperty('--p', (dur ? Math.min(100, t / dur * 100) : 0) + '%'); }
-    const tt = $('#krT'); if (tt && !K.seeking) tt.textContent = fmtTime(t);
-    const box = $('#krWords');
-    if (box && s && s.synced) {
-      const i = lineAt(t);
-      if (box.dataset.i !== String(i)) {
-        box.dataset.i = i; $$('#krWords p').forEach((p, k) => p.classList.toggle('on', k === i));
-        const on = box.querySelector('p.on'); if (on) box.scrollTo({ top: on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2, behavior: S.settings.reduceMotion ? 'auto' : 'smooth' });
-      }
-    }
-    if (s && K.pos.playing && document.visibilityState === 'visible') K.raf = requestAnimationFrame(tick);
-  }
-
-  // ---- invites ----
-  async function invite(friendId){
-    try {
-      if (!K.room) { const room = await Net.kCreate('rounds'); await enter(room); }
-      const r = await Net.kInvite(K.room, friendId);
-      toast({ sent: 'Invite sent', not_friends: 'You can only invite friends', already_in_room: "They're already in the room", full: 'The room is full (6 people)', not_in_room: 'Join the room first' }[r] || 'Done');
-    } catch (e) { toast(Net.why(e)); }
-  }
-  function inviteModal(){
-    const f = (CM.friends || []).filter(x => x.status === 'accepted');
-    openModal(`<h3>Invite friends</h3><p class="sub">Up to 6 people in a room. Invites last 2 hours. People who join start in the audience.</p><div class="kr-inv">${f.map(p => `<div class="cm-row-p">${pAv(p)}<span class="who"><b>${pName(p)}</b><small>@${esc(p.username)}</small></span><span class="acts">${K.members.find(m => m.id === p.user_id) ? '<small>In the room</small>' : `<button class="btn sm primary" data-kr="inviteOne" data-id="${p.user_id}">Invite</button>`}</span></div>`).join('') || '<p class="cm-empty">No friends yet — add people on the Everyone tab.</p>'}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
-  }
-
-  // ---- what the room looks like ----
-  function tile(id, big){
-    const st = K.state, m = member(id), here = present(id), host = isHost(), free = K.mode === 'free', p = K.peers.get(id);
-    const live = here && onStage(id) && (id === K.me ? !!K.mic && K.micOn : K.here[id] && K.here[id].mic);
-    const hand = free && st.hands.includes(id), conn = id === K.me ? 'connected' : p ? p.pc.connectionState : 'new';
-    const sub = [id === K.host ? 'Host' : '', !here ? 'not here' : id !== K.me && conn !== 'connected' ? 'connecting…' : '', !free && st.phase === 'singing' && st.singer === id ? 'Singing' : '', hand ? 'Wants to sing' : ''].filter(Boolean).join(' · ');
-    const mv = host && free && here ? (onStage(id) ? `<button class="kr-mv" data-kr="down" data-id="${id}">${id === K.me ? 'Leave stage' : 'To audience'}</button>` : `<button class="kr-mv up${hand ? ' hand' : ''}" data-kr="up" data-id="${id}">Bring up</button>`) : '';
-    return `<div class="kr-p${big ? ' big' : ''}${here ? '' : ' away'}${live ? ' live' : ''}">${pAv(m)}${hand ? `<i class="kr-hand">${ic('hand', 13)}</i>` : ''}${live ? `<i class="kr-mic">${ic('mic', 12)}</i>` : ''}<b>${esc(nameOf(id))}</b><small>${esc(sub) || '&nbsp;'}</small>${mv}</div>`;
-  }
-  function wordsHTML(s, n){
-    if (!n) return '';
-    if (!s || s.q !== n.q || s.words === 'look') return `<div class="kr-words none" id="krWords"><p>Finding the words…</p></div>`;
-    if (s.instrumental) return `<div class="kr-words none" id="krWords"><p>Instrumental — no words to sing.</p></div>`;
-    if (!s.lines.length) return `<div class="kr-words none" id="krWords"><p>No words found for this song.</p><a class="kr-gen" href="${esc(LyricsNet.genius(n))}" target="_blank" rel="noopener noreferrer">Look it up on Genius</a></div>`;
-    return `<div class="kr-words${s.synced ? '' : ' plain'}" id="krWords">${s.lines.map(l => `<p>${esc(l.text) || '&nbsp;'}</p>`).join('')}</div>`;
-  }
-  function sideHTML(){
-    const st = K.state, free = K.mode === 'free', me = K.me, side = K.side === 'songs' ? 'songs' : 'queue', ctlOK = canControl(me);
-    const qrow = (x, cur) => `<div class="kr-q${cur ? ' now' : ''}"${!cur && free && ctlOK ? ` data-kr="playq" data-q="${esc(x.q)}" role="button" tabindex="0"` : ''}>${songIcon({ title: x.title || '?', artist: x.artist || '' })}<span class="meta"><b>${esc(x.title)}</b><small>${esc(x.artist || '')}${x.artist ? ' · ' : ''}${esc(nameOf(x.by))}</small></span>${cur ? `<i class="kr-eq">${ic('vol', 15)}</i>` : (me === K.host || x.by === me) ? `<button class="iconbtn" data-kr="unq" data-q="${esc(x.q)}" aria-label="Take it off the queue">${ic('x', 15)}</button>` : ''}</div>`;
-    let body;
-    if (side === 'queue' && free) body = (st.now ? `<small class="kr-lbl">Now playing</small>${qrow(st.now, true)}` : '') + `<small class="kr-lbl">Up next${st.queue.length ? ' · ' + st.queue.length : ''}</small>` + (st.queue.map(x => qrow(x)).join('') || `<p class="kr-hint">Nothing in the queue. ${canPlay() ? 'Add songs from Your songs.' : 'People on stage add songs.'}</p>`);
-    else if (side === 'queue') body = `<small class="kr-lbl">Turns this round</small>` + everyone().filter(present).map(id => { const done = st.sung.includes(id) && !(st.phase === 'singing' && st.singer === id), on = st.phase === 'singing' && st.singer === id;
-      return `<div class="kr-q turn${on ? ' now' : ''}">${pAv(member(id))}<span class="meta"><b>${esc(nameOf(id))}</b><small>${on ? 'Singing now' : done ? 'Sang' : st.phase === 'idle' ? 'Ready' : 'Waiting — picked at random'}</small></span>${on ? `<i class="kr-eq">${ic('mic', 15)}</i>` : done ? `<i class="kr-done">${ic('check', 15)}</i>` : ''}</div>`; }).join('');
-    else {
-      const songs = S.media.filter(m => m.kind !== 'video' && m.blob), ok = canPlay();
-      const hint = ok ? (free ? 'Tap a song to play it now, or + to add it to the queue.' : 'Your turn — tap a song to sing it.') : free ? 'You can add songs when you’re on stage. Raise your hand to ask.' : 'When it’s your turn, pick a song here.';
-      body = `<form class="cm-search kr-search" onsubmit="return false">${ic('search', 15)}<input id="krQ" placeholder="Search your songs" value="${esc(K.q)}" autocomplete="off" spellcheck="false" aria-label="Search your songs"></form><p class="kr-hint">${hint}</p>`
-        + (songs.map(m => { const hide = K.q && !(m.title + ' ' + (m.artist || '')).toLowerCase().includes(K.q.toLowerCase());
-          return `<div class="kr-q song${ok ? '' : ' off'}"${hide ? ' hidden' : ''} data-kr="${ok ? 'playnow' : ''}" data-id="${m.id}"${ok ? ' role="button" tabindex="0"' : ''}>${songIcon(m)}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist || '')}</small></span>${ok && free ? `<button class="iconbtn" data-kr="addq" data-id="${m.id}" aria-label="Add to the queue">${ic('plus', 16)}</button>` : ''}</div>`; }).join('') || '<p class="kr-hint">Add songs on Home first.</p>');
-    }
-    return `<aside class="kr-side"><div class="kr-stabs" role="tablist"><button class="${side === 'queue' ? 'on' : ''}" data-kr="side" data-v="queue">${free ? 'Queue' : 'Turns'}</button><button class="${side === 'songs' ? 'on' : ''}" data-kr="side" data-v="songs">Your songs</button></div><div class="kr-list">${body}</div></aside>`;
-  }
-  function html(){
-    const st = K.state, me = K.me, host = isHost(), free = K.mode === 'free', n = st.now, s = K.song && n && K.song.q === n.q ? K.song : null, ctlOK = canControl(me);
-    const all = everyone(), stageIds = free ? st.stage.filter(id => all.includes(id) || id === me) : (st.phase === 'singing' && st.singer ? [st.singer] : []);
-    const aud = all.filter(id => !stageIds.includes(id));
-    let bar = '';
-    if (!free) {
-      if (st.phase === 'idle') bar = host ? `<div class="kr-turn">${ic('mic', 18)}<span>Wave picks who sings at random. Everyone else listens.</span><button class="btn sm primary" data-kr="start">Start the round</button></div>` : `<div class="kr-turn">Waiting for the host to start the round…</div>`;
-      else if (st.phase === 'singing') bar = st.singer === me ? `<div class="kr-turn me">${ic('mic', 18)}<span>${n ? 'Your turn — sing!' : 'Your turn! Pick a song from Your songs.'}</span></div>`
-        : `<div class="kr-turn">${ic('mic', 18)}<span><b>${esc(nameOf(st.singer))}</b> is on stage${n ? '' : ' — picking a song'}</span>${host ? `<button class="btn sm ghost" data-kr="next">Skip</button>` : ''}</div>`;
-    } else bar = stageIds.includes(me) ? `<div class="kr-turn me">${ic('mic', 18)}<span>You're on stage — add songs from Your songs.</span>${host && aud.some(present) ? `<button class="btn sm ghost" data-kr="allup">Bring everyone up</button>` : ''}</div>`
-      : `<div class="kr-turn">${ic('hand', 18)}<span>You're in the audience — only people on stage are heard.</span><button class="btn sm ${st.hands.includes(me) ? 'ghost' : 'primary'}" data-kr="hand">${st.hands.includes(me) ? 'Lower hand' : 'Raise hand'}</button></div>`;
-    const vote = !free && st.phase === 'vote' ? `<div class="kr-vote"><b>Who sang best?</b><div class="btnrow">${(st.sung || []).filter(id => id !== me).map(id => `<button class="btn sm ${K.voted === id ? 'primary' : 'ghost'}" data-kr="vote" data-id="${id}">${esc(nameOf(id))}</button>`).join('') || '<small>Nobody else sang this round.</small>'}</div>${host ? `<button class="btn sm primary" data-kr="results">Show the results</button>` : ''}</div>` : '';
-    const res = !free && st.phase === 'results' ? `<div class="kr-vote"><b>Results — round ${K.round + 1}</b><ol>${(K.results || []).map(r => `<li>${esc(nameOf(r.singer))} <small>${r.votes} vote${r.votes === 1 ? '' : 's'}</small></li>`).join('') || '<li><small>No votes</small></li>'}</ol>${host ? `<button class="btn sm primary" data-kr="nextround">Next round</button>` : ''}</div>` : '';
-    const dur = (s && s.dur) || (n && n.dur) || 0, dis = ctlOK && n ? '' : ' disabled';
-    const player = `<div class="kr-now">
-        <div class="kr-np">${n ? songIcon({ title: n.title || '?', artist: n.artist || '' }) : `<span class="kr-np-ic">${ic('music', 20)}</span>`}<span class="meta"><b>${n ? esc(n.title) : 'Nothing playing'}</b><small>${n ? `${esc(n.artist || '')}${n.artist ? ' · ' : ''}${n.by === me ? 'your song' : 'from ' + esc(nameOf(n.by))}` : free ? (canPlay() ? 'Pick a song from Your songs' : 'People on stage pick the songs') : 'The singer picks a song'}</small></span>${n ? `<a class="kr-gen" href="${esc(LyricsNet.genius(n))}" target="_blank" rel="noopener noreferrer">Genius</a>` : ''}</div>
-        ${wordsHTML(s, n)}
-        <div class="kr-player">
-          <div class="kr-seek"><span id="krT">0:00</span><input type="range" id="krSeek" min="0" max="${Math.max(1, dur)}" step="0.1" value="0" aria-label="Song position"${dis}><span>${fmtTime(dur)}</span></div>
-          <div class="kr-btns"><button class="iconbtn${st.repeat ? ' on' : ''}" data-kr="repeat" aria-label="Repeat"${dis}>${ic('repeat', 18)}</button><button class="kr-playbtn" id="krPlay" data-kr="toggle" aria-label="Play"${dis}>${ic('play', 22)}</button><button class="iconbtn" data-kr="next" aria-label="Next"${ctlOK && (n || !free) && (free || st.phase === 'singing') ? '' : ' disabled'}>${ic('next', 18)}</button>
-            <label class="kr-vol">${ic(K.vol ? 'vol' : 'mute', 17)}<input type="range" id="krVol" min="0" max="1" step="0.01" value="${K.vol}" style="--p:${K.vol * 100}%" aria-label="Your volume"></label></div>
-        </div></div>`;
-    const mine = onStage(me) ? `<button class="btn sm ghost${K.micOn ? '' : ' off'}" data-kr="mic"${K.mic ? '' : ' disabled'}>${ic(K.micOn && K.mic ? 'mic' : 'mute', 16)}${!K.mic ? (K.micAsk ? 'Opening mic…' : 'No mic') : K.micOn ? 'Mic on' : 'Mic off'}</button>` : '';
-    return `<div class="kr-room">
-      <div class="kr-head"><div><b>Karaoke room</b><small>${free ? 'Sing-along — the host brings people up to sing' : 'Take turns — Wave picks who sings at random'}</small></div>
-        <div class="seg kr-mode">${[['rounds', 'Take turns'], ['free', 'Sing-along']].map(([v, l]) => `<button class="${K.mode === v ? 'on' : ''}" data-kr="mode" data-mode="${v}"${host ? '' : ' disabled'}>${l}</button>`).join('')}</div>
-        <button class="btn sm ghost" data-kr="leave">Leave</button></div>
-      <div class="kr-grid"><div class="kr-main">
-        <div class="kr-sec"><small>On stage${stageIds.length ? ' · ' + stageIds.length : ''}</small><div class="kr-stage-ppl">${stageIds.map(id => tile(id, true)).join('') || `<p class="kr-empty">${free ? 'Nobody on stage yet.' : st.phase === 'idle' ? 'The stage is empty until the round starts.' : 'Nobody on stage.'}</p>`}</div></div>
-        ${bar}${K.micErr && onStage(me) ? `<p class="kr-note">${esc(K.micErr)}</p>` : ''}${vote}${res}
-        ${player}
-        <div class="kr-sec"><small>Audience · ${aud.length}</small><div class="kr-aud">${aud.map(id => tile(id)).join('')}<button class="kr-p add" data-kr="invite"><span class="av">${ic('plus', 20)}</span><b>Invite</b><small>${K.members.length}/6</small></button></div></div>
-        <div class="kr-foot">${mine}<p class="kr-tip">${onStage(me) ? 'Use headphones so the song doesn’t come back through your mic.' : 'Your mic stays off in the audience.'}</p></div>
-      </div>${sideHTML()}</div></div>`;
-  }
-  document.addEventListener('click', async e => {
-    const b = e.target.closest('[data-kr]'); if (!b || b.disabled || !b.dataset.kr) return;
-    const k = b.dataset.kr, id = b.dataset.id;
-    if (k === 'new') { try { const room = await Net.kCreate(b.dataset.mode); await enter(room); } catch (er) { toast(Net.why(er)); } return; }
-    if (k === 'join' || k === 'decline') Online.inbox.invites = Math.max(0, Online.inbox.invites - 1), paintInbox();   // (that invite is used up)
-    if (k === 'join') { try { const r = await Net.kRespond(id, true); if (r && r.ok) await enter(r.room_id); else toast(r && r.reason === 'full' ? 'That room is full' : 'That invite has run out'); } catch (er) { toast(Net.why(er)); } CM.invites = null; paintCM(); return; }
-    if (k === 'decline') { try { await Net.kRespond(id, false); } catch (er) {} CM.invites = null; paintCM(); return; }
-    if (!K.room) return;
-    if (k === 'leave') return leave();
-    if (k === 'mode') return setMode(b.dataset.mode);
-    if (k === 'invite') { if (!CM.friends) try { CM.friends = await Net.friends() || []; } catch (er) {} return inviteModal(); }
-    if (k === 'inviteOne') { b.disabled = true; b.textContent = 'Inviting…'; await invite(id); b.textContent = 'Invited'; return; }
-    if (k === 'side') { K.side = b.dataset.v; paint(); return; }
-    if (k === 'addq' || k === 'playnow') { e.stopPropagation(); const m = S.media.find(x => x.id === id); if (!m) return; request(k === 'addq' ? 'add' : 'playnow', { item: itemOf(m) }); if (k === 'addq') toast(K.state.now ? 'Added to the queue' : 'Playing it now'); return; }
-    if (k === 'playq') return request('playq', { q: b.dataset.q });
-    if (k === 'unq') { e.stopPropagation(); return request('unq', { q: b.dataset.q }); }
-    if (k === 'toggle') return ctl('toggle');
-    if (k === 'next') return request('next');
-    if (k === 'repeat') return request('repeat', { on: !K.state.repeat });
-    if (k === 'hand') return request('hand', { up: !K.state.hands.includes(K.me) });
-    if (k === 'up' || k === 'down') return stageSet(id, k === 'up');
-    if (k === 'allup') return allUp();
-    if (k === 'start') return startRound();
-    if (k === 'mic') { K.micOn = !K.micOn; applyStage(); paint(); return; }
-    if (k === 'vote') return vote(id);
-    if (k === 'results') return results();
-    if (k === 'nextround') return nextRound();
-  });
-  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.kr-q[role=button]')) { e.preventDefault(); e.target.click(); } });
-  document.addEventListener('input', e => {
-    const t = e.target;
-    if (t.id === 'krQ') { K.q = t.value; const q = K.q.toLowerCase(); $$('.kr-q.song').forEach(r => { r.hidden = !!q && !r.textContent.toLowerCase().includes(q); }); }
-    if (t.id === 'krSeek') { K.seeking = true; const v = +t.value; t.style.setProperty('--p', Math.min(100, v / Math.max(1, +t.max) * 100) + '%'); const tt = $('#krT'); if (tt) tt.textContent = fmtTime(v); }
-    if (t.id === 'krVol') { K.vol = +t.value; t.style.setProperty('--p', K.vol * 100 + '%'); try { store.set('karaVol', K.vol); } catch (er) {} applyMutes(); }
-  });
-  document.addEventListener('change', e => { if (e.target.id === 'krSeek') { K.seeking = false; ctl('seek', +e.target.value); } });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tick(); });
-  return { get room(){ return K.room; }, enter, leave, invite, html, tick, _: K };
-})();
 
 function startAuth(){
   const id = store.get('session') || ss.get();
@@ -7067,11 +6705,12 @@ function startAuth(){
   if (!DEMO) await openDB();
   const bg = await DB.get('kv', 'bg');
   if (bg instanceof Blob) { bgURL = URL.createObjectURL(bg); applySettings(); }
-  restoreMyFont(); startBootVideo(); playBootSound(false); paintWidgetBtns(); loadCursor();
+  restoreMyFont(); startBootVideo(); playBootSound(false); paintWidgetBtns(); loadCursor(); loadFallPic();
   if (!DEMO && S.settings.lang && S.settings.lang !== 'en') Lang.set(S.settings.lang);   // (Settings → Appearance → Language)
   if (DESK2 && DESK2.bootDone) WaveBoot.onEnd(() => DESK2.bootDone());   // Windows opened Wave as a widget / minimized: switch once the start-up is over
   if (DESK2) {
     DESK2.keys.onKey(a => { if (SPECIAL_KEYS.includes(a)) runAction(a); });
+    if (DESK2.app && DESK2.app.onReady) DESK2.app.onReady(v => toast(`Wave ${v} is ready to install — Settings → About`, 6000));   // a new version of the app downloaded itself
     DESK2.onPanic(v => { if (!v) { Panic.on = false; $('#panicCover').hidden = true; } });   // brought back by opening Wave again
     syncGlobalKeys(); Widget.sync();
     DESK2.autoStart.get().then(r => { if (r && (r.on !== !!S.settings.autoStart || (r.on && r.as !== S.settings.autoStartAs))) { S.settings.autoStart = !!r.on; if (r.on) S.settings.autoStartAs = r.as; saveSettings(); } }).catch(() => {});
@@ -7090,17 +6729,25 @@ const DEMO_SONGS = [['Last Resort', 'Papa Roach'], ['Blinding Lights', 'The Week
 const PRESENCE_BUTTONS = [{ label: 'Discord', url: 'https://discord.gg/nFFr3zE9Dg' }, { label: 'Download', url: 'https://evillightskin.github.io/Wave/' }];
 // The song's cover for the Discord card: Discord can only show pictures that are online, so it's looked up on Apple's
 // music search by the song's name and artist (once per song; kept on this device). Only with Track artwork on.
+// The song's cover on Discord: only the cover you gave the song in Wave (never one found online). Discord can only show a
+// picture that's on the internet, so with a Wave account a small copy (256×256) goes to your folder on Wave's server, once
+// per picture. Guests, and songs without a cover, get the Wave picture.
 const PresArt = (() => {
-  let saved = {}; try { saved = JSON.parse(localStorage.getItem('wave.presArt') || '{}') || {}; } catch (e) {}
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('wave.rpcArt') || '{}') || {}; localStorage.removeItem('wave.presArt'); } catch (e) {}
   const busy = new Set();
+  function small(src){
+    return new Promise(res => { const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), s = Math.min(im.naturalWidth, im.naturalHeight);
+      g.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 256, 256); c.toBlob(b => res(b), 'image/jpeg', .86); } catch (e) { res(null); } }; im.onerror = () => res(null); im.src = src; });
+  }
   function get(m){
-    const k = (m.title + '|' + m.artist).toLowerCase();
+    if (!m || !m.icon || typeof m.icon !== 'string' || !Online.on || !Online.acc || DEMO) return null;
+    const k = hash(m.icon).toString(36) + m.icon.length.toString(36);
     if (k in saved) return saved[k] || null;
-    if (!busy.has(k) && DESK2) { busy.add(k); demoLookup(m.title, m.artist === 'Unknown artist' ? '' : m.artist).then(r => {
-      saved[k] = r && r.art || ''; const ks = Object.keys(saved); if (ks.length > 400) delete saved[ks[0]];
-      try { localStorage.setItem('wave.presArt', JSON.stringify(saved)); } catch (e) {}
-      busy.delete(k); Player.presence();
-    }); }
+    if (!busy.has(k)) { busy.add(k); (async () => {
+      let url = ''; try { const b = await small(m.icon); if (b) url = await Net.uploadCover(k, b) || ''; } catch (e) {}
+      if (url) { saved[k] = url; const ks = Object.keys(saved); if (ks.length > 500) delete saved[ks[0]]; try { localStorage.setItem('wave.rpcArt', JSON.stringify(saved)); } catch (e) {} }
+      busy.delete(k); if (url) Player.presence();
+    })(); }
     return null;
   }
   return { get };
@@ -7178,7 +6825,7 @@ window.__waveBack = () => {
   } catch (e) {}
   return false;
 };
-window.WaveAPI = { DEMO, get demoHidden(){ return demoHidden; }, Kara, Net, CM, Online, Snow, Lang, LANGS, jumpBack, dailyMixes, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
+window.WaveAPI = { DEMO, get demoHidden(){ return demoHidden; }, Net, CM, Online, Snow, Fall, Wg, openEditSong, Lang, LANGS, jumpBack, dailyMixes, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
 })();
 </script>
 <script src="cinema.js" defer></script>

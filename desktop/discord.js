@@ -116,8 +116,8 @@ function baseActivity(info, credit) {
     instance: false
   };
   if (LINE[info.line] !== undefined) a.status_display_type = LINE[info.line];
-  if (info.paused) {   // paused: the status stays, with a "Paused" circle and no moving time
-    a.assets.small_image = PAUSED_ICON; a.assets.small_text = 'Paused'; a.state = clip('Paused · ' + a.state.trim(), 'Paused');
+  if (info.paused) {   // paused: the status stays, "Song name – Paused", with a "Paused" circle and no moving time
+    a.assets.small_image = PAUSED_ICON; a.assets.small_text = 'Paused'; a.details = clip(String(info.title || 'Unknown song').trim().slice(0, 116) + ' – Paused', 'Paused');
   } else if (info.timeline !== false) {   // the progress bar: the time gone and the time left
     const start = Math.round(now - (info.position || 0) * 1000 / rate);
     a.timestamps = { start };

@@ -9,9 +9,8 @@ Wave's page in its own app, with what a phone needs that a web page can't do:
 - **Updates itself.** Like the computer app: a newer Wave is downloaded in the background and used the next time Wave
   opens (Settings → About → Check for updates → Update now, to get it straight away). New APKs are only needed when
   this folder changes.
-- **Adding songs** from the phone (Files, Downloads, Google Drive…), **saving backups** into Downloads, the
-  **microphone** for karaoke (asked for only when you're on stage), and the **Back** button (closes what's open, then
-  goes Home; on Home, Wave goes to the background and keeps playing).
+- **Adding songs** from the phone (Files, Downloads, Google Drive…), **saving backups** into Downloads, and the **Back** button (closes what's open, then
+  goes Home; on Home, Wave goes to the background and keeps playing). Wave never asks for the microphone or camera.
 
 What the iPhone version had trouble with doesn't apply here: Android lets an app keep its music going in the
 background and control it from the lock screen, as long as it shows the player in the notifications — which this does.

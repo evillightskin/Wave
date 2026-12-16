@@ -1,7 +1,7 @@
 {
   "name": "wave-desktop",
   "productName": "Wave",
-  "version": "1.6.5",
+  "version": "1.6.6",
   "description": "Wave",
   "author": {
     "name": "Nightmare"
@@ -24,6 +24,7 @@
       "preload.js",
       "discord.js",
       "updater.js",
+      "installer-update.js",
       "convert.js",
       "web/**/*"
     ],

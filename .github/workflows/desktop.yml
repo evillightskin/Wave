@@ -1,9 +1,13 @@
 name: Build Wave desktop app
 
 # Run it by hand: Actions tab -> "Build Wave desktop app" -> Run workflow -> choose what to build.
+# It also runs by itself (Windows and Linux) when the installer's version in desktop/package.json changes.
 # "Windows and Linux" is the default. Linux builds an AppImage, a .deb (also what ChromeOS uses), an .rpm and a .tar.gz,
 # for normal PCs (x64) and ARM ones (arm64, like many Chromebooks). The Mac build is separate so a busy Mac machine never holds up the rest.
 on:
+  push:
+    branches: [main]
+    paths: [desktop/package.json]
   workflow_dispatch:
     inputs:
       target:
@@ -23,7 +27,7 @@ permissions:
 
 jobs:
   windows:
-    if: ${{ contains(fromJSON('["Windows and Linux", "Windows", "Everything"]'), inputs.target) }}
+    if: ${{ contains(fromJSON('["Windows and Linux", "Windows", "Everything"]'), inputs.target || 'Windows and Linux') }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,10 +55,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view desktop --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create desktop --repo "$GITHUB_REPOSITORY" --title "Wave for computers" --notes "Installers for the Wave desktop app." --latest
-          gh release upload desktop desktop/dist/*.exe --clobber --repo "$GITHUB_REPOSITORY"
+          # (the app's "Check for updates" reads this to know a newer installer is out)
+          node -e "require('fs').writeFileSync('version-win.json', JSON.stringify({ version: require('./desktop/package.json').version }))"
+          gh release upload desktop desktop/dist/*.exe version-win.json --clobber --repo "$GITHUB_REPOSITORY"
 
   linux:
-    if: ${{ contains(fromJSON('["Windows and Linux", "Linux", "Everything"]'), inputs.target) }}
+    if: ${{ contains(fromJSON('["Windows and Linux", "Linux", "Everything"]'), inputs.target || 'Windows and Linux') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -122,9 +128,12 @@ jobs:
             echo "Removing old $old"; gh release delete-asset desktop "$old" --yes --repo "$GITHUB_REPOSITORY" || true
           done
           gh release upload desktop "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+          # (the app's "Check for updates" reads this to know a newer AppImage is out)
+          node -e "require('fs').writeFileSync('version-linux.json', JSON.stringify({ version: require('./desktop/package.json').version }))"
+          gh release upload desktop version-linux.json --clobber --repo "$GITHUB_REPOSITORY"
 
   mac:
-    if: ${{ contains(fromJSON('["Mac", "Everything"]'), inputs.target) }}
+    if: ${{ contains(fromJSON('["Mac", "Everything"]'), inputs.target || 'Windows and Linux') }}
     runs-on: macos-latest
     timeout-minutes: 30
     steps:

@@ -39,17 +39,16 @@ import java.util.List;
 /**
  * Wave for Android: Wave's page in a full-screen WebView, plus what a phone needs that a web page can't do —
  * music that keeps playing in the background with a player on the lock screen (PlaybackService), picking songs from the
- * phone, saving backups into Downloads, the microphone for karaoke, the Back button, and keeping Wave up to date.
+ * phone, saving backups into Downloads, the Back button, and keeping Wave up to date.
  */
 public class MainActivity extends Activity {
-    private static final int PICK_FILES = 41, MIC = 42, STORAGE = 43;
+    private static final int PICK_FILES = 41, STORAGE = 43;
     private static MainActivity current;
     private static final Handler main = new Handler(Looper.getMainLooper());
 
     private WebView web;
     private WebFiles files;
     private ValueCallback<Uri[]> fileCb;
-    private PermissionRequest micRequest;
     private String version = "";
 
     // a file being saved from the page (a backup can be big, so it comes in pieces)
@@ -111,14 +110,7 @@ public class MainActivity extends Activity {
                 try { startActivityForResult(Intent.createChooser(i, "Choose files"), PICK_FILES); } catch (Exception e) { fileCb = null; cb.onReceiveValue(null); return false; }
                 return true;
             }
-            @Override public void onPermissionRequest(PermissionRequest r) {   // karaoke: the microphone
-                boolean audio = false;
-                for (String res : r.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(res)) audio = true;
-                if (!audio) { r.deny(); return; }
-                if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) { r.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE }); return; }
-                micRequest = r;
-                requestPermissions(new String[] { Manifest.permission.RECORD_AUDIO }, MIC);
-            }
+            @Override public void onPermissionRequest(PermissionRequest r) { r.deny(); }   // Wave never needs the camera or microphone
         });
 
         if (state != null) web.restoreState(state);
@@ -159,11 +151,6 @@ public class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
         super.onRequestPermissionsResult(req, perms, res);
-        if (req == MIC && micRequest != null) {
-            if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) micRequest.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE });
-            else micRequest.deny();
-            micRequest = null;
-        }
     }
 
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); if (web != null) web.saveState(out); }

@@ -115,7 +115,7 @@ html.siteon #big{display:none}
 .n-shot.ph .s-hole{top:50%;width:min(92vw,560px)}
 .n-glow{position:absolute;left:50%;top:50%;width:min(110vw,1400px);height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--sa2) 30%,transparent),transparent 70%),radial-gradient(closest-side at 30% 60%,color-mix(in srgb,var(--sa) 20%,transparent),transparent 70%);filter:blur(30px);pointer-events:none;opacity:.8}
 .n-win{position:relative;width:min(1200px,100%);border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(6,8,15,.9);box-shadow:0 50px 140px -40px rgba(0,0,0,.95);overflow:hidden}
-.n-bar{height:40px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.07);color:var(--nm);font-size:12.5px;font-weight:600}
+.n-bar{height:40px;display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.07);color:var(--nm);font-size:12.5px;font-weight:600}
 .n-dots{display:flex;gap:7px}.n-dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.14)}
 .n-bar .ctl{justify-self:end;display:flex;gap:16px;opacity:.6}.n-bar .ctl svg{width:14px;height:14px}
 .n-win .dm-wrap{max-width:none;border:0;border-radius:0;box-shadow:none}
@@ -473,12 +473,12 @@ function markup(){
   return `<div id="siteHome">
   <header class="n-nav" id="sNav">
     <button class="n-logo" data-sgo="top"><img src="icon-192.png" alt=""><span class="brand">Wave<i>.mp4</i></span></button>
-    <nav class="n-pill s-links"><button data-sgo="s-shot">Preview</button><button data-sgo="s-features">Features</button><button data-sgo="s-private">Private</button><button data-sgo="s-top">Download</button></nav>
+    <nav class="n-pill s-links"><button data-sgo="s-shot">Preview</button><button data-sgo="s-features">Features</button><button data-sgo="s-private">Private</button></nav>
     <div class="n-right"><a class="n-chip sm n-gh" href="${GH}" target="_blank" rel="noopener noreferrer">${CODE_ICON}GitHub</a><a class="n-chip sm s-dc" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}<span class="t">Discord</span></a></div>
   </header>
   <section class="n-hero" id="s-top">
     <h1>Your music. Your files.<br><em>One player.</em></h1>
-    <p>Wave plays the songs and videos on your computer or Android phone — no internet, no ads, no account needed. Playlists, a big player, Cinema, 8D and speed &amp; pitch, three themes, friends and karaoke.</p>
+    <p>Wave plays the songs and videos on your computer or Android phone — no internet, no ads, no account needed. Playlists, a big player, Cinema, 8D and speed &amp; pitch, three themes, picture widgets and friends.</p>
     <div class="n-cta">${IPHONE ? `<span class="n-phone" id="sPhonePill">${ic('pc', 16)}Not on iPhone yet — Wave is for computers and Android</span>` : splitHTML(1)}
       <a class="n-chip" href="${GH}" target="_blank" rel="noopener noreferrer">${CODE_ICON}GitHub</a>
       <a class="n-chip" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}Discord</a></div>
@@ -487,8 +487,8 @@ function markup(){
   </section>
   <section class="n-shot" id="s-shot">
     <div class="n-glow" aria-hidden="true"></div><div id="sHoleSlot"></div>
-    <div class="n-win rv"><div class="n-bar"><span class="n-dots"><i></i><i></i><i></i></span><span>Wave — the Snowfall theme</span><span class="ctl">${ic('x', 14)}</span></div>
-      <img class="n-shotimg" src="site-snowfall.jpg" alt="Wave's home page in the Snowfall theme: a welcome box, playlists, the songs you come back to and daily mixes" width="1600" height="1000" loading="lazy" decoding="async"></div>
+    <div class="n-win rv"><div class="n-bar"><span class="n-dots"><i></i><i></i><i></i></span><span class="ctl">${ic('x', 14)}</span></div>
+      <img class="n-shotimg" src="site-obsidian.jpg" alt="Wave's home page in the Obsidian theme: a welcome box, the queue, playlists and the songs you come back to" width="1600" height="1000" loading="lazy" decoding="async"></div>
   </section>
 
   <section class="n-sec" id="s-features">
@@ -503,9 +503,9 @@ function markup(){
   </section>
 
   <section class="n-sec" id="s-private">
-    <div class="n-head rv"><span class="n-kick">Private</span><h2>Your music stays on your device</h2><p>Your songs never leave your computer or phone. Wave works without an account — or make a free one for friends, profiles and karaoke. No ads, and nothing about what you play is collected.</p></div>
+    <div class="n-head rv"><span class="n-kick">Private</span><h2>Your music stays on your device</h2><p>Your songs never leave your computer or phone. Wave works without an account — or make a free one for friends and profiles. No ads, and nothing about what you play is collected.</p></div>
     <div class="n-trio">
-      <div class="n-card rv"><span class="big">Guest</span><h3>no account needed</h3><p>Continue as a guest and go. Make an account any time for friends and karaoke — your music stays on your device either way.</p></div>
+      <div class="n-card rv"><span class="big">Guest</span><h3>no account needed</h3><p>Continue as a guest and go. Make an account any time for friends — your music stays on your device either way.</p></div>
       <div class="n-card rv"><span class="big">Offline</span><h3>no internet needed</h3><p>Everything plays from your own files — on a plane, in the car, anywhere.</p></div>
       <div class="n-card rv"><span class="big">No ads</span><h3>and no tracking</h3><p>Nothing about what you play is collected or sent anywhere.</p></div>
     </div>

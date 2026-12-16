@@ -1,12 +1,13 @@
 // Wave desktop app — the same Wave, in its own window, plus Discord status, widget mode, auto start, panic keys and file converting.
 // Made by lightskinsuicide.
 const { app, BrowserWindow, protocol, net, ipcMain, shell, Menu, screen, globalShortcut, powerMonitor } = require('electron');
-const { execFile } = require('child_process');
+const { execFile, spawn } = require('child_process');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const fs = require('fs');
 const { DiscordPresence, activityFor } = require('./discord');
 const { WebUpdater } = require('./updater');
+const { InstallerUpdate } = require('./installer-update');
 const { Converter } = require('./convert');
 
 const DISCORD_APP_ID = '1579341388506734722';
@@ -38,7 +39,7 @@ if (startUnwanted || !app.requestSingleInstanceLock()) app.quit();
 else {
   // Windows: tie the open window to the "Wave" shortcut, so the taskbar shows that name (not an old, long description)
   if (process.platform === 'win32') app.setAppUserModelId('com.lightskinsuicide.wave');
-  let win = null, widget = null, widgetMode = false, widgetTall = false, tallShift = 0, hiddenBy = null, discord = null, updater = null, conv = null, ROOT = WEB;
+  let win = null, widget = null, widgetMode = false, widgetTall = false, tallShift = 0, hiddenBy = null, discord = null, updater = null, installer = null, conv = null, ROOT = WEB;
   const startAs = process.argv.includes('--widget') ? 'widget' : process.argv.includes('--minimized') ? 'min' : 'full';
   // Opened by Windows at start-up as a widget or minimized: the full window shows first so the start-up animation and sound play
   // like any other time, and it turns into the widget (or minimizes) when they finish.
@@ -206,6 +207,7 @@ else {
     // Use the newest copy of Wave that has been downloaded, or the one from the installer if there is none (or it is broken).
     try { updater = new WebUpdater({ bundled: WEB, store: path.join(app.getPath('userData'), 'wave-updates'), base: UPDATE_FROM, fetchImpl: (u, o) => net.fetch(u, o) }); ROOT = updater.root(); } catch (e) { updater = null; ROOT = WEB; }
     try { conv = new Converter({ tempDir: path.join(app.getPath('temp'), 'wave-convert') }); } catch (e) { conv = null; }
+    try { installer = new InstallerUpdate({ current: app.getVersion(), dir: path.join(app.getPath('userData'), 'app-updates'), platform: process.platform, arch: process.arch, appImage: process.env.APPIMAGE || '', fetchImpl: (u, o) => net.fetch(u, o) }); } catch (e) { installer = null; }
     protocol.handle('wave', request => {
       let p = decodeURIComponent(new URL(request.url).pathname);
       if (p.startsWith('/__media/')) { const f = conv && conv.fileFor(p.slice(9)); return f ? net.fetch(pathToFileURL(f).toString()) : new Response('Not found', { status: 404 }); }   // a converted copy, on its way into Wave's storage
@@ -244,7 +246,19 @@ else {
       if (widget) widget.setAlwaysOnTop(top, 'floating');
     });
     // auto start, panic, keys that work everywhere
-    ipcMain.handle('wave:app-check', async e => { if (!fromMain(e) || !updater) return { build: 0 }; try { const r = await updater.check(); return { updated: !!r.updated, build: updater.build() }; } catch (er) { return { build: updater.build() }; } });
+    // Settings → About → Check for updates: Wave's page (downloaded by itself; restart to use it) and the app itself
+    // (a newer installer is downloaded by itself; "Install" runs it, which closes Wave and opens the new one)
+    ipcMain.handle('wave:app-check', async e => {
+      if (!fromMain(e)) return { build: 0 };
+      const [web, inst] = await Promise.all([updater ? updater.check().catch(() => null) : null, installer ? installer.check() : null]);
+      return { updated: !!(web && web.updated), build: updater ? updater.build() : 0, app: inst || { newer: false }, version: app.getVersion() };
+    });
+    ipcMain.handle('wave:app-install', e => {
+      if (!fromMain(e) || !installer) return false;
+      let ok = false; try { ok = installer.install(spawn); } catch (er) { ok = false; }
+      if (ok) setTimeout(() => app.quit(), 400);
+      return ok;
+    });
     ipcMain.handle('wave:app-restart', e => { if (fromMain(e)) { app.relaunch({ args: process.argv.slice(1).filter(a => a !== AUTOSTART_ARG) }); app.exit(0); } });
     ipcMain.handle('wave:autostart-get', () => autoStartGet());
     ipcMain.handle('wave:autostart-set', (e, on, as) => fromMain(e) ? autoStartSet(on, as) : autoStartGet());
@@ -290,6 +304,9 @@ else {
     const told = r => { if (r && r.updated && win && updater.root() !== ROOT) win.webContents.send('wave:update', r.build); };
     if (early) early.then(told);
     setInterval(async () => { if (updater) { try { told(await updater.check()); } catch (e) {} } }, 4 * 60 * 60 * 1000);
+    // a newer version of the app itself: downloaded quietly a minute after start, then Settings → About offers "Install"
+    const appTold = r => { if (r && r.ready && win) win.webContents.send('wave:app-update', r.version); };
+    if (installer) { setTimeout(() => installer.check().then(appTold).catch(() => {}), 60 * 1000); setInterval(() => installer.check().then(appTold).catch(() => {}), 6 * 60 * 60 * 1000); }
   });
 
   app.on('will-quit', () => { try { globalShortcut.unregisterAll(); } catch (e) {} });
