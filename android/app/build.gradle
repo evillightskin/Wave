@@ -35,7 +35,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.release
+            signingConfig keystore.exists() ? signingConfigs.release : null   // (no key: an unsigned test build)
         }
     }
 

@@ -1,12 +1,18 @@
 name: Build Wave for Android
 
-# Run it by hand: Actions tab -> "Build Wave for Android" -> Run workflow.
+# Runs by itself when anything in the android folder changes, or by hand: Actions tab -> "Build Wave for Android" -> Run workflow.
 # It makes Wave.apk and puts it on the repository's Releases page (release "android"), where the website's
-# "Download for Android" button finds it. Needs two repository secrets first (see android/README.md):
+# "Download for Android" button finds it. Publishing needs two repository secrets (see android/README.md):
 #   ANDROID_KEYSTORE           — the signing key, as text (base64)
 #   ANDROID_KEYSTORE_PASSWORD  — its password
+# Without them it still checks that the app builds, but publishes nothing.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
 
 permissions:
   contents: write
@@ -20,20 +26,27 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
+      # (the Android SDK is already on GitHub's Ubuntu machines; Gradle fetches the parts it needs)
+      - name: Use the Android SDK that is already there
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
       - name: The signing key (the same every time, so updates install over the app)
+        id: key
         env:
           KS: ${{ secrets.ANDROID_KEYSTORE }}
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$KS" ] || [ -z "$KS_PASS" ]; then
-            echo "::error::Add the ANDROID_KEYSTORE and ANDROID_KEYSTORE_PASSWORD secrets first (Settings -> Secrets and variables -> Actions). See android/README.md."
-            exit 1
+            echo "::warning::The ANDROID_KEYSTORE and ANDROID_KEYSTORE_PASSWORD secrets are not set, so this is only a test build and nothing is published. See android/README.md."
+            echo "signed=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "$KS" | tr -d ' \r\n' | base64 -d > android/wave.jks
+            echo "signed=yes" >> "$GITHUB_OUTPUT"
           fi
-          echo "$KS" | tr -d ' \r\n' | base64 -d > android/wave.jks
       # the copy of Wave that comes inside the app (it opens with no internet; newer copies download by themselves)
       - name: Put Wave's files in the app
         run: |
@@ -48,7 +61,8 @@ jobs:
         run: gradle -p android assembleRelease --no-daemon --stacktrace
       - name: Name it Wave.apk
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk Wave.apk
+          f=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          cp "$f" Wave.apk
           ls -la Wave.apk
       - uses: actions/upload-artifact@v4
         with:
@@ -56,8 +70,14 @@ jobs:
           path: Wave.apk
           if-no-files-found: error
       - name: Publish it for the website
+        if: steps.key.outputs.signed == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view android --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create android --repo "$GITHUB_REPOSITORY" --title "Wave for Android" --notes "Wave for Android phones and tablets. Download Wave.apk on your phone and open it to install. The website's Download for Android button points here." --latest=false
           gh release upload android Wave.apk --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Not published (no signing key)
+        if: steps.key.outputs.signed != 'yes'
+        run: |
+          echo "::error::Wave.apk built fine, but it was not published because the ANDROID_KEYSTORE and ANDROID_KEYSTORE_PASSWORD secrets are missing. Add them (Settings -> Secrets and variables -> Actions) and run this again."
+          exit 1
