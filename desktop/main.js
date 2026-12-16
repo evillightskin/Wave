@@ -1,6 +1,7 @@
 // Wave desktop app — the same Wave, in its own window, plus Discord status, widget mode, auto start, panic keys and file converting.
 // Made by lightskinsuicide.
 const { app, BrowserWindow, protocol, net, ipcMain, shell, Menu, screen, globalShortcut, powerMonitor } = require('electron');
+const { execFile } = require('child_process');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const fs = require('fs');
@@ -25,7 +26,15 @@ app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 // installs the sandbox properly and keeps it.
 if (process.platform === 'linux' && process.env.APPIMAGE) app.commandLine.appendSwitch('no-sandbox');
 
-if (!app.requestSingleInstanceLock()) app.quit();
+const AUTOSTART_ARG = '--autostart';   // every start-up entry Wave makes says this, so Wave knows it was opened by the computer
+let startUnwanted = false;
+try {
+  if (process.argv.includes(AUTOSTART_ARG)) {
+    const saved = JSON.parse(fs.readFileSync(path.join(app.getPath('userData'), 'autostart.json'), 'utf8'));
+    startUnwanted = !(saved && saved.on);
+  }
+} catch (e) { startUnwanted = process.argv.includes(AUTOSTART_ARG); }   // (never saved = never turned on)
+if (startUnwanted || !app.requestSingleInstanceLock()) app.quit();
 else {
   // Windows: tie the open window to the "Wave" shortcut, so the taskbar shows that name (not an old, long description)
   if (process.platform === 'win32') app.setAppUserModelId('com.lightskinsuicide.wave');
@@ -46,7 +55,7 @@ else {
       width: 1180, height: 780, minWidth: 380, minHeight: 560, show: false,
       backgroundColor: '#01020a', title: 'Wave', autoHideMenuBar: true,
       icon: path.join(WEB, 'icon-512.png'),
-      webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false }
+      webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false, additionalArguments: ['--wave-version=' + app.getVersion()] }
     });
     let shown = false;
     const first = () => {
@@ -115,7 +124,27 @@ else {
   }
 
   /* ---------- open when the computer starts ---------- */
-  const loginArgs = as => as === 'widget' ? ['--widget'] : as === 'min' ? ['--minimized'] : [];
+  const loginArgs = as => [AUTOSTART_ARG, ...(as === 'widget' ? ['--widget'] : as === 'min' ? ['--minimized'] : [])];
+  // Windows: the start-up list in the registry (HKCU\...\Run). Older Wave versions made entries under other names (and
+  // with other arguments), which "off" never removed — so Wave kept opening at sign-in. This finds every entry that starts
+  // this Wave.exe and removes all of them except the one that should be there.
+  const RUN_KEY = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run';
+  const reg = args => new Promise(res => { try { execFile('reg', args, { windowsHide: true, timeout: 8000 }, (err, out) => res(err ? '' : String(out || ''))); } catch (e) { res(''); } });
+  async function winRunCleanup(keep) {
+    if (process.platform !== 'win32') return;
+    const exe = process.execPath.toLowerCase(), list = await reg(['query', RUN_KEY]);
+    for (const line of list.split(/\r?\n/)) {
+      const m = /^\s{2,}(.+?)\s{2,}REG_(?:EXPAND_)?SZ\s{2,}(.*)$/.exec(line); if (!m) continue;
+      const name = m[1].trim(), data = m[2].toLowerCase();
+      if (!(data.includes(exe) || /\\wave-desktop\\wave\.exe/.test(data))) continue;
+      if (keep && name === 'Wave' && data.includes(AUTOSTART_ARG)) continue;
+      await reg(['delete', RUN_KEY, '/v', name, '/f']);
+    }
+    try {   // (a shortcut in the Start-up folder would open Wave too)
+      const dir = path.join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup');
+      for (const f of fs.readdirSync(dir)) if (/^wave.*\.lnk$/i.test(f)) { try { const t = shell.readShortcutLink(path.join(dir, f)).target || ''; if (t.toLowerCase() === exe) fs.unlinkSync(path.join(dir, f)); } catch (e) {} }
+    } catch (e) {}
+  }
   // Linux (and ChromeOS's Linux): desktops start the programs listed in ~/.config/autostart when you sign in
   const LINUX = process.platform === 'linux';
   const autoFile = () => path.join(process.env.XDG_CONFIG_HOME || path.join(app.getPath('home'), '.config'), 'autostart', 'wave.desktop');
@@ -131,16 +160,15 @@ else {
     const saved = readJSON('autostart.json') || { on: false, as: 'full' };
     let on = !!saved.on;
     if (LINUX) on = fs.existsSync(autoFile());
-    else try { const s = app.getLoginItemSettings({ path: process.execPath, args: loginArgs(saved.as) }); on = !!s.openAtLogin; } catch (e) {}
+    else try { const s = app.getLoginItemSettings({ path: process.execPath, args: loginArgs(saved.as), name: 'Wave' }); on = !!s.openAtLogin; } catch (e) {}
     return { on, as: saved.as || 'full', supported: process.platform === 'win32' || process.platform === 'darwin' || LINUX };
   }
   function autoStartSet(on, as) {
     as = ['full', 'widget', 'min'].includes(as) ? as : 'full';
     if (LINUX) { try { linuxAuto(!!on, as); } catch (e) { return { ...autoStartGet(), error: e.message }; } writeJSON('autostart.json', { on: !!on, as }); return autoStartGet(); }
-    const old = readJSON('autostart.json');
-    try { if (old && old.on && old.as !== as) app.setLoginItemSettings({ openAtLogin: false, path: process.execPath, args: loginArgs(old.as) }); } catch (e) {}
-    try { app.setLoginItemSettings({ openAtLogin: !!on, path: process.execPath, args: loginArgs(as) }); } catch (e) { return { ...autoStartGet(), error: e.message }; }
-    writeJSON('autostart.json', { on: !!on, as });
+    writeJSON('autostart.json', { on: !!on, as });   // (saved first: a start-up Wave reads it to know whether it may stay open)
+    try { app.setLoginItemSettings({ openAtLogin: !!on, path: process.execPath, args: loginArgs(as), name: 'Wave' }); } catch (e) { return { ...autoStartGet(), error: e.message }; }
+    winRunCleanup(!!on);
     return autoStartGet();
   }
 
@@ -189,6 +217,7 @@ else {
     });
     app.setAboutPanelOptions({ applicationName: 'Wave', applicationVersion: app.getVersion(), credits: 'Made by lightskinsuicide', copyright: 'Made by lightskinsuicide' });
     if (process.platform !== 'darwin') Menu.setApplicationMenu(null);
+    { const a = readJSON('autostart.json'); if (process.platform === 'win32') { if (a && a.on) { try { app.setLoginItemSettings({ openAtLogin: true, path: process.execPath, args: loginArgs(a.as), name: 'Wave' }); } catch (e) {} } winRunCleanup(!!(a && a.on)); } }
     discord = new DiscordPresence(DISCORD_APP_ID);
     ipcMain.on('wave:presence', (event, info) => { try { discord.set(activityFor(info, CREDIT)); } catch (e) {} });
     ipcMain.on('wave:boot-state', (e, playing) => { if (fromMain(e)) bootPlaying = !!playing; });
@@ -215,6 +244,8 @@ else {
       if (widget) widget.setAlwaysOnTop(top, 'floating');
     });
     // auto start, panic, keys that work everywhere
+    ipcMain.handle('wave:app-check', async e => { if (!fromMain(e) || !updater) return { build: 0 }; try { const r = await updater.check(); return { updated: !!r.updated, build: updater.build() }; } catch (er) { return { build: updater.build() }; } });
+    ipcMain.handle('wave:app-restart', e => { if (fromMain(e)) { app.relaunch({ args: process.argv.slice(1).filter(a => a !== AUTOSTART_ARG) }); app.exit(0); } });
     ipcMain.handle('wave:autostart-get', () => autoStartGet());
     ipcMain.handle('wave:autostart-set', (e, on, as) => fromMain(e) ? autoStartSet(on, as) : autoStartGet());
     ipcMain.handle('wave:panic', (e, want) => fromMain(e) ? panic(want) : !!hiddenBy);

@@ -73,47 +73,58 @@ class DiscordPresence {
   destroy() { this.closed = true; clearTimeout(this.timer); try { this.set(null); } catch (e) {} if (this.socket) { const s = this.socket; setTimeout(() => s.destroy(), 150); } }
 }
 
-// The two buttons under the status (other people see them; Discord never shows you your own) — Wave sends its own list,
-// these are only used if it doesn't.
-const BUTTONS = [{ label: 'Download', url: 'https://evillightskin.github.io/Wave/#download' }, { label: 'Discord', url: 'https://discord.gg/nFFr3zE9Dg' }];
+// The two buttons under the status (other people see them; Discord never shows you your own) — Wave sends its own list
+// (Settings → Discord RPC can turn each one off); these are only used if it sends none at all.
+const BUTTONS = [{ label: 'Discord', url: 'https://discord.gg/nFFr3zE9Dg' }, { label: 'Download', url: 'https://evillightskin.github.io/Wave/' }];
+const PAUSED_ICON = 'https://evillightskin.github.io/Wave/discord-paused.png';   // the small "paused" circle
 const okUrl = u => typeof u === 'string' && u.length <= 512 && /^https:\/\/[^\s]+$/.test(u);
-// Buttons, and the little circle picture (the song's cover, as an https picture Wave found online).
 function extras(a, info) {
   if (!a) return a;
   const want = info && Array.isArray(info.buttons) ? info.buttons : BUTTONS;
   const buttons = want.filter(b => b && okUrl(b.url) && String(b.label || '').trim()).slice(0, 2).map(b => ({ label: String(b.label).trim().slice(0, 32), url: b.url }));
   if (buttons.length) a.buttons = buttons;
-  if (info && info.small && okUrl(info.small.image)) {
+  if (info && info.small && okUrl(info.small.image) && !a.assets.small_image) {
     a.assets.small_image = info.small.image;
     const t = String(info.small.text || '').trim(); if (t) a.assets.small_text = (t.length < 2 ? t + ' ' : t).slice(0, 128);
   }
   return a;
 }
+// What shows after "Listening to" in your status and the member list: the app's name (0), the state line — the artist (1) —
+// or the details line — the song (2).
+const LINE = { name: 0, artist: 1, song: 2 };
 
 // Turns "what Wave is playing" into the status people see on your profile.
 function activityFor(info, credit) { return extras(baseActivity(info, credit), info); }
 function baseActivity(info, credit) {
+  if (!info || info.off) return null;   // Settings → Discord RPC → off
   // Sitting in the app with nothing playing: say so instead of showing nothing.
-  if (info && info.idle) {
+  if (info.idle) {
     const base = { timestamps: { start: Math.round(info.since || Date.now()) }, assets: { large_image: 'wave', large_text: String(credit || 'Wave.mp4').slice(0, 128) }, instance: false };
     if (info.status === 'launcher') return { type: 0, details: 'In the launcher', state: 'Signing in', ...base };
     if (info.status === 'cinema') return { type: 3, details: 'Watching a movie', state: String(info.title || 'A video').padEnd(2, ' ').slice(0, 128), ...base };
     return { type: 2, details: 'Idle', state: 'Sitting idle in the app', ...base };
   }
-  if (!info || !info.playing || !info.title) return null;
+  if (!info.title || !(info.playing || info.paused)) return null;
   const clip = (s, fallback) => { s = String(s || '').trim() || fallback; if (s.length < 2) s += ' '; return s.slice(0, 128); };
   const rate = info.rate > 0 ? info.rate : 1, now = Date.now();
-  const start = Math.round(now - (info.position || 0) * 1000 / rate);
+  const by = info.artist && info.artist !== 'Unknown artist' ? info.artist : '';
   const a = {
     type: 2,   // "Listening to <the Discord application's name>" — name the application Wave.mp4 in the Discord Developer Portal
     details: clip(info.title, 'Unknown song'),
-    state: clip(info.artist && info.artist !== 'Unknown artist' ? 'by ' + info.artist : (info.playlist ? 'from ' + info.playlist : 'Unknown artist'), 'Unknown artist'),
-    timestamps: { start },
-    assets: { large_image: 'wave', large_text: clip(credit, 'Wave.mp4') },
+    state: clip(by ? (LINE[info.line] === 1 ? by : 'by ' + by) : (info.playlist ? 'from ' + info.playlist : 'Unknown artist'), 'Unknown artist'),
+    assets: { large_image: okUrl(info.art) ? info.art : 'wave', large_text: clip(credit, 'Wave.mp4') },
     instance: false
   };
-  if (info.duration > 0) a.timestamps.end = Math.round(start + info.duration * 1000 / rate);
+  if (LINE[info.line] !== undefined) a.status_display_type = LINE[info.line];
+  if (info.paused) {   // paused: the status stays, with a "Paused" circle and no moving time
+    a.assets.small_image = PAUSED_ICON; a.assets.small_text = 'Paused'; a.state = clip('Paused · ' + a.state.trim(), 'Paused');
+  } else if (info.timeline !== false) {   // the progress bar: the time gone and the time left
+    const start = Math.round(now - (info.position || 0) * 1000 / rate);
+    a.timestamps = { start };
+    if (info.duration > 0) a.timestamps.end = Math.round(start + info.duration * 1000 / rate);
+  }
+  if (okUrl(info.art) && !info.paused) { a.assets.small_image = 'wave'; a.assets.small_text = clip(credit, 'Wave.mp4'); }   // (the song's cover is big: the Wave picture goes in the circle)
   return a;
 }
 
-module.exports = { DiscordPresence, activityFor, encode, OP, BUTTONS };
+module.exports = { DiscordPresence, activityFor, encode, OP, BUTTONS, LINE };

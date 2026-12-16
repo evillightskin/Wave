@@ -34,6 +34,20 @@ Other people see them on your profile; Discord never shows you your own buttons,
 Wave sends the buttons itself (`discord.js` just checks them), so later changes to them come with the normal
 automatic updates — no new installer. (Since build 35 there is no song cover in the small circle any more.)
 
+## Installer 1.6.5
+
+- **Opening with the computer, fixed.** Older versions made start-up entries under other names, and turning the setting
+  off didn't remove them, so Wave still opened after signing in to Windows. Now Wave keeps exactly one entry (named
+  "Wave", started with `--autostart`), removes every other entry that starts Wave.exe (and any Wave shortcut in the
+  Start-up folder) each time it opens, and if it is ever started by the computer while the setting is off, it closes
+  straight away.
+- **Settings → Discord RPC.** The app sends what the settings ask for; `discord.js` turns it into the status: the status
+  line (`status_display_type`: Wave.mp4, the artist or the song), the progress bar, the song's cover (an online picture
+  the app finds by name and artist; the Wave picture goes in the small circle then), "Paused" with a pause circle
+  (`discord-paused.png` on the website), and the Discord / Download buttons (each can be turned off).
+- **Settings → About** shows this version (`--wave-version`) and has Check for updates (it runs the same update check
+  as start-up, then offers to restart).
+
 ## Linux and ChromeOS (installer 1.6.0; .rpm, .tar.gz and the ChromeOS Terminal install from 1.6.1)
 
 - **AppImage** — one file that runs on almost every Linux (Ubuntu, Fedora, Arch, openSUSE, Mint, SteamOS desktop…):

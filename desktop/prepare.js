@@ -9,7 +9,7 @@ for (const f of files) {
   fs.copyFileSync(src, path.join(to, f));
 }
 // extra files: copied when they are there (the app works without them, that part just isn't available)
-for (const f of ['cinema.js', 'widget.html']) { const src = path.join(from, f); if (fs.existsSync(src)) fs.copyFileSync(src, path.join(to, f)); else console.warn(`Note: ${f} is not in the repository`); }
+for (const f of ['cinema.js', 'widget.html', 'lang.js']) { const src = path.join(from, f); if (fs.existsSync(src)) fs.copyFileSync(src, path.join(to, f)); else console.warn(`Note: ${f} is not in the repository`); }
 console.log('Wave web files copied into desktop/web');
 // The installer's extra steps live in build/installer.nsh. GitHub's upload page can drop folders, so an installer.nsh
 // uploaded right next to this file is used as well: it is copied into build/ before every build.
