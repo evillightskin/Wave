@@ -29,6 +29,10 @@
     DeleteRegValue HKCU "${UNINSTALL_REGISTRY_KEY_2}" "UninstallString"
     DeleteRegValue HKCU "${UNINSTALL_REGISTRY_KEY_2}" "QuietUninstallString"
   !endif
+  ; Forget "keep the shortcuts as they are". With it, electron-builder does NOT make the Start menu and desktop shortcuts
+  ; again when an older Wave is already installed — so once they were gone, every new install left Wave with no shortcut:
+  ; it opened after installing, and after closing it there was nothing to open it with (and search couldn't find it).
+  DeleteRegValue HKCU "${INSTALL_REGISTRY_KEY}" "KeepShortcuts"
 !macroend
 
 ; 2) If the old version's own uninstaller stops early, carry on: the new files simply replace the old ones.
@@ -48,9 +52,19 @@
 ;    (or another antivirus) right after they're installed: that left a blank icon and a Wave that couldn't be found.
 ;    Instead of that, say what happened and open the page where it can be allowed.
 ; 5) Afterwards, tell Windows that shortcuts and icons changed, so Start and search show Wave with its icon right away.
+;    (Wave.exe now carries its icon in every size Windows uses — icon.ico — so it's never a blank file icon.)
 !macro customInstall
   DeleteRegValue HKCU "Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache" "$INSTDIR\Wave.exe.FriendlyAppName"
   DeleteRegValue HKCU "Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache" "$INSTDIR\Wave.exe.ApplicationCompany"
+  ; 4b) The Start menu shortcut (what search finds) and the desktop shortcut must be there. If not, make them.
+  ${IfNot} ${FileExists} "$newStartMenuLink"
+    CreateShortCut "$newStartMenuLink" "$INSTDIR\${APP_EXECUTABLE_FILENAME}" "" "$INSTDIR\${APP_EXECUTABLE_FILENAME}" 0 "" "" "${APP_DESCRIPTION}"
+    ClearErrors
+  ${EndIf}
+  ${IfNot} ${FileExists} "$newDesktopLink"
+    CreateShortCut "$newDesktopLink" "$INSTDIR\${APP_EXECUTABLE_FILENAME}" "" "$INSTDIR\${APP_EXECUTABLE_FILENAME}" 0 "" "" "${APP_DESCRIPTION}"
+    ClearErrors
+  ${EndIf}
   Sleep 1500
   ${IfNot} ${FileExists} "$INSTDIR\${APP_EXECUTABLE_FILENAME}"
     MessageBox MB_OK|MB_ICONEXCLAMATION "Wave was installed, but Windows Security (or your antivirus) removed Wave.exe straight away.$\r$\n$\r$\nIn Windows Security, open Virus & threat protection > Protection history, pick the Wave entry and choose Actions > Allow (or Restore). Then run this installer again." /SD IDOK

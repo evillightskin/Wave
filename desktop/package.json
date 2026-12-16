@@ -1,7 +1,7 @@
 {
   "name": "wave-desktop",
   "productName": "Wave",
-  "version": "1.6.3",
+  "version": "1.6.4",
   "description": "Wave",
   "author": {
     "name": "Nightmare"
@@ -34,7 +34,8 @@
     "win": {
       "target": [
         "nsis"
-      ]
+      ],
+      "icon": "icon.ico"
     },
     "nsis": {
       "oneClick": true,
@@ -42,7 +43,11 @@
       "shortcutName": "Wave",
       "artifactName": "Wave Setup.${ext}",
       "useZip": true,
-      "differentialPackage": false
+      "differentialPackage": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
     },
     "mac": {
       "target": [
