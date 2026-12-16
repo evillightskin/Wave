@@ -24,17 +24,23 @@ Play your own music anywhere — fully offline, no account service needed.
 
 1. Upload the new files over the old ones (same names).
 2. Each time you change anything, bump `VERSION` at the top of `sw.js` (e.g. `wave-mp4-v11` → `wave-mp4-v12`).
-3. In `index.html`, raise `BUILD` by one (the line `const APP_VERSION = 1, BUILD = 38;`). The computer app looks at this number to know an update is out, so keep the line written exactly like that.
+3. In `index.html`, raise `BUILD` by one (the line `const APP_VERSION = 1, BUILD = 39;`). The computer app looks at this number to know an update is out, so keep the line written exactly like that.
 4. The version people see is the line below it: `const RELEASE = '1.0';` — change it to `'1.1'`, `'1.2'`… when you want the Home screen to say "Release 1.1".
 5. Computers with the Wave app get the update by themselves within a few minutes of opening Wave.
 
 ## Themes
 
-Settings → Themes has two looks. **OG** is the original Wave. **Glass** has an icon sidebar (point at an icon to see its name), a big home box with the playing song's cover and your playlists in a row, frosted white glass panels with black text (it's a light theme since build 38), glassy buttons (no glow), a floating player bar the page scrolls behind, and Settings in two panes — categories on the left with a search box, one category on the right, and an X to close. Everything works the same in both; only the look changes. To rename a theme, change its name in the `THEMES` line of `index.html`. Glass has its own background color in Settings → Appearance (light colors only); white text picked for the dark look shows as black there, OLED mode only applies to OG, and a very light accent (like the standard cyan) is drawn a little deeper so it can be read on white. (An "Ambient" theme was tried in build 36 and taken out again in build 37; anyone who had it is moved to Glass.)
+Settings → Themes has two looks. **OG** is the original Wave. **Glass** has an icon sidebar (point at an icon to see its name), a big home box with the playing song's cover and your playlists in a row, dark glassy panels and buttons (no glow), a floating player bar the page scrolls behind, and Settings in two panes — categories on the left with a search box, one category on the right, and an X to close. Everything works the same in both; only the look changes. To rename a theme, change its name in the `THEMES` line of `index.html`. (Build 38 tried a light Glass; build 39 puts the dark one back. An "Ambient" theme was tried in build 36 and taken out in build 37.)
 
-## Signing in
+## Accounts, Community and Karaoke (build 39)
 
-There are no passwords: a username is just the name of a profile saved on the device. Typing the same username again opens the same profile.
+Wave uses the Supabase project in `wave-supabase-setup.sql` (see `SUPABASE-SETUP.md`). Only accounts, profiles, friends and karaoke rooms are kept there — music never leaves the device.
+
+- **Signing in**: after the start-up animation, Wave asks for a username and password, with **Forgot password?** and **Sign Up** at the bottom. Sign Up says straight away if a username is taken, then offers an optional recovery email (without one, a lost account can't be recovered; it can be added later in Settings → Account), then goes back to Sign in. "Forgot password?" sends a reset link if the account has a recovery email; the link opens the website, which asks for the new password. Accounts are made with a placeholder address (`username@users.wave-mp4.invalid`), so Supabase's "Confirm email" must be off.
+- The profile on a device (music, playlists, picture) belongs to the account with the same username, so nothing is lost when a profile from before accounts signs in. A profile that was already signed in keeps working offline; Community offers to make (or sign in to) its account.
+- **Community** (on by default): everyone on Wave (24 at a time, search by username), profiles, friend requests (accept/decline/cancel), friends. Your name, bio, favorite artist, favorite songs, colors, picture and banner are sent only when you change them.
+- **Karaoke** (Community → Karaoke): invite a friend from their profile or the Friends tab; rooms hold 6. **Take turns**: the host plays a song, it's cut into parts and the singer changes every part — only the singer's mic is heard — then everyone votes. **Sing-along**: everyone's mic is on and anyone can play a song. The words come from the song file (MP3 USLT/SYLT, M4A ©lyr, FLAC/OGG/Opus LYRICS) or an .lrc file added in the room; synced words light up in time. Mics and the song go person to person (WebRTC, Google's public STUN); the room's private Supabase channel only carries who's there, the words, the turns and the connection setup. Some school or work networks block person-to-person connections.
+- Nothing is checked on a timer: invites and requests are fetched once after signing in and whenever you open those tabs. The Supabase code library is loaded from jsDelivr (or unpkg) the first time something online is used.
 
 ## iPhone notes (why the player is built the way it is)
 
