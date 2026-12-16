@@ -458,36 +458,84 @@ body.is-playing .song.playing .eqm{display:flex}
 .ol-claim .soon{position:static;padding:34px 20px}
 .kr-start{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:14px 18px 4px;padding:16px;border-radius:calc(18px*var(--rk));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,transparent),color-mix(in srgb,var(--accent2) 16%,transparent));border:1px solid var(--line)}
 .kr-start>div{display:grid;gap:4px;max-width:440px}.kr-start b{font-size:17px}.kr-start small{color:var(--muted);line-height:1.45}
-.kr-room{padding:14px 18px 18px;display:grid;gap:14px}
+.kr-room{padding:14px 16px 18px;display:grid;gap:14px}
+#cmBody{container-type:inline-size}
 .kr-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.kr-head>div:first-child{flex:1;min-width:180px;display:grid;gap:2px}.kr-head b{font-size:18px}.kr-head small{color:var(--muted)}
 .kr-mode button[disabled]{opacity:.55;cursor:default}
-.kr-people{display:flex;gap:10px;flex-wrap:wrap}
-.kr-p{position:relative;width:86px;display:grid;justify-items:center;gap:4px;padding:10px 6px;border-radius:16px;background:var(--hover);border:1px solid var(--line);text-align:center}
-.kr-p b{font-size:12.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr-p small{font-size:10.5px;color:var(--muted)}
+/* the room: the stage, the player and the audience on the left; the queue / your songs on the right */
+.kr-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
+@container (max-width:700px){.kr-grid{grid-template-columns:minmax(0,1fr)}}
+.kr-main{display:grid;gap:12px;min-width:0}
+.kr-sec>small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 2px}
+.kr-stage-ppl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;min-height:118px;padding:14px;border-radius:calc(18px*var(--rk));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,transparent),color-mix(in srgb,var(--accent2) 13%,transparent));border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line))}
+.kr-empty{margin:0;color:var(--muted);font-size:13.5px;text-align:center}
+.kr-p{position:relative;width:84px;display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 4px;border-radius:16px;text-align:center}
+.kr-p .av{transition:box-shadow .2s}
+.kr-p b{font-size:12.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr-p small{font-size:10.5px;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kr-p.big{width:108px}.kr-p.big .av{width:64px;height:64px;font-size:24px}
+.kr-p.live .av{box-shadow:0 0 0 3px var(--bg,#05070d),0 0 0 5px var(--accent)}
 .kr-p.away{opacity:.45}
-.kr-p.sing{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
-.kr-p.add{cursor:pointer;border-style:dashed}.kr-p.add .av{background:var(--field);color:var(--accent)}
-.kr-mic{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent)}
-.kr-turn{padding:11px 14px;border-radius:14px;background:var(--hover);font-weight:700;display:flex;align-items:center;gap:8px}
-.kr-turn.me{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent);font-size:17px}
+.kr-p.add{cursor:pointer}.kr-p.add .av{background:var(--field);color:var(--accent);border:1.5px dashed var(--line)}
+.kr-mic,.kr-hand{position:absolute;top:4px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent)}
+.kr-p.big .kr-mic{right:14px}
+.kr-hand{left:10px;right:auto;background:#ffb547;color:#1b1205}
+.kr-mv{margin-top:3px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--field);border:1px solid var(--line);color:var(--muted)}
+.kr-mv:hover{color:var(--text)}.kr-mv.up{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}.kr-mv.hand{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.kr-aud{display:flex;gap:6px;flex-wrap:wrap}
+.kr-aud .kr-p .av{width:44px;height:44px}
+.kr-turn{padding:10px 12px 10px 14px;border-radius:14px;background:var(--hover);font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kr-turn>span{flex:1;min-width:160px}.kr-turn>svg{color:var(--accent)}
+.kr-turn.me{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
 .kr-note{margin:0;color:#ffb46b;font-size:13px}
-.kr-stage{border-radius:calc(18px*var(--rk));background:var(--field);border:1px solid var(--line);overflow:hidden}
-.kr-now{padding:12px 16px 10px;display:grid;gap:2px;border-bottom:1px solid var(--line)}.kr-now small{color:var(--muted)}
-.kr-prog{height:4px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}.kr-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.kr-words{height:260px;overflow-y:auto;padding:90px 18px;text-align:center;scrollbar-width:none;mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.kr-vote{padding:14px 16px;border-radius:16px;background:var(--hover);border:1px solid var(--line);display:grid;gap:10px;justify-items:start}
+.kr-vote ol{margin:0;padding-left:20px;display:grid;gap:4px}.kr-vote ol small{color:var(--muted)}
+/* now playing: the song, its words and the player */
+.kr-now{border-radius:calc(18px*var(--rk));background:var(--field);border:1px solid var(--line);overflow:hidden}
+.kr-np{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.kr-np .meta{flex:1;min-width:0;display:grid;gap:1px}.kr-np .meta b,.kr-np .meta small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr-np .meta small{color:var(--muted);font-size:12.5px}
+.kr-np .qicon{width:44px;height:44px;flex:none}
+.kr-np-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--hover);color:var(--muted);flex:none}
+.kr-gen{flex:none;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none}
+.kr-gen:hover{color:#ffef5f;border-color:#ffef5f}
+.kr-words{height:250px;overflow-y:auto;padding:95px 18px;text-align:center;scrollbar-width:none;mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .kr-words::-webkit-scrollbar{display:none}
 .kr-words p{margin:0;padding:6px 0;font-size:19px;font-weight:700;color:var(--muted);transition:color .25s,transform .25s;line-height:1.35}
 .kr-words p.on{color:var(--text);transform:scale(1.06)}
 .kr-words.plain{padding:18px;mask-image:none;-webkit-mask-image:none}.kr-words.plain p{color:var(--text);font-size:16px;font-weight:600}
-.kr-words.none{height:auto;padding:28px 18px;mask-image:none;-webkit-mask-image:none}.kr-words.none p{font-size:14px;font-weight:500}
-.kr-vote{padding:14px 16px;border-radius:16px;background:var(--hover);border:1px solid var(--line);display:grid;gap:10px;justify-items:start}
-.kr-vote ol{margin:0;padding-left:20px;display:grid;gap:4px}.kr-vote ol small{color:var(--muted)}
-.kr-ctl{flex-wrap:wrap}.kr-ctl .off{opacity:.65}
+.kr-words.none{height:auto;padding:26px 18px;mask-image:none;-webkit-mask-image:none;display:grid;justify-items:center;gap:12px}.kr-words.none p{font-size:14px;font-weight:500;padding:0}
+.kr-player{display:grid;gap:8px;padding:12px 14px 14px;border-top:1px solid var(--line)}
+.kr-seek{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.kr-seek span{min-width:34px}.kr-seek span:last-child{text-align:right}
+.kr-player input[type=range][disabled]{cursor:default;opacity:.55}
+.kr-btns{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;min-height:48px}
+.kr-playbtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);transition:transform .12s}
+.kr-playbtn:active{transform:scale(.94)}
+.kr-btns .iconbtn.on{color:var(--accent)}
+.kr-btns [disabled]{opacity:.35;cursor:default}
+.kr-vol{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:7px;color:var(--muted)}.kr-vol input{width:92px}
+@container (max-width:520px){.kr-btns{flex-wrap:wrap}.kr-vol{position:static;transform:none;flex-basis:100%;justify-content:center}.kr-vol input{width:min(220px,60%)}}
+.kr-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.kr-foot .off{opacity:.65}
 .kr-tip{margin:0;color:var(--muted);font-size:12px}
-.kr-songs,.kr-inv{max-height:min(52vh,420px);overflow-y:auto;display:grid;gap:4px}
-.kr-song{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;text-align:left}.kr-song:hover{background:var(--hover)}
-.kr-song .meta{display:grid;min-width:0}.kr-song .meta b,.kr-song .meta small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr-song .meta small{color:var(--muted);font-size:12.5px}
-.kr-song[hidden]{display:none}
+/* the side: the queue (or the turns) and your songs */
+.kr-side{border-radius:calc(18px*var(--rk));background:var(--field);border:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr);max-height:660px;min-height:320px;overflow:hidden;position:sticky;top:10px}
+@container (max-width:700px){.kr-side{position:static;max-height:460px}}
+.kr-stabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line)}
+.kr-stabs button{flex:1;padding:8px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted)}.kr-stabs button:hover{color:var(--text)}
+.kr-stabs button.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.kr-list{overflow-y:auto;padding:6px;display:grid;align-content:start;gap:2px}
+.kr-lbl{display:block;padding:8px 8px 4px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kr-q{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;text-align:left;min-width:0}
+.kr-q[role=button]{cursor:pointer}.kr-q[role=button]:hover{background:var(--hover)}
+.kr-q.now{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.kr-q.off{opacity:.55}
+.kr-q .qicon{width:38px;height:38px;flex:none}
+.kr-q .av{width:34px;height:34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;flex:none}.kr-q .av img{width:100%;height:100%;object-fit:cover}
+.kr-q .meta{flex:1;min-width:0;display:grid}.kr-q .meta b{font-size:13.5px}.kr-q .meta b,.kr-q .meta small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kr-q .meta small{color:var(--muted);font-size:12px}
+.kr-q .iconbtn{width:30px;height:30px;flex:none}
+.kr-eq,.kr-done{color:var(--accent);flex:none;display:grid;place-items:center;width:30px}
+.kr-hint{margin:0;padding:8px 10px;font-size:12.5px;color:var(--muted);line-height:1.4}
+.kr-search{margin:4px 4px 0;opacity:1;cursor:text;height:36px;min-width:0}
+.kr-inv{max-height:min(52vh,420px);overflow-y:auto;display:grid;gap:4px}
 /* Community: your profile button at the top, the people on Wave */
 .cm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cm-bar .page-title{margin:0}
@@ -512,7 +560,15 @@ body.is-playing .song.playing .eqm{display:flex}
 .cm-ghost .g-b{width:96px;height:30px;border-radius:999px;background:var(--field);flex:none}
 .cm-list>.soon{position:absolute;inset:0;padding:20px;align-content:center}
 .soon p{color:var(--muted);max-width:390px;line-height:1.5;margin:0}
-.cm-back{margin:0 0 10px}
+body.cm-on:not(.is-playing) #pbar{display:none!important}   /* on Community, a paused song's bar gets out of the way */
+.cm-back{margin:0 0 10px;gap:3px;padding:0 15px 0 9px}
+.cm-people>.cm-tabs:first-child{padding:12px 14px;align-items:center}
+/* someone's profile (and yours, when you're not editing it): the back button right above the card */
+.cm-view{width:100%;max-width:460px;margin:0 auto;display:grid;gap:10px;align-content:start;padding:0 0 30px}
+.cm-view>.cm-back{justify-self:start;margin:0}
+.cm-view .pc{max-width:none}
+.cm-view>.cm-edbtn{justify-self:center;margin-top:4px}
+.pc-acts:empty{display:none}
 /* your full profile: in the middle of the page (and the editor beside it while editing) */
 .cm-full{display:grid;justify-items:center;align-content:center;min-height:max(460px,calc(100vh - 190px));padding:0 0 30px}
 .cm-full .cm-top{margin-top:0;grid-template-columns:minmax(0,460px);width:100%;justify-content:center}
@@ -1403,6 +1459,7 @@ const $$ = s => [...document.querySelectorAll(s)];
    Icons
    ===================================================================== */
 const I = {
+  hand: '<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.83L7 15"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M9 21h6"/>',
   home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   list:'<path d="M3 6h12M3 12h12M3 18h7"/><circle cx="17" cy="18" r="3"/><path d="M20 18V6l2-.5"/>',
@@ -3130,7 +3187,7 @@ function tosHTML(){ return `
   <h3>4. Your account and profile</h3>
   <p>To use Wave.mp4 you sign in with a Wave account: a username and a password, and if you choose, a recovery email. Your account, the profile you choose to show (name, picture, banner, colors, bio, favorite artist and favorite songs), your friends and your karaoke rooms are kept on Wave's server (Supabase) so other people can see your profile and add you as a friend. Your password is stored only as a scrambled one-way code. Your recovery email is only used to send you password reset links, and is never shown to anyone. Your music, playlists, settings and usage numbers stay on your device. Be kind: you are responsible for what you put in your profile and for what you say or sing to others.</p>
   <h3>4b. Karaoke</h3>
-  <p>In a karaoke room, your microphone and any song you play are sent straight to the other people in that room (person to person, using WebRTC), not stored by Wave. Only friends you invite can join, and a room holds up to 6 people. Only share songs you have the right to share, and don't record other people without asking them.</p>
+  <p>In a karaoke room, your microphone and any song you play are sent straight to the other people in that room (person to person, using WebRTC), not stored by Wave. Only friends you invite can join, and a room holds up to 6 people. People in the audience only listen: their microphone isn't opened until they're on stage. To show the words, Wave sends the name and artist of the song you play (nothing else) to LRCLIB, a free lyrics library, unless the song file already has its words. Only share songs you have the right to share, and don't record other people without asking them.</p>
   <h3>5. Your files stay on your device</h3>
   <p>Your media is stored on the device you use, not on any server. If you clear your browser or app data, remove the app, reset Wave.mp4 or lose your device, your files may be lost. Backups are your responsibility: you can save a backup file in Settings, and a backup contains copies of your music, so only share it with people who have the right to those files.</p>
   <h3>6. Usage numbers</h3>
@@ -3151,7 +3208,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 39;
+const APP_VERSION = 1, BUILD = 40;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 const FEATURES = [
   'A black hole start-up animation — or your own video, trimmed in Wave — and your own start-up sound',
@@ -3171,7 +3228,7 @@ const FEATURES = [
   'Music volume up to 200% for quiet songs',
   'Wave accounts: sign in with a username and password, an optional recovery email, and “Forgot password?”',
   'Community: everyone on Wave, profiles, friends and friend requests',
-  'Karaoke: invite friends (up to 6), take turns or sing along, the words from your song files, and vote for the best singer',
+  'Karaoke like a stage: invite friends (up to 6), take turns (picked at random) or sing along, a shared queue and player, the words found by themselves, and a vote for the best singer',
   'Developer mode at the bottom of Settings (developers only)',
   '8D audio for any playlist',
   'Speed, pitch and reverb for any playlist (with Slowed + reverb and Nightcore presets)',
@@ -3254,7 +3311,7 @@ async function enterApp(id){
   if (!db && !DEMO) setTimeout(() => toast("This browser isn't letting Wave save — your music won't stay after closing", 5000), 800);
   await loadLibrary();
   Player.restore(); renderMilestones();
-  if (Online.on && !DEMO) { const a = curAcc(); if (a.sendPic) { setAcc({ sendPic: undefined }); pushPic('avatar'); pushProfile(true); } checkInbox(); }
+  if (Online.on && !DEMO) { const a = curAcc(); if (a.sendPic) { setAcc({ sendPic: undefined }); pushPic('avatar'); pushProfile(true); } checkInbox(); setTimeout(devBadgeSync, 1500); }
   if (S.welcome && S.welcome === S.user) { S.welcome = null; setTimeout(openInvite, 700); }   // a brand-new profile gets an invitation to the Discord server
 }
 function openInvite(){
@@ -3277,9 +3334,16 @@ function updateClock(){
   $('#dateDot').hidden = !(st.showDate && st.showTime);
   $('#dateLine').hidden = !(st.showDate || st.showTime);
 }
-function setPage(p){
+function setPage(p, sure){
+  const was = ($('.page.on')?.id || '').slice(5);
+  if (was === 'community' && p !== 'community' && Kara.room && !sure) {   // in a karaoke room: going to another tab takes you out of it
+    confirmBox('Leave karaoke?', 'Going to another tab takes you out of the room.', 'Leave', true).then(ok => { if (ok) { Kara.leave(true); setPage(p, true); } });
+    return;
+  }
   Sel.stop();
-  const was = ($('.page.on')?.id || '').slice(5); if (was && was !== p && p === 'settings') S.lastPage = was;
+  if (was && was !== p && p === 'settings') S.lastPage = was;
+  if (was === 'community' && p !== 'community' && !DEMO) Net.sleep();   // (Community is the only part of Wave that uses the internet)
+  document.body.classList.toggle('cm-on', p === 'community');
   $$('.nav button[data-page]').forEach(b => b.classList.toggle('on', b.dataset.page === p));
   $$('.page').forEach(pg => pg.classList.toggle('on', pg.id === 'page-' + p));
   $('#content').scrollTop = 0;
@@ -4754,7 +4818,7 @@ document.addEventListener('click', async e => {
     case 'myProfile': S.cmView = 'me'; S.profEdit = false; refreshProfile(); $('#content').scrollTop = 0; break;
     case 'cmBack': S.cmView = 'home'; S.profEdit = false; refreshProfile(); $('#content').scrollTop = 0; break;
     case 'devKey': devKeyModal(); break;
-    case 'devOff': store.del('dev'); DEV.on = false; DEV.user = null; rerenderKeepScroll(); toast('Developer mode is off'); break;
+    case 'devOff': store.del('dev'); DEV.on = false; DEV.user = null; devBadgeSync(); rerenderKeepScroll(); toast('Developer mode is off'); break;
     case 'profEdit': S.profEdit = true; refreshProfile(); break;
     case 'profDone': S.profEdit = false; refreshProfile(); break;
     case 'profPic': pickFile(PIC_TYPES, f => profPicture('avatar', f)); break;
@@ -5290,7 +5354,8 @@ list.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id ===
    you've been a member. Kept with the account on this device and in "Back up everything". It can only be changed in the Community tab. ----- */
 const BIO_MAX = 160, FAV_MAX = 5, PIC_TYPES = 'image/*,.png,.jpg,.jpeg,.webp,.gif,.avif,.bmp';
 // Badges (icon = the inside of a 24×24 line drawing). They're never taken from backups or from what's saved in an
-// account, so they can't be copied in — for now the only one is Developer, from developer mode.
+// account, so they can't be copied in — for now the only one is Developer, from developer mode (with a Wave account it
+// also shows on your profile for everyone: the server checks the key before it adds it).
 const BADGES = {
   developer: { name: 'Developer', color: '#8b7bff', icon: '<path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/>' },
 };
@@ -5299,6 +5364,14 @@ const BADGES = {
 // Developer badge — that's all it does for now.
 const DEV = { salt: 'a6033ecfdc1d5905fad07a148d31d29f', iter: 250000, hash: '28bf265e46228b5a07a7144fe1e3124ebebb3782a5d0c07d4849341ec9ad59bc', on: false, user: null, badges: ['developer'] };
 const devOn = () => DEV.on && DEV.user === S.user;
+// With a Wave account, the badge shows on your profile for everyone. The server checks the key itself (it keeps only a
+// one-way fingerprint of it), so nobody can give themselves the badge. Sent only when it changes.
+async function devBadgeSync(){
+  if (!Online.on || DEMO) return; const a = curAcc(); if (!a) return;
+  const want = devOn(), d = store.get('dev');
+  if (!!a.devBadge === want) return;
+  try { const r = await Net.devBadge(want ? d && d.key : null, want); if (r === 'on' || r === 'off') setAccQuiet({ devBadge: r === 'on' }); } catch (e) {}
+}
 const badgesOf = id => (DEV.on && DEV.user === id ? DEV.badges : []).filter(b => BADGES[b]);
 async function devMatch(key){
   try {
@@ -5331,7 +5404,7 @@ function devKeyModal(){
     go.disabled = true; go.textContent = 'Checking…';
     const ok = await devMatch(d);
     if (!ok) { if (++devTries >= 5) { devTries = 0; devWait = Date.now() + 30000; } go.disabled = false; go.innerHTML = `${ic('devkey', 16)}Unlock`; return no("That key isn't right"); }
-    store.set('dev', { user: S.user, key: d }); DEV.on = true; DEV.user = S.user; devTries = 0;
+    store.set('dev', { user: S.user, key: d }); DEV.on = true; DEV.user = S.user; devTries = 0; devBadgeSync();
     closeModal(); rerenderKeepScroll(); toast('Developer mode is on');
   };
   setTimeout(() => inp.focus(), 60);
@@ -5341,8 +5414,9 @@ const favSongs = acc => (Array.isArray(acc?.favs) ? acc.favs : []).map(mediaById
 const isHex = c => /^#[0-9a-f]{6}$/i.test(c || '');
 const profCols = acc => { const c = Array.isArray(acc?.pcol) ? acc.pcol : []; return [isHex(c[0]) ? c[0].toLowerCase() : '#5865f2', isHex(c[1]) ? c[1].toLowerCase() : '#0f1225']; };
 const profMode = acc => acc?.pstyle === 'image' ? (pbgURL ? 'pic' : '') : acc?.pstyle === 'colors' ? 'theme' : '';
+function setAccQuiet(o){ const all = accounts(); if (all[S.user]) { Object.assign(all[S.user], o); saveAccounts(all); } }   // (no syncing)
 function setAcc(o){ const all = accounts(); if (!all[S.user]) return; Object.assign(all[S.user], o); saveAccounts(all);
-  if (['name', 'bio', 'favs', 'pcol', 'pstyle', 'favArtist'].some(k => k in o)) pushProfile(); if ('avatar' in o) pushPic('avatar'); if ('banner' in o) pushPic('banner'); }
+  if (['name', 'bio', 'favs', 'pcol', 'pstyle', 'favArtist'].some(k => k in o)) pushProfile(); if ('avatar' in o) pushPic('avatar'); if ('banner' in o) pushPic('banner'); if ('pbg' in o || 'pstyle' in o) pushPic('background'); }
 let bannerURL = null, pbgURL = null;
 async function loadBanner(){   // the banner and the background picture
   [bannerURL, pbgURL].forEach(u => { if (u) URL.revokeObjectURL(u); }); bannerURL = pbgURL = null;
@@ -5393,6 +5467,7 @@ function renderCommunity(){
   const acc = curAcc() || {};
   if (S.cmView === 'me') {   // your full profile (later the same view shows anyone you tap in the list)
     const ed = !!S.profEdit && !DEMO;
+    if (!ed) { pg.innerHTML = `<div class="cm-view"><button class="btn sm ghost cm-back" data-act="cmBack">${ic('back', 16)}${esc(tabName('community'))}</button>${profileCardHTML(acc)}${DEMO ? '' : `<button class="btn sm primary cm-edbtn" data-act="profEdit">${ic('edit', 16)}Edit profile</button>`}</div>`; return; }
     pg.innerHTML = `<button class="btn sm ghost cm-back" data-act="cmBack">${ic('back', 16)}${esc(tabName('community'))}</button>
       <div class="cm-full${ed ? ' editing' : ''}"><div class="cm-top${ed ? ' editing' : ''}"><div class="cm-me">${profileCardHTML(acc)}${ed ? '' : `<button class="btn sm primary" data-act="profEdit">${ic('edit', 16)}Edit profile</button>`}</div>${ed ? profEditorHTML(acc) : ''}</div></div>`;
     const t = $('#profBio'); if (t) fitBio(t);
@@ -5501,7 +5576,7 @@ document.addEventListener('click', e => {
     setAcc({ pstyle: v === 'default' ? '' : v, ...(v === 'colors' && !Array.isArray(acc.pcol) ? { pcol: profCols(acc) } : {}) }); refreshProfile();   // (Picture shows an upload button — your files open only when you click it)
   }
 });
-/* ----- Lyrics: read the words that come inside a song file (MP3, M4A, FLAC, OGG/Opus) or from an .lrc file ----- */
+/* ----- Lyrics: read the words that come inside a song file (MP3, M4A, FLAC, OGG/Opus) or from timed LRC text ----- */
 // Result: { lines: [{ t: seconds or null, text }], synced: true when every line has a time }  ·  null when there are none.
 const Lyrics = (() => {
   const td = (bytes, enc) => { try { return new TextDecoder(enc).decode(bytes); } catch (e) { return ''; } };
@@ -5649,6 +5724,8 @@ const Net = (() => {
   }
   const offline = e => !navigator.onLine || /fetch|network|offline|load failed|timed? ?out|ERR_/i.test(String(e && (e.message || e)));
   const why = (e, fallback) => offline(e) ? NO_NET : (fallback || (e && e.message) || 'Something went wrong. Try again in a moment.');
+  // Leaving Community: nothing stays connected (no live connection, no sign-in refreshing) until you come back.
+  function sleep(){ if (!cl) return; try { cl.realtime.disconnect(); } catch (e) {} try { cl.auth.stopAutoRefresh(); } catch (e) {} }
   async function rpc(fn, args){ const c = await client(); const { data, error } = await c.rpc(fn, args || {}); if (error) throw error; return data; }
   async function session(){ try { const c = await client(); const { data } = await c.auth.getSession(); return data && data.session || null; } catch (e) { return null; } }
   async function myId(){ const s = await session(); return s && s.user ? s.user.id : null; }
@@ -5702,7 +5779,8 @@ const Net = (() => {
   }
   async function person(id){ const c = await client(); const { data, error } = await c.from('profiles').select('*').eq('id', id).single(); if (error) throw error; return data; }
   return {
-    client, rpc, session, myId, me, available, signIn, signUp, signOut, emailInfo, addEmail, forgot, setPassword, saveProfile, uploadPic, people, person, why, PAGE,
+    client, rpc, sleep, session, myId, me, available, signIn, signUp, signOut, emailInfo, addEmail, forgot, setPassword, saveProfile, uploadPic, people, person, why, PAGE,
+    devBadge: (key, on) => rpc('set_developer_badge', { p_key: key || null, p_on: !!on }),
     friends: () => rpc('my_friends'), addFriend: id => rpc('send_friend_request', { p_to: id }), accept: id => rpc('accept_friend_request', { p_from: id }), unfriend: id => rpc('remove_friend', { p_other: id }),
     kCreate: mode => rpc('karaoke_create', { p_mode: mode }), kInvite: (room, id) => rpc('karaoke_invite', { p_room: room, p_friend: id }), kInvites: () => rpc('karaoke_my_invites'),
     kRespond: (inv, yes) => rpc('karaoke_respond', { p_invite: inv, p_accept: yes }), kRoom: room => rpc('karaoke_room', { p_room: room }), kLeave: room => rpc('karaoke_leave', { p_room: room }),
@@ -5757,6 +5835,11 @@ async function pushPic(kind){
   try {
     if (kind === 'avatar' && a.avatar) await Net.uploadPic('avatar', await fitJpeg(a.avatar, 400));
     if (kind === 'banner') { const b = a.banner ? await DB.get('kv', 'banner.' + S.user) : null; if (b instanceof Blob) await Net.uploadPic('banner', await fitJpeg(b, 1200)); else await Net.saveProfile({ banner_url: null }); }
+    if (kind === 'background') {   // only sent again when the picture itself changed
+      const b = a.pstyle === 'image' && a.pbg ? await DB.get('kv', 'pbg.' + S.user) : null;
+      if (b instanceof Blob) { if (a.pbgSent !== a.pbg) { await Net.uploadPic('background', await fitJpeg(b, 900)); setAccQuiet({ pbgSent: a.pbg }); } }
+      else if (a.pbgSent) { await Net.saveProfile({ background_url: null }); setAccQuiet({ pbgSent: 0 }); }
+    }
   } catch (e) {}
 }
 
@@ -5955,7 +6038,10 @@ function relBtn(id, small){
   if (r === 'asked') return `<button class="btn${sm} primary" data-cm="accept" data-id="${id}">Accept</button><button class="btn${sm} ghost" data-cm="decline" data-id="${id}">Decline</button>`;
   return `<button class="btn${sm} primary" data-cm="add" data-id="${id}">${ic('plus', 15)}Add friend</button>`;
 }
-function personRow(p, extra){ return `<div class="cm-row-p" data-cm="open" data-id="${p.id || p.user_id}">${pAv(p)}<span class="who"><b>${pName(p)}</b><small>@${esc(p.username)}${p.favorite_artist ? ` · loves ${esc(p.favorite_artist)}` : ''}</small></span><span class="acts">${extra != null ? extra : relBtn(p.id || p.user_id, true)}</span></div>`; }
+function personRow(p, extra){
+  const id = p.id || p.user_id;
+  if (id && id === Online.acc?.uid) { const a = curAcc() || {}; p = { ...p, display_name: a.name || p.display_name, avatar_url: a.avatar || p.avatar_url }; }
+  return `<div class="cm-row-p" data-cm="open" data-id="${id}">${pAv(p)}<span class="who"><b>${pName(p)}</b><small>@${esc(p.username)}${p.favorite_artist ? ` · loves ${esc(p.favorite_artist)}` : ''}</small></span><span class="acts">${extra != null ? extra : relBtn(p.id || p.user_id, true)}</span></div>`; }
 function cmNotOnline(){
   return `<div class="cm-people glass ol-claim"><div class="soon small"><div class="soon-ic">${ic('people', 30)}</div><b>Make your Wave account</b><p>Add friends, see everyone's profiles and sing karaoke together. Your music stays on this device.</p>
     <div class="btnrow" style="justify-content:center;margin-top:12px"><button class="btn primary" data-ol="claim">Make your account</button><button class="btn ghost" data-ol="claimIn">Sign in</button></div></div></div>`;
@@ -5980,14 +6066,15 @@ function cmKaraokeHTML(){
   if (Kara.room) return Kara.html();
   if (CM.invites === null && !CM.loading && !CM.err) setTimeout(() => cmLoad('karaoke'));
   const inv = CM.invites || [];
-  return `<div class="kr-start"><div><b>Karaoke</b><small>Sing with your friends — up to 6 in a room. Songs come from the library of whoever plays them; the words come from the song file (or an .lrc file you add).</small></div>
+  return `<div class="kr-start"><div><b>Karaoke</b><small>Sing with your friends — up to 6 in a room, like a stage: people on stage are heard, everyone else listens. Take turns: Wave picks who sings at random. Sing-along: the host brings people up. The words show up by themselves.</small></div>
       <div class="btnrow"><button class="btn primary" data-kr="new" data-mode="rounds">${ic('mic', 16)}Start a room — take turns</button><button class="btn ghost" data-kr="new" data-mode="free">Start a sing-along</button></div></div>
     <div class="cm-sec"><small>Invites${inv.length ? ' · ' + inv.length : ''}</small>${inv.map(i => `<div class="cm-row-p">${pAv({ avatar_url: i.from_avatar_url, display_name: i.from_display_name, username: i.from_username })}<span class="who"><b>${esc(i.from_display_name || i.from_username)}</b><small>${i.mode === 'free' ? 'Sing-along' : 'Taking turns'} · ${i.people} in the room</small></span><span class="acts"><button class="btn sm primary" data-kr="join" data-id="${i.invite_id}">Join</button><button class="btn sm ghost" data-kr="decline" data-id="${i.invite_id}">Decline</button></span></div>`).join('') || `<p class="cm-empty">No invites right now. Friends can invite you from your profile.</p>`}</div>`;
 }
 function cmPersonHTML(){
   const p = CM.person; if (!p) return `<p class="cm-empty">Loading…</p>`;
-  const favs = Array.isArray(p.favorite_songs) ? p.favorite_songs : [], since = memberSince(Date.parse(p.created_at)), col = p.color1 && p.color2 ? `--c1:${p.color1};--c2:${p.color2}` : '';
-  return `<div class="pc glass${col ? ' theme' : ''}" style="${col}"><div class="pc-banner"${p.banner_url ? ` style="background-image:url('${esc(p.banner_url)}')"` : ''}></div>
+  const favs = Array.isArray(p.favorite_songs) ? p.favorite_songs : [], since = memberSince(Date.parse(p.created_at));
+  const mode = p.background_url ? 'pic' : p.color1 && p.color2 ? 'theme' : '', style = mode === 'pic' ? `background-image:url('${esc(p.background_url)}')` : mode === 'theme' ? `--c1:${p.color1};--c2:${p.color2}` : '';
+  return `<div class="pc glass${mode ? ' ' + mode : ''}" style="${style}"><div class="pc-banner"${p.banner_url ? ` style="background-image:url('${esc(p.banner_url)}')"` : ''}></div>
     <div class="pc-av">${p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="">` : esc(initial(p.display_name || p.username))}</div>
     <div class="pc-in"><div class="pc-name"><span>${pName(p)}</span></div><small class="pc-user">@${esc(p.username)}</small>
       ${Array.isArray(p.badges) && p.badges.length ? `<div class="prof-badges big">${p.badges.filter(b => BADGES[b]).map(badgeHTML).join('')}</div>` : ''}
@@ -6002,7 +6089,7 @@ function cmPersonHTML(){
 function renderCommunityOnline(pg){
   const acc = curAcc() || {}, t = CM.tab;
   if (S.cmView && S.cmView.startsWith('user:')) {
-    pg.innerHTML = `<button class="btn sm ghost cm-back" data-cm="back">${ic('back', 16)}${esc(tabName('community'))}</button><div class="cm-full"><div class="cm-top"><div class="cm-me">${cmPersonHTML()}</div></div></div>`; return;
+    pg.innerHTML = `<div class="cm-view"><button class="btn sm ghost cm-back" data-cm="back">${ic('back', 16)}${esc(tabName('community'))}</button>${cmPersonHTML()}</div>`; return;
   }
   const n = Online.inbox;
   pg.innerHTML = `<div class="cm-bar"><h1 class="page-title">${esc(tabName('community'))}</h1>
@@ -6031,7 +6118,7 @@ document.addEventListener('click', async e => {
   const k = b.dataset.cm, id = b.dataset.id;
   if (k !== 'open') e.stopPropagation();
   if (k === 'tab') { CM.tab = b.dataset.tab; CM.err = ''; if (CM.tab === 'karaoke' && !Kara.room) CM.invites = null; if (CM.tab === 'friends') CM.friends = null; paintCM(); return; }
-  if (k === 'open') { if (e.target.closest('button')) return; return openPerson(id); }
+  if (k === 'open') { if (e.target.closest('button')) return; if (id === Online.acc?.uid) { S.cmView = 'me'; S.profEdit = false; refreshProfile(); $('#content').scrollTop = 0; return; } return openPerson(id); }
   if (k === 'back') { S.cmView = null; CM.person = null; paintCM(); return; }
   if (k === 'more') return cmLoad('more');
   if (k === 'retry') { CM.err = ''; CM.list = CM.tab === 'people' ? null : CM.list; CM.friends = CM.tab === 'friends' ? null : CM.friends; CM.invites = CM.tab === 'karaoke' ? null : CM.invites; paintCM(); return; }
@@ -6041,106 +6128,262 @@ document.addEventListener('click', async e => {
 });
 
 /* =====================================================================
-   Karaoke
-   Rounds ("take turns"): the host plays a song; the song is cut into parts and the singer changes at each part — only
-   that person's microphone is heard. At the end everyone votes for whoever sang best.
-   Sing-along: everyone's microphone is on; anyone can play one of their songs.
-   The room's state is saved on the server only when it changes; everything live (who's there, the words, the turns, the
-   connection setup) goes through the room's private channel; sound goes person to person.
+   Karaoke — like a stage. The people on stage are heard; everyone else is the audience and only listens.
+   Take turns: Wave picks someone at random and puts them on stage; they play one of their songs and sing it, then the
+   next person is picked, until everyone has had a turn. Then everyone votes for who sang best.
+   Sing-along: the host brings people up to the stage (the audience can raise a hand). Everyone on stage is heard and
+   can add songs to the queue. People who join are in the audience until the host brings them up.
+   The room's state is kept by the host and saved on the server only when it changes; everything live (who's here,
+   the queue, the words, the connection setup) goes through the room's private channel; sound goes person to person.
    ===================================================================== */
+// The words: from the song file if it has them, otherwise looked up on LRCLIB — a free, open library of song words
+// with timings, made for music players. Looked up once per song and kept on this device.
+const LyricsNet = (() => {
+  const API = 'https://lrclib.net/api/', HDR = { 'Lrclib-Client': 'Wave.mp4 (https://evillightskin.github.io/Wave/)' };
+  const clean = t => String(t || '').replace(/\.(mp3|m4a|aac|flac|wav|ogg|opus|webm|mp4)$/i, '')
+    .replace(/\s*[\(\[][^\)\]]*\b(official|lyrics?|audio|video|visuali[sz]er|explicit|clean|remaster(ed)?|hd|4k|mv)\b[^\)\]]*[\)\]]/ig, '')
+    .replace(/\s*[\(\[]?\b(feat\.?|ft\.?|featuring)\s[^\)\]]*[\)\]]?/i, '').replace(/\s+/g, ' ').trim();
+  async function get(path){
+    const go = async headers => { const c = new AbortController(), t = setTimeout(() => c.abort(), 9000); try { return await fetch(API + path, { headers, signal: c.signal, cache: 'no-store' }); } finally { clearTimeout(t); } };
+    let r; try { r = await go(HDR); } catch (e) { r = await go({}); }   // (if the name header isn't allowed, ask without it)
+    if (r.status === 404) return null; if (!r.ok) throw new Error('lyrics ' + r.status); return r.json();
+  }
+  const toLines = rec => !rec ? null : rec.instrumental ? { lines: [], synced: false, instrumental: true }
+    : (rec.syncedLyrics && Lyrics.parseText(rec.syncedLyrics)) || (rec.plainLyrics && Lyrics.parseText(rec.plainLyrics)) || null;
+  async function find(m, dur){
+    const key = 'lyr.' + m.id; let c = null; try { c = await DB.get('kv', key); } catch (e) {}
+    if (c && (c.lines || Date.now() - c.at < 3 * 864e5)) return c.lines ? c : null;   // (nothing found last time: look again after 3 days)
+    const title = clean(m.title), artist = m.artist === 'Unknown artist' ? '' : clean(m.artist), d = Math.round(dur || m.duration || 0); if (!title) return null;
+    let rec = null;
+    try {
+      if (artist) rec = await get('get?' + new URLSearchParams({ track_name: title, artist_name: artist, ...(d > 0 && d <= 3600 ? { duration: d } : {}) }));
+      if (!rec || (!rec.syncedLyrics && !rec.instrumental)) {
+        const list = await get('search?' + new URLSearchParams(artist ? { track_name: title, artist_name: artist } : { q: title })) || [];
+        const near = x => !d || !x.duration || Math.abs(x.duration - d) <= 4;
+        rec = list.find(x => x.syncedLyrics && near(x)) || (rec && rec.plainLyrics ? rec : null) || list.find(x => x.plainLyrics && near(x)) || rec;
+      }
+    } catch (e) { return null; }   // (offline, or the library didn't answer: not remembered, so it's tried again next time)
+    const l = toLines(rec), save = l ? { lines: l.lines.slice(0, 400), synced: !!l.synced, instrumental: !!l.instrumental, src: 'lrclib', at: Date.now() } : { at: Date.now() };
+    try { await DB.put('kv', save, key); } catch (e) {}
+    return l ? save : null;
+  }
+  const genius = m => 'https://genius.com/search?q=' + encodeURIComponent((clean(m.title) + ' ' + (m.artist === 'Unknown artist' ? '' : clean(m.artist))).trim());
+  return { find, genius, clean };
+})();
+
 const Kara = (() => {
-  const K = { room: null, host: null, mode: 'rounds', members: [], here: {}, ch: null, me: null, peers: new Map(), mic: null, micOn: true, micErr: '',
-    song: null, pos: { t: 0, at: 0, playing: false }, share: null, state: { phase: 'idle' }, round: 0, ctx: null, raf: 0, voted: null, results: null, streams: {} };
+  const K = { room: null, host: null, mode: 'rounds', members: [], here: {}, ch: null, live: false, me: null, peers: new Map(), mic: null, micAsk: null, micOn: true, micErr: '',
+    song: null, pos: { t: 0, at: 0, playing: false }, share: null, starting: null, state: {}, round: 0, ctx: null, raf: 0, voted: null, results: null, streams: {},
+    side: 'queue', q: '', vol: 0.9, seeking: false, joinedAt: 0, meta: '' };
+  try { const v = +store.get('karaVol'); if (isFinite(v) && v >= 0 && v <= 1 && store.get('karaVol') !== null) K.vol = v; } catch (e) {}
   const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
   const myName = () => (curAcc() || {}).name || Online.acc?.username || '';
-  const member = id => K.members.find(m => m.id === id) || (K.here[id] ? { id, display_name: K.here[id].name, username: K.here[id].name } : { id, display_name: '…' });
-  const isHost = () => K.host && K.host === K.me;
-  const send = (event, payload) => { if (K.ch) try { K.ch.send({ type: 'broadcast', event, payload: { ...payload, from: K.me } }); } catch (e) {} };
-  const paint = () => { if (CM.tab === 'karaoke') paintCM(); else { const b = document.querySelector('[data-tab="karaoke"]'); if (b) paintCM(); } };
+  const member = id => id === K.me ? { id, display_name: myName(), avatar_url: (curAcc() || {}).avatar || null }
+    : K.members.find(m => m.id === id) || (K.here[id] ? { id, display_name: K.here[id].name, username: K.here[id].name } : { id, display_name: '…' });
+  const nameOf = id => id === K.me ? 'You' : member(id).display_name || member(id).username || '…';
+  const isHost = () => !!K.host && K.host === K.me;
+  const present = id => !!id && (id === K.me || !!K.here[id]);
+  const everyone = () => [...new Set([K.host, ...K.members.map(m => m.id)])].filter(Boolean);
+  const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  const pick = a => a[crypto.getRandomValues(new Uint32Array(1))[0] % a.length];
+  const send = (event, payload) => { if (K.ch && K.live) try { K.ch.send({ type: 'broadcast', event, payload: { ...payload, from: K.me } }); } catch (e) {} };
   async function audioCtx(){ if (!K.ctx) K.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (K.ctx.state === 'suspended') try { await K.ctx.resume(); } catch (e) {} return K.ctx; }
+  const blank = mode => ({ stage: [], hands: [], queue: [], now: null, repeat: false, ...(mode === 'free' ? {} : { phase: 'idle', singer: null, sung: [] }) });
+  function norm(st, mode){
+    const o = { ...blank(mode), ...(st && typeof st === 'object' ? st : {}) };
+    ['stage', 'hands', 'queue', 'sung'].forEach(k => { if (k in o && !Array.isArray(o[k])) o[k] = []; });
+    if (o.now && typeof o.now !== 'object') o.now = null;
+    return o;
+  }
+  // who's heard, who may use the player
+  const onStage = id => K.mode === 'free' ? K.state.stage.includes(id) : K.state.phase === 'singing' && K.state.singer === id;
+  const canControl = id => !!id && (id === K.host || (K.mode === 'free' ? K.state.stage.includes(id) : K.state.singer === id));
+  const canPlay = () => K.mode === 'free' ? K.state.stage.includes(K.me) : K.state.phase === 'singing' && K.state.singer === K.me;
+
+  // repainting keeps your place in the side list and in the search box
+  function paint(){
+    const pg = $('#page-community'), v = S.cmView || ''; if (!pg || !pg.classList.contains('on') || CM.tab !== 'karaoke' || v === 'me' || v.startsWith('user:')) return;
+    const list = $('.kr-list'), y = list ? list.scrollTop : 0, q = document.activeElement && document.activeElement.id === 'krQ' ? $('#krQ').selectionStart : -1;
+    paintCM();
+    const l2 = $('.kr-list'); if (l2) l2.scrollTop = y;
+    if (q >= 0 && $('#krQ')) { $('#krQ').focus(); $('#krQ').setSelectionRange(q, q); }
+  }
+
   // ---- joining and leaving ----
   async function enter(room){
     if (K.room === room) { CM.tab = 'karaoke'; paintCM(); return; }
     if (K.room) await leave(true);
     const info = await Net.kRoom(room); if (!info) { toast("That room isn't there any more"); return; }
     const s = await Net.session(); if (!s) return toast('Sign in again to use Karaoke');
-    K.room = room; K.me = s.user.id; K.host = info.host; K.mode = info.mode; K.members = info.members || []; K.round = info.round || 0; K.state = Object.assign({ phase: 'idle' }, info.state || {});
-    K.song = null; K.results = null; K.voted = null; K.here = {}; K.micErr = '';
+    try { Player.pause(); } catch (e) {}   // (your own music stops while you're in a room)
+    Object.assign(K, { room, me: s.user.id, host: info.host, mode: info.mode, members: info.members || [], round: info.round || 0, state: norm(info.state, info.mode),
+      song: null, results: null, voted: null, here: {}, micErr: '', joinedAt: 0, side: 'queue', q: '', live: false, meta: '', streams: {} });
+    if (isHost() && K.mode === 'free' && !K.state.stage.length) K.state.stage = [K.me];   // a new sing-along: the host starts on stage
     CM.tab = 'karaoke'; paint();
-    // your microphone (sound people hear) — if it isn't allowed you can still listen
-    try { K.mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
-    catch (e) { K.mic = null; K.micErr = /denied|NotAllowed/i.test(String(e && (e.name || e.message))) ? 'Microphone blocked — allow it for Wave to sing' : 'No microphone found — you can still listen'; }
-    applyMic();
     const c = await Net.client(); try { c.realtime.setAuth(s.access_token); } catch (e) {} try { c.auth.startAutoRefresh(); } catch (e) {}
     const ch = c.channel('karaoke:' + room, { config: { private: true, broadcast: { self: false }, presence: { key: K.me } } }); K.ch = ch;
-    ch.on('presence', { event: 'sync' }, () => { K.here = {}; const st = ch.presenceState(); for (const id in st) K.here[id] = st[id][0] || {}; syncPeers(); paint(); });
+    ch.on('presence', { event: 'sync' }, () => { K.here = {}; const st = ch.presenceState(); for (const id in st) K.here[id] = st[id][0] || {}; syncPeers(); hostTidy(); paint(); });
     ch.on('broadcast', { event: 'rtc' }, ({ payload }) => onSignal(payload));
     ch.on('broadcast', { event: 'room' }, ({ payload }) => onRoom(payload));
     ch.on('broadcast', { event: 'song' }, ({ payload }) => onSong(payload));
+    ch.on('broadcast', { event: 'req' }, ({ payload }) => { if (payload.to === K.me) handle(payload.from, payload); });
+    ch.on('broadcast', { event: 'ctl' }, ({ payload }) => { if (payload.to === K.me) control(payload, payload.from); });
     ch.on('broadcast', { event: 'pos' }, ({ payload }) => { if (K.song && payload.from === K.song.by) { K.pos = { t: payload.t, at: performance.now(), playing: payload.playing }; tick(); } });
     ch.on('broadcast', { event: 'hello' }, ({ payload }) => {
       if (payload.to === K.me || !payload.to) { K.streams[payload.from] = payload.streams || {}; applyMutes(); }
       if (!payload.to) {   // someone new: tell them what you send, the song you're playing, and (host) the room
         sayHello(payload.from);
-        if (K.share && K.song && K.song.by === K.me) { send('song', { song: K.song }); send('pos', { t: K.share.a.currentTime, playing: !K.share.a.paused }); }
+        if (K.share && K.share.a && K.song && K.song.by === K.me) { send('song', { song: K.song }); send('pos', { t: K.share.a.currentTime, playing: !K.share.a.paused }); }
         if (isHost()) pushRoom();
       }
     });
     ch.subscribe(async st => {
-      if (st === 'SUBSCRIBED') { try { await ch.track({ name: myName(), mic: !!K.mic }); } catch (e) {} sayHello(); if (isHost()) pushRoom(); }
+      if (st === 'SUBSCRIBED') { K.live = true; K.joinedAt = Date.now(); setTimeout(hostTidy, 3200); trackMe(true); sayHello(); if (isHost()) pushRoom(true); }
       if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { toast("Couldn't connect to the room — check your internet"); }
     });
     window.addEventListener('pagehide', leaveOnClose);
+    applyStage();
   }
   async function leave(quiet){
     const room = K.room; if (!room) return;
     stopShare(true);
     for (const id of [...K.peers.keys()]) dropPeer(id);
-    if (K.mic) K.mic.getTracks().forEach(t => t.stop()); K.mic = null;
-    if (K.ch) { try { await K.ch.untrack(); } catch (e) {} try { const c = await Net.client(); await c.removeChannel(K.ch); } catch (e) {} } K.ch = null;
-    try { const c = await Net.client(); c.auth.stopAutoRefresh(); } catch (e) {}
+    dropMic();
+    if (K.ch) { try { await K.ch.untrack(); } catch (e) {} try { const c = await Net.client(); await c.removeChannel(K.ch); } catch (e) {} } K.ch = null; K.live = false;
+    Net.sleep();   // (nothing stays connected)
     window.removeEventListener('pagehide', leaveOnClose);
-    Object.assign(K, { room: null, host: null, members: [], here: {}, song: null, state: { phase: 'idle' }, results: null, voted: null, streams: {} });
+    Object.assign(K, { room: null, host: null, members: [], here: {}, song: null, state: {}, results: null, voted: null, streams: {}, starting: null });
     cancelAnimationFrame(K.raf);
     try { await Net.kLeave(room); } catch (e) {}
-    CM.invites = null; if (!quiet) { toast('You left the room'); paint(); }
+    CM.invites = null; if (!quiet) { toast('You left the room'); paintCM(); }
   }
   function leaveOnClose(){   // closing Wave while in a room: leave it (one small request that is allowed to finish after closing)
     const room = K.room; if (!room) return;
     try { const raw = JSON.parse(localStorage.getItem('wavenet-auth') || 'null'), tok = raw && (raw.access_token || (raw.currentSession && raw.currentSession.access_token));
       if (tok) fetch(SB.url + '/rest/v1/rpc/karaoke_leave', { method: 'POST', keepalive: true, headers: { apikey: SB.key, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_room: room }) }); } catch (e) {}
   }
-  // ---- the room (mode, whose turn, the vote) ----
+
+  // ---- the room: kept by the host; everyone else asks the host ----
   function onRoom(p){
     if (p.from !== K.host && p.host !== p.from) return;
-    if (p.host) K.host = p.host; if (p.mode) K.mode = p.mode; if (p.state) K.state = p.state; if (p.round != null) K.round = p.round;
-    if (p.results !== undefined) K.results = p.results; if (K.state.phase !== 'vote') K.voted = null;
+    if (p.host) K.host = p.host; if (p.mode) K.mode = p.mode; if (p.round != null) K.round = p.round;
+    if (p.state) K.state = norm(p.state, K.mode);
+    if (p.results !== undefined) K.results = p.results;
     if (p.members) K.members = p.members;
-    applyMic(); applyMutes(); paint();
+    react();
   }
   function pushRoom(save){
     if (!isHost()) return;
     send('room', { host: K.host, mode: K.mode, state: K.state, round: K.round, results: K.results, members: K.members });
     if (save) Net.kSave(K.room, K.state, K.round).catch(() => {});
-    applyMic(); applyMutes(); paint();
+    react();
   }
-  async function refreshMembers(){ try { const info = await Net.kRoom(K.room); if (info) { K.members = info.members || []; K.host = info.host; } } catch (e) {} paint(); }
+  function react(){
+    const n = K.state.now;
+    if (n && n.by === K.me) { if ((!K.share || K.share.q !== n.q) && K.starting !== n.q) startShare(n); }
+    else if (K.share || K.starting) stopShare(true);
+    if (!n) K.song = null;
+    if (K.state.phase !== 'vote') K.voted = null;
+    applyStage(); paint(); tick();
+  }
+  function request(kind, data){ const r = { kind, ...(data || {}) }; if (isHost()) handle(K.me, r); else if (K.host) send('req', { ...r, to: K.host }); }
+  function handle(from, r){
+    if (!isHost() || !from) return;
+    const st = K.state, free = K.mode === 'free', it = r.item;
+    const item = it && { q: String(it.q || rid()).slice(0, 16), by: from, id: String(it.id || '').slice(0, 80), title: String(it.title || '').slice(0, 120), artist: String(it.artist || '').slice(0, 120), dur: +it.dur || 0 };
+    const qi = st.queue.findIndex(x => x.q === r.q);
+    let ch = true;
+    switch (r.kind) {
+      case 'add': if (free && st.stage.includes(from) && item && st.queue.length < 30) { if (!st.now) st.now = item; else st.queue.push(item); } else ch = false; break;
+      case 'playnow': if (item && (free ? st.stage.includes(from) : st.phase === 'singing' && st.singer === from)) st.now = item; else ch = false; break;
+      case 'playq': if (qi >= 0 && free && canControl(from)) st.now = st.queue.splice(qi, 1)[0]; else ch = false; break;
+      case 'unq': if (qi >= 0 && (from === K.host || st.queue[qi].by === from)) st.queue.splice(qi, 1); else ch = false; break;
+      case 'next': if (canControl(from)) advance(); else ch = false; break;
+      case 'ended': if (st.now && st.now.q === r.q && st.now.by === from) advance(); else ch = false; break;
+      case 'repeat': if (canControl(from)) st.repeat = !!r.on; else ch = false; break;
+      case 'hand': if (free && !st.stage.includes(from)) { st.hands = st.hands.filter(x => x !== from); if (r.up) st.hands.push(from); } else ch = false; break;
+      default: ch = false;
+    }
+    if (ch) pushRoom(true);
+  }
+  function advance(){   // a song finished (or Next): in a sing-along the queue moves on; taking turns, the next person is up
+    if (K.mode === 'free') { K.state.now = K.state.queue.shift() || null; return; }
+    nextTurn();
+  }
+  function nextTurn(){
+    const st = K.state, left = everyone().filter(id => present(id) && !st.sung.includes(id));
+    st.now = null; st.repeat = false;
+    if (left.length) { const who = pick(left); Object.assign(st, { phase: 'singing', singer: who, stage: [who], sung: [...st.sung, who] }); }
+    else { Object.assign(st, { singer: null, stage: [], phase: st.sung.length >= 2 ? 'vote' : 'idle' }); if (st.phase === 'idle') st.sung = []; }
+  }
+  // the host's own buttons
+  function startRound(){ if (!isHost()) return; K.results = null; K.state.sung = []; nextTurn(); pushRoom(true); }
+  function stageSet(id, up){
+    if (!isHost() || K.mode !== 'free') return; const st = K.state;
+    st.stage = st.stage.filter(x => x !== id); st.hands = st.hands.filter(x => x !== id); if (up) st.stage.push(id);
+    st.queue = st.queue.filter(x => up || x.by !== id);   // (moved to the audience: their songs come off the queue)
+    pushRoom(true);
+  }
+  function allUp(){ if (!isHost() || K.mode !== 'free') return; K.state.stage = everyone().filter(present); K.state.hands = []; pushRoom(true); }
+  function hostTidy(){   // the host notices people who left: off the stage, their songs off the queue, the next person up
+    if (!isHost() || !K.joinedAt || Date.now() - K.joinedAt < 3000) return;
+    const st = K.state, gone = id => !present(id); let ch = false;
+    for (const k of ['stage', 'hands']) { const b = st[k].filter(x => !gone(x)); if (b.length !== st[k].length) { st[k] = b; ch = true; } }
+    const q = st.queue.filter(x => !gone(x.by)); if (q.length !== st.queue.length) { st.queue = q; ch = true; }
+    if (st.now && gone(st.now.by)) { advance(); ch = true; }
+    else if (K.mode === 'rounds' && st.phase === 'singing' && gone(st.singer)) { advance(); ch = true; }
+    if (ch) pushRoom(true);
+  }
+  async function refreshMembers(){
+    try {
+      const info = await Net.kRoom(K.room); if (!info) return;
+      const was = isHost(); K.members = info.members || []; K.host = info.host;
+      if (!was && isHost()) { K.mode = info.mode; K.round = info.round || 0; K.state = norm(info.state, K.mode); K.joinedAt = Date.now() - 3000; hostTidy(); pushRoom(true); toast("You're the host now"); }
+    } catch (e) {}
+    paint();
+  }
   async function setMode(mode){
     if (!isHost() || mode === K.mode) return;
     try { const r = await Net.kMode(K.room, mode); if (r !== 'ok') return toast('Only the host can change this'); } catch (e) { return toast(Net.why(e)); }
-    K.mode = mode; K.state = { phase: 'idle' }; K.results = null; pushRoom(true);
+    K.mode = mode; K.state = blank(mode); if (mode === 'free') K.state.stage = [K.me]; K.results = null; pushRoom(true);
   }
-  // ---- microphones: in rounds only the singer's is heard ----
-  const canSing = () => K.mode === 'free' ? true : K.state.phase === 'singing' && K.state.singer === K.me;
-  function applyMic(){ if (K.mic) K.mic.getAudioTracks().forEach(t => { t.enabled = K.micOn && canSing(); }); }
+
+  // ---- microphones: only people on stage send theirs (the audience's mic isn't even opened) ----
+  function applyStage(){
+    if (!K.room) return;
+    if (onStage(K.me)) { if (!K.mic && !K.micAsk) K.micAsk = getMic(); else if (K.mic) K.mic.getAudioTracks().forEach(t => { t.enabled = K.micOn; }); }
+    else dropMic();
+    applyMutes(); trackMe();
+  }
+  async function getMic(){
+    try {
+      const m = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      if (!K.room || !onStage(K.me)) { m.getTracks().forEach(t => t.stop()); return; }   // (off the stage again meanwhile)
+      K.mic = m; K.micErr = ''; m.getAudioTracks().forEach(t => { t.enabled = K.micOn; });
+      for (const p of K.peers.values()) for (const t of m.getAudioTracks()) { try { p.senders.mic = p.pc.addTrack(t, m); } catch (e) {} }
+      sayHello();
+    } catch (e) { K.mic = null; K.micErr = /denied|NotAllowed/i.test(String(e && (e.name || e.message))) ? 'Microphone blocked — allow it for Wave to sing' : 'No microphone found — people can still hear the song'; }
+    finally { K.micAsk = null; trackMe(); paint(); }
+  }
+  function dropMic(){
+    const m = K.mic; if (!m) return; K.mic = null;
+    for (const p of K.peers.values()) if (p.senders.mic) { try { p.pc.removeTrack(p.senders.mic); } catch (e) {} delete p.senders.mic; }
+    m.getTracks().forEach(t => t.stop()); sayHello();
+  }
+  function trackMe(force){
+    if (!K.ch || !K.live) return;
+    const meta = { name: myName(), mic: !!K.mic && K.micOn && onStage(K.me) }, j = JSON.stringify(meta);
+    if (j === K.meta && !force) return; K.meta = j; try { K.ch.track(meta); } catch (e) {}
+  }
   function applyMutes(){
     for (const [id, p] of K.peers) for (const [sid, el] of Object.entries(p.audios)) {
       const kind = (K.streams[id] || {})[sid] || 'mic';
-      el.muted = kind === 'mic' && K.mode === 'rounds' && !(K.state.phase === 'singing' && K.state.singer === id);
+      if (kind === 'song') { el.muted = false; el.volume = K.vol; } else el.muted = !onStage(id);
     }
+    if (K.share && K.share.gain) K.share.gain.gain.value = K.vol;
   }
   // ---- connections, person to person (each pair of people has one) ----
-  function myStreams(){ const s = {}; if (K.mic) s[K.mic.id] = 'mic'; if (K.share) s[K.share.stream.id] = 'song'; return s; }
+  function myStreams(){ const s = {}; if (K.mic) s[K.mic.id] = 'mic'; if (K.share && K.share.stream) s[K.share.stream.id] = 'song'; return s; }
   function sayHello(to){ send('hello', { to: to || null, streams: myStreams() }); }
   function syncPeers(){
     const ids = Object.keys(K.here).filter(id => id !== K.me);
@@ -6151,8 +6394,9 @@ const Kara = (() => {
   function makePeer(id){
     const pc = new RTCPeerConnection({ iceServers: ICE }), p = { pc, polite: K.me > id, making: false, ignore: false, audios: {}, senders: {} };
     K.peers.set(id, p);
+    p.dc = pc.createDataChannel('wave', { negotiated: true, id: 0 });   // (connects the two right away, so sound starts at once later)
     if (K.mic) for (const t of K.mic.getAudioTracks()) p.senders.mic = pc.addTrack(t, K.mic);
-    if (K.share) p.senders.song = pc.addTrack(K.share.track, K.share.stream);
+    if (K.share && K.share.track) p.senders.song = pc.addTrack(K.share.track, K.share.stream);
     pc.onnegotiationneeded = async () => { try { p.making = true; await pc.setLocalDescription(); send('rtc', { to: id, desc: pc.localDescription }); } catch (e) {} finally { p.making = false; } };
     pc.onicecandidate = ({ candidate }) => { if (candidate) send('rtc', { to: id, cand: candidate }); };
     pc.ontrack = ev => {
@@ -6176,60 +6420,67 @@ const Kara = (() => {
       } else if (m.cand) { try { await pc.addIceCandidate(m.cand); } catch (e) { if (!p.ignore) throw e; } }
     } catch (e) {}
   }
-  // ---- playing a song for the room (it plays here and goes to everyone) ----
-  async function share(m){
-    if (!m || !m.blob) return toast("That song can't be played here");
-    if (K.mode === 'rounds' && !isHost()) return toast('In “take turns”, the host picks the songs');
-    if (K.share) stopShare(true);
+
+  // ---- the song: it plays on the device of whoever it belongs to, and goes from there to everyone ----
+  async function startShare(n){
+    const m = S.media.find(x => x.id === n.id);
+    if (!m || !m.blob) { toast("That song isn't on this device any more"); return request('ended', { q: n.q }); }
+    K.starting = n.q; if (K.share) stopShare(true); K.starting = n.q;
     try { Player.pause(); } catch (e) {}
-    const ctx = await audioCtx(), a = new Audio(); a.src = mediaURL(m); a.preload = 'auto';
-    const src = ctx.createMediaElementSource(a), dest = ctx.createMediaStreamDestination(); src.connect(dest); src.connect(ctx.destination);
-    K.share = { a, src, dest, stream: dest.stream, track: dest.stream.getAudioTracks()[0], id: m.id };
-    for (const p of K.peers.values()) { try { p.senders.song = p.pc.addTrack(K.share.track, K.share.stream); } catch (e) {} }
+    const ctx = await audioCtx(); if (K.starting !== n.q) return;
+    const a = new Audio(); a.src = mediaURL(m); a.preload = 'auto';
+    const src = ctx.createMediaElementSource(a), dest = ctx.createMediaStreamDestination(), gain = ctx.createGain(); gain.gain.value = K.vol;
+    src.connect(dest); src.connect(gain); gain.connect(ctx.destination);   // (your volume changes what you hear, not what others get)
+    const sh = K.share = { q: n.q, a, src, gain, dest, stream: dest.stream, track: dest.stream.getAudioTracks()[0], id: m.id }; K.starting = null;
+    for (const p of K.peers.values()) { try { p.senders.song = p.pc.addTrack(sh.track, sh.stream); } catch (e) {} }
     sayHello();
-    let lyr = null; try { lyr = (await DB.get('kv', 'lrc.' + m.id).then(t => t ? Lyrics.parseText(t) : null)) || await Lyrics.fromBlob(m.blob); } catch (e) {}
-    await new Promise(r => { if (a.readyState >= 1) r(); else { a.onloadedmetadata = r; a.onerror = r; setTimeout(r, 4000); } });
-    const dur = isFinite(a.duration) ? a.duration : (m.duration || 0);
-    K.song = { by: K.me, id: m.id, title: m.title, artist: m.artist || '', lines: lyr ? lyr.lines.slice(0, 400) : [], synced: !!(lyr && lyr.synced), dur };
-    send('song', { song: K.song });
-    const pos = () => { K.pos = { t: a.currentTime, at: performance.now(), playing: !a.paused }; send('pos', { t: a.currentTime, playing: !a.paused }); tick(); };
+    const pos = () => { if (K.share !== sh) return; K.pos = { t: a.currentTime, at: performance.now(), playing: !a.paused }; send('pos', { t: a.currentTime, playing: !a.paused }); tick(); };
     a.onplay = a.onpause = a.onseeked = pos;
-    a.ontimeupdate = () => { if (isHost() && K.mode === 'rounds' && K.state.phase === 'singing') turnFor(a.currentTime); };
-    a.onended = () => { pos(); if (isHost() && K.mode === 'rounds' && K.state.phase === 'singing') endSong(); };
-    if (isHost() && K.mode === 'rounds') startTurns();
+    a.onended = () => { if (K.share !== sh) return; if (K.state.repeat) { a.currentTime = 0; a.play().catch(() => {}); return; } pos(); request('ended', { q: n.q }); };
+    await new Promise(r => { if (a.readyState >= 1) r(); else { a.onloadedmetadata = r; a.onerror = r; setTimeout(r, 4000); } });
+    if (K.share !== sh) return;
+    const dur = isFinite(a.duration) ? a.duration : (m.duration || n.dur || 0);
+    K.song = { q: n.q, by: K.me, id: m.id, title: m.title, artist: m.artist || '', lines: [], synced: false, dur, words: 'look' };
+    send('song', { song: K.song });
     try { await a.play(); } catch (e) { toast('Press play to start the song'); }
     paint();
+    // the words: timed words from the file win, then the lyrics library, then plain words from the file
+    let w = null; try { w = await Lyrics.fromBlob(m.blob); } catch (e) {}
+    if (!(w && w.synced)) { const net = await LyricsNet.find(m, dur); if (net && (net.synced || net.instrumental || !w)) w = net; }
+    if (K.share !== sh) return;
+    K.song = { ...K.song, lines: w ? (w.lines || []).slice(0, 400) : [], synced: !!(w && w.synced), instrumental: !!(w && w.instrumental), words: w ? (w.src || 'file') : 'none' };
+    send('song', { song: K.song }); send('pos', { t: a.currentTime, playing: !a.paused }); paint();
   }
   function stopShare(silent){
+    K.starting = null;
     const s = K.share; if (!s) return; K.share = null;
-    try { s.a.pause(); s.a.src = ''; } catch (e) {}
-    try { s.src.disconnect(); } catch (e) {}
+    try { s.a.pause(); s.a.removeAttribute('src'); s.a.load(); } catch (e) {}
+    try { s.src.disconnect(); s.gain.disconnect(); } catch (e) {}
     for (const p of K.peers.values()) if (p.senders.song) { try { p.pc.removeTrack(p.senders.song); } catch (e) {} delete p.senders.song; }
     if (K.song && K.song.by === K.me) { K.song = null; if (!silent) send('song', { song: null }); }
-    sayHello(); paint();
+    sayHello();
   }
   function onSong(p){
-    if (K.share && p.song && p.song.by !== K.me) stopShare(true);   // (someone else started one: yours stops)
-    K.song = p.song || null; K.pos = { t: 0, at: performance.now(), playing: false }; tick(); paint();
+    if (K.share && p.song && p.song.by !== K.me) stopShare(true);   // (someone else's song is playing now)
+    const same = K.song && p.song && K.song.q === p.song.q;
+    K.song = p.song || null; if (!same) K.pos = { t: 0, at: performance.now(), playing: false };
+    paint(); tick();
   }
-  // ---- turns (rounds) ----
-  // The song is cut into parts: at pauses in the words (synced words) or every 30 seconds. Singers take the parts in turn.
-  function parts(){
-    const s = K.song; if (!s) return [0];
-    if (s.synced && s.lines.length > 2) { const st = [s.lines[0].t || 0]; let n = 0; for (let i = 1; i < s.lines.length; i++) { n++; const gap = s.lines[i].t - s.lines[i - 1].t; if ((gap > 5 && n >= 2) || n >= 4) { st.push(s.lines[i].t); n = 0; } } st[0] = 0; return st; }
-    const st = []; for (let t = 0; t < Math.max(30, s.dur || 0); t += 30) st.push(t); return st;
+  // the player: whoever's song it is applies the buttons, so everyone hears the same
+  function control(c, from){
+    const sh = K.share; if (!sh || !canControl(from) || (c.q && c.q !== sh.q)) return;
+    if (c.act === 'toggle') { if (sh.a.paused) sh.a.play().catch(() => {}); else sh.a.pause(); }
+    if (c.act === 'seek' && isFinite(c.t)) sh.a.currentTime = Math.max(0, Math.min(+c.t, (isFinite(sh.a.duration) ? sh.a.duration : 1e6) - .25));
   }
-  function startTurns(){
-    const order = [K.host, ...K.members.map(m => m.id).filter(id => id !== K.host && K.here[id])];
-    K.state = { phase: 'singing', order, part: 0, parts: parts(), singer: order[0], sung: [order[0]] }; K.results = null; pushRoom(true);
+  function ctl(act, t){
+    const n = K.state.now; if (!n || !canControl(K.me)) return;
+    const c = { act, t, q: n.q };
+    if (n.by === K.me) control(c, K.me); else send('ctl', { ...c, to: n.by });
+    if (act === 'seek') { K.pos = { t: +t, at: performance.now(), playing: K.pos.playing }; tick(); }
   }
-  function turnFor(t){
-    const st = K.state, ps = st.parts || [0]; let i = 0; while (i + 1 < ps.length && t >= ps[i + 1]) i++;
-    if (i === st.part) return;
-    const order = st.order.filter(id => id === K.me || K.here[id]); if (!order.length) return;
-    st.part = i; st.singer = order[i % order.length]; if (!st.sung.includes(st.singer)) st.sung.push(st.singer); pushRoom(true);
-  }
-  function endSong(){ K.state = { ...K.state, phase: 'vote' }; pushRoom(true); }
+  const itemOf = m => ({ q: rid(), id: m.id, title: m.title, artist: m.artist || '', dur: m.duration || 0 });
+
+  // ---- voting (taking turns) ----
   async function vote(singer){
     try { const r = await Net.kVote(K.room, K.round, singer); if (r === 'ok') { K.voted = singer; toast('Vote sent'); } else toast(r === 'self' ? "You can't vote for yourself" : 'That vote didn’t count'); } catch (e) { toast(Net.why(e)); }
     paint();
@@ -6237,22 +6488,29 @@ const Kara = (() => {
   async function results(){
     try { const t = await Net.kTally(K.room, K.round) || []; K.results = t.map(r => ({ singer: r.singer, votes: r.votes })); K.state = { ...K.state, phase: 'results' }; pushRoom(true); } catch (e) { toast(Net.why(e)); }
   }
-  function nextRound(){ K.round++; K.state = { phase: 'idle' }; K.results = null; pushRoom(true); }
-  // ---- the words, in time with the song ----
+  function nextRound(){ K.round++; startRound(); }
+
+  // ---- the words and the player, in time with the song ----
   const now = () => K.pos.t + (K.pos.playing ? (performance.now() - K.pos.at) / 1000 : 0);
   function lineAt(t){ const L = K.song ? K.song.lines : []; if (!K.song || !K.song.synced) return -1; let i = -1; for (let k = 0; k < L.length; k++) { if (L[k].t <= t + .15) i = k; else break; } return i; }
   function tick(){
     cancelAnimationFrame(K.raf);
-    const box = $('#krWords'); if (!box || !K.song) return;
-    const t = now(), i = lineAt(t);
-    if (box.dataset.i !== String(i)) {
-      box.dataset.i = i;
-      $$('#krWords p').forEach((p, k) => p.classList.toggle('on', k === i));
-      const on = box.querySelector('p.on'); if (on) box.scrollTo({ top: on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2, behavior: S.settings.reduceMotion ? 'auto' : 'smooth' });
+    if (!K.room) return;
+    const s = K.song, n = K.state.now, t = s ? now() : 0, dur = (s && s.dur) || (n && n.dur) || 0;
+    const pb = $('#krPlay'); if (pb) { const pl = !!(s && K.pos.playing); if (pb.dataset.p !== String(pl)) { pb.dataset.p = pl; pb.innerHTML = ic(pl ? 'pause' : 'play', 22); pb.setAttribute('aria-label', pl ? 'Pause' : 'Play'); } }
+    const sk = $('#krSeek'); if (sk && !K.seeking) { sk.max = Math.max(1, dur); sk.value = Math.min(t, dur || t); sk.style.setProperty('--p', (dur ? Math.min(100, t / dur * 100) : 0) + '%'); }
+    const tt = $('#krT'); if (tt && !K.seeking) tt.textContent = fmtTime(t);
+    const box = $('#krWords');
+    if (box && s && s.synced) {
+      const i = lineAt(t);
+      if (box.dataset.i !== String(i)) {
+        box.dataset.i = i; $$('#krWords p').forEach((p, k) => p.classList.toggle('on', k === i));
+        const on = box.querySelector('p.on'); if (on) box.scrollTo({ top: on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2, behavior: S.settings.reduceMotion ? 'auto' : 'smooth' });
+      }
     }
-    const bar = $('#krBar'); if (bar && K.song.dur) bar.style.width = Math.min(100, t / K.song.dur * 100) + '%';
-    if (K.pos.playing && document.visibilityState === 'visible') K.raf = requestAnimationFrame(tick);
+    if (s && K.pos.playing && document.visibilityState === 'visible') K.raf = requestAnimationFrame(tick);
   }
+
   // ---- invites ----
   async function invite(friendId){
     try {
@@ -6263,70 +6521,112 @@ const Kara = (() => {
   }
   function inviteModal(){
     const f = (CM.friends || []).filter(x => x.status === 'accepted');
-    openModal(`<h3>Invite friends</h3><p class="sub">Up to 6 people in a room. Invites last 2 hours.</p><div class="kr-inv">${f.map(p => `<div class="cm-row-p">${pAv(p)}<span class="who"><b>${pName(p)}</b><small>@${esc(p.username)}</small></span><span class="acts">${K.members.find(m => m.id === p.user_id) ? '<small>In the room</small>' : `<button class="btn sm primary" data-kr="inviteOne" data-id="${p.user_id}">Invite</button>`}</span></div>`).join('') || '<p class="cm-empty">No friends yet — add people on the Everyone tab.</p>'}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
+    openModal(`<h3>Invite friends</h3><p class="sub">Up to 6 people in a room. Invites last 2 hours. People who join start in the audience.</p><div class="kr-inv">${f.map(p => `<div class="cm-row-p">${pAv(p)}<span class="who"><b>${pName(p)}</b><small>@${esc(p.username)}</small></span><span class="acts">${K.members.find(m => m.id === p.user_id) ? '<small>In the room</small>' : `<button class="btn sm primary" data-kr="inviteOne" data-id="${p.user_id}">Invite</button>`}</span></div>`).join('') || '<p class="cm-empty">No friends yet — add people on the Everyone tab.</p>'}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
   }
-  function songModal(){
-    const songs = S.media.filter(m => m.kind !== 'video' && m.blob);
-    openModal(`<h3>Pick a song</h3><p class="sub">It plays from this device and everyone in the room hears it.</p><input class="field" id="krQ" placeholder="Search your songs" aria-label="Search your songs" style="margin-bottom:10px">
-      <div class="kr-songs" id="krSongs">${songs.map(m => `<button class="kr-song" data-kr="play" data-id="${m.id}">${songIcon(m)}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist || '')}</small></span></button>`).join('') || '<p class="cm-empty">Add songs on Home first.</p>'}</div>
-      <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button></div>`);
-    $('#krQ').addEventListener('input', e => { const q = e.target.value.toLowerCase(); $$('#krSongs .kr-song').forEach(b => { b.hidden = q && !b.textContent.toLowerCase().includes(q); }); });
-  }
-  function lyricsFile(){
-    const m = K.song && K.song.by === K.me && S.media.find(x => x.id === K.song.id); if (!m) return toast('Play one of your songs first');
-    const inp = Object.assign(document.createElement('input'), { type: 'file', accept: '.lrc,.txt,text/plain' });
-    inp.onchange = async () => { const f = inp.files[0]; if (!f) return; const txt = await f.text(), l = Lyrics.parseText(txt); if (!l) return toast("There are no words in that file");
-      await DB.put('kv', txt, 'lrc.' + m.id); K.song = { ...K.song, lines: l.lines.slice(0, 400), synced: l.synced }; send('song', { song: K.song }); send('pos', { t: K.share ? K.share.a.currentTime : 0, playing: K.share ? !K.share.a.paused : false }); toast('Words added for this song'); paint(); };
-    inp.click();
-  }
+
   // ---- what the room looks like ----
+  function tile(id, big){
+    const st = K.state, m = member(id), here = present(id), host = isHost(), free = K.mode === 'free', p = K.peers.get(id);
+    const live = here && onStage(id) && (id === K.me ? !!K.mic && K.micOn : K.here[id] && K.here[id].mic);
+    const hand = free && st.hands.includes(id), conn = id === K.me ? 'connected' : p ? p.pc.connectionState : 'new';
+    const sub = [id === K.host ? 'Host' : '', !here ? 'not here' : id !== K.me && conn !== 'connected' ? 'connecting…' : '', !free && st.phase === 'singing' && st.singer === id ? 'Singing' : '', hand ? 'Wants to sing' : ''].filter(Boolean).join(' · ');
+    const mv = host && free && here ? (onStage(id) ? `<button class="kr-mv" data-kr="down" data-id="${id}">${id === K.me ? 'Leave stage' : 'To audience'}</button>` : `<button class="kr-mv up${hand ? ' hand' : ''}" data-kr="up" data-id="${id}">Bring up</button>`) : '';
+    return `<div class="kr-p${big ? ' big' : ''}${here ? '' : ' away'}${live ? ' live' : ''}">${pAv(m)}${hand ? `<i class="kr-hand" title="Wants to sing">${ic('hand', 13)}</i>` : ''}${live ? `<i class="kr-mic">${ic('mic', 12)}</i>` : ''}<b>${esc(nameOf(id))}</b><small>${esc(sub) || '&nbsp;'}</small>${mv}</div>`;
+  }
+  function wordsHTML(s, n){
+    if (!n) return '';
+    if (!s || s.q !== n.q || s.words === 'look') return `<div class="kr-words none" id="krWords"><p>Finding the words…</p></div>`;
+    if (s.instrumental) return `<div class="kr-words none" id="krWords"><p>Instrumental — no words to sing.</p></div>`;
+    if (!s.lines.length) return `<div class="kr-words none" id="krWords"><p>No words found for this song.</p><a class="kr-gen" href="${esc(LyricsNet.genius(n))}" target="_blank" rel="noopener noreferrer">Look it up on Genius</a></div>`;
+    return `<div class="kr-words${s.synced ? '' : ' plain'}" id="krWords">${s.lines.map(l => `<p>${esc(l.text) || '&nbsp;'}</p>`).join('')}</div>`;
+  }
+  function sideHTML(){
+    const st = K.state, free = K.mode === 'free', me = K.me, side = K.side === 'songs' ? 'songs' : 'queue', ctlOK = canControl(me);
+    const qrow = (x, cur) => `<div class="kr-q${cur ? ' now' : ''}"${!cur && free && ctlOK ? ` data-kr="playq" data-q="${esc(x.q)}" role="button" tabindex="0" title="Play this now"` : ''}>${songIcon({ title: x.title || '?', artist: x.artist || '' })}<span class="meta"><b>${esc(x.title)}</b><small>${esc(x.artist || '')}${x.artist ? ' · ' : ''}${esc(nameOf(x.by))}</small></span>${cur ? `<i class="kr-eq">${ic('vol', 15)}</i>` : (me === K.host || x.by === me) ? `<button class="iconbtn" data-kr="unq" data-q="${esc(x.q)}" aria-label="Take it off the queue">${ic('x', 15)}</button>` : ''}</div>`;
+    let body;
+    if (side === 'queue' && free) body = (st.now ? `<small class="kr-lbl">Now playing</small>${qrow(st.now, true)}` : '') + `<small class="kr-lbl">Up next${st.queue.length ? ' · ' + st.queue.length : ''}</small>` + (st.queue.map(x => qrow(x)).join('') || `<p class="kr-hint">Nothing in the queue. ${canPlay() ? 'Add songs from Your songs.' : 'People on stage add songs.'}</p>`);
+    else if (side === 'queue') body = `<small class="kr-lbl">Turns this round</small>` + everyone().filter(present).map(id => { const done = st.sung.includes(id) && !(st.phase === 'singing' && st.singer === id), on = st.phase === 'singing' && st.singer === id;
+      return `<div class="kr-q turn${on ? ' now' : ''}">${pAv(member(id))}<span class="meta"><b>${esc(nameOf(id))}</b><small>${on ? 'Singing now' : done ? 'Sang' : st.phase === 'idle' ? 'Ready' : 'Waiting — picked at random'}</small></span>${on ? `<i class="kr-eq">${ic('mic', 15)}</i>` : done ? `<i class="kr-done">${ic('check', 15)}</i>` : ''}</div>`; }).join('');
+    else {
+      const songs = S.media.filter(m => m.kind !== 'video' && m.blob), ok = canPlay();
+      const hint = ok ? (free ? 'Tap a song to play it now, or + to add it to the queue.' : 'Your turn — tap a song to sing it.') : free ? 'You can add songs when you’re on stage. Raise your hand to ask.' : 'When it’s your turn, pick a song here.';
+      body = `<form class="cm-search kr-search" onsubmit="return false">${ic('search', 15)}<input id="krQ" placeholder="Search your songs" value="${esc(K.q)}" autocomplete="off" spellcheck="false" aria-label="Search your songs"></form><p class="kr-hint">${hint}</p>`
+        + (songs.map(m => { const hide = K.q && !(m.title + ' ' + (m.artist || '')).toLowerCase().includes(K.q.toLowerCase());
+          return `<div class="kr-q song${ok ? '' : ' off'}"${hide ? ' hidden' : ''} data-kr="${ok ? 'playnow' : ''}" data-id="${m.id}"${ok ? ' role="button" tabindex="0"' : ''}>${songIcon(m)}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist || '')}</small></span>${ok && free ? `<button class="iconbtn" data-kr="addq" data-id="${m.id}" aria-label="Add to the queue">${ic('plus', 16)}</button>` : ''}</div>`; }).join('') || '<p class="kr-hint">Add songs on Home first.</p>');
+    }
+    return `<aside class="kr-side"><div class="kr-stabs" role="tablist"><button class="${side === 'queue' ? 'on' : ''}" data-kr="side" data-v="queue">${free ? 'Queue' : 'Turns'}</button><button class="${side === 'songs' ? 'on' : ''}" data-kr="side" data-v="songs">Your songs</button></div><div class="kr-list">${body}</div></aside>`;
+  }
   function html(){
-    const host = isHost(), st = K.state, rounds = K.mode === 'rounds', s = K.song, me = K.me;
-    const people = [...new Set([K.host, ...K.members.map(m => m.id)])].filter(Boolean).map(id => {
-      const m = member(id), here = id === me || !!K.here[id], p = K.peers.get(id), conn = id === me ? 'connected' : p ? p.pc.connectionState : 'new';
-      const singing = rounds ? st.phase === 'singing' && st.singer === id : here && (id === me ? K.micOn && !!K.mic : K.here[id] && K.here[id].mic);
-      return `<div class="kr-p${here ? '' : ' away'}${singing ? ' sing' : ''}">${pAv(m)}<b>${esc(id === me ? 'You' : m.display_name || m.username || '…')}</b><small>${id === K.host ? 'Host' : ''}${!here ? ' · not here' : id !== me && conn !== 'connected' ? ' · connecting…' : ''}</small>${singing ? `<i class="kr-mic">${ic('mic', 13)}</i>` : ''}</div>`;
-    }).join('');
-    const turn = rounds && st.phase === 'singing' ? (st.singer === me ? `<div class="kr-turn me">${ic('mic', 18)}Your turn — sing!</div>` : `<div class="kr-turn">${esc(member(st.singer).display_name || 'Someone')} is singing</div>`) : '';
-    const words = s ? (s.lines.length ? `<div class="kr-words${s.synced ? '' : ' plain'}" id="krWords">${s.lines.map(l => `<p>${esc(l.text) || '&nbsp;'}</p>`).join('')}</div>` : `<div class="kr-words none" id="krWords"><p>No words in this song file.${s.by === me ? ' Add an .lrc file with the button below.' : ''}</p></div>`) : `<div class="kr-words none"><p>${rounds ? (host ? 'Pick a song to start a round.' : 'Waiting for the host to pick a song…') : 'Anyone can pick a song.'}</p></div>`;
-    const vote = rounds && st.phase === 'vote' ? `<div class="kr-vote"><b>Who sang best?</b><div class="btnrow">${(st.sung || []).filter(id => id !== me).map(id => `<button class="btn sm ${K.voted === id ? 'primary' : 'ghost'}" data-kr="vote" data-id="${id}">${esc(member(id).display_name || '…')}</button>`).join('') || '<small>Nobody else sang this round.</small>'}</div>${host ? `<button class="btn sm primary" data-kr="results">Show the results</button>` : ''}</div>` : '';
-    const res = rounds && st.phase === 'results' ? `<div class="kr-vote"><b>Results — round ${K.round + 1}</b><ol>${(K.results || []).map(r => `<li>${esc(member(r.singer).display_name || '…')} <small>${r.votes} vote${r.votes === 1 ? '' : 's'}</small></li>`).join('') || '<li><small>No votes</small></li>'}</ol>${host ? `<button class="btn sm primary" data-kr="next">Next round</button>` : ''}</div>` : '';
-    const canPick = !rounds || (host && st.phase !== 'singing');
+    const st = K.state, me = K.me, host = isHost(), free = K.mode === 'free', n = st.now, s = K.song && n && K.song.q === n.q ? K.song : null, ctlOK = canControl(me);
+    const all = everyone(), stageIds = free ? st.stage.filter(id => all.includes(id) || id === me) : (st.phase === 'singing' && st.singer ? [st.singer] : []);
+    const aud = all.filter(id => !stageIds.includes(id));
+    let bar = '';
+    if (!free) {
+      if (st.phase === 'idle') bar = host ? `<div class="kr-turn">${ic('mic', 18)}<span>Wave picks who sings at random. Everyone else listens.</span><button class="btn sm primary" data-kr="start">Start the round</button></div>` : `<div class="kr-turn">Waiting for the host to start the round…</div>`;
+      else if (st.phase === 'singing') bar = st.singer === me ? `<div class="kr-turn me">${ic('mic', 18)}<span>${n ? 'Your turn — sing!' : 'Your turn! Pick a song from Your songs.'}</span></div>`
+        : `<div class="kr-turn">${ic('mic', 18)}<span><b>${esc(nameOf(st.singer))}</b> is on stage${n ? '' : ' — picking a song'}</span>${host ? `<button class="btn sm ghost" data-kr="next">Skip</button>` : ''}</div>`;
+    } else bar = stageIds.includes(me) ? `<div class="kr-turn me">${ic('mic', 18)}<span>You're on stage — add songs from Your songs.</span>${host && aud.some(present) ? `<button class="btn sm ghost" data-kr="allup">Bring everyone up</button>` : ''}</div>`
+      : `<div class="kr-turn">${ic('hand', 18)}<span>You're in the audience — only people on stage are heard.</span><button class="btn sm ${st.hands.includes(me) ? 'ghost' : 'primary'}" data-kr="hand">${st.hands.includes(me) ? 'Lower hand' : 'Raise hand'}</button></div>`;
+    const vote = !free && st.phase === 'vote' ? `<div class="kr-vote"><b>Who sang best?</b><div class="btnrow">${(st.sung || []).filter(id => id !== me).map(id => `<button class="btn sm ${K.voted === id ? 'primary' : 'ghost'}" data-kr="vote" data-id="${id}">${esc(nameOf(id))}</button>`).join('') || '<small>Nobody else sang this round.</small>'}</div>${host ? `<button class="btn sm primary" data-kr="results">Show the results</button>` : ''}</div>` : '';
+    const res = !free && st.phase === 'results' ? `<div class="kr-vote"><b>Results — round ${K.round + 1}</b><ol>${(K.results || []).map(r => `<li>${esc(nameOf(r.singer))} <small>${r.votes} vote${r.votes === 1 ? '' : 's'}</small></li>`).join('') || '<li><small>No votes</small></li>'}</ol>${host ? `<button class="btn sm primary" data-kr="nextround">Next round</button>` : ''}</div>` : '';
+    const dur = (s && s.dur) || (n && n.dur) || 0, dis = ctlOK && n ? '' : ' disabled';
+    const player = `<div class="kr-now">
+        <div class="kr-np">${n ? songIcon({ title: n.title || '?', artist: n.artist || '' }) : `<span class="kr-np-ic">${ic('music', 20)}</span>`}<span class="meta"><b>${n ? esc(n.title) : 'Nothing playing'}</b><small>${n ? `${esc(n.artist || '')}${n.artist ? ' · ' : ''}${n.by === me ? 'your song' : 'from ' + esc(nameOf(n.by))}` : free ? (canPlay() ? 'Pick a song from Your songs' : 'People on stage pick the songs') : 'The singer picks a song'}</small></span>${n ? `<a class="kr-gen" href="${esc(LyricsNet.genius(n))}" target="_blank" rel="noopener noreferrer" title="Open this song on Genius">Genius</a>` : ''}</div>
+        ${wordsHTML(s, n)}
+        <div class="kr-player">
+          <div class="kr-seek"><span id="krT">0:00</span><input type="range" id="krSeek" min="0" max="${Math.max(1, dur)}" step="0.1" value="0" aria-label="Song position"${dis}><span>${fmtTime(dur)}</span></div>
+          <div class="kr-btns"><button class="iconbtn${st.repeat ? ' on' : ''}" data-kr="repeat" aria-label="Repeat" title="Repeat"${dis}>${ic('repeat', 18)}</button><button class="kr-playbtn" id="krPlay" data-kr="toggle" aria-label="Play"${dis}>${ic('play', 22)}</button><button class="iconbtn" data-kr="next" aria-label="Next" title="${free ? 'Next song' : 'Next singer'}"${ctlOK && (n || !free) && (free || st.phase === 'singing') ? '' : ' disabled'}>${ic('next', 18)}</button>
+            <label class="kr-vol" title="Your volume (only for you)">${ic(K.vol ? 'vol' : 'mute', 17)}<input type="range" id="krVol" min="0" max="1" step="0.01" value="${K.vol}" style="--p:${K.vol * 100}%" aria-label="Your volume"></label></div>
+        </div></div>`;
+    const mine = onStage(me) ? `<button class="btn sm ghost${K.micOn ? '' : ' off'}" data-kr="mic"${K.mic ? '' : ' disabled'}>${ic(K.micOn && K.mic ? 'mic' : 'mute', 16)}${!K.mic ? (K.micAsk ? 'Opening mic…' : 'No mic') : K.micOn ? 'Mic on' : 'Mic off'}</button>` : '';
     return `<div class="kr-room">
-      <div class="kr-head"><div><b>Karaoke room</b><small>${rounds ? 'Taking turns — only the singer’s mic is on' : 'Sing-along — everyone’s mic is on'}</small></div>
+      <div class="kr-head"><div><b>Karaoke room</b><small>${free ? 'Sing-along — the host brings people up to sing' : 'Take turns — Wave picks who sings at random'}</small></div>
         <div class="seg kr-mode">${[['rounds', 'Take turns'], ['free', 'Sing-along']].map(([v, l]) => `<button class="${K.mode === v ? 'on' : ''}" data-kr="mode" data-mode="${v}"${host ? '' : ' disabled title="Only the host can change this"'}>${l}</button>`).join('')}</div>
         <button class="btn sm ghost" data-kr="leave">Leave</button></div>
-      <div class="kr-people">${people}<button class="kr-p add" data-kr="invite"><span class="av">${ic('plus', 20)}</span><b>Invite</b><small>${K.members.length}/6</small></button></div>
-      ${turn}${K.micErr ? `<p class="kr-note">${esc(K.micErr)}</p>` : ''}
-      <div class="kr-stage">${s ? `<div class="kr-now"><b>${esc(s.title)}</b><small>${esc(s.artist)}${s.by !== me ? ` · played by ${esc(member(s.by).display_name || '…')}` : ''}</small><div class="kr-prog"><i id="krBar"></i></div></div>` : ''}${words}</div>
-      ${vote}${res}
-      <div class="btnrow kr-ctl">${canPick ? `<button class="btn primary" data-kr="pick">${ic('music', 16)}${s && s.by === me ? 'Another song' : 'Pick a song'}</button>` : ''}
-        ${s && s.by === me ? `<button class="btn ghost" data-kr="stop">Stop song</button><button class="btn ghost" data-kr="lrc">${ic('upload', 16)}Words file (.lrc)</button>` : ''}
-        ${K.mic ? `<button class="btn ghost${K.micOn ? '' : ' off'}" data-kr="mic">${ic(K.micOn ? 'mic' : 'mute', 16)}${K.micOn ? 'Mic on' : 'Mic off'}</button>` : ''}
-        ${rounds && host && st.phase === 'singing' ? `<button class="btn ghost" data-kr="endsong">End the song</button>` : ''}</div>
-      <p class="kr-tip">Use headphones so the song doesn't come back through your mic.</p></div>`;
+      <div class="kr-grid"><div class="kr-main">
+        <div class="kr-sec"><small>On stage${stageIds.length ? ' · ' + stageIds.length : ''}</small><div class="kr-stage-ppl">${stageIds.map(id => tile(id, true)).join('') || `<p class="kr-empty">${free ? 'Nobody on stage yet.' : st.phase === 'idle' ? 'The stage is empty until the round starts.' : 'Nobody on stage.'}</p>`}</div></div>
+        ${bar}${K.micErr && onStage(me) ? `<p class="kr-note">${esc(K.micErr)}</p>` : ''}${vote}${res}
+        ${player}
+        <div class="kr-sec"><small>Audience · ${aud.length}</small><div class="kr-aud">${aud.map(id => tile(id)).join('')}<button class="kr-p add" data-kr="invite"><span class="av">${ic('plus', 20)}</span><b>Invite</b><small>${K.members.length}/6</small></button></div></div>
+        <div class="kr-foot">${mine}<p class="kr-tip">${onStage(me) ? 'Use headphones so the song doesn’t come back through your mic.' : 'Your mic stays off in the audience.'}</p></div>
+      </div>${sideHTML()}</div></div>`;
   }
   document.addEventListener('click', async e => {
-    const b = e.target.closest('[data-kr]'); if (!b || b.disabled) return;
+    const b = e.target.closest('[data-kr]'); if (!b || b.disabled || !b.dataset.kr) return;
     const k = b.dataset.kr, id = b.dataset.id;
     if (k === 'new') { try { const room = await Net.kCreate(b.dataset.mode); await enter(room); } catch (er) { toast(Net.why(er)); } return; }
     if (k === 'join' || k === 'decline') Online.inbox.invites = Math.max(0, Online.inbox.invites - 1), paintInbox();   // (that invite is used up)
-    if (k === 'join') { try { const r = await Net.kRespond(id, true); if (r && r.ok) await enter(r.room_id); else toast(r && r.reason === 'full' ? 'That room is full' : 'That invite has run out'); } catch (er) { toast(Net.why(er)); } CM.invites = null; paint(); return; }
-    if (k === 'decline') { try { await Net.kRespond(id, false); } catch (er) {} CM.invites = null; paint(); return; }
+    if (k === 'join') { try { const r = await Net.kRespond(id, true); if (r && r.ok) await enter(r.room_id); else toast(r && r.reason === 'full' ? 'That room is full' : 'That invite has run out'); } catch (er) { toast(Net.why(er)); } CM.invites = null; paintCM(); return; }
+    if (k === 'decline') { try { await Net.kRespond(id, false); } catch (er) {} CM.invites = null; paintCM(); return; }
+    if (!K.room) return;
     if (k === 'leave') return leave();
     if (k === 'mode') return setMode(b.dataset.mode);
     if (k === 'invite') { if (!CM.friends) try { CM.friends = await Net.friends() || []; } catch (er) {} return inviteModal(); }
     if (k === 'inviteOne') { b.disabled = true; b.textContent = 'Inviting…'; await invite(id); b.textContent = 'Invited'; return; }
-    if (k === 'pick') return songModal();
-    if (k === 'play') { closeModal(); return share(S.media.find(m => m.id === id)); }
-    if (k === 'stop') return stopShare();
-    if (k === 'lrc') return lyricsFile();
-    if (k === 'mic') { K.micOn = !K.micOn; applyMic(); try { K.ch && K.ch.track({ name: myName(), mic: K.micOn && !!K.mic }); } catch (er) {} paint(); return; }
-    if (k === 'endsong') { if (K.share) { K.share.a.pause(); } return endSong(); }
+    if (k === 'side') { K.side = b.dataset.v; paint(); return; }
+    if (k === 'addq' || k === 'playnow') { e.stopPropagation(); const m = S.media.find(x => x.id === id); if (!m) return; request(k === 'addq' ? 'add' : 'playnow', { item: itemOf(m) }); if (k === 'addq') toast(K.state.now ? 'Added to the queue' : 'Playing it now'); return; }
+    if (k === 'playq') return request('playq', { q: b.dataset.q });
+    if (k === 'unq') { e.stopPropagation(); return request('unq', { q: b.dataset.q }); }
+    if (k === 'toggle') return ctl('toggle');
+    if (k === 'next') return request('next');
+    if (k === 'repeat') return request('repeat', { on: !K.state.repeat });
+    if (k === 'hand') return request('hand', { up: !K.state.hands.includes(K.me) });
+    if (k === 'up' || k === 'down') return stageSet(id, k === 'up');
+    if (k === 'allup') return allUp();
+    if (k === 'start') return startRound();
+    if (k === 'mic') { K.micOn = !K.micOn; applyStage(); paint(); return; }
     if (k === 'vote') return vote(id);
     if (k === 'results') return results();
-    if (k === 'next') return nextRound();
+    if (k === 'nextround') return nextRound();
   });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.kr-q[role=button]')) { e.preventDefault(); e.target.click(); } });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'krQ') { K.q = t.value; const q = K.q.toLowerCase(); $$('.kr-q.song').forEach(r => { r.hidden = !!q && !r.textContent.toLowerCase().includes(q); }); }
+    if (t.id === 'krSeek') { K.seeking = true; const v = +t.value; t.style.setProperty('--p', Math.min(100, v / Math.max(1, +t.max) * 100) + '%'); const tt = $('#krT'); if (tt) tt.textContent = fmtTime(v); }
+    if (t.id === 'krVol') { K.vol = +t.value; t.style.setProperty('--p', K.vol * 100 + '%'); try { store.set('karaVol', K.vol); } catch (er) {} applyMutes(); }
+  });
+  document.addEventListener('change', e => { if (e.target.id === 'krSeek') { K.seeking = false; ctl('seek', +e.target.value); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tick(); });
   return { get room(){ return K.room; }, enter, leave, invite, html, tick, _: K };
 })();
