@@ -80,7 +80,7 @@ html.siteon #big{display:none}
 .n-small{color:var(--nm);font-size:13px;animation:nUp .8s .22s cubic-bezier(.2,.8,.2,1) both}
 @keyframes nUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 /* the split download button: the main part downloads for your computer, the arrow lists the others */
-.n-split{position:relative;display:inline-flex;height:50px;border-radius:14px;box-shadow:0 14px 40px -18px color-mix(in srgb,var(--sa) 70%,transparent)}
+.n-split{position:relative;display:inline-flex;height:50px;border-radius:14px}
 .n-split>.n-dl{display:inline-flex;align-items:center;gap:10px;padding:0 20px;border-radius:14px 0 0 14px;background:var(--sa);color:#031018;font-weight:800;font-size:15px;cursor:pointer;border:0;font-family:inherit}
 .n-split>.n-dl svg{width:19px;height:19px}
 .n-split>.n-more{width:46px;border:0;border-left:1px solid rgba(0,0,0,.2);border-radius:0 14px 14px 0;background:var(--sa);color:#031018;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -99,6 +99,14 @@ html.siteon #big{display:none}
 .n-menu .mi em{margin-left:auto;white-space:nowrap;font-style:normal;font-size:11px;font-weight:800;color:var(--sa)}
 .n-hint{max-width:560px;color:var(--nm);font-size:13px;line-height:1.55;min-height:20px}
 .n-hint b{color:var(--nt)}
+#nHint{margin:14px auto 0;font-size:14px}
+.n-hbox{text-align:left;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--nl)}
+.n-htitle{display:block;font-size:14.5px;margin-bottom:6px}
+.n-hbox ol{margin:0 0 4px;padding-left:20px;display:grid;gap:5px}
+.n-hbox code{font:600 12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e6f3ff}
+.n-hbox .n-cmd{margin-top:10px}
+.n-alt{margin:10px 0 0;font-size:13px;color:var(--nm)}
+.n-alt a{color:var(--nt);font-weight:700}
 .n-phone{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--nb);border:1px solid var(--nl);color:var(--nt);font-size:14px;font-weight:600}
 /* the app, in a window, in front of the black hole */
 .n-shot{position:relative;padding:170px clamp(14px,4vw,48px) 10px;display:grid;justify-items:center}
@@ -111,6 +119,7 @@ html.siteon #big{display:none}
 .n-dots{display:flex;gap:7px}.n-dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.14)}
 .n-bar .ctl{justify-self:end;display:flex;gap:16px;opacity:.6}.n-bar .ctl svg{width:14px;height:14px}
 .n-win .dm-wrap{max-width:none;border:0;border-radius:0;box-shadow:none}
+.n-shotimg{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#070b1c}
 /* sections */
 .n-sec{position:relative;max-width:1160px;margin:0 auto;padding:clamp(80px,13vh,140px) clamp(16px,4vw,40px) 0}
 .n-head{text-align:center;display:grid;justify-items:center;gap:14px;margin-bottom:40px}
@@ -322,6 +331,7 @@ const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const SVG = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const OS_ICON = {
   win: () => ic('pc', 20), mac: () => ic('pc', 20),
+  android: () => SVG('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>'),
   appimage: () => SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/>'),
   deb: () => SVG('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>'),
   chromeos: () => SVG('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>'),
@@ -353,21 +363,24 @@ const OPTS = [
   { id: 'rpm', name: 'Linux (.rpm)', sub: 'Fedora, openSUSE, Nobara', file: 'rpm', btn: 'Download the .rpm' },
   { id: 'tar', name: 'Linux (.tar.gz)', sub: 'Any Linux — unpack and run, no installing', file: 'tar', btn: 'Download the .tar.gz' },
   { id: 'chromeos', name: 'ChromeOS', sub: 'Chromebooks, installed with one Terminal command', file: 'deb', btn: 'Download for ChromeOS' },
+  { id: 'android', name: 'Android', sub: 'Phones and tablets — Wave.apk', file: 'apk', btn: 'Download for Android' },
   { id: 'mac', name: 'Mac', sub: 'Coming soon', file: null, btn: 'Coming soon for Mac' }
 ];
-const MINE = { windows: 'win', linux: 'appimage', chromeos: 'chromeos', mac: 'mac' }[PL.os] || 'win';
+const PLAT = A.platform ? A.platform() : '', IPHONE = PLAT === 'ios', ANDROID = PLAT === 'android';
+const MINE = ANDROID ? 'android' : { windows: 'win', linux: 'appimage', chromeos: 'chromeos', mac: 'mac' }[PL.os] || 'win';
 const optOf = id => OPTS.find(o => o.id === id);
 // the file for an option: null = still asking GitHub · '' = not there (yet)
 // the real file for an option on this kind of PC (no fallback): '' when the release has no such file
 function fileUrl(id, arm = PL.arm){
   const d = A.desktop(), o = optOf(id); if (!d || !o || !o.file) return '';
-  return ({ exe: d.exe, appimage: arm ? d.appimageArm : d.appimage, deb: arm ? d.debArm : d.deb, rpm: arm ? d.rpmArm : d.rpm, tar: arm ? d.tarArm : d.tar })[o.file] || '';
+  return ({ exe: d.exe, apk: d.apk, appimage: arm ? d.appimageArm : d.appimage, deb: arm ? d.debArm : d.deb, rpm: arm ? d.rpmArm : d.rpm, tar: arm ? d.tarArm : d.tar })[o.file] || '';
 }
 // does the release have this download at all? Only those are shown. (While GitHub hasn't answered, or can't be reached, everything stays listed.)
 const exists = id => { const d = A.desktop(), o = optOf(id); if (!d || !o || !o.file) return true; return !!(fileUrl(id, false) || fileUrl(id, true)); };
 // the file for an option: null = still asking GitHub · '' = not there
 function urlOf(id, arm = PL.arm){
-  const d = A.desktop(), o = optOf(id); if (d === null) return null; if (!o.file || !d) return d && d.page ? d.page : '';
+  const d = A.desktop(), o = optOf(id); if (d === null) return null; if (id === 'android') return d && d.apk || '';   // (the Android app has its own release)
+  if (!o.file || !d) return d && d.page ? d.page : '';
   return fileUrl(id, arm) || fileUrl(id, !arm) || d.page || '';
 }
 const nameOf = u => { try { return decodeURIComponent(String(u).split('/').pop().split('?')[0]); } catch (e) { return ''; } };
@@ -383,7 +396,8 @@ const HINTS = {
   deb: 'In a terminal in your Downloads folder, run <b>sudo apt install ./</b> and the file name — or open it with your software app.',
   rpm: 'In a terminal in your Downloads folder, run <b>sudo dnf install ./</b> and the file name (openSUSE: <b>sudo zypper install</b>).',
   tar: 'Unpack it, open the folder and run <b>./wave</b>.',
-  chromeos: 'In Files, drag it into <b>Linux files</b>, then open the <b>Terminal</b> app and run the command shown under ChromeOS below.'
+  chromeos: 'In Files, drag it into <b>Linux files</b>, then open the <b>Terminal</b> app and run the command below.',
+  android: 'Open <b>Wave.apk</b>. The first time, Android asks to allow installs from your browser — allow it, go back and tap <b>Install</b>.'
 };
 const STEPS = {
   win: ['Download and open <b>Wave Setup.exe</b>.', 'If Windows says it protected your PC, click <b>More info</b> → <b>Run anyway</b>.', 'Wave opens when it’s installed (if Wave is already open, the installer closes it for you) — and updates itself after that.'],
@@ -392,12 +406,13 @@ const STEPS = {
   rpm: ['Download the .rpm.', 'Open a terminal in your Downloads folder and run the command below (openSUSE: <code>sudo zypper install</code> instead of <code>sudo dnf install</code>).', 'Find Wave with your other apps.'],
   tar: ['Download it and unpack it (right-click → <b>Extract here</b>, or the command below).', 'Open the folder and run <code>./wave</code> — or double-click <b>wave</b>.', 'Nothing to install: it runs from that folder. Delete the folder to remove it.'],
   chromeos: ['Turn on Linux: <b>Settings → About ChromeOS → Developers → Linux development environment → Set up</b>.', 'Download the .deb for your Chromebook’s chip (this page picks it for you), then in the <b>Files</b> app drag it into <b>Linux files</b>. Not sure which chip? In the <b>Terminal</b>, type <code>dpkg --print-architecture</code>: <b>amd64</b> means Intel or AMD, <b>arm64</b> means ARM.', 'Open the <b>Terminal</b> app, pick <b>penguin</b> (your Linux), and run the command below. Wave then shows up in your launcher with your Linux apps. If it lists packages ending in <code>:amd64</code> as “not installable”, that file is for Intel and AMD Chromebooks and yours has an ARM chip: download the ARM one and run its command instead. If it says “Unsupported file”, type <code>ls</code> to see the file’s exact name and use that name.'],
+  android: ['Download <b>Wave.apk</b> on your phone or tablet and open it.', 'The first time, Android asks to allow installing apps from your browser: tap <b>Settings</b>, allow it, go back and tap <b>Install</b>.', 'Open Wave. It plays with the screen off and has its player on the lock screen. Updating: download the new APK and open it — everything stays.'],
   mac: ['Wave for Mac is on the way.', 'Join the Discord to hear the moment it’s out.']
 };
 const splitHTML = n => {
   const me = optOf(MINE);
-  return `<div class="n-split${MINE === 'mac' ? ' off' : ''}" data-split="${n}"><a class="n-dl" data-get="${MINE}" href="#s-download">${ic('download', 19)}<span>${esc(me.btn)}</span></a><button class="n-more" data-more aria-label="Other downloads" aria-expanded="false">${CHEV}</button>
-    <div class="n-menu" role="menu">${OPTS.map(o => `<a class="mi${o.id === MINE ? ' me' : ''}${o.file ? '' : ' off'}" data-get="${o.id}" href="#s-download" role="menuitem"><span class="pi">${OS_ICON[o.id]()}</span><span>${esc(o.name)}<small>${esc(o.sub)}</small></span>${o.id === MINE ? '<em>This computer</em>' : ''}</a>`).join('')}</div></div>`;
+  return `<div class="n-split${MINE === 'mac' ? ' off' : ''}" data-split="${n}"><a class="n-dl" data-get="${MINE}" href="#download">${ic('download', 19)}<span>${esc(me.btn)}</span></a><button class="n-more" data-more aria-label="Other downloads" aria-expanded="false">${CHEV}</button>
+    <div class="n-menu" role="menu">${OPTS.map(o => `<a class="mi${o.id === MINE ? ' me' : ''}${o.file ? '' : ' off'}" data-get="${o.id}" href="#download" role="menuitem"><span class="pi">${OS_ICON[o.id]()}</span><span>${esc(o.name)}<small>${esc(o.sub)}</small></span>${o.id === MINE ? '<em>This computer</em>' : ''}</a>`).join('')}</div></div>`;
 };
 const KEYS_VIS = `<div style="display:grid;justify-items:center"><div class="ft-keys" id="ftKeys"><kbd>Ctrl</kbd><b>+</b><kbd>Alt</kbd><b>+</b><kbd>P</kbd></div>
           <div class="ft-screen" id="ftScreen"><div class="wm-np"><div class="top">${art(SONGS[2], 40)}<span class="m"><span class="now">NOW PLAYING</span><b>${esc(SONGS[2].t)}</b><small>${esc(SONGS[2].a)}</small></span></div><div class="tl"><span>1:02</span><span class="wm-sl"><i class="f" style="width:28%"></i><i class="k" style="left:28%"></i></span><span>${fmt(SONGS[2].d)}</span></div></div><span class="msg">Hidden. Press it again to come back.</span></div></div>`;
@@ -458,60 +473,49 @@ function markup(){
   return `<div id="siteHome">
   <header class="n-nav" id="sNav">
     <button class="n-logo" data-sgo="top"><img src="icon-192.png" alt=""><span class="brand">Wave<i>.mp4</i></span></button>
-    <nav class="n-pill s-links"><button data-sgo="s-features">Features</button>${ph ? '' : '<button data-sgo="s-demo">Try it</button>'}<button data-sgo="s-private">Private</button><button data-sgo="s-download">Download</button></nav>
+    <nav class="n-pill s-links"><button data-sgo="s-shot">Preview</button><button data-sgo="s-features">Features</button><button data-sgo="s-private">Private</button><button data-sgo="s-top">Download</button></nav>
     <div class="n-right"><a class="n-chip sm n-gh" href="${GH}" target="_blank" rel="noopener noreferrer">${CODE_ICON}GitHub</a><a class="n-chip sm s-dc" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}<span class="t">Discord</span></a></div>
   </header>
   <section class="n-hero" id="s-top">
     <h1>Your music. Your files.<br><em>One player.</em></h1>
-    <p>Wave plays the songs and videos on your computer — no account, no internet, no ads. Playlists, a big player, Cinema, 8D and speed &amp; pitch, and a look you make yourself.</p>
-    <div class="n-cta">${ph ? `<span class="n-phone" id="sPhonePill">${ic('pc', 16)}PC only — open this page on a computer to download Wave</span>` : splitHTML(1)}
+    <p>Wave plays the songs and videos on your computer or Android phone — no internet, no ads, no account needed. Playlists, a big player, Cinema, 8D and speed &amp; pitch, three themes, friends and karaoke.</p>
+    <div class="n-cta">${IPHONE ? `<span class="n-phone" id="sPhonePill">${ic('pc', 16)}Not on iPhone yet — Wave is for computers and Android</span>` : splitHTML(1)}
       <a class="n-chip" href="${GH}" target="_blank" rel="noopener noreferrer">${CODE_ICON}GitHub</a>
       <a class="n-chip" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}Discord</a></div>
-    <p class="n-hint" id="nHint"></p>
-    <p class="n-small">Free · Release ${esc(A.RELEASE)} · Windows, Linux and ChromeOS</p>
+    <div class="n-hint" id="nHint" aria-live="polite"></div>
+    <p class="n-small">Free · Release ${esc(A.RELEASE)} · Windows, Linux, ChromeOS and Android</p>
   </section>
-  <section class="n-shot${ph ? ' ph' : ''}" id="s-shot">
+  <section class="n-shot" id="s-shot">
     <div class="n-glow" aria-hidden="true"></div><div id="sHoleSlot"></div>
-    ${ph ? '' : `<div class="n-win rv" id="s-demo"><div class="n-bar"><span class="n-dots"><i></i><i></i><i></i></span><span>Wave — live preview, click around</span><span class="ctl">${ic('x', 14)}</span></div>
-      <div class="dm-wrap" id="dmWrap"><div class="dm-load" id="dmLoad"><span class="dm-spin"></span>Loading Wave…</div></div></div>`}
+    <div class="n-win rv"><div class="n-bar"><span class="n-dots"><i></i><i></i><i></i></span><span>Wave — the Snowfall theme</span><span class="ctl">${ic('x', 14)}</span></div>
+      <img class="n-shotimg" src="site-snowfall.jpg" alt="Wave's home page in the Snowfall theme: a welcome box, playlists, the songs you come back to and daily mixes" width="1600" height="1000" loading="lazy" decoding="async"></div>
   </section>
 
   <section class="n-sec" id="s-features">
-    <div class="n-head rv"><span class="n-kick">Features</span><h2>Built for the music you already have</h2><p>Everything plays from your own computer. Here are a few things other players don’t do.</p></div>
+    <div class="n-head rv"><span class="n-kick">Features</span><h2>Built for the music you already have</h2><p>Everything plays from your own files. Here are a few things other players don’t do.</p></div>
     <div class="n-bento">
       <div class="n-card w4 rv"><span class="tg">Widget mode</span><h3>A player that floats over everything</h3><p>One key and Wave shrinks into a small player that stays on top — perfect while gaming or working.</p><div class="vis">${widgetHTML('ftWg', SONGS[0], true)}</div></div>
       <div class="n-card w2 rv"><span class="tg">Panic keys</span><h3>Someone walks in? One key.</h3><p>Ctrl + Alt + P pauses everything and hides Wave instantly — even from inside a game. Press it again and it’s back. There’s a panic mute too, and you can change any of these keys to the ones you want.</p>${ph ? '' : '<p style="margin-top:2px">Try it: press Ctrl + Alt + P.</p>'}<div class="vis">${KEYS_VIS}</div></div>
       <div class="n-card w2 rv"><span class="tg">Any file</span><h3>Plays the files other players won’t</h3><p>MP3, M4A, WAV, FLAC and OGG play straight away. WMA, AIFF, AVI, MKV and more are converted for you.</p><div class="vis">${FILES_VIS}</div></div>
       <div class="n-card w4 rv"><span class="tg">Cinema</span><h3>Your movies, with the sound turned up</h3><p>Drop in your own videos and watch them right in Wave. Quiet movie? Turn the volume past 100% — up to 200%.</p><div class="vis">${CINE_VIS}</div></div>
-      <div class="n-card full rv"><div class="ft-ownrow"><div><span class="tg">Make it yours</span><h3>Change literally everything</h3><p>Colours — even the button colours — the background, dozens of fonts or your own font file, your mouse pointer, the black hole, and a start-up video of your own.</p></div>${OWN_VIS}</div></div>
     </div>
     <div class="n-list">${feat.map(([i, t, d]) => `<div class="n-f rv"><span class="ic">${ic(i, 20)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div>
   </section>
 
   <section class="n-sec" id="s-private">
-    <div class="n-head rv"><span class="n-kick">Private</span><h2>Everything stays on your computer</h2><p>Your music never leaves your PC. Wave doesn’t need an account, doesn’t watch what you play and doesn’t show ads.</p></div>
+    <div class="n-head rv"><span class="n-kick">Private</span><h2>Your music stays on your device</h2><p>Your songs never leave your computer or phone. Wave works without an account — or make a free one for friends, profiles and karaoke. No ads, and nothing about what you play is collected.</p></div>
     <div class="n-trio">
-      <div class="n-card rv"><span class="big">0</span><h3>accounts needed</h3><p>Pick a name and go. Your profile lives on your computer.</p></div>
+      <div class="n-card rv"><span class="big">Guest</span><h3>no account needed</h3><p>Continue as a guest and go. Make an account any time for friends and karaoke — your music stays on your device either way.</p></div>
       <div class="n-card rv"><span class="big">Offline</span><h3>no internet needed</h3><p>Everything plays from your own files — on a plane, in the car, anywhere.</p></div>
       <div class="n-card rv"><span class="big">No ads</span><h3>and no tracking</h3><p>Nothing about what you play is collected or sent anywhere.</p></div>
     </div>
   </section>
 
-  <section class="n-sec" id="s-download">
-    <div class="n-head rv"><span class="n-kick">Download</span><h2>Get Wave</h2><p>${ph ? 'Wave is for computers right now. Open this page on a PC or a Chromebook to download it.' : 'Free, for Windows, Linux and Chromebooks. A Mac version is on the way.'}</p></div>
-    <div class="n-plats" id="sPlats">${OPTS.map(o => `<div class="n-plat rv${o.id === MINE ? ' me' : ''}" data-plat="${o.id}"><div class="hd"><span class="pi">${OS_ICON[o.id]()}</span><span><b>${esc(o.name)}</b><small>${esc(o.sub)}</small></span>${o.id === MINE && !ph ? '<em>This computer</em>' : ''}</div><div class="n-btns" data-btns="${o.id}"></div><ol>${STEPS[o.id].map(s => `<li>${s}</li>`).join('')}</ol>${ph ? '' : cmdHTML(o.id)}</div>`).join('')}</div>
-  </section>
-
-  <section class="n-sec n-final s-final">
-    <h2 class="rv">Ready when you are.</h2><p class="rv">Free on Windows, Linux and ChromeOS — and it keeps itself up to date.</p>
-    <div class="n-cta rv">${ph ? '' : splitHTML(2)}<a class="n-chip" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}Join the Discord</a></div>
-    <p class="n-hint" id="nHint2"></p>
-  </section>
   <footer class="n-foot s-foot">
     <div class="about"><span class="brand">Wave<i>.mp4</i></span><p>Your music and videos, offline, in one player. Made by lightskinsuicide.</p></div>
-    <div class="col"><h4>Wave</h4><button data-sgo="s-features">Features</button>${ph ? '' : '<button data-sgo="s-demo">Try it</button>'}<button data-sgo="s-download">Download</button></div>
+    <div class="col"><h4>Wave</h4><button data-sgo="s-shot">Preview</button><button data-sgo="s-features">Features</button><button data-sgo="s-top">Download</button></div>
     <div class="col"><h4>Community</h4><a href="${DISCORD}" target="_blank" rel="noopener noreferrer">Discord</a><a href="${GH}" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-    <div class="col"><h4>Get it for</h4><button data-get="win">Windows</button><button data-get="appimage">Linux</button><button data-get="chromeos">ChromeOS</button></div>
+    <div class="col"><h4>Get it for</h4><button data-get="win">Windows</button><button data-get="appimage">Linux</button><button data-get="chromeos">ChromeOS</button><button data-get="android">Android</button></div>
     <p class="n-copy"><span>© 2026 lightskinsuicide</span><span>Release ${esc(A.RELEASE)}</span></p>
   </footer>
   </div>`;
@@ -526,7 +530,7 @@ function build(){
   const hole = document.getElementById('holeSpotI'); if (hole) hole.remove();
   root.classList.add('site'); root.innerHTML = markup();
   const slot = $('#sHoleSlot'); const h = hole || document.createElement('div'); h.id = 'holeSpotI'; h.className = 'hole s-hole'; slot.replaceWith(h);
-  reveal(); demo(); toys(); cinema(); covers(); edges(); paintDL();
+  reveal(); toys(); cinema(); covers(); edges(); paintDL();
   archCheck.then(() => { try { paintDL(); } catch (e) {} });
   if (A.desktop() === null) A.findDesktop(paintDL);
   root.addEventListener('scroll', onScroll, { passive: true });
@@ -561,20 +565,32 @@ function onClick(e){
   const g = e.target.closest('[data-get]');
   if (g) {
     const id = g.dataset.get, u = urlOf(id, g.dataset.arch ? g.dataset.arch === 'arm64' : PL.arm); closeMenus();
-    if (!u || id === 'mac' || A.phone()) { e.preventDefault(); const card = $(`[data-plat="${id}"]`); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); else goTo('s-download'); flash(id); return; }
-    stopAudio();   // downloading: the live preview's music stops
+    if (!u || id === 'mac' || (A.phone() && id !== 'android')) {   // nothing to download here (yet): say why
+      e.preventDefault(); goTo('s-top');
+      const why = id === 'mac' ? 'Wave for Mac is on the way — join the Discord to hear when it’s out.' : A.phone() && id !== 'android' ? 'That one is for computers — open this page on a computer to download it.' : u === null ? 'Still asking GitHub where the file is — try again in a moment.' : 'That download isn’t ready yet — join the Discord to hear when it is.';
+      const h = $('#nHint'); if (h) h.innerHTML = why; return;
+    }
     if (g.tagName !== 'A' || g.getAttribute('href') !== u) { e.preventDefault(); location.href = u; }   // (lets the browser download it)
-    const hint = HINTS[id] || ''; ['#nHint', '#nHint2'].forEach(s => { const h = $(s); if (h) h.innerHTML = hint; });
+    const h = $('#nHint'); if (h) h.innerHTML = stepsHTML(id);
     return;
   }
   const s = e.target.closest('[data-sgo]'); if (!s) return;
   e.preventDefault(); goTo(s.dataset.sgo);
 }
+// how to install what you just downloaded (under the download button)
+const stepsHTML = id => `<div class="n-hbox"><b class="n-htitle">Installing it on ${esc(optOf(id).name)}</b><ol>${(STEPS[id] || [HINTS[id] || '']).map(t => `<li>${t}</li>`).join('')}</ol>${cmdHTML(id)}${otherChip(id)}</div>`;
+// the same download for the other kind of chip (ARM, or Intel/AMD), in case the page guessed wrong
+function otherChip(id){
+  const o = optOf(id); if (!o || !['appimage', 'deb', 'rpm', 'tar'].includes(o.file)) return '';
+  const used = urlOf(id), alt = fileUrl(id, !PL.arm); if (!alt || alt === used) return '';
+  const who = id === 'chromeos' ? (PL.arm ? 'An Intel or AMD Chromebook' : 'An ARM Chromebook') : (PL.arm ? 'An Intel or AMD computer' : 'An ARM computer');
+  return `<p class="n-alt">${who}? Get <a href="${esc(alt)}" data-alt>${esc(nameOf(alt))}</a> instead${CMDS[id] ? ' and use that name in the command' : ''}.</p>`;
+}
 const flash = id => { const c = $(`[data-plat="${id}"]`); if (!c) return; c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); };
 // #download (the Discord button links here) goes straight to the downloads
-function route(){ if (root.classList.contains('on') && location.hash === '#download') setTimeout(() => goTo('s-download', false), 30); }
+function route(){ if (root.classList.contains('on') && location.hash === '#download') setTimeout(() => goTo('s-top', false), 30); }
 // the download buttons, once GitHub says where the files are
-const FALLBACK = { appimage: ['appimage', 'deb', 'tar', 'rpm'], chromeos: ['chromeos', 'tar'], win: ['win'], mac: ['mac'] };
+const FALLBACK = { appimage: ['appimage', 'deb', 'tar', 'rpm'], chromeos: ['chromeos', 'tar'], win: ['win'], mac: ['mac'], android: ['android'] };
 function paintDL(){
   const ph = A.phone(), d = A.desktop();
   $$('[data-plat]', root).forEach(c => { c.hidden = !exists(c.dataset.plat); });
@@ -582,7 +598,7 @@ function paintDL(){
   $$('[data-plat] .n-cmd', root).forEach(c => { const id = c.closest('[data-plat]').dataset.plat, t = cmdOf(id); c.querySelector('code').textContent = t; c.querySelector('[data-copy]').dataset.copy = t; });
   const want = (FALLBACK[MINE] || [MINE]).find(exists) || MINE;   // your computer's file isn't there: the next one that works on it
   $$('.n-split .n-dl', root).forEach(a => { if (a.dataset.get !== want) { a.dataset.get = want; a.querySelector('span').textContent = optOf(want).btn.replace('the .deb', 'for Linux (.deb)').replace('the .tar.gz', 'for Linux (.tar.gz)').replace('the .rpm', 'for Linux (.rpm)'); } });
-  $$('[data-get]', root).forEach(a => { if (a.tagName !== 'A') return; const u = urlOf(a.dataset.get, a.dataset.arch ? a.dataset.arch === 'arm64' : PL.arm); a.setAttribute('href', u ? u : '#s-download'); a.classList.toggle('na', u === ''); });
+  $$('[data-get]', root).forEach(a => { if (a.tagName !== 'A') return; const u = urlOf(a.dataset.get, a.dataset.arch ? a.dataset.arch === 'arm64' : PL.arm); a.setAttribute('href', u ? u : '#download'); a.classList.toggle('na', u === ''); });
   $$('[data-btns]', root).forEach(box => {
     const id = box.dataset.btns, o = optOf(id);
     if (!o.file) { box.innerHTML = `<span class="n-go" aria-disabled="true">Coming soon</span><a class="n-go alt" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}Get told on Discord</a>`; return; }
@@ -683,9 +699,9 @@ function toys(){
   // files turn into "plays" one after another while in view
   let fi = 0; setInterval(() => { const box = $('#ftFiles'); if (!box || !box.closest('.rv').classList.contains('in')) { $$('#ftFiles .ft-file').forEach(f => { f.classList.remove('ok'); f.querySelector('.x').textContent = f.querySelector('.x').dataset.x; }); fi = 0; return; } const fs = $$('.ft-file', box); if (fi < fs.length) { fs[fi].classList.add('ok'); fs[fi].querySelector('.x').textContent = '✓ plays'; fi++; } }, 650);
   // pick a colour / font for the whole page; sparkles follow the mouse in the box
-  const own = $('#ftOwn'), sp = sparkler($('#ftSpark'));
-  own.addEventListener('pointermove', e => { const b = own.getBoundingClientRect(); sp.at(e.clientX - b.left, e.clientY - b.top); });
-  own.addEventListener('click', e => {
+  const own = $('#ftOwn'), sp = own && sparkler($('#ftSpark'));
+  if (own) own.addEventListener('pointermove', e => { const b = own.getBoundingClientRect(); sp.at(e.clientX - b.left, e.clientY - b.top); });
+  if (own) own.addEventListener('click', e => {
     const a = e.target.closest('[data-acc]'); if (a) { root.style.setProperty('--sa', a.dataset.acc); root.style.setProperty('--sa2', a.dataset.acc2); $$('[data-acc]', own).forEach(x => x.classList.toggle('on', x === a)); }
     const f = e.target.closest('[data-font]'); if (f) { $('#siteHome').style.fontFamily = f.dataset.font || ''; $$('[data-font]', own).forEach(x => x.classList.toggle('on', x === f)); }
   });

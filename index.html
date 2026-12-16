@@ -76,6 +76,7 @@ html.mybtn .cine-ctl .main{background:var(--btn);color:var(--on-btn)}
 .btn.sm{height:40px;padding:0 15px;font-size:14px;font-weight:700}
 .btn:disabled{opacity:calc(var(--btn-a)*.4);pointer-events:none}
 .launch .btn.primary,#tos .btn.primary{background:var(--launch);color:#fff}
+html.th-glass .launch .btn.primary,html.th-glass #tos .btn.primary{color:var(--on-btn,var(--on-accent))}   /* (Glass makes it the light accent colour: dark letters on it) */
 .launch .btn.primary:hover,#tos .btn.primary:hover{filter:brightness(1.12)}
 .iconbtn{width:36px;height:36px;border-radius:calc(10px*var(--rk));display:grid;place-items:center;color:var(--muted);opacity:var(--btn-a);transition:background .15s,color .15s;flex:none;position:relative}
 .iconbtn:hover{background:var(--hover);color:var(--text)}
@@ -261,7 +262,28 @@ details.trim .note{font-size:12px;color:var(--muted);line-height:1.4;margin-bott
 .cast-dev span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cast-how{padding-left:18px;color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:16px;display:grid;gap:8px}
 .chart.tight{gap:2px}.chart.tight i{border-radius:4px 4px 2px 2px}
-.logout{height:38px;font-size:13px;font-weight:600;color:var(--muted);padding:0 13px;border-radius:calc(999px*var(--rk));border:1px solid var(--line);background:var(--panel);opacity:var(--btn-a)}
+.logout{height:38px;font-size:13px;font-weight:700;color:var(--text);padding:0 14px;border-radius:calc(999px*var(--rk));border:1px solid var(--line);background:var(--panel);opacity:var(--btn-a)}
+.logout:hover{background:var(--hover)}
+/* Settings → About */
+.ab-card{position:relative;overflow:hidden;padding:20px;border-radius:calc(20px*var(--rk));background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line)}
+.ab-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ab-logo{width:52px;height:52px;border-radius:14px}
+.ab-ver{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:13px;font-weight:800;white-space:nowrap}
+.ab-ver i{width:8px;height:8px;border-radius:50%;background:#2ad47a}
+.ab-name{display:block;margin-top:12px;font-size:24px;letter-spacing:-.02em}.ab-name i{font-style:normal;color:var(--accent)}
+.ab-desc{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+.ab-shell{margin:16px 0 8px;font-size:13px;color:var(--muted)}
+.ab-upd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ab-check{background:var(--text);color:var(--bg);border:0}.ab-check:hover{filter:brightness(.92)}
+.ab-out{font-size:13px;color:var(--muted)}.ab-out.ok{color:var(--ok)}.ab-out.bad{color:#ff8f8f}.ab-out.new{color:var(--text)}.ab-out .linkbtn{display:inline;margin:0 0 0 6px}
+.ab-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.ab-chip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--text);text-decoration:none}
+.ab-chip:hover{background:rgba(255,255,255,.12)}
+.acct-since{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.lang-pick{height:46px;cursor:pointer;appearance:auto;background:var(--field);color:var(--text)}
+.lang-pick option{background:#0d111c;color:#eef2ff}
+#setNav .gs-support{margin-top:6px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+#setNav a.gs-item{text-decoration:none}
 .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent2));overflow:hidden;flex:none}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .greet{margin:clamp(24px,5vh,56px) 0 clamp(22px,4vh,36px)}
@@ -420,6 +442,11 @@ body.is-playing .song.playing .eqm{display:flex}
 .volpct.boost{color:var(--accent)}
 /* ---- online: the sign-in screens, Settings → Account, Community lists, profiles and the karaoke room ---- */
 .auth-links{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+/* sign in / sign up: the boxes sit close together; a hint line only takes space when it says something */
+.launch label.f{margin-bottom:10px}.launch label.f>span{margin-bottom:5px}
+.launch .hint{margin-top:5px;min-height:0}.launch .hint:empty{display:none}
+.launch .btn.primary.full{margin-top:6px}
+.auth-alt .guest{justify-self:center;margin-top:2px;font-size:13.5px;font-weight:700;color:var(--muted)}.auth-alt .guest:hover{color:var(--text)}
 .auth-alt{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px;text-align:center}
 .auth-alt>span{font-size:13px;color:var(--muted)}
 .ok-box{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px;padding:12px 14px;border-radius:calc(14px*var(--rk));font-size:13.5px;line-height:1.45;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
@@ -745,12 +772,12 @@ html.hud-off #app,html.hud-off #big,html.hud-off #fps,html.hud-off #toast{opacit
 .phone-vol{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
 .set-nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;margin:10px auto 4px;max-width:720px}
 .set-nav::-webkit-scrollbar{display:none}
-.set-nav button{flex:none;height:36px;padding:0 14px;border-radius:calc(999px*var(--rk));font-size:13px;font-weight:700;background:var(--panel);border:1px solid var(--line);color:var(--muted);opacity:var(--btn-a);display:flex;align-items:center;gap:6px}
-.set-nav button:hover{color:var(--text)}
+.set-nav button,.set-nav .set-sup{flex:none;height:36px;padding:0 14px;border-radius:calc(999px*var(--rk));font-size:13px;font-weight:700;background:var(--panel);border:1px solid var(--line);color:var(--muted);opacity:var(--btn-a);display:flex;align-items:center;gap:6px;text-decoration:none}
+.set-nav button:hover,.set-nav .set-sup:hover{color:var(--text)}
 @media (max-width:640px){
   .set-nav{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible}
-  .set-nav button{height:auto;min-height:58px;padding:8px 4px;flex-direction:column;justify-content:center;gap:4px;font-size:11.5px;border-radius:calc(14px*var(--rk));text-align:center;line-height:1.15}
-  .set-nav button svg{color:var(--accent)}
+  .set-nav button,.set-nav .set-sup{height:auto;min-height:58px;padding:8px 4px;flex-direction:column;justify-content:center;gap:4px;font-size:11.5px;border-radius:calc(14px*var(--rk));text-align:center;line-height:1.15}
+  .set-nav button svg,.set-nav .set-sup svg{color:var(--accent)}
 }
 .set-list{display:flex;flex-direction:column;gap:18px;max-width:720px;margin:0 auto}
 .group{border-radius:calc(22px*var(--rk));overflow:hidden;scroll-margin-top:64px}
@@ -1070,6 +1097,82 @@ html.th-glass .gs-close:hover{background:rgba(255,255,255,.2)}
 .help-list .help-it b{display:block;font-size:15px}
 .help-list .help-it small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 @media (max-width:899px){html.th-glass #page-settings.on{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);height:calc(100% - 20px);margin:10px}html.th-glass #setNav{grid-row:1;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);max-height:38vh}html.th-glass #setList{grid-column:1;grid-row:3;padding:18px 18px 36px}}
+/* ============ Snowfall: Glass's layout, a snowy night look ============ */
+html.th-snow{--accent:#c9c6ff!important;--accent2:#8f9bff!important;--on-accent:#12152e!important;--btn:#eceaff!important;--on-btn:#12152e!important;--gedge:rgba(214,218,255,.2);--snowc:linear-gradient(150deg,rgba(186,192,255,.17),rgba(120,128,210,.07) 45%,rgba(90,96,180,.1))}   /* (Snowfall has its own colours) */
+html.th-snow body{background:#070b1c}
+html.th-snow .glass{background:var(--snowc),rgba(14,18,44,.42);border-color:var(--gedge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 26px 60px -30px rgba(0,0,0,.7)}
+html.th-snow .btn.primary{background:linear-gradient(180deg,#ffffff,#dcdcff);color:#12152e;box-shadow:none}
+html.th-snow .btn.ghost{background:rgba(255,255,255,.07);border-color:rgba(214,218,255,.32);color:#fff}
+html.th-snow .btn.ghost:hover{background:rgba(255,255,255,.13)}
+html.th-snow .playbtn{background:#fff;color:#12152e;box-shadow:none}
+/* the icon rail: soft tiles, the open one lit */
+@media (min-width:900px){
+  html.th-snow .nav{background:linear-gradient(180deg,rgba(18,23,54,.55),rgba(12,16,40,.4));border-right:1px solid rgba(214,218,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  html.th-snow .nav button{background:transparent;border-color:transparent;box-shadow:none;color:rgba(222,224,255,.82)}
+  html.th-snow .nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+  html.th-snow .nav button.on{background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(200,204,255,.1));color:#fff;border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+}
+@media (max-width:899px){html.th-snow .nav{background:rgba(14,18,44,.72)}html.th-snow .nav button.on{color:#fff}}
+/* the top buttons: glass pills, the first one bright */
+html.th-snow .topbar .me .links .donate,html.th-snow .topbar .tlink,html.th-snow .topbar .logout{height:44px;padding:0 20px;font-size:15px;font-weight:700;border-radius:999px;background:rgba(18,22,52,.42);border:1px solid rgba(214,218,255,.28);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.th-snow .topbar .me .links .donate{background:linear-gradient(180deg,#e9e7ff,#c9c7f2);color:#141838;border-color:transparent}
+html.th-snow .topbar .tlink:hover,html.th-snow .topbar .logout:hover{background:rgba(255,255,255,.14)}
+html.th-snow .topbar .avatar{width:48px;height:48px;border:2px solid rgba(255,255,255,.7)}
+/* the welcome box */
+html.th-snow .hb[data-hb="greet"] .greet{min-height:300px;background:linear-gradient(150deg,rgba(176,182,255,.16),rgba(110,118,200,.05) 50%,rgba(150,156,230,.1)),rgba(14,18,44,.34);border:1px solid rgba(214,218,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 70px -36px rgba(0,0,0,.7);padding-right:clamp(26px,32%,340px)}
+html.th-snow #greetH{font-size:clamp(40px,5.2vw,74px);line-height:1.02;letter-spacing:-.025em}
+html.th-snow #greetWord,html.th-snow #greetSep{background:linear-gradient(90deg,#b9b5f0,#d9d7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.th-snow #greetName{display:block;color:#fff;-webkit-text-fill-color:#fff;background:none}
+html.th-snow .gh-sub{font-size:17px;color:#b4b2e6}
+html.th-snow .gh-btns .btn{height:52px;padding:0 26px;font-size:16px;border-radius:999px}
+html.th-snow .gh-np{width:min(26%,250px);padding:12px;border-radius:24px;background:rgba(20,24,58,.45);border:1px solid rgba(214,218,255,.22)}
+html.th-snow .gh-np .qicon{border-radius:18px;max-height:180px}
+html.th-snow .gh-np small{color:#b4b2e6}
+/* the rows: playlists as pictures, the songs you come back to, daily mixes */
+html.th-snow .g-row-h h2{font-size:23px}
+html.th-snow .g-row-h button{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:#e6e5ff}
+.s-note{font-size:13px;font-weight:700;color:var(--muted)}
+.s-empty{margin:0 4px;color:var(--muted);font-size:14px}
+.s-scroll{display:grid;grid-auto-flow:column;gap:16px;overflow-x:auto;padding:4px 4px 18px;scroll-snap-type:x proximity;scrollbar-width:none}
+.s-scroll::-webkit-scrollbar{display:none}
+.s-scroll.pls{grid-auto-columns:minmax(220px,272px)}
+.s-scroll.songs{grid-auto-columns:150px}
+.s-scroll.mixes{grid-auto-columns:200px}
+.s-pl{position:relative;scroll-snap-align:start;height:176px;border-radius:20px;overflow:hidden;border:1px solid rgba(214,218,255,.22);box-shadow:0 18px 40px -24px rgba(0,0,0,.8);transition:transform .2s;cursor:pointer;color:#fff}
+.s-pl:hover,.s-song:hover,.s-mix:hover{transform:translateY(-4px)}
+.s-pl .s-img{position:absolute;inset:0;background-size:cover;background-position:center;display:grid;place-items:center;color:#fff}
+.s-pl .s-img img,.s-pl .s-img video{width:100%;height:100%;object-fit:cover}
+.s-pl .s-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(5,8,24,.78));display:grid}
+.s-pl .s-cap b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-pl .s-cap small{font-size:13.5px;color:#cfcdf2}
+.s-pl.s-new .s-img{background:rgba(20,24,58,.45);border:1px dashed rgba(214,218,255,.3)}
+.s-song,.s-mix{scroll-snap-align:start;display:grid;gap:2px;min-width:0;cursor:pointer;transition:transform .2s;color:#fff}
+.s-song .s-cov{width:150px;height:150px;border-radius:16px;overflow:hidden;display:grid;place-items:center;font-size:46px;font-weight:800;color:#fff;margin-bottom:8px;border:1px solid rgba(214,218,255,.18)}
+.s-song .s-cov img{width:100%;height:100%;object-fit:cover}.s-song .s-cov .eqm,.s-mix .eqm{display:none}
+.s-song b,.s-mix b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-song small,.s-mix small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-song em{font-style:normal;font-size:12px;font-weight:800;color:#c9c6ff;margin-top:2px}
+.s-mixart{position:relative;width:200px;height:200px;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px;border:1px solid rgba(214,218,255,.18)}
+.s-mixart .s-mc{display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff;overflow:hidden}.s-mixart .s-mc img{width:100%;height:100%;object-fit:cover}
+.s-mixart .s-mc:only-child{grid-column:1/-1}
+.s-mixname{position:absolute;left:10px;bottom:10px;padding:6px 11px;border-radius:999px;background:rgba(8,11,30,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;font-weight:800}
+/* the player bar: the full width at the bottom */
+html.th-snow .pbar{width:calc(100% - 28px);bottom:14px;padding:10px 22px 10px 10px;border-radius:24px;background:linear-gradient(150deg,rgba(176,182,255,.14),rgba(110,118,200,.05)),rgba(12,15,38,.62);border:1px solid rgba(214,218,255,.22);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html.th-snow .pb-who .qicon{width:58px;height:58px;border-radius:14px}
+html.th-snow .pb-ctl .playbtn{width:46px;height:46px}
+html.th-snow .pb-ctl .iconbtn{color:#e6e5ff}
+@media (max-width:899px){html.th-snow .pbar{width:calc(100% - 24px)}}
+/* Settings, modals */
+html.th-snow #page-settings.on{background:linear-gradient(150deg,rgba(176,182,255,.13),rgba(110,118,200,.04)),rgba(12,15,38,.5)}
+html.th-snow #setNav .gs-item.on svg{color:#fff}
+/* the theme picker card */
+@media (max-width:600px){html.th-snow #greetH{font-size:clamp(34px,10.5vw,46px)}html.th-snow .hb[data-hb="greet"] .greet{min-height:0}.s-scroll.songs{grid-auto-columns:128px}.s-song .s-cov{width:128px;height:128px}.s-scroll.mixes{grid-auto-columns:164px}.s-mixart{width:164px;height:164px}.s-pl{height:150px}html.th-snow .topbar .me .links .donate,html.th-snow .topbar .tlink,html.th-snow .topbar .logout{height:38px;padding:0 15px;font-size:13.5px}}
+.th-prev.snow{background:linear-gradient(180deg,#0a0f26,#27305f 70%,#c9cdee)}
+.th-prev.snow .a{left:4%;top:8%;bottom:8%;width:9%;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.th-prev.snow .b{left:18%;top:9%;right:5%;height:40%;border-radius:10px;background:rgba(190,196,255,.16);border:1px solid rgba(255,255,255,.24)}
+.th-prev.snow .g{left:23%;top:19%;width:26%;height:8%;background:#fff}
+.th-prev.snow .c,.th-prev.snow .d,.th-prev.snow .e{top:56%;width:20%;height:22%;border-radius:7px;background:linear-gradient(180deg,#3a4277,#141a3c);border:1px solid rgba(255,255,255,.2)}
+.th-prev.snow .c{left:18%}.th-prev.snow .d{left:41%}.th-prev.snow .e{left:64%}
+.th-prev.snow .f{left:18%;right:5%;bottom:5%;height:9%;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24)}
 </style>
 <script>
 /* Runs before the page is drawn: on iPhone/iPad home-screen apps, stretch the page to the real screen right away
@@ -1289,7 +1392,7 @@ window.WaveBoot = (() => {
       </label>
       <button class="btn primary full" id="loginBtn" type="submit">Sign in</button>
       <div class="auth-links"><button class="linkbtn" id="forgotBtn" type="button">Forgot password?</button><button class="linkbtn" id="restoreBtn" type="button">Restore a backup</button></div>
-      <div class="auth-alt"><span>New to Wave?</span><button class="btn ghost full" id="toSignUp" type="button">Sign Up</button></div>
+      <div class="auth-alt"><span>New to Wave?</span><button class="btn ghost full" id="toSignUp" type="button">Sign Up</button><button class="linkbtn guest" id="guestBtn" type="button">Continue as a guest</button></div>
     </form>
 
     <form class="card glass view" id="signupForm" hidden novalidate>
@@ -1301,10 +1404,12 @@ window.WaveBoot = (() => {
         <div class="hint" id="suUserHint"></div>
       </label>
       <label class="f"><span>Password</span>
-        <div class="inp"><input id="suPass" type="password" autocomplete="new-password" maxlength="72" placeholder="At least 8 characters"></div>
+        <div class="inp" id="suPassBox"><input id="suPass" type="password" autocomplete="new-password" maxlength="72" placeholder="At least 8 characters"></div>
+        <div class="hint" id="suPassHint"></div>
       </label>
       <label class="f"><span>Password again</span>
-        <div class="inp"><input id="suPass2" type="password" autocomplete="new-password" maxlength="72" placeholder="The same password"></div>
+        <div class="inp" id="suPass2Box"><input id="suPass2" type="password" autocomplete="new-password" maxlength="72" placeholder="The same password"></div>
+        <div class="hint" id="suPass2Hint"></div>
       </label>
       <button class="btn primary full" id="suBtn" type="submit">Make account</button>
       <div class="auth-alt"><span>Already have an account?</span><button class="btn ghost full" id="toSignIn" type="button">Sign in</button></div>
@@ -1459,6 +1564,10 @@ const $$ = s => [...document.querySelectorAll(s)];
    Icons
    ===================================================================== */
 const I = {
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.6v.2"/>',
+  game: '<path d="M6 11h4"/><path d="M8 9v4"/><path d="M15 12h.01"/><path d="M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.96 3.43l-.9 6.33A2.6 2.6 0 0 0 4.42 18a2.6 2.6 0 0 0 2.17-1.17L8 15h8l1.41 1.83A2.6 2.6 0 0 0 19.58 18a2.6 2.6 0 0 0 2.58-3.24l-.9-6.33A4 4 0 0 0 17.3 5z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>',
+  refresh: '<path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5"/>',
   hand: '<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.83L7 15"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M9 21h6"/>',
   home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -1658,7 +1767,8 @@ const DEFAULTS = {
   speed: 100, keepPitch: true, eqPreset: 'flat', eqBass: 0, eqMid: 0, eqTreble: 0, shuffle: false, repeat: 'all',
   fxEngine: !isIOS, sleepFade: 30, keepReady: -1, autoResume: true, vizStyle: 'bars',
   playerBar: true, plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, tabCommunity: true, lockHold: true, font: 'system', bgOverNav: false,
-  theme: 'og',
+  theme: 'og', lang: 'en',
+  rpcOn: true, rpcLine: 'name', rpcTimeline: true, rpcArt: true, rpcPaused: true, rpcBtnDiscord: true, rpcBtnDownload: true,
   bootOn: true, bootStyle: 'hole', bootVideo: null, bootSound: null, bootVol: 80, myFont: null, tabNames: {},
   cursor: null, cursorSize: 32, cursorPoint: 'tip', cursorFx: 'none', cursorFxColor: '#5ee7ff', cursorFxPic: null, cursorFxSize: 26,
   keySoundsOn: true, keySoundVol: 70, keySounds: {}, soundLib: [], globalKeys: true, panicResume: false,
@@ -1903,6 +2013,7 @@ const BH = (() => {
     clock += dt;
     const bgOn = st.bgImage && bgURL;
     if (bgOn) { ctx.fillStyle = `rgba(0,0,0,${st.bgDim / 100})`; ctx.fillRect(0, 0, W, H); }
+    if (isSnow() && !document.documentElement.classList.contains('siteon')) { Snow.draw(ctx, W, H, dt, st, !bgOn); return; }   // (Snowfall: a snowy night, snow falling)
     if (bgOn || !st.bhOn || !pos.ready) { if (st.particles) particles(SP); return; }
 
     if (!st.bhInteractive || clock - ptr.moved > 180) { ptr.tx = .5 + .18 * Math.sin(clock * .004); ptr.ty = .5 + .14 * Math.cos(clock * .003); }
@@ -2765,7 +2876,7 @@ const Player = (() => {
   }
 
   /* ----- UI: rows, now-playing card, banner, big view ----- */
-  const srcName = () => { const s = P.src; if (!s) return ''; return s.type === 'setlist' ? 'Setlist' : (plById(s.id)?.name || 'a deleted playlist'); };
+  const srcName = () => { const s = P.src; if (!s) return ''; return s.type === 'setlist' ? 'Setlist' : s.type === 'mix' ? (s.name || 'Daily mix') : (plById(s.id)?.name || 'a deleted playlist'); };
   const playing = () => SIMPLE ? (!!cur() && !P.holdOn && !els[0].paused && !els[0].ended) : (!!cur() && !el().paused && !el().ended && P.intent === 'play' && !P.frozen);
   const stateLabel = () => SIMPLE ? (playing() ? 'Now playing' : P.back ? 'Paused by your phone' : 'Paused') : playing() ? 'Now playing' : P.intent !== 'play' ? 'Paused' : P.hold ? (P.needOpen ? 'Open Wave to bring the sound back' : 'Waiting — another app is playing') : (!el().paused && el().readyState < 3 ? 'Loading…' : 'Resuming…');
   const repBtn = sz => { const s = st(); return `<button class="iconbtn${s.repeat !== 'off' ? ' on' : ''}" data-pl-act="repeat" title="Repeat">${ic('repeat', sz)}${s.repeat === 'one' ? '<sup>1</sup>' : ''}</button>`; };
@@ -2895,6 +3006,7 @@ const Player = (() => {
     if (!P.seeking) $$('.seek').forEach(s => { s.value = Math.round(p * 1000); s.style.setProperty('--p', p * 100 + '%'); });
     $$('[data-t="cur"]').forEach(x => x.textContent = fmtTime(t));
     $$('[data-t="dur"]').forEach(x => x.textContent = fmtDur(d));
+    androidState();
     // the lock screen / Control Center gets the same numbers the app shows, straight from the file that's actually loaded
     try { if (d > 0 && !Bus.video && 'setPositionState' in navigator.mediaSession) navigator.mediaSession.setPositionState({ duration: d, position: clamp(t, 0, d), playbackRate: e.playbackRate || 1 }); } catch (er) {}
   }
@@ -2965,7 +3077,7 @@ const Player = (() => {
   }
   function gotoSource(){
     if (P.src?.type === 'setlist') { S.openPl = null; S.setView = true; setPage('playlists'); return; }
-    if (!P.src || !plById(P.src.id)) return;
+    if (!P.src || P.src.type === 'mix' || !plById(P.src.id)) { if (P.src?.type === 'mix') setPage('home'); return; }
     S.openPl = P.src.id; S.setView = false; S.songSearch = ''; setPage('playlists');
     setTimeout(() => document.querySelector(`#page-playlists .song[data-mid="${P.order[P.i]}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 80);
   }
@@ -2980,7 +3092,7 @@ const Player = (() => {
     x.fillStyle = g; x.fillRect(0, 0, 512, 512); x.fillStyle = 'rgba(255,255,255,.93)'; x.font = 'bold 240px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(initial(m.title), 256, 270);
     const u = c.toDataURL('image/png'); artCache.set(m.id, u); return u;
   }
-  function mediaSession(){ try {
+  function mediaSession(){ androidState(true); try {
     const m = cur(); if (!m || !('mediaSession' in navigator) || Bus.video) return;
     navigator.mediaSession.metadata = new MediaMetadata({ title: m.title, artist: m.artist, album: srcName() + ' · Wave.mp4', artwork: [{ src: artFor(m), sizes: '512x512', type: m.icon ? 'image/jpeg' : 'image/png' }] });
   } catch (e) {} }
@@ -2990,17 +3102,42 @@ const Player = (() => {
     const m = cur(), e = el(), on = !!m && playing() && !!S.user;
     if (on) P.idleAt = 0; else if (!P.idleAt) P.idleAt = Date.now();
     const vid = Bus.video && Bus.video.now ? Bus.video.now() : null;
-    const info = on ? { playing: true, title: m.title, artist: m.artist, playlist: srcName(), position: e.currentTime || 0, duration: (isFinite(e.duration) && e.duration) || m.duration || 0, rate: e.playbackRate || 1 }
+    const so = S.settings, paused = !!m && !on && !!S.user && !vid && so.rpcPaused !== false;
+    const info = S.user && so.rpcOn === false ? { off: true, playing: false }
+      : on || paused ? { playing: on, paused: !on, title: m.title, artist: m.artist, playlist: srcName(), position: e.currentTime || 0, duration: (isFinite(e.duration) && e.duration) || m.duration || 0, rate: e.playbackRate || 1 }
       : !S.user ? { playing: false, idle: true, status: 'launcher', since: P.idleAt }
       : vid ? { playing: false, idle: true, status: 'cinema', title: vid.title, since: vid.since }
       : { playing: false, idle: true, since: P.idleAt };
-    info.buttons = PRESENCE_BUTTONS;   // "Download" and "Discord" under your status (other people see them; Discord hides your own)
-    const key = on ? [info.title, info.artist, info.playlist, Math.round((Date.now() / 1000 - info.position / info.rate) / 3), Math.round(info.duration), info.rate].join('|') : (info.idle ? (info.status || 'idle') + (info.title || '') + info.since : 'off');
+    // Settings → Discord RPC: the status line, the progress bar, the song's cover and the buttons people see under your status
+    info.line = so.rpcLine || 'name'; info.timeline = so.rpcTimeline !== false;
+    if (m && (on || paused) && so.rpcArt !== false) { const a = PresArt.get(m); if (a) info.art = a; }
+    info.buttons = PRESENCE_BUTTONS.filter(b => b.label === 'Discord' ? so.rpcBtnDiscord !== false : so.rpcBtnDownload !== false);
+    const key = info.off ? 'off' : (on || paused) ? [on ? 'on' : 'paused', info.title, info.artist, info.playlist, on ? Math.round((Date.now() / 1000 - info.position / info.rate) / 3) : 0, Math.round(info.duration), info.rate, info.line, info.timeline, info.art || '', info.buttons.length].join('|') : (info.idle ? (info.status || 'idle') + (info.title || '') + info.since + info.buttons.length : 'off');
     if (key === lastPresence) return; lastPresence = key;
     try { d.presence(info); } catch (er) {}
   }
   if (window.waveDesktop) setInterval(desktopPresence, 10000);
-  function mediaSessionState(){ if (Bus.video) return; try { navigator.mediaSession.playbackState = cur() ? (playing() ? 'playing' : 'paused') : 'none'; if (!cur()) navigator.mediaSession.metadata = null; } catch (e) {} }
+  // The Android app: its notification and lock-screen player show what Wave says here (Android's WebView has no lock-screen
+  // player of its own). Sent when something changes, and the position every few seconds while playing.
+  let andKey = '', andArt = '', andAt = 0;
+  function androidState(force){
+    const A = window.WaveAndroid; if (!A || !A.state) return;
+    const m = Bus.video ? null : cur(), e = el(), on = !!m && playing();
+    const d = m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0, t = m ? Math.min(curTime(), d || Infinity) : 0;
+    const key = m ? [m.id, m.title, m.artist, on, Math.round(d)].join('|') : 'none', now = Date.now();
+    if (!force && key === andKey && (!on || now - andAt < 5000)) return;
+    andKey = key; andAt = now;
+    const st = { has: !!m, title: m ? m.title : '', artist: m ? m.artist : '', album: m ? srcName() : '', playing: on, pos: t || 0, dur: d || 0, rate: e.playbackRate || 1 };
+    if (m) { const ak = m.id + (m.icon ? m.icon.length : 0); if (ak !== andArt) { andArt = ak; st.art = artFor(m); } }
+    try { A.state(JSON.stringify(st)); } catch (er) {}
+  }
+  function remote(cmd, arg){   // the Android notification / lock screen / headphone buttons
+    const v = Bus.video;
+    if (cmd === 'play') v ? v.play() : play(); else if (cmd === 'pause') v ? v.pause() : lockPause(); else if (cmd === 'toggle') toggle();
+    else if (cmd === 'next') v ? v.next() : next(false); else if (cmd === 'prev') v ? v.prev() : prev(); else if (cmd === 'seek' && isFinite(arg)) v ? v.seekTo(+arg) : seekTo(+arg);
+    setTimeout(() => androidState(true), 120);
+  }
+  function mediaSessionState(){ androidState(); if (Bus.video) return; try { navigator.mediaSession.playbackState = cur() ? (playing() ? 'playing' : 'paused') : 'none'; if (!cur()) navigator.mediaSession.metadata = null; } catch (e) {} }
   // keep the screen honest: whenever you come back to the app (or once a second while it's open), re-read what the audio is really doing
   const resync = () => {
     if (SIMPLE) return sReturn();
@@ -3020,7 +3157,7 @@ const Player = (() => {
     // no seekforward/seekbackward handlers: on iPhone they replace the lock screen's next/previous buttons with ±10s
   } catch (e) {}
 
-  return { start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop,
+  return { start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop, remote, androidState,
     pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, is8D: () => !!P.is8d, soundState: () => ({ rate: els[P.active].playbackRate, keep: els[P.active].preservesPitch, shifting: !!P.shifting, ratio: P.shift ? P.shift.parameters.get('ratio').value : 1, reverb: P.wet ? Math.round(P.wet.gain.value / 1.1 * 100) : 0 }), audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, boosted: !!P.boosted }), toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
     get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
     syncSet(ids){   // the setlist was reordered or changed while it is playing
@@ -3037,8 +3174,8 @@ const Player = (() => {
    ===================================================================== */
 let deferredPrompt = null;
 const DESKTOP = window.waveDesktop || null;   // set only inside the Wave desktop app
-const isInstalled = () => !!window.waveDesktop || ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true;
-const isPreview = (() => { try { return !!window.waveDesktop || location.protocol === 'file:' || window.top !== window.self || !('serviceWorker' in navigator); } catch (e) { return true; } })();
+const isInstalled = () => !!window.waveDesktop || !!window.WaveAndroid || ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true;
+const isPreview = (() => { try { return !!window.waveDesktop || !!window.WaveAndroid || location.protocol === 'file:' || window.top !== window.self || !('serviceWorker' in navigator); } catch (e) { return true; } })();
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); if (PHONE_BLOCK) return; deferredPrompt = e; });
 addEventListener('appinstalled', () => { deferredPrompt = null; renderInstall(true); });
 let instPlat = null;
@@ -3057,6 +3194,9 @@ async function findDesktop(){
       found = { exe: pick('.exe'), dmg: pick('.dmg'), appimage: pick('.appimage', false), appimageArm: pick('.appimage', true), deb: pick('.deb', false), debArm: pick('.deb', true), rpm: pick('.rpm', false), rpmArm: pick('.rpm', true), tar: pick('.tar.gz', false), tarArm: pick('.tar.gz', true) };
     }
     else if (r.status !== 404) found = { page: `https://github.com/${REPO}/releases/tag/desktop` };   // (GitHub is busy: send people to the page instead)
+    // the Android app is in its own release, "android"
+    const ra = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/android`, { headers: { Accept: 'application/vnd.github+json' } }).catch(() => null);
+    if (ra && ra.ok) { const j = await ra.json(), apk = ((j.assets || []).find(a => /\.apk$/i.test(String(a.name))) || {}).browser_download_url || ''; if (found) found.apk = apk; else if (apk) found = { apk }; }
   } catch (e) {}
   desktopDL = found; dlBusy = false;
   const w = siteWait; siteWait = []; w.forEach(f => { try { f(); } catch (e) {} });
@@ -3065,7 +3205,7 @@ async function findDesktop(){
    An iPhone asking for the desktop site calls itself a Mac but still has a touch screen (isIOS already catches that); an Android phone
    doing the same drops the word "Android" but is still a touch-only device that is neither Windows nor a Mac. */
 const isPhoneDevice = (() => {
-  if (window.waveDesktop) return false;
+  if (window.waveDesktop || window.WaveAndroid) return false;   // (the computer app, or the Android app)
   const ua = navigator.userAgent, pf = navigator.platform || '';
   if (isIOS || /Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
   if (/CrOS/.test(ua)) return false;   // a Chromebook folded into a tablet is still a computer: Wave installs on it
@@ -3075,7 +3215,7 @@ const PHONE_BLOCK = isPhoneDevice && !window.__WAVE_TEST_PHONE;   // (__WAVE_TES
 const detectPlat = () => isIOS ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : /Mac/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'windows';
 /* The website (what people see in a browser) is in site.js, which is only loaded then — never inside the app. */
 let siteWait = [], siteLoading = false;
-window.WaveSite = { ic, esc, get RELEASE(){ return RELEASE; }, get REPO(){ return REPO; }, phone: () => { const m = detectPlat(); return PHONE_BLOCK || m === 'ios' || m === 'android'; }, lookup: (t, a) => demoLookup(t, a), desktop: () => desktopDL, findDesktop: cb => { if (cb) siteWait.push(cb); findDesktop(); } };
+window.WaveSite = { ic, esc, get RELEASE(){ return RELEASE; }, get REPO(){ return REPO; }, platform: () => detectPlat(), phone: () => { const m = detectPlat(); return PHONE_BLOCK || m === 'ios' || m === 'android'; }, lookup: (t, a) => demoLookup(t, a), desktop: () => desktopDL, findDesktop: cb => { if (cb) siteWait.push(cb); findDesktop(); } };
 function renderInstall(){
   if (window.WaveSiteRender) return window.WaveSiteRender();
   if (siteLoading) return; siteLoading = true;
@@ -3110,7 +3250,7 @@ function startSession(id, remember){ if (remember) store.set('session', id); els
 function resume(id){
   const acc = accounts()[id]; if (!acc) return go('login');
   pendingUser = id;
-  if (!acc.avatar) openAvatar();
+  if (!acc.avatar && !acc.guest) openAvatar();   // (a guest can add a picture later)
   else if (!acc.tos) openTos();
   else { pendingUser = null; enterApp(id); }
 }
@@ -3208,8 +3348,120 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 40;
+const APP_VERSION = 1, BUILD = 41;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
+/* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
+   loaded only when a language other than English is picked. Song names, playlists and what people type are never changed. ---------- */
+const LANGS = [['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['pt', 'Português (Brasil)'], ['de', 'Deutsch'], ['it', 'Italiano'], ['nl', 'Nederlands'],
+  ['pl', 'Polski'], ['tr', 'Türkçe'], ['ro', 'Română'], ['sv', 'Svenska'], ['ru', 'Русский'], ['uk', 'Українська'], ['id', 'Bahasa Indonesia'], ['vi', 'Tiếng Việt'],
+  ['fil', 'Filipino'], ['ja', '日本語'], ['ko', '한국어'], ['zh', '中文（简体）'], ['hi', 'हिन्दी']];
+const Lang = (() => {
+  let code = 'en', dict = null, pats = [], obs = null, loading = null;
+  const orig = new WeakMap(), mine = new WeakMap(), oAttr = new WeakMap(), ATTRS = ['placeholder', 'aria-label'];
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'CODE', 'KBD', 'NOSCRIPT']);
+  const skip = el => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) { if (SKIP.has(e.tagName) || e.getAttribute('translate') === 'no' || e.hasAttribute('data-notr')) return true; } return false; };
+  const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function prep(d){ dict = d || null; pats = []; if (!dict) return; for (const k in dict) if (k.includes('{n}')) pats.push([new RegExp('^' + esc(k).split('\\{n\\}').join('(\\d[\\d.,:]*)') + '$'), dict[k]]); }
+  function one(k){   // one piece of text: an exact match, or a pattern like "{n} songs"
+    let v = dict[k]; if (v !== undefined) return v;
+    for (const [re, out] of pats) { const m = re.exec(k); if (m) { let i = 1; return out.replace(/\{n\}/g, () => m[i++] ?? ''); } }
+  }
+  function tr(t){
+    if (!dict || !t) return t; const k = t.trim(); if (!k || k.length > 400) return t;
+    let v = one(k);
+    if (v === undefined && k.includes(' · ')) {   // "8 songs · 5 playlists": each part on its own
+      const parts = k.split(' · ').map(x => one(x)); if (parts.some(x => x !== undefined)) v = k.split(' · ').map((x, i) => parts[i] ?? x).join(' · ');
+    }
+    return v === undefined ? t : t.replace(k, v);
+  }
+  function text(n){
+    if (mine.get(n) === n.data) return;   // (already ours)
+    orig.set(n, n.data); const v = tr(n.data);
+    if (v !== n.data) { n.data = v; mine.set(n, v); } else mine.delete(n);
+  }
+  function attrs(el){
+    let o = oAttr.get(el);
+    for (const a of ATTRS) { const cur = el.getAttribute(a); if (cur == null) continue; if (o && o[a] && o[a].mine === cur) continue; const v = tr(cur); if (!o) oAttr.set(el, o = {}); o[a] = { orig: cur, mine: v }; if (v !== cur) el.setAttribute(a, v); }
+  }
+  function walk(root){
+    if (!dict || !root) return;
+    if (root.nodeType === 3) { if (!skip(root.parentElement)) text(root); return; }
+    if (root.nodeType !== 1 || skip(root)) return;
+    attrs(root); root.querySelectorAll('[placeholder],[aria-label]').forEach(e => { if (!skip(e)) attrs(e); });
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.data.trim() && !skip(n.parentElement) ? 1 : 2 });
+    for (let n = w.nextNode(); n; n = w.nextNode()) text(n);
+  }
+  function undo(root){   // back to English
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) if (orig.has(n) && mine.get(n) === n.data) { n.data = orig.get(n); mine.delete(n); }
+    root.querySelectorAll('[placeholder],[aria-label]').forEach(e => { const o = oAttr.get(e); if (!o) return; for (const a in o) if (e.getAttribute(a) === o[a].mine) e.setAttribute(a, o[a].orig); oAttr.delete(e); });
+  }
+  function watch(){
+    if (obs) return;
+    obs = new MutationObserver(list => { for (const r of list) {
+      if (r.type === 'characterData') { if (!skip(r.target.parentElement)) text(r.target); }
+      else if (r.type === 'attributes') { if (!skip(r.target)) attrs(r.target); }
+      else r.addedNodes.forEach(walk);
+    } });
+    obs.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+  function load(){
+    if (window.WAVE_LANG_PACK) return Promise.resolve(window.WAVE_LANG_PACK);
+    return loading ||= new Promise(res => { const sc = document.createElement('script'); sc.src = 'lang.js'; sc.onload = () => res(window.WAVE_LANG_PACK || null); sc.onerror = () => { loading = null; res(null); }; document.head.appendChild(sc); });
+  }
+  async function set(c){
+    c = LANGS.some(l => l[0] === c) ? c : 'en'; code = c; document.documentElement.lang = c === 'zh' ? 'zh-Hans' : c;
+    if (c === 'en') { prep(null); if (obs) { obs.disconnect(); obs = null; } undo(document.body); try { updateClock(); } catch (e) {} return; }
+    const pack = await load(); if (code !== c) return;
+    if (!pack || !pack[c]) { toast('Couldn’t load that language — check your internet and try again'); return; }
+    if (dict) { if (obs) { obs.disconnect(); obs = null; } undo(document.body); }
+    prep(pack[c]); walk(document.body); watch(); try { updateClock(); } catch (e) {}
+  }
+  return { set, tr, get code(){ return code; } };
+})();
+/* ---------- Settings → About: the version, links, and "Check for updates" ---------- */
+function shellName(){
+  if (DESKTOP) return 'Computer app' + (DESKTOP.version ? ' ' + DESKTOP.version : '');
+  if (window.WaveAndroid) { let v = ''; try { v = window.WaveAndroid.version(); } catch (e) {} return 'Android app' + (v ? ' ' + v : ''); }
+  return isInstalled() ? 'Installed from the website' : 'Website';
+}
+function aboutHTML(){
+  return `<div class="stack"><div class="ab-card">
+      <div class="ab-top"><img class="ab-logo" src="icon-192.png" alt=""><span class="ab-ver"><i></i>Release ${esc(RELEASE)} · build ${BUILD}</span></div>
+      <b class="ab-name">Wave<i>.mp4</i></b><p class="ab-desc">Your music and videos, offline, in one player.</p>
+      <p class="ab-shell">${esc(shellName())}</p>
+      <div class="ab-upd"><button class="btn sm ab-check" data-act="checkUpd">${ic('refresh', 16)}<span>Check for updates</span></button><span class="ab-out" id="updOut"></span></div>
+      <div class="ab-links"><a class="ab-chip" href="${SITE_URL}" target="_blank" rel="noopener noreferrer">${ic('globe', 16)}Website</a><a class="ab-chip" href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">${ic('code', 16)}GitHub</a><a class="ab-chip" href="${DISCORD_URL}" target="_blank" rel="noopener noreferrer">${ic('people', 16)}Discord</a></div>
+    </div></div>
+    <div class="stack"><div class="top"><span>More about Wave<small>How Wave works, what you agreed to, and who made it</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="how">How it works</button><button class="btn sm ghost" data-act="terms">Terms</button><button class="btn sm ghost" data-act="credits">Credits</button></div></div>`;
+}
+const buildIn = html => { const m = /const APP_VERSION = \d+, BUILD = (\d+);/.exec(String(html || '')); return m ? +m[1] : 0; };
+async function checkUpdates(){
+  const out = $('#updOut'), btn = document.querySelector('[data-act="checkUpd"]'); if (!out) return;
+  const say = (html, cls) => { out.innerHTML = html; out.className = 'ab-out' + (cls ? ' ' + cls : ''); };
+  if (btn) btn.disabled = true; say('Checking…');
+  try {
+    if (DESKTOP && DESKTOP.app && DESKTOP.app.checkUpdate) {   // the computer app downloads the newer copy itself
+      const r = await DESKTOP.app.checkUpdate() || {};
+      if (r.build > BUILD) say(`Build ${r.build} is ready. <button class="linkbtn" data-act="restartApp">Restart Wave</button>`, 'new');
+      else say(`You’re up to date — build ${BUILD}`, 'ok');
+    } else {
+      const here = location.origin === new URL(SITE_URL).origin;   // (the website, the installed web app and the Android app load Wave from there)
+      const res = await fetch((here ? 'index.html' : SITE_URL + 'index.html') + '?fresh=' + Date.now(), { cache: 'no-store' });
+      const b = res.ok ? buildIn(await res.text()) : 0; if (!b) throw new Error('no build');
+      if (b > BUILD) say(DESKTOP ? `Build ${b} is out — close Wave and open it again to get it.` : `Build ${b} is out. <button class="linkbtn" data-act="applyUpd">Update now</button>`, 'new');
+      else say(`You’re up to date — build ${BUILD}`, 'ok');
+    }
+  } catch (e) { say('Couldn’t check — are you online?', 'bad'); }
+  if (btn) btn.disabled = false;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act="checkUpd"],[data-act="applyUpd"],[data-act="restartApp"]'); if (!t) return;
+  const a = t.dataset.act;
+  if (a === 'checkUpd') checkUpdates();
+  if (a === 'restartApp' && DESKTOP && DESKTOP.app) DESKTOP.app.restart();
+  if (a === 'applyUpd') { if (window.WaveAndroid) { try { window.WaveAndroid.update(); toast('Updating Wave…'); } catch (er) { location.reload(); } } else location.reload(); }
+});
 const FEATURES = [
   'A black hole start-up animation — or your own video, trimmed in Wave — and your own start-up sound',
   'Widget mode: a small player that floats on your desktop (computer app)',
@@ -3229,11 +3481,14 @@ const FEATURES = [
   'Wave accounts: sign in with a username and password, an optional recovery email, and “Forgot password?”',
   'Community: everyone on Wave, profiles, friends and friend requests',
   'Karaoke like a stage: invite friends (up to 6), take turns (picked at random) or sing along, a shared queue and player, the words found by themselves, and a vote for the best singer',
-  'Developer mode at the bottom of Settings (developers only)',
   '8D audio for any playlist',
   'Speed, pitch and reverb for any playlist (with Slowed + reverb and Nightcore presets)',
-  'Discord status: Download and Discord buttons',
-  'Themes (Settings → Themes): OG, or Glass — an icon sidebar, a big home with the playing song’s cover, glassy panels and a two-pane Settings',
+  'Discord RPC settings (Settings → Discord RPC): what your status line shows, the progress bar, the song’s cover, a “Paused” sign, and Discord and Download buttons',
+  'Themes (Settings → Themes): OG, Glass — an icon sidebar, a big home with the playing song’s cover, glassy panels and a two-pane Settings — or Snowfall, a snowy night with “Jump back in” and a Daily mix that changes every day',
+  'Use Wave as a guest, without an account — make one any time for friends and karaoke',
+  'Wave for Android phones and tablets (download the APK on the website)',
+  'Wave in 20 languages (Settings → Appearance → Language)',
+  'Settings → About: your version, links and “Check for updates”',
   'Wave for Linux and ChromeOS (AppImage and .deb, also for ARM computers)',
   'A new website, with a download button for your computer and a menu for the others',
   'Profiles say “Member since” and the date (“Joined today” only on the day you joined)',
@@ -3304,14 +3559,14 @@ async function enterApp(id){
   S.user = id; S.openPl = null;
   const acc = curAcc();
   $('#greetName').textContent = acc.name;
-  paintAvatar(); Stats.load(); Stats.open(); renderVersion(); loadBanner(); devLoad();
+  paintAvatar(); Stats.load(); Stats.open(); renderVersion(); loadBanner(); store.del('dev');   // (developer mode is gone: badges come from your Wave account)
   updateClock(); clearInterval(clockT); clockT = setInterval(updateClock, 1000);
   setPage('home'); show('app');
   try { navigator.storage?.persist?.(); } catch (e) {}
   if (!db && !DEMO) setTimeout(() => toast("This browser isn't letting Wave save — your music won't stay after closing", 5000), 800);
   await loadLibrary();
   Player.restore(); renderMilestones();
-  if (Online.on && !DEMO) { const a = curAcc(); if (a.sendPic) { setAcc({ sendPic: undefined }); pushPic('avatar'); pushProfile(true); } checkInbox(); setTimeout(devBadgeSync, 1500); }
+  if (Online.on && !DEMO) { const a = curAcc(); if (a.sendPic) { setAcc({ sendPic: undefined }); pushPic('avatar'); pushProfile(true); } checkInbox(); }
   if (S.welcome && S.welcome === S.user) { S.welcome = null; setTimeout(openInvite, 700); }   // a brand-new profile gets an invitation to the Discord server
 }
 function openInvite(){
@@ -3329,8 +3584,9 @@ function updateClock(){
   const late = h >= 22 || h < 4;   // morning from 4:00, afternoon from 12:00, "Late night?" from 22:00
   $('#greetWord').textContent = late ? 'Late night?' : h < 12 ? 'Good morning' : 'Good afternoon';
   $('#greetSep').textContent = late ? ' ' : ', ';
-  $('#dateText').textContent = st.showDate ? now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) : '';
-  $('#timeText').textContent = st.showTime ? now.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', second: st.showSeconds ? '2-digit' : undefined, hour12: !st.clock24 }) : '';
+  const loc = Lang.code === 'en' ? undefined : Lang.code;
+  $('#dateText').textContent = st.showDate ? now.toLocaleDateString(loc, { weekday: 'long', month: 'long', day: 'numeric' }) : '';
+  $('#timeText').textContent = st.showTime ? now.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit', second: st.showSeconds ? '2-digit' : undefined, hour12: !st.clock24 }) : '';
   $('#dateDot').hidden = !(st.showDate && st.showTime);
   $('#dateLine').hidden = !(st.showDate || st.showTime);
 }
@@ -4024,6 +4280,17 @@ async function deliver(blob, name, text, saved){
   openModal(`<h3>Your file is ready</h3><p class="sub"><b>${esc(name)}</b> · ${fmtBytes(blob.size)}<br>${text || 'Send it to anyone with Wave.mp4 — they can bring it in with <b>Import</b>.'}${isIOS ? '<br>Tap Save file, then choose <b>Save to Files</b>.' : ''}</p>
     <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="dlSave">${ic('download', 16)}Save file</button></div>`);
   $('#dlSave').onclick = async () => {
+    if (window.WaveAndroid && window.WaveAndroid.saveBegin) {   // the Android app: saved into Downloads, a piece at a time
+      const A = window.WaveAndroid, b = $('#dlSave'); b.disabled = true; b.textContent = 'Saving…';
+      try {
+        if (!A.saveBegin(name, blob.type || 'application/octet-stream')) throw new Error('begin');
+        const CH = 3 * 1024 * 1024;
+        for (let o = 0; o < blob.size; o += CH) { const u = await blobToData(blob.slice(o, o + CH)); if (!A.saveChunk(u.slice(u.indexOf(',') + 1))) throw new Error('chunk'); }
+        const where = A.saveEnd(); if (!where) throw new Error('end');
+        closeModal(); toast('Saved to ' + where, 4200); saved?.();
+      } catch (er) { try { A.saveCancel(); } catch (e2) {} b.disabled = false; b.innerHTML = `${ic('download', 16)}Save file`; toast('Couldn’t save the file — is there room on the phone?'); }
+      return;
+    }
     if (isIOS && navigator.canShare) {   // iPhone: the share sheet is the reliable way to put a file into Files / iCloud Drive
       try { const f = new File([blob], name, { type: 'application/octet-stream' }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); closeModal(); saved?.(); return; } }
       catch (er) { if (er && er.name === 'AbortError') return; }
@@ -4436,6 +4703,8 @@ const UI = [
   { id: 'account', g: 'Account', icon: 'user', items: [{ t: 'account' }] },
   { id: 'themes', g: 'Themes', icon: 'theme', items: [{ t: 'themes' }] },
   { id: 'appearance', g: 'Appearance', icon: 'palette', items: [
+    { t: 'sub', l: 'Language' },
+    { k: 'lang', t: 'lang', l: 'Language', s: 'The language of Wave’s buttons, tabs and menus' },
     { t: 'sub', l: 'Font' },
     { k: 'font', t: 'font', l: 'Text font', s: 'Changes the lettering everywhere in Wave. Tap one to try it. Only fonts this device has are shown' },
     { t: 'myfont' },
@@ -4517,13 +4786,23 @@ const UI = [
     { t: 'sub', l: 'Panic keys' },
     { ...T('globalKeys', 'Panic and widget keys work everywhere', 'Even when another window is in front or Wave is hidden. They need Ctrl, Alt or the Windows key', { rerender: true }), when: () => !!DESK2 },
     T('panicResume', 'After a panic, start the music again when Wave comes back')] },
+  { id: 'discord', g: 'Discord RPC', icon: 'game', items: [
+    { t: 'rpcnote' },
+    { t: 'deskold', when: () => !!DESK2 && !(DESKTOP.api >= 5) },
+    T('rpcOn', 'Discord app', 'Show what you’re listening to on Discord', { rerender: true }),
+    { t: 'sub', l: 'Display', when: st => st.rpcOn },
+    { k: 'rpcLine', t: 'seg', l: 'Status line', s: 'What shows after “Listening to” in your Discord status and the member list', opts: [['name', 'Wave.mp4'], ['artist', 'Artist'], ['song', 'Song']], when: st => st.rpcOn },
+    { ...T('rpcTimeline', 'Playback timeline', 'The progress bar with the time gone and the time left'), when: st => st.rpcOn },
+    { ...T('rpcArt', 'Track artwork', 'The song’s cover in the Discord card. It’s found online by the song’s name and artist; the Wave picture is used when none is found'), when: st => st.rpcOn },
+    { ...T('rpcPaused', 'Show when paused', 'Keeps your status up with a “Paused” sign while the music is paused'), when: st => st.rpcOn },
+    { t: 'sub', l: 'Profile buttons', when: st => st.rpcOn },
+    { ...T('rpcBtnDiscord', '“Discord” button', 'Invites people to the Wave Discord server'), when: st => st.rpcOn },
+    { ...T('rpcBtnDownload', '“Download” button', 'Takes people to the Wave website'), when: st => st.rpcOn }] },
   { id: 'desktop', g: 'Widget & PC', icon: 'pc', items: [
     { t: 'desk' },
     { t: 'sub', l: 'Widget', when: () => !!DESK2 },
     { ...T('widgetTop', 'Keep the widget on top of other windows'), when: () => !!DESK2 },
     { ...R('widgetAlpha', 'Widget background', 35, 100, '%', 'Lower lets your desktop show through'), when: () => !!DESK2 },
-    { t: 'sub', l: 'Discord status', when: () => !!DESK2 && !(DESKTOP.api >= 4) },
-    { t: 'deskold', when: () => !!DESK2 && !(DESKTOP.api >= 4) },
     { t: 'sub', l: 'Start with your PC', when: () => !!DESK2 },
     { ...T('autoStart', 'Open Wave when the computer starts', 'Wave opens by itself after you sign in to Windows', { rerender: true }), when: () => !!DESK2 },
     { k: 'autoStartAs', t: 'seg', l: 'Open as', opts: [['full', 'Full window'], ['widget', 'Widget'], ['min', 'Minimized']], when: st => !!DESK2 && st.autoStart }] },
@@ -4543,6 +4822,7 @@ const UI = [
     T('pauseIdle', 'Pause background when idle', 'Freezes it after 2 minutes without input'),
     T('showFps', 'Show FPS counter'),
     { t: 'presets' }]},
+  { id: 'about', g: 'About', icon: 'info', items: [{ t: 'about' }] },
   { id: 'backup', g: 'Backup & sharing', icon: 'box', items: [{ t: 'backup' }] },
   { id: 'reset', g: 'Reset', icon: 'reset', items: [{ t: 'reset' }] }
 ];
@@ -4564,7 +4844,7 @@ function applyLayout(){
   });
 }
 try { applyLayout(); } catch (e) {}
-const visibleUI = () => UI.filter(g => !(g.id === 'keys' && isTouchOnly));
+const visibleUI = () => UI.filter(g => !(g.id === 'keys' && isTouchOnly) && !(window.WaveAndroid && (g.id === 'discord' || g.id === 'desktop')));   // (the Android app has no Discord status or computer settings)
 const allCtrls = UI.flatMap(g => g.items);
 const rangeP = (o, v) => ((v - o.min) / (o.max - o.min) * 100).toFixed(1) + '%';
 function ctrlHTML(o){
@@ -4584,7 +4864,11 @@ function ctrlHTML(o){
     case 'bootpreview': return `<div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="bootPreview">${ic('play', 15)}Watch the start-up${S.settings.bootSound ? ' with its sound' : ''}</button></div></div>`;
     case 'bootsound': { const b = S.settings.bootSound; return `<div class="stack"><div class="top"><span>Start-up sound<small>Plays as Wave opens, and Wave opens when it ends. Up to 10 seconds of it is played</small></span></div>${b ? `<div class="sndbox"><span class="sn">${esc(b.name)}<small>Start-up sound${b.dur ? ' · ' + Math.min(10, b.dur).toFixed(1) + ' seconds' : ''}</small></span><button class="btn sm ghost" data-act="bootPlay">${bootSnd ? ic('pause', 15) + 'Playing' : ic('play', 15) + 'Play'}</button></div>` : ''}<div class="btnrow"><button class="btn sm ${b ? 'ghost' : 'primary'}" data-act="bootUpload">${ic('upload', 16)}${b ? 'Use a different sound' : 'Upload a sound'}</button>${b ? '<button class="btn sm ghost" data-act="bootRemove">Remove it</button>' : ''}</div></div>`; }
     case 'keysounds': { const n = Object.values(S.settings.keySounds || {}).filter(Boolean).length; return `<div class="stack"><div class="top"><span>Same sound for every key<small>${n ? `${plural(n, 'shortcut')} ${n === 1 ? 'has' : 'have'} a sound` : 'No shortcut has a sound yet'}</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="ksndAll">${ic('upload', 16)}Upload one sound for all keys</button><button class="btn sm ghost" data-act="ksndClear" ${n ? '' : 'disabled'}>Remove all key sounds</button></div></div>`; }
-    case 'deskold': return `<div class="stack"><div class="deskcard upd"><span class="dc-ic">${ic('download', 22)}</span><span style="flex:1"><b>Get the new PC app</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">The Download and Discord buttons on your Discord status need the newest installer. Download it and run it once — your songs and settings stay.</small></span><a class="btn sm primary" href="https://evillightskin.github.io/Wave/#download" target="_blank" rel="noopener noreferrer">${ic('download', 15)}Download</a></div></div>`;
+    case 'about': return aboutHTML();
+    case 'rpcnote': if (DESK2 && !(DESKTOP.api >= 5)) return '';   // (an older computer app: the "Get the new PC app" card says it)
+      return `<div class="stack"><p class="note" style="font-size:13px">${DESK2 && DESKTOP.api >= 5 ? 'Show what you’re listening to on Discord with the song’s cover, a progress bar and buttons. Rich Presence only needs the Discord app open on this computer.' : DESK2 ? 'These options need the newest Wave computer app — download it from the Wave website and install it over this one (your music and settings stay).' : 'Discord status works in the Wave computer app, with the Discord app open on the same computer.'}</p></div>`;
+    case 'lang': return `<div class="stack"><div class="top"><span>${esc(o.l)}<small>${esc(o.s)}</small></span></div><select class="field lang-pick" data-lang aria-label="Language">${LANGS.map(([c, n]) => `<option value="${c}"${(S.settings.lang || 'en') === c ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></div>`;
+    case 'deskold': return `<div class="stack"><div class="deskcard upd"><span class="dc-ic">${ic('download', 22)}</span><span style="flex:1"><b>Get the new PC app</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">These Discord RPC options need the newest installer (1.6.5). Download it and run it once — your songs and settings stay.</small></span><a class="btn sm primary" href="https://evillightskin.github.io/Wave/#download" target="_blank" rel="noopener noreferrer">${ic('download', 15)}Download</a></div></div>`;
     case 'desk': return DESK2 ? `<div class="stack"><div class="deskcard"><span class="dc-ic">${ic('mini', 24)}</span><span style="flex:1"><b>Widget mode</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">Wave turns into a small player on your desktop. Drag it anywhere. The list button shows what's up next and your playlists; the arrows button brings the full Wave back.</small></span></div><button class="btn sm primary full" data-act="widgetOn" style="margin-top:10px">${ic('mini', 16)}Switch to widget mode</button></div>`
       : `<div class="stack"><p class="note" style="font-size:13px">${DESKTOP ? 'Widget mode, opening with your PC and panic keys that work everywhere need the newest Wave computer app. Download it from the Wave website and install it over this one — your music and settings stay.' : 'Widget mode and opening with your PC are part of the Wave computer app (Windows, Linux and ChromeOS). Get it from the Wave website.'}</p></div>`;
     case 'layout': { const ord = tabOrder(), hb = homeOrder(), st = S.settings, arrow = (attr, id, i, len, names) => `<button ${attr}="${id}:-1" aria-label="Move ${names[id]} up" ${i ? '' : 'disabled'}>${ic('up', 16)}</button><button ${attr}="${id}:1" aria-label="Move ${names[id]} down" ${i < len - 1 ? '' : 'disabled'}>${ic('down', 16)}</button>`;
@@ -4605,18 +4889,188 @@ function ctrlHTML(o){
     case 'presets': return `<div class="stack"><div class="top"><span>Quick presets<small>Set several options at once</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="presetSaver">Battery saver</button><button class="btn sm ghost" data-act="presetBest">Best looking</button></div></div>`;
     case 'backup': return `<div class="stack"><div class="top"><span>Everything<small>Saves your profile, every song, your playlists, settings and usage into one file. Keep it in Files or iCloud Drive. On a phone, deleting the app deletes its music — this file is how you get it all back.${accounts()[S.user]?.lastBackup ? ' Last backup: ' + new Date(accounts()[S.user].lastBackup).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) + '.' : ' You have not made a backup yet.'}</small></span></div><div class="btnrow"><button class="btn sm primary" data-act="backupAll">${ic('upload', 16)}Back up everything</button><button class="btn sm ghost" data-act="restoreAll">${ic('download', 16)}Restore a backup</button></div></div><div class="stack"><div class="top"><span>Playback log<small>If music misbehaves, copy this and send it to the developer. It records what the player did (starts, pauses, times) — no song names.</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="viewLog">View playback log</button><button class="btn sm ghost" data-act="copyLog">Copy playback log</button></div></div><div class="stack"><div class="top"><span>Playlists<small>Export a playlist with its songs and icon. Send the file to anyone — they import it and get the whole thing.</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="expPl">${ic('upload', 16)}Export a playlist</button><button class="btn sm ghost" data-act="imp">${ic('download', 16)}Import</button></div></div>
       <div class="stack"><div class="top"><span>Settings & background<small>Export your whole look and setup, including your custom background and shortcuts</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="expSet">${ic('upload', 16)}Export settings</button><button class="btn sm ghost" data-act="imp">${ic('download', 16)}Import</button></div></div>`;
-    case 'account': { const acc = curAcc() || { name: '' }; return `<div class="stack"><div class="acct"><div class="avatar"></div><div><b>${esc(acc.name)}</b>${acc.testAccount ? '<p class="sub">Test account</p>' : ''}</div></div></div><div class="stack"><div class="top"><span>Your name<small>The name people see, and the one on Home. 3–20 letters, numbers, _ or .</small></span></div><div class="namerow"><input id="accName" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(acc.name)}" aria-label="Your name"><button class="btn sm primary" data-act="saveName">Save</button></div></div><div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="editProfile">${ic('people', 16)}Edit your profile</button><button class="btn sm ghost" data-act="logout">Log out</button></div><p class="sub" style="margin-top:10px;font-size:12.5px">Your picture, banner, background, bio and favorite songs are changed in the Community tab.</p></div>${DEMO ? '' : onlineAccountHTML()}`; }
+    case 'account': { const acc = curAcc() || { name: '' }; return `<div class="stack"><div class="acct"><div class="avatar"></div><div><b>${esc(acc.name)}</b>${acc.testAccount ? '<p class="sub">Test account</p>' : ''}<p class="sub acct-since">${esc(joinedLine(acc))}</p></div></div></div><div class="stack"><div class="top"><span>Your name<small>The name people see, and the one on Home. 3–20 letters, numbers, _ or .</small></span></div><div class="namerow"><input id="accName" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(acc.name)}" aria-label="Your name"><button class="btn sm primary" data-act="saveName">Save</button></div></div><div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="editProfile">${ic('people', 16)}Edit your profile</button><button class="btn sm ghost" data-act="logout">Log out</button></div><p class="sub" style="margin-top:10px;font-size:12.5px">Your picture, banner, background, bio and favorite songs are changed in the Community tab.</p></div>${DEMO ? '' : onlineAccountHTML()}`; }
     case 'reset': return `<div class="stack"><div class="top"><span>Undo changes<small>Puts settings back to how they were when you opened this page</small></span></div><button class="btn sm ghost full" data-act="undo" id="undoBtn">Reset settings</button></div>
       <div class="stack"><div class="top"><span>Default settings<small>Every setting goes back to how Wave.mp4 came. Your account, queue and playlists stay.</small></span></div><button class="btn sm ghost full" data-act="defaults">Reset to default settings</button></div>
       <div class="stack"><div class="top"><span>Factory reset<small>Deletes everything on this device: all accounts, queues, playlists, stats, backgrounds and settings</small></span></div><button class="btn sm solid-danger full" data-act="factory">Factory reset</button></div>`;
   }
   return '';
 }
-/* ---------- Themes: OG (the original look) and Glass ---------- */
-const THEMES = [['og', 'OG'], ['glass', 'Glass']];
-const isGlass = () => S.settings.theme === 'glass' && !DEMO;
+/* =====================================================================
+   Snowfall theme: a snowy night forest with snow falling over it, a big welcome box, playlists as pictures, the songs you
+   come back to (with how many times you played them), and Daily mixes that change every day.
+   The pictures are painted here (nothing is downloaded), the same every time for the same playlist.
+   ===================================================================== */
+function isSnow(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'snow' && !DEMO); }
+const Snow = (() => {
+  const rnd = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const lin = (c, y0, y1, stops) => { const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; };
+  function ridge(c, w, h, R, base, amp, fill, cap){
+    const n = 5 + Math.floor(R() * 4), step = w / n;   // sharp peaks and valleys, with small bumps on the slopes
+    c.beginPath(); c.moveTo(0, h); c.lineTo(0, base - amp * (.15 + R() * .3));
+    for (let i = 0; i < n; i++) {
+      const px = (i + .3 + R() * .4) * step, py = base - amp * (.55 + R() * .45), vx = (i + 1) * step, vy = base - amp * (.08 + R() * .3);
+      c.lineTo(px - step * .18, py + amp * (.12 + R() * .1)); c.lineTo(px - step * .08, py + amp * .05 * R()); c.lineTo(px, py);
+      c.lineTo(px + step * .12, py + amp * (.1 + R() * .12)); c.lineTo(vx, vy);
+    }
+    c.lineTo(w, h); c.closePath();
+    c.fillStyle = lin(c, base - amp, base + amp * .25, [[0, cap], [.45, fill], [1, fill]]); c.fill();
+  }
+  // a pine: tiers of drooping, ragged branches, with snow resting on their tops
+  function pine(c, x, y, ht, col, snow, R){
+    const w = ht * .36, n = ht > 120 ? 9 : ht > 40 ? 7 : 5, jag = R || Math.random;
+    c.fillStyle = col; c.beginPath();
+    for (let i = 0; i < n; i++) {
+      const f = i / (n - 1), ty = y - ht + f * ht * .82, tw = w * (.16 + f * .84), tb = ty + ht * (.16 + .04 * (1 - f));
+      c.moveTo(x, ty - ht * .02);
+      for (let k = 1; k <= 4; k++) { const q = k / 4; c.lineTo(x - tw / 2 * q - jag() * tw * .05, ty + (tb - ty) * q + (k % 2 ? -1 : 1) * ht * .012); }
+      c.lineTo(x + tw / 2, tb + ht * .01);
+      for (let k = 3; k >= 1; k--) { const q = k / 4; c.lineTo(x + tw / 2 * q + jag() * tw * .05, ty + (tb - ty) * q + (k % 2 ? -1 : 1) * ht * .012); }
+      c.closePath();
+    }
+    c.fill(); c.fillRect(x - ht * .018, y - ht * .1, ht * .036, ht * .12);
+    if (snow) {   // snow sitting on the tops of the branches (more on the side the moon lights)
+      c.fillStyle = snow; c.beginPath();
+      for (let i = 1; i < n; i++) { const f = i / (n - 1), ty = y - ht + f * ht * .82, tw = w * (.16 + f * .84), tb = ty + ht * (.16 + .04 * (1 - f)), mx = x - tw * .22, my = ty + (tb - ty) * .45;
+        c.moveTo(x - tw * .03, ty + ht * .012); c.lineTo(x - tw * .4, tb - ht * .018); c.lineTo(mx - tw * .02, my + ht * .012); c.closePath(); }
+      c.fill();
+    }
+  }
+  function forest(c, w, h, R, y, count, hMin, hMax, col, snow){ for (let i = 0; i < count; i++) pine(c, R() * w, y + R() * h * .02, hMin + R() * (hMax - hMin), col, snow, R); }
+  // kind: night (the background), forest, sea, road, lines (power lines at dusk), peaks
+  function paint(c, w, h, kind, seed){
+    const R = rnd(seed || 7), dusk = kind === 'lines', hor = kind === 'sea' ? .46 : .6;
+    c.fillStyle = lin(c, 0, h * hor, dusk ? [[0, '#121633'], [.5, '#3a3466'], [.85, '#a06a78'], [1, '#d99a82']] : [[0, '#060a1a'], [.55, '#141c3e'], [1, '#2d3768']]);
+    c.fillRect(0, 0, w, h);
+    const moon = c.createRadialGradient(w * .32, h * .1, 0, w * .32, h * .1, w * .45); moon.addColorStop(0, dusk ? 'rgba(255,214,180,.2)' : 'rgba(205,215,255,.16)'); moon.addColorStop(1, 'rgba(205,215,255,0)');
+    c.fillStyle = moon; c.fillRect(0, 0, w, h);
+    if (!dusk) { c.fillStyle = '#fff'; for (let i = 0; i < 70; i++) { c.globalAlpha = .15 + R() * .55; const s = R() < .9 ? 1 : 1.6; c.fillRect(R() * w, R() * h * hor * .8, s, s); } c.globalAlpha = 1; }
+    if (kind === 'sea') {
+      c.fillStyle = lin(c, h * hor, h, [[0, '#26305e'], [.4, '#151c3d'], [1, '#090d22']]); c.fillRect(0, h * hor, w, h);
+      for (let r = 0; r < 26; r++) {   // rows of waves, bigger as they come closer
+        const t = r / 25, y = h * hor + Math.pow(t, 1.6) * h * (1 - hor), amp = 1.5 + t * h * .035, len = 30 + t * w * .14;
+        c.strokeStyle = `rgba(${150 + t * 60},${160 + t * 60},${215 + t * 30},${.12 + t * .32})`; c.lineWidth = .6 + t * 2.2; c.beginPath();
+        for (let x = -len * R(); x < w + len; x += len) { c.moveTo(x, y); c.quadraticCurveTo(x + len * .25, y - amp * (1 + R()), x + len * .5, y); c.quadraticCurveTo(x + len * .75, y + amp * .6, x + len, y); }
+        c.stroke();
+      }
+      ridge(c, w, h * hor + 2, R, h * hor + 1, h * .07, '#1d2550', '#5d6596');
+    } else {
+      if (kind !== 'road') ridge(c, w, h, R, h * (hor - .02), h * (kind === 'peaks' ? .34 : .24), '#3a406e', '#c5c8ea');
+      ridge(c, w, h, R, h * (hor + .07), h * .12, '#272d58', '#7d84b8');
+      c.fillStyle = lin(c, h * (hor - .08), h * (hor + .16), [[0, 'rgba(170,180,230,0)'], [.5, 'rgba(170,180,230,.22)'], [1, 'rgba(170,180,230,0)']]); c.fillRect(0, h * (hor - .08), w, h * .24);
+      forest(c, w, h, R, h * (hor + .08), Math.round(w / 6), h * .04, h * .08, '#2a3263', 'rgba(205,212,245,.3)');
+      forest(c, w, h, R, h * (hor + .12), Math.round(w / 8), h * .07, h * .13, '#1b224a', 'rgba(205,212,245,.32)');
+      c.fillStyle = lin(c, h * (hor + .11), h, [[0, '#1a2147'], [.6, '#2c3462'], [1, '#6f77a6']]); c.fillRect(0, h * (hor + .11), w, h);
+      if (kind === 'road') {
+        c.fillStyle = '#1b2042'; c.beginPath(); c.moveTo(w * .47, h * (hor + .1)); c.lineTo(w * .53, h * (hor + .1)); c.lineTo(w * .95, h); c.lineTo(w * .05, h); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(220,226,250,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(w * .47, h * (hor + .1)); c.lineTo(w * .05, h); c.moveTo(w * .53, h * (hor + .1)); c.lineTo(w * .95, h); c.stroke();
+        for (const [lx, top, s] of [[.76, .22, 1], [.64, .42, .5]]) {
+          c.strokeStyle = '#0d1230'; c.lineWidth = 3 * s + 1; c.beginPath(); c.moveTo(w * lx, h); c.lineTo(w * lx, h * top); c.lineTo(w * (lx - .06 * s), h * top); c.stroke();
+          const g = c.createRadialGradient(w * (lx - .06 * s), h * (top + .02), 0, w * (lx - .06 * s), h * (top + .02), w * .2 * s); g.addColorStop(0, 'rgba(255,244,220,.9)'); g.addColorStop(.1, 'rgba(255,240,210,.35)'); g.addColorStop(1, 'rgba(255,240,210,0)');
+          c.fillStyle = g; c.fillRect(0, 0, w, h);
+        }
+      }
+      if (kind === 'lines') {
+        const poles = [[.86, .12, 1], [.62, .34, .62], [.46, .46, .4], [.35, .53, .26]];
+        c.strokeStyle = '#101433'; poles.forEach(([x, top, s]) => { c.lineWidth = 6 * s; c.beginPath(); c.moveTo(w * x, h); c.lineTo(w * x, h * top); c.stroke(); c.lineWidth = 3 * s; c.beginPath(); c.moveTo(w * (x - .07 * s), h * (top + .04)); c.lineTo(w * (x + .07 * s), h * (top + .04)); c.stroke(); });
+        c.lineWidth = 1.2; c.strokeStyle = 'rgba(16,20,51,.85)';
+        for (let k = -1; k <= 1; k += 2) for (let i = 0; i < poles.length - 1; i++) { const [x1, t1, s1] = poles[i], [x2, t2, s2] = poles[i + 1], ax = w * (x1 + k * .06 * s1), ay = h * (t1 + .04), bx = w * (x2 + k * .06 * s2), by = h * (t2 + .04); c.beginPath(); c.moveTo(ax, ay); c.quadraticCurveTo((ax + bx) / 2, Math.max(ay, by) + h * .05 * s1, bx, by); c.stroke(); }
+      }
+      if (kind === 'night' || kind === 'forest' || kind === 'lines') {   // big trees framing the sides
+        const big = kind === 'night' ? 1 : .8, n = kind === 'forest' ? 14 : 8;
+        forest(c, w, h, R, h * .9, Math.round(w / 40), h * .14, h * .26, '#141a3d', 'rgba(205,212,245,.28)');
+        for (let i = 0; i < n; i++) { const left = i % 2 === 0, x = left ? R() * w * .2 : w - R() * w * .2; pine(c, x, h * (1.03 + R() * .04), h * (.5 + R() * .45) * big, '#090d26', 'rgba(200,208,242,.16)', R); }
+        if (kind === 'forest') forest(c, w, h, R, h * .95, 8, h * .3, h * .45, '#0d1230', 'rgba(205,212,245,.3)');
+      }
+    }
+    c.fillStyle = lin(c, h * .86, h, [[0, 'rgba(225,230,250,0)'], [1, 'rgba(225,230,250,.1)']]); c.fillRect(0, h * .86, w, h * .14);
+    const v = c.createRadialGradient(w / 2, h * .45, Math.min(w, h) * .3, w / 2, h * .5, Math.max(w, h) * .8); v.addColorStop(0, 'rgba(4,6,18,0)'); v.addColorStop(1, 'rgba(4,6,18,.55)');
+    c.fillStyle = v; c.fillRect(0, 0, w, h);
+  }
+  // the background picture, painted once for the window's size
+  let scene = null, sceneKey = '';
+  function sceneFor(W, H){
+    const w = Math.min(W, 2200), h = Math.round(w * H / W), key = w + 'x' + h;
+    if (scene && sceneKey === key) return scene;
+    scene = scene || document.createElement('canvas'); scene.width = w; scene.height = h; sceneKey = key;
+    paint(scene.getContext('2d'), w, h, 'night', 1207);
+    return scene;
+  }
+  // falling snow: three depths, slow and soft
+  let flakes = [], want = 0, t = 0;
+  function make(W, H, n){
+    flakes = Array.from({ length: n }, (_, i) => { const d = i % 3; return { x: Math.random() * W, y: Math.random() * H, r: [.7, 1.2, 2][d] + Math.random() * [.5, .8, 1.3][d], vy: [.25, .45, .8][d] + Math.random() * .25, sw: .3 + Math.random() * .8, ph: Math.random() * 6.3, a: [.45, .65, .85][d] }; });
+    want = n;
+  }
+  function draw(ctx, W, H, dt, st, withScene){
+    if (withScene) ctx.drawImage(sceneFor(W, H), 0, 0, W, H);
+    const n = Math.round((W * H / 9000) * (st.starDensity / 100) * (st.reduceMotion ? .4 : 1));
+    if (Math.abs(n - want) > 8 || !flakes.length) make(W, H, Math.max(20, Math.min(n, 420)));
+    const sp = st.reduceMotion ? .35 : 1; t += dt;
+    ctx.fillStyle = '#fff';
+    for (const f of flakes) {
+      f.y += f.vy * dt * sp; f.x += Math.sin(f.ph + t * .012 * f.sw) * .35 * dt * sp + .08 * dt * sp;
+      if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } if (f.x > W + 4) f.x = -4;
+      ctx.globalAlpha = f.a;
+      if (f.r < 1.4) ctx.fillRect(f.x, f.y, f.r, f.r); else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+  }
+  // a picture for a playlist without its own: one of five snowy scenes, always the same one for the same playlist
+  const thumbs = new Map(), KINDS = ['forest', 'sea', 'road', 'lines', 'peaks'];
+  function thumb(id){
+    if (thumbs.has(id)) return thumbs.get(id);
+    const c = document.createElement('canvas'); c.width = 480; c.height = 320;
+    const h = hash(String(id)); paint(c.getContext('2d'), 480, 320, KINDS[h % KINDS.length], h);
+    const u = c.toDataURL('image/jpeg', .82); thumbs.set(id, u); return u;
+  }
+  return { draw, thumb, paint };
+})();
+
+/* ----- Jump back in: every song you've played, most recent first, with how many times ----- */
+function jumpBack(){
+  const st = (Stats.data && S.user ? Stats.data : store.get('stats.' + S.user)) || {}, days = st.days || {}, seen = new Map();   // (the counts as they are now, not the last save)
+  Object.keys(days).sort().forEach(k => { const so = days[k].songs || {}; for (const id in so) { const p = +so[id].p || 0; if (!p) continue; const e = seen.get(id) || { id, plays: 0, last: '' }; e.plays += p; e.last = k; seen.set(id, e); } });
+  return [...seen.values()].filter(e => mediaById(e.id)).sort((a, b) => b.last.localeCompare(a.last) || b.plays - a.plays).slice(0, 40);
+}
+/* ----- Daily mixes: new every day. Each one is mostly one of your playlists with songs from the rest of your music mixed in
+   (no playlists yet: from all your songs). ----- */
+function dailyMixes(){
+  const all = S.media.filter(m => m.kind !== 'video').map(m => m.id); if (all.length < 4) return [];
+  const day = dayKey(new Date()), R = (() => { let s = hash(day + '|' + S.user) || 1; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pls = S.playlists.filter(p => p.songs.filter(mediaById).length >= 2).sort((a, b) => b.songs.length - a.songs.length).slice(0, 4);
+  const bases = pls.length ? pls : [null];
+  return bases.map((p, i) => {
+    const own = p ? p.songs.filter(id => mediaById(id) && mediaById(id).kind !== 'video') : all, rest = all.filter(id => !own.includes(id));
+    const ids = mix([...new Set([...mix(own).slice(0, 16), ...mix(rest).slice(0, 9)])]).slice(0, 25);
+    const others = S.playlists.filter(q => q !== p && q.songs.some(id => ids.includes(id))).map(q => q.name).slice(0, 2);
+    return { id: 'mix' + (i + 1), name: 'Daily Mix ' + (i + 1), sub: p ? [p.name, ...others].join(', ') + (others.length ? ' and more' : '') : 'From all your songs', ids };
+  });
+}
+function snowRowsHTML(){
+  const pls = sortedPls(), jb = jumpBack(), mixes = dailyMixes();
+  const plCard = p => { const n = p.songs.filter(mediaById).length; return `<div class="s-pl" data-gopen="${p.id}" role="button" tabindex="0">${p.icon || p.iconData ? plIcon(p, 's-img') : `<div class="s-img" style="background-image:url('${Snow.thumb(p.id)}')"></div>`}<div class="s-cap"><b>${esc(p.name)}</b><small>${plural(n, 'song')}</small></div></div>`; };
+  const songCard = e => { const m = mediaById(e.id); return `<div class="s-song" data-sjump="${e.id}" role="button" tabindex="0">${songIcon(m, 's-cov')}<b>${esc(m.title)}</b><small>${esc(m.artist)}</small><em>${plural(e.plays, 'play')}</em></div>`; };
+  const mixCard = (x, i) => { const cov = x.ids.slice(0, 4).map(mediaById).filter(Boolean); return `<div class="s-mix" data-smix="${i}" role="button" tabindex="0"><div class="s-mixart">${cov.map(m => songIcon(m, 's-mc')).join('')}<span class="s-mixname">${esc(x.name)}</span></div><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></div>`; };
+  return `<div class="g-row s-row"><div class="g-row-h"><h2>Your playlists</h2><button data-gopage="playlists">See all ${ic('arrow', 16)}</button></div><div class="s-scroll pls">
+      ${pls.map(plCard).join('')}<div class="s-pl s-new" data-gnew role="button" tabindex="0"><div class="s-img">${ic('plus', 34)}</div><div class="s-cap"><b>New playlist</b><small>Make one</small></div></div></div></div>
+    <div class="g-row s-row"><div class="g-row-h"><h2>Jump back in</h2></div>${jb.length ? `<div class="s-scroll songs">${jb.map(songCard).join('')}</div>` : '<p class="s-empty">Songs you play show up here, with how many times you’ve played them.</p>'}</div>
+    <div class="g-row s-row"><div class="g-row-h"><h2>Daily mix</h2><small class="s-note">New every day</small></div>${mixes.length ? `<div class="s-scroll mixes">${mixes.map(mixCard).join('')}</div>` : '<p class="s-empty">Add a few songs and Wave makes you a new mix every day.</p>'}</div>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-sjump],[data-smix]'); if (!t || !isSnow()) return;
+  if (t.dataset.sjump) { const ids = jumpBack().map(x => x.id); Player.start(ids, { type: 'mix', id: 'jump', name: 'Jump back in' }, t.dataset.sjump); }
+  else { const m = dailyMixes()[+t.dataset.smix]; if (m) Player.start(m.ids, { type: 'mix', id: m.id, name: m.name }); }
+  setTimeout(renderGHero, 60);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('[data-sjump],[data-smix]')) e.target.click(); });
+/* ---------- Themes: OG (the original look), Glass, and Snowfall (Glass's layout with its own look) ---------- */
+const THEMES = [['og', 'OG'], ['glass', 'Glass'], ['snow', 'Snowfall']];
+const isGlass = () => (S.settings.theme === 'glass' || S.settings.theme === 'snow') && !DEMO;
 function applyTheme(){
   document.documentElement.classList.toggle('th-glass', isGlass());
+  document.documentElement.classList.toggle('th-snow', isSnow());
   $$('.nav button[data-page]').forEach(b => { b.dataset.tip = b.querySelector('.tl')?.textContent || ''; });
   const w = $('.nav .navw'); if (w) w.dataset.tip = 'Widget mode';
 }
@@ -4625,28 +5079,17 @@ function themesHTML(){
   return `<div class="th-cards">${THEMES.map(([id, name]) => `<button class="th-card${cur === id ? ' on' : ''}" data-theme-pick="${id}" aria-pressed="${cur === id}"><span class="th-prev ${id}"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="f"></i><i class="g"></i></span><b>${name}${cur === id ? '<em>In use</em>' : ''}</b></button>`).join('')}</div>`;
 }
 // Glass Settings: categories grouped on the left (with a search), one category on the right
-const SET_SECTIONS = [['Account', ['account']], ['Player', ['playback', 'keys']], ['Interface', ['themes', 'appearance', 'background', 'blackhole', 'startup']], ['Integrations', ['desktop']], ['Application', ['performance', 'backup', 'reset', 'dev']], ['Help', ['help']]];
-function setGroups(){
-  const g = visibleUI().map(x => ({ id: x.id, name: x.g, icon: x.icon }));
-  if (!DEMO) g.push({ id: 'dev', name: 'Developer', icon: 'code' });
-  g.push({ id: 'help', name: 'Help', icon: 'help' });
-  return g;
-}
+const SET_SECTIONS = [['Account', ['account']], ['Player', ['playback', 'keys']], ['Interface', ['themes', 'appearance', 'background', 'blackhole', 'startup']], ['Integrations', ['discord', 'desktop']], ['Application', ['about', 'performance', 'backup', 'reset']]];
+const DISCORD_URL = 'https://discord.gg/nFFr3zE9Dg', SITE_URL = 'https://evillightskin.github.io/Wave/', GITHUB_URL = 'https://github.com/evillightskin/Wave';
+const supportLink = cls => `<a class="${cls}" href="${DISCORD_URL}" target="_blank" rel="noopener noreferrer">${ic('help', cls === 'gs-item' ? 18 : 16)}<span>Support</span></a>`;
+function setGroups(){ return visibleUI().map(x => ({ id: x.id, name: x.g, icon: x.icon })); }
 function glassSetNav(){
   const gs = setGroups(), placed = new Set(SET_SECTIONS.flatMap(x => x[1]));
   const secs = SET_SECTIONS.map(([t, ids]) => [t, ids.map(id => gs.find(g => g.id === id)).filter(Boolean)]);
   const rest = gs.filter(g => !placed.has(g.id)); if (rest.length) secs[4][1].push(...rest);   // (a category added later lands under Application)
   return `<div class="gs-title">Settings</div><label class="gs-search">${ic('search', 16)}<input id="gsSearch" type="search" placeholder="Search settings" autocomplete="off" spellcheck="false" aria-label="Search settings"></label>
-    ${secs.filter(s => s[1].length).map(([t, gs2]) => `<div class="gs-sec"><small>${t}</small>${gs2.map(g => `<button class="gs-item" data-jump="${g.id}">${ic(g.icon, 18)}<span>${esc(g.name)}</span></button>`).join('')}</div>`).join('')}<div class="gs-none" id="gsNone" hidden>Nothing found</div>`;
-}
-function helpGroupHTML(){
-  const it = (icon, t, d, attr) => `<${attr.startsWith('href') ? 'a' : 'button'} class="help-it" ${attr}><span class="hi">${ic(icon, 20)}</span><span><b>${t}</b><small>${d}</small></span></${attr.startsWith('href') ? 'a' : 'button'}>`;
-  return `<section class="group glass" id="set-help"><h4>${ic('help', 19)}Help</h4><div class="help-list">
-    ${it('spark', 'How it works', 'Adding songs, playlists, the queue and the player', 'data-act="how"')}
-    ${it('box', 'Terms', 'What you agreed to', 'data-act="terms"')}
-    ${it('people', 'Credits', 'Who made Wave', 'data-act="credits"')}
-    ${it('share', 'Join the Discord', 'Ask questions, report a bug, see what’s coming', `href="https://discord.gg/nFFr3zE9Dg" target="_blank" rel="noopener noreferrer"`)}
-  </div></section>`;
+    ${secs.filter(s => s[1].length).map(([t, gs2]) => `<div class="gs-sec"><small>${t}</small>${gs2.map(g => `<button class="gs-item" data-jump="${g.id}">${ic(g.icon, 18)}<span>${esc(g.name)}</span></button>`).join('')}</div>`).join('')}
+    <div class="gs-sec gs-support">${supportLink('gs-item')}</div><div class="gs-none" id="gsNone" hidden>Nothing found</div>`;
 }
 function showSetGroup(id, quiet){
   const ok = id && document.getElementById('set-' + id) ? id : 'account';
@@ -4684,6 +5127,7 @@ function renderGHero(){
 function renderGHome(){
   if (!isGlass() || !S.user) { const r = $('#gRows'); if (r && r.innerHTML) r.innerHTML = ''; gHeroKey = ''; const h = $('#gHero'); if (h) h.innerHTML = ''; return; }
   renderGHero();
+  if (isSnow()) { $('#gRows').innerHTML = snowRowsHTML(); return; }
   const pls = sortedPls();
   $('#gRows').innerHTML = `<div class="g-row"><div class="g-row-h"><h2>Your playlists</h2><button data-gopage="playlists">See all</button></div><div class="g-scroll">
     ${pls.map(p => { const n = p.songs.filter(mediaById).length; return `<div class="g-card glass" data-gopen="${p.id}" role="button" tabindex="0"><div class="gpw">${plIcon(p, 'gpc')}</div><b>${esc(p.name)}</b><small>${p.pinned ? 'Pinned · ' : ''}${plural(n, 'song')}</small></div>`; }).join('')}
@@ -4707,9 +5151,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.ma
 function renderSettings(){
   if (Online.on) setTimeout(paintEmailRow, 0);
   const glass = isGlass();
-  $('#setNav').innerHTML = glass ? glassSetNav() : visibleUI().map(g => `<button data-jump="${g.id}">${ic(g.icon, 16)}${esc(g.g)}</button>`).join('');
-  $('#setList').innerHTML = visibleUI().map(g => `<section class="group glass" id="set-${g.id}"><h4>${ic(g.icon, 19)}${esc(g.g)}</h4>${g.items.map(ctrlHTML).join('')}</section>`).join('') + (DEMO ? '' : devRowHTML());
-  if (glass) { $('#setList').insertAdjacentHTML('beforeend', (DEMO ? '' : `<section class="group glass" id="set-dev"><h4>${ic('code', 19)}Developer</h4>${devRowHTML()}</section>`) + helpGroupHTML()); showSetGroup(S.setCur, true); }
+  $('#setNav').innerHTML = glass ? glassSetNav() : visibleUI().map(g => `<button data-jump="${g.id}">${ic(g.icon, 16)}${esc(g.g)}</button>`).join('') + supportLink('set-sup');
+  $('#setList').innerHTML = visibleUI().map(g => `<section class="group glass" id="set-${g.id}"><h4>${ic(g.icon, 19)}${esc(g.g)}</h4>${g.items.map(ctrlHTML).join('')}</section>`).join('');
+  if (glass) showSetGroup(S.setCur, true);
   paintAvatar(); paintBgPreview(); updateUndo(); paintKeys();
 }
 function rerenderKeepScroll(){ const c = $('#content'), y = c.scrollTop, y2 = $('#setList').scrollTop; renderSettings(); c.scrollTop = y; $('#setList').scrollTop = y2; }
@@ -4743,9 +5187,12 @@ list.addEventListener('input', e => {
   if (r) { const k = r.dataset.range, o = allCtrls.find(x => x.k === k); r.style.setProperty('--p', rangeP(o, +r.value)); list.querySelector(`[data-val="${k}"]`).textContent = r.value + o.u; setSetting(k, +r.value); }
   if (c) { c.previousElementSibling.textContent = c.value; setSetting(c.dataset.color, c.value); }
 });
-list.addEventListener('change', e => { if (e.target.matches('[data-color="btnColor"]')) rerenderKeepScroll(); });   // (shows “Use the accent” once you've picked a colour)
+list.addEventListener('change', e => {
+  if (e.target.matches('[data-color="btnColor"]')) rerenderKeepScroll();
+  if (e.target.matches('[data-lang]')) { setSetting('lang', e.target.value); Lang.set(e.target.value); }
+});   // (shows “Use the accent” once you've picked a colour)
 list.addEventListener('click', e => {
-  const tp = e.target.closest('[data-theme-pick]'); if (tp) { if (S.settings.theme !== tp.dataset.themePick) { setSetting('theme', tp.dataset.themePick); S.setCur = 'themes'; rerenderKeepScroll(); toast(tp.dataset.themePick === 'glass' ? 'Glass theme on — everything works the same, it just looks new' : 'Back to the OG look'); } return; }
+  const tp = e.target.closest('[data-theme-pick]'); if (tp) { if (S.settings.theme !== tp.dataset.themePick) { setSetting('theme', tp.dataset.themePick); S.setCur = 'themes'; rerenderKeepScroll(); toast(tp.dataset.themePick === 'glass' ? 'Glass theme on — everything works the same, it just looks new' : tp.dataset.themePick === 'snow' ? 'Snowfall theme on — let it snow' : 'Back to the OG look'); } return; }
   const kb = e.target.closest('[data-kb]'); if (kb) { capturing = capturing === kb.dataset.kb ? null : kb.dataset.kb; paintKeys(); return; }
   const hm = e.target.closest('[data-hbmove]'); if (hm) { const [id, d] = hm.dataset.hbmove.split(':'), ord = homeOrder(), i = ord.indexOf(id), j = i + +d; if (i >= 0 && j >= 0 && j < ord.length) { [ord[i], ord[j]] = [ord[j], ord[i]]; S.settings.homeOrder = ord; saveSettings(); applyLayout(); rerenderKeepScroll(); } return; }
   const hs = e.target.closest('[data-hbset]'); if (hs) { const [what, id] = hs.dataset.hbset.split(':'), key = what === 'size' ? 'homeHalf' : 'homeHide'; S.settings[key] = { ...(S.settings[key] || {}), [id]: !(S.settings[key] || {})[id] }; saveSettings(); applyLayout(); rerenderKeepScroll(); return; }
@@ -4817,8 +5264,6 @@ document.addEventListener('click', async e => {
     case 'editProfile': S.profEdit = true; S.cmView = 'me'; setPage('community'); break;
     case 'myProfile': S.cmView = 'me'; S.profEdit = false; refreshProfile(); $('#content').scrollTop = 0; break;
     case 'cmBack': S.cmView = 'home'; S.profEdit = false; refreshProfile(); $('#content').scrollTop = 0; break;
-    case 'devKey': devKeyModal(); break;
-    case 'devOff': store.del('dev'); DEV.on = false; DEV.user = null; devBadgeSync(); rerenderKeepScroll(); toast('Developer mode is off'); break;
     case 'profEdit': S.profEdit = true; refreshProfile(); break;
     case 'profDone': S.profEdit = false; refreshProfile(); break;
     case 'profPic': pickFile(PIC_TYPES, f => profPicture('avatar', f)); break;
@@ -5354,60 +5799,17 @@ list.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id ===
    you've been a member. Kept with the account on this device and in "Back up everything". It can only be changed in the Community tab. ----- */
 const BIO_MAX = 160, FAV_MAX = 5, PIC_TYPES = 'image/*,.png,.jpg,.jpeg,.webp,.gif,.avif,.bmp';
 // Badges (icon = the inside of a 24×24 line drawing). They're never taken from backups or from what's saved in an
-// account, so they can't be copied in — for now the only one is Developer, from developer mode (with a Wave account it
-// also shows on your profile for everyone: the server checks the key before it adds it).
+// account, so they can't be copied in — for now the only one is Developer (the Wave developer's account only).
 const BADGES = {
   developer: { name: 'Developer', color: '#8b7bff', icon: '<path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/>' },
 };
-// Developer mode (the very bottom of Settings) asks for the 20-digit developer key. Only a one-way fingerprint of the key
-// is in this file (PBKDF2), so the key can't be worked out from it. Turned on, it gives that account on this computer the
-// Developer badge — that's all it does for now.
-const DEV = { salt: 'a6033ecfdc1d5905fad07a148d31d29f', iter: 250000, hash: '28bf265e46228b5a07a7144fe1e3124ebebb3782a5d0c07d4849341ec9ad59bc', on: false, user: null, badges: ['developer'] };
-const devOn = () => DEV.on && DEV.user === S.user;
-// With a Wave account, the badge shows on your profile for everyone. The server checks the key itself (it keeps only a
-// one-way fingerprint of it), so nobody can give themselves the badge. Sent only when it changes.
-async function devBadgeSync(){
-  if (!Online.on || DEMO) return; const a = curAcc(); if (!a) return;
-  const want = devOn(), d = store.get('dev');
-  if (!!a.devBadge === want) return;
-  try { const r = await Net.devBadge(want ? d && d.key : null, want); if (r === 'on' || r === 'off') setAccQuiet({ devBadge: r === 'on' }); } catch (e) {}
-}
-const badgesOf = id => (DEV.on && DEV.user === id ? DEV.badges : []).filter(b => BADGES[b]);
-async function devMatch(key){
-  try {
-    const bytes = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode('wave-dev:' + key), 'PBKDF2', false, ['deriveBits']);
-    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(DEV.salt), iterations: DEV.iter }, base, 256));
-    return [...bits].map(b => b.toString(16).padStart(2, '0')).join('') === DEV.hash;
-  } catch (e) { return false; }
-}
-async function devLoad(){   // signing in: is developer mode on, on this computer, for this account?
-  DEV.on = false; DEV.user = null;
-  const d = store.get('dev'); if (DEMO || !d || !/^\d{20}$/.test(d.key || '')) return;
-  if (await devMatch(d.key)) { DEV.on = true; DEV.user = d.user; refreshProfile(); }
-}
-const devRowHTML = () => `<div class="dev-row${devOn() ? ' on' : ''}" id="devRow"><span class="dev-ic">${ic('code', 18)}</span><span class="lbl"><b>Developer mode</b><small>${devOn() ? 'On' : 'For Wave developers only'}</small></span>${devOn() ? '<button class="btn sm ghost" data-act="devOff">Turn off</button>' : `<button class="btn sm ghost" data-act="devKey">${ic('devkey', 15)}Enter key</button>`}</div>`;
-let devTries = 0, devWait = 0;
-function devKeyModal(){
-  openModal(`<h3>Developer mode</h3><p class="sub">For Wave developers only. Enter your 20-digit developer key.</p>
-    <input class="field dev-key" id="devKeyIn" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="23" placeholder="00000-00000-00000-00000" aria-label="Developer key">
-    <p class="dev-err" id="devErr"></p>
-    <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="devGo">${ic('devkey', 16)}Unlock</button></div>`);
-  const inp = $('#devKeyIn'), err = $('#devErr'), go = $('#devGo');
-  inp.addEventListener('input', () => { const d = inp.value.replace(/\D/g, '').slice(0, 20); inp.value = d.replace(/(\d{5})(?=\d)/g, '$1-'); err.textContent = ''; });
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') go.click(); });
-  const no = msg => { err.textContent = msg; inp.classList.remove('dev-shake'); void inp.offsetWidth; inp.classList.add('dev-shake'); };
-  go.onclick = async () => {
-    const d = inp.value.replace(/\D/g, '');
-    if (Date.now() < devWait) return no(`Too many tries — wait ${Math.ceil((devWait - Date.now()) / 1000)} seconds`);
-    if (d.length !== 20) return no('The key is 20 digits');
-    go.disabled = true; go.textContent = 'Checking…';
-    const ok = await devMatch(d);
-    if (!ok) { if (++devTries >= 5) { devTries = 0; devWait = Date.now() + 30000; } go.disabled = false; go.innerHTML = `${ic('devkey', 16)}Unlock`; return no("That key isn't right"); }
-    store.set('dev', { user: S.user, key: d }); DEV.on = true; DEV.user = S.user; devTries = 0; devBadgeSync();
-    closeModal(); rerenderKeepScroll(); toast('Developer mode is on');
-  };
-  setTimeout(() => inp.focus(), 60);
+// Badges are given on the server (only the Wave developer, @nightmare, has one: Developer). Your own come with your Wave
+// account when you sign in or open Community — never from a backup or anything saved on the device.
+const badgesOf = id => (id === S.user && Online.acc && Array.isArray(Online.acc.badges) ? Online.acc.badges : []).filter(b => BADGES[b]);
+function setMyBadges(list){
+  const all = accounts(), a = all[S.user]; if (!a || !a.online) return;
+  const b = (Array.isArray(list) ? list : []).filter(x => BADGES[x]); if (JSON.stringify(a.online.badges || []) === JSON.stringify(b)) return;
+  a.online.badges = b; saveAccounts(all); refreshProfile();
 }
 const badgeHTML = id => { const b = BADGES[id]; return `<span class="prof-badge" style="--bc:${esc(b.color || '#5ee7ff')}"><svg viewBox="0 0 24 24" aria-hidden="true">${b.icon}</svg><span>${esc(b.name)}</span></span>`; };
 const favSongs = acc => (Array.isArray(acc?.favs) ? acc.favs : []).map(mediaById).filter(Boolean).slice(0, FAV_MAX);
@@ -5425,6 +5827,13 @@ async function loadBanner(){   // the banner and the background picture
   if (acc.pbg) { const b = await DB.get('kv', 'pbg.' + S.user); if (b instanceof Blob) pbgURL = URL.createObjectURL(b); }
 }
 // "Joined today · Dec 15, 2026" on the day you made the account (by the calendar, not 24 hours), then "Member since Dec 14, 2026"
+// "@nightmare · in Wave since December 2026" (a guest: "Guest on this device since …")
+function joinedLine(acc){
+  const o = acc && acc.online, t = (o && Date.parse(o.joined)) || acc.created || 0;
+  const when = t > 1.6e12 ? new Date(t).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : '';
+  if (o) return `@${o.username}` + (when ? ` · in Wave since ${when}` : '');
+  return (acc.guest ? 'Guest on this device' : 'On this device') + (when ? ` since ${when}` : '');
+}
 function memberSince(t){
   if (!(t > 1.6e12)) return '';   // (no real date kept for this account)
   const d = new Date(t), date = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -5459,7 +5868,7 @@ function profEditorHTML(acc){
     ${row('Favorite artist', 'Shows on your profile', '', `<input class="field" id="profArtist" maxlength="60" placeholder="Who do you listen to most?" value="${esc(acc.favArtist || '')}" aria-label="Favorite artist">`)}
     ${row('Favorite songs', `Up to ${FAV_MAX} songs from your playlists`, `<button class="btn sm ${favs.length ? 'ghost' : 'primary'}" data-act="favPick">${ic('music', 16)}${favs.length ? 'Change' : 'Choose'}</button>`,
       favs.length ? `<div class="cm-favs">${favs.map(m => `<div class="pc-fav">${songIcon(m)}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist)}</small></span><button class="iconbtn" data-favdel="${m.id}" aria-label="Take ${esc(m.title)} off">${ic('x', 16)}</button></div>`).join('')}</div>` : '')}
-    ${row('Badges', bd.length ? 'From developer mode' : 'No badges yet. Badges you get show under your name', '', bd.length ? `<div class="prof-badges big">${bd.map(badgeHTML).join('')}</div>` : '')}
+    ${row('Badges', bd.length ? 'Given to your account by Wave' : 'No badges yet. Badges you get show under your name', '', bd.length ? `<div class="prof-badges big">${bd.map(badgeHTML).join('')}</div>` : '')}
   </div>`;
 }
 function renderCommunity(){
@@ -5771,7 +6180,7 @@ const Net = (() => {
     const url = c.storage.from('avatars').getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
     await saveProfile({ [kind + '_url']: url }); return url;
   }
-  const PAGE = 24, COLS = 'id,username,display_name,avatar_url,favorite_artist,created_at';
+  const PAGE = 24, COLS = 'id,username,display_name,avatar_url,favorite_artist,created_at,badges';
   async function people(q, page){
     const c = await client(); let b = c.from('profiles').select(COLS).order('username').range(page * PAGE, page * PAGE + PAGE - 1);
     q = keyOf(q || '').replace(/[^a-z0-9_.]/g, ''); if (q) b = b.ilike('username', '%' + q + '%');
@@ -5780,7 +6189,6 @@ const Net = (() => {
   async function person(id){ const c = await client(); const { data, error } = await c.from('profiles').select('*').eq('id', id).single(); if (error) throw error; return data; }
   return {
     client, rpc, sleep, session, myId, me, available, signIn, signUp, signOut, emailInfo, addEmail, forgot, setPassword, saveProfile, uploadPic, people, person, why, PAGE,
-    devBadge: (key, on) => rpc('set_developer_badge', { p_key: key || null, p_on: !!on }),
     friends: () => rpc('my_friends'), addFriend: id => rpc('send_friend_request', { p_to: id }), accept: id => rpc('accept_friend_request', { p_from: id }), unfriend: id => rpc('remove_friend', { p_other: id }),
     kCreate: mode => rpc('karaoke_create', { p_mode: mode }), kInvite: (room, id) => rpc('karaoke_invite', { p_room: room, p_friend: id }), kInvites: () => rpc('karaoke_my_invites'),
     kRespond: (inv, yes) => rpc('karaoke_respond', { p_invite: inv, p_accept: yes }), kRoom: room => rpc('karaoke_room', { p_room: room }), kLeave: room => rpc('karaoke_leave', { p_room: room }),
@@ -5803,7 +6211,7 @@ async function linkAccount(p){
   const all = accounts(); let id = Object.keys(all).find(k => all[k].online && all[k].online.uid === p.id);
   if (!id) id = Object.keys(all).filter(k => !all[k].online && keyOf(all[k].name) === p.username).sort((a, b) => (all[b].last || 0) - (all[a].last || 0))[0];
   if (!id) { id = uid(); all[id] = { name: p.display_name || p.username, avatar: null, tos: false, created: Date.parse(p.created_at) || Date.now() }; }
-  const a = all[id]; a.online = { uid: p.id, username: p.username }; a.last = Date.now(); delete a.salt; delete a.hash;
+  const a = all[id]; a.online = { uid: p.id, username: p.username, badges: Array.isArray(p.badges) ? p.badges.filter(b => BADGES[b]) : [], joined: p.created_at || null }; a.last = Date.now(); delete a.salt; delete a.hash; delete a.guest;
   if (!a.avatar && p.avatar_url) a.avatar = await urlToData(p.avatar_url);
   if (!a.bio && p.bio) a.bio = p.bio;
   if (!a.favArtist && p.favorite_artist) a.favArtist = p.favorite_artist;
@@ -5858,6 +6266,13 @@ $('#loginForm').addEventListener('submit', async e => {
 });
 $('#lUser').addEventListener('input', () => { $('#loginErr').classList.remove('on'); const n = $('#lUser').value.trim(); hint('#userHint', '#userBox', !n || nameOk(n) ? '' : 'Usernames are 3–20 letters, numbers, _ or .', n && !nameOk(n) ? 'bad' : ''); });
 $('#toSignUp').onclick = () => { $('#suUser').value = $('#lUser').value.trim(); go('signup'); suCheck(); };
+// Continue as a guest: your music, playlists and settings on this device, no account (make one any time later — the same
+// profile carries on). Community and Karaoke need an account.
+$('#guestBtn').onclick = () => {
+  const all = accounts(); let id = Object.keys(all).find(k => all[k].guest && !all[k].online);
+  if (!id) { id = uid(); all[id] = { name: 'Guest', avatar: null, tos: false, created: Date.now(), guest: true }; saveAccounts(all); }
+  startSession(id, true); resume(id);
+};
 $('#toSignIn').onclick = () => go('login');
 $('#forgotBtn').onclick = () => { $('#fgUser').value = $('#lUser').value.trim(); $('#fgOut').hidden = true; go('forgot'); };
 $('#fgBack').onclick = () => go('login');
@@ -5871,6 +6286,13 @@ function suCheck(){
   suT = setTimeout(async () => { const ok = await Net.available(n); if (seq !== suSeq) return; hint('#suUserHint', '#suUserBox', ok === true ? `“${n}” is free` : ok === false ? `“${n}” is already taken` : NO_NET, ok === true ? 'good' : 'bad'); }, 350);
 }
 $('#suUser').addEventListener('input', () => { $('#suErr').classList.remove('on'); suCheck(); });
+function passCheck(){
+  const p1 = $('#suPass').value, p2 = $('#suPass2').value, left = PASS_MIN - p1.length;
+  hint('#suPassHint', '#suPassBox', !p1 ? '' : left > 0 ? `${left} more character${left === 1 ? '' : 's'}` : 'Long enough', !p1 ? '' : left > 0 ? 'bad' : 'good');
+  hint('#suPass2Hint', '#suPass2Box', !p2 ? '' : p1 === p2 ? 'The passwords match' : p1.startsWith(p2) ? 'Keep typing…' : "The passwords don't match", !p2 ? '' : p1 === p2 ? 'good' : p1.startsWith(p2) ? '' : 'bad');
+}
+$('#suPass').addEventListener('input', () => { $('#suErr').classList.remove('on'); passCheck(); });
+$('#suPass2').addEventListener('input', () => { $('#suErr').classList.remove('on'); passCheck(); });
 $('#signupForm').addEventListener('submit', async e => {
   e.preventDefault(); $('#suErr').classList.remove('on');
   const name = $('#suUser').value.trim(), p1 = $('#suPass').value, p2 = $('#suPass2').value;
@@ -5879,7 +6301,7 @@ $('#signupForm').addEventListener('submit', async e => {
   if (p1 !== p2) return showErr('#suErr', "The two passwords aren't the same.");
   const done = busy('#suBtn', 'Making your account…'), r = await Net.signUp(name, p1); done();
   if (r.error) { if (r.field === 'user') suCheck(); return showErr('#suErr', r.error); }
-  S.newAcc = name; $('#suPass').value = $('#suPass2').value = ''; $('#rcEmail').value = ''; $('#rcOut').hidden = true; $('#rcSave').hidden = $('#rcSkip').hidden = false; $('#rcDone').hidden = true;
+  S.newAcc = name; $('#suPass').value = $('#suPass2').value = ''; passCheck(); $('#rcEmail').value = ''; $('#rcOut').hidden = true; $('#rcSave').hidden = $('#rcSkip').hidden = false; $('#rcDone').hidden = true;
   go('recover');
 });
 // optional recovery email, then back to sign in
@@ -5962,7 +6384,9 @@ function claimModal(signIn){
     if (r.error) return err.textContent = r.error;
     const all = accounts(), other = Object.keys(all).find(k => k !== S.user && all[k].online && all[k].online.uid === r.profile.id);
     if (other) { closeModal(); await Net.signOut(); return toast('That account already has its own profile on this device — log out and sign in to it instead', 5200); }
-    all[S.user].online = { uid: r.profile.id, username: r.profile.username }; saveAccounts(all);
+    all[S.user].online = { uid: r.profile.id, username: r.profile.username };
+    if (all[S.user].guest) { delete all[S.user].guest; all[S.user].name = r.profile.display_name || r.profile.username; $('#greetName').textContent = all[S.user].name; }   // (a guest becomes this account)
+    saveAccounts(all);
     closeModal(); toast(signIn ? 'Signed in — Community and Karaoke are on' : 'Account made — add a recovery email in Settings → Account', 4200);
     pushProfile(true); pushPic('avatar'); pushPic('banner'); refreshOnlineViews();
   };
@@ -6003,7 +6427,8 @@ async function checkInbox(){
   if (!Online.on || DEMO) return;
   if (!(await Net.session())) return;   // (signed out on the server: Community asks you to sign in again)
   try {
-    const [inv, fr] = await Promise.all([Net.kInvites(), Net.friends()]);
+    const [inv, fr, me] = await Promise.all([Net.kInvites(), Net.friends(), Net.me().catch(() => null)]);
+    if (me) setMyBadges(me.badges);   // (your badges as the server has them — given only there)
     Online.inbox = { invites: (inv || []).length, requests: (fr || []).filter(f => f.status === 'pending' && f.direction === 'in').length };
     paintInbox();
     if (Online.inbox.invites) { const i = inv[0]; toast(`${i.from_display_name || i.from_username} invited you to karaoke — open Community`, 5200); }
@@ -6024,6 +6449,7 @@ async function cmLoad(what){
     if (CM.friends === null && what !== 'friends' && what !== 'karaoke') CM.friends = await Net.friends() || [];
     if (what === 'people' || what === 'more') { const rows = await Net.people(CM.q, what === 'more' ? CM.page + 1 : 0); if (what === 'more') { CM.page++; CM.list = (CM.list || []).concat(rows); } else { CM.page = 0; CM.list = rows; } CM.more = rows.length === Net.PAGE; }
     if (what === 'friends') CM.friends = await Net.friends() || [];
+    { const me = (CM.list || []).find(x => x.id === Online.acc?.uid); if (me) setMyBadges(me.badges); else if (!CM.meChecked) { CM.meChecked = true; Net.me().then(p => p && setMyBadges(p.badges)).catch(() => {}); } }   // (your badges, as the server has them)
     if (what === 'karaoke') { [CM.invites, CM.friends] = await Promise.all([Net.kInvites(), Net.friends()]); CM.invites = CM.invites || []; CM.friends = CM.friends || []; }
     Online.inbox.requests = (CM.friends || []).filter(f => f.status === 'pending' && f.direction === 'in').length; if (CM.invites) Online.inbox.invites = CM.invites.length; paintInbox();
   } catch (e) { CM.err = /signin|permission denied|jwt|not_signed_in|401/i.test(String(e && (e.message || e))) ? 'signin' : Net.why(e); }
@@ -6531,7 +6957,7 @@ const Kara = (() => {
     const hand = free && st.hands.includes(id), conn = id === K.me ? 'connected' : p ? p.pc.connectionState : 'new';
     const sub = [id === K.host ? 'Host' : '', !here ? 'not here' : id !== K.me && conn !== 'connected' ? 'connecting…' : '', !free && st.phase === 'singing' && st.singer === id ? 'Singing' : '', hand ? 'Wants to sing' : ''].filter(Boolean).join(' · ');
     const mv = host && free && here ? (onStage(id) ? `<button class="kr-mv" data-kr="down" data-id="${id}">${id === K.me ? 'Leave stage' : 'To audience'}</button>` : `<button class="kr-mv up${hand ? ' hand' : ''}" data-kr="up" data-id="${id}">Bring up</button>`) : '';
-    return `<div class="kr-p${big ? ' big' : ''}${here ? '' : ' away'}${live ? ' live' : ''}">${pAv(m)}${hand ? `<i class="kr-hand" title="Wants to sing">${ic('hand', 13)}</i>` : ''}${live ? `<i class="kr-mic">${ic('mic', 12)}</i>` : ''}<b>${esc(nameOf(id))}</b><small>${esc(sub) || '&nbsp;'}</small>${mv}</div>`;
+    return `<div class="kr-p${big ? ' big' : ''}${here ? '' : ' away'}${live ? ' live' : ''}">${pAv(m)}${hand ? `<i class="kr-hand">${ic('hand', 13)}</i>` : ''}${live ? `<i class="kr-mic">${ic('mic', 12)}</i>` : ''}<b>${esc(nameOf(id))}</b><small>${esc(sub) || '&nbsp;'}</small>${mv}</div>`;
   }
   function wordsHTML(s, n){
     if (!n) return '';
@@ -6542,7 +6968,7 @@ const Kara = (() => {
   }
   function sideHTML(){
     const st = K.state, free = K.mode === 'free', me = K.me, side = K.side === 'songs' ? 'songs' : 'queue', ctlOK = canControl(me);
-    const qrow = (x, cur) => `<div class="kr-q${cur ? ' now' : ''}"${!cur && free && ctlOK ? ` data-kr="playq" data-q="${esc(x.q)}" role="button" tabindex="0" title="Play this now"` : ''}>${songIcon({ title: x.title || '?', artist: x.artist || '' })}<span class="meta"><b>${esc(x.title)}</b><small>${esc(x.artist || '')}${x.artist ? ' · ' : ''}${esc(nameOf(x.by))}</small></span>${cur ? `<i class="kr-eq">${ic('vol', 15)}</i>` : (me === K.host || x.by === me) ? `<button class="iconbtn" data-kr="unq" data-q="${esc(x.q)}" aria-label="Take it off the queue">${ic('x', 15)}</button>` : ''}</div>`;
+    const qrow = (x, cur) => `<div class="kr-q${cur ? ' now' : ''}"${!cur && free && ctlOK ? ` data-kr="playq" data-q="${esc(x.q)}" role="button" tabindex="0"` : ''}>${songIcon({ title: x.title || '?', artist: x.artist || '' })}<span class="meta"><b>${esc(x.title)}</b><small>${esc(x.artist || '')}${x.artist ? ' · ' : ''}${esc(nameOf(x.by))}</small></span>${cur ? `<i class="kr-eq">${ic('vol', 15)}</i>` : (me === K.host || x.by === me) ? `<button class="iconbtn" data-kr="unq" data-q="${esc(x.q)}" aria-label="Take it off the queue">${ic('x', 15)}</button>` : ''}</div>`;
     let body;
     if (side === 'queue' && free) body = (st.now ? `<small class="kr-lbl">Now playing</small>${qrow(st.now, true)}` : '') + `<small class="kr-lbl">Up next${st.queue.length ? ' · ' + st.queue.length : ''}</small>` + (st.queue.map(x => qrow(x)).join('') || `<p class="kr-hint">Nothing in the queue. ${canPlay() ? 'Add songs from Your songs.' : 'People on stage add songs.'}</p>`);
     else if (side === 'queue') body = `<small class="kr-lbl">Turns this round</small>` + everyone().filter(present).map(id => { const done = st.sung.includes(id) && !(st.phase === 'singing' && st.singer === id), on = st.phase === 'singing' && st.singer === id;
@@ -6571,17 +6997,17 @@ const Kara = (() => {
     const res = !free && st.phase === 'results' ? `<div class="kr-vote"><b>Results — round ${K.round + 1}</b><ol>${(K.results || []).map(r => `<li>${esc(nameOf(r.singer))} <small>${r.votes} vote${r.votes === 1 ? '' : 's'}</small></li>`).join('') || '<li><small>No votes</small></li>'}</ol>${host ? `<button class="btn sm primary" data-kr="nextround">Next round</button>` : ''}</div>` : '';
     const dur = (s && s.dur) || (n && n.dur) || 0, dis = ctlOK && n ? '' : ' disabled';
     const player = `<div class="kr-now">
-        <div class="kr-np">${n ? songIcon({ title: n.title || '?', artist: n.artist || '' }) : `<span class="kr-np-ic">${ic('music', 20)}</span>`}<span class="meta"><b>${n ? esc(n.title) : 'Nothing playing'}</b><small>${n ? `${esc(n.artist || '')}${n.artist ? ' · ' : ''}${n.by === me ? 'your song' : 'from ' + esc(nameOf(n.by))}` : free ? (canPlay() ? 'Pick a song from Your songs' : 'People on stage pick the songs') : 'The singer picks a song'}</small></span>${n ? `<a class="kr-gen" href="${esc(LyricsNet.genius(n))}" target="_blank" rel="noopener noreferrer" title="Open this song on Genius">Genius</a>` : ''}</div>
+        <div class="kr-np">${n ? songIcon({ title: n.title || '?', artist: n.artist || '' }) : `<span class="kr-np-ic">${ic('music', 20)}</span>`}<span class="meta"><b>${n ? esc(n.title) : 'Nothing playing'}</b><small>${n ? `${esc(n.artist || '')}${n.artist ? ' · ' : ''}${n.by === me ? 'your song' : 'from ' + esc(nameOf(n.by))}` : free ? (canPlay() ? 'Pick a song from Your songs' : 'People on stage pick the songs') : 'The singer picks a song'}</small></span>${n ? `<a class="kr-gen" href="${esc(LyricsNet.genius(n))}" target="_blank" rel="noopener noreferrer">Genius</a>` : ''}</div>
         ${wordsHTML(s, n)}
         <div class="kr-player">
           <div class="kr-seek"><span id="krT">0:00</span><input type="range" id="krSeek" min="0" max="${Math.max(1, dur)}" step="0.1" value="0" aria-label="Song position"${dis}><span>${fmtTime(dur)}</span></div>
-          <div class="kr-btns"><button class="iconbtn${st.repeat ? ' on' : ''}" data-kr="repeat" aria-label="Repeat" title="Repeat"${dis}>${ic('repeat', 18)}</button><button class="kr-playbtn" id="krPlay" data-kr="toggle" aria-label="Play"${dis}>${ic('play', 22)}</button><button class="iconbtn" data-kr="next" aria-label="Next" title="${free ? 'Next song' : 'Next singer'}"${ctlOK && (n || !free) && (free || st.phase === 'singing') ? '' : ' disabled'}>${ic('next', 18)}</button>
-            <label class="kr-vol" title="Your volume (only for you)">${ic(K.vol ? 'vol' : 'mute', 17)}<input type="range" id="krVol" min="0" max="1" step="0.01" value="${K.vol}" style="--p:${K.vol * 100}%" aria-label="Your volume"></label></div>
+          <div class="kr-btns"><button class="iconbtn${st.repeat ? ' on' : ''}" data-kr="repeat" aria-label="Repeat"${dis}>${ic('repeat', 18)}</button><button class="kr-playbtn" id="krPlay" data-kr="toggle" aria-label="Play"${dis}>${ic('play', 22)}</button><button class="iconbtn" data-kr="next" aria-label="Next"${ctlOK && (n || !free) && (free || st.phase === 'singing') ? '' : ' disabled'}>${ic('next', 18)}</button>
+            <label class="kr-vol">${ic(K.vol ? 'vol' : 'mute', 17)}<input type="range" id="krVol" min="0" max="1" step="0.01" value="${K.vol}" style="--p:${K.vol * 100}%" aria-label="Your volume"></label></div>
         </div></div>`;
     const mine = onStage(me) ? `<button class="btn sm ghost${K.micOn ? '' : ' off'}" data-kr="mic"${K.mic ? '' : ' disabled'}>${ic(K.micOn && K.mic ? 'mic' : 'mute', 16)}${!K.mic ? (K.micAsk ? 'Opening mic…' : 'No mic') : K.micOn ? 'Mic on' : 'Mic off'}</button>` : '';
     return `<div class="kr-room">
       <div class="kr-head"><div><b>Karaoke room</b><small>${free ? 'Sing-along — the host brings people up to sing' : 'Take turns — Wave picks who sings at random'}</small></div>
-        <div class="seg kr-mode">${[['rounds', 'Take turns'], ['free', 'Sing-along']].map(([v, l]) => `<button class="${K.mode === v ? 'on' : ''}" data-kr="mode" data-mode="${v}"${host ? '' : ' disabled title="Only the host can change this"'}>${l}</button>`).join('')}</div>
+        <div class="seg kr-mode">${[['rounds', 'Take turns'], ['free', 'Sing-along']].map(([v, l]) => `<button class="${K.mode === v ? 'on' : ''}" data-kr="mode" data-mode="${v}"${host ? '' : ' disabled'}>${l}</button>`).join('')}</div>
         <button class="btn sm ghost" data-kr="leave">Leave</button></div>
       <div class="kr-grid"><div class="kr-main">
         <div class="kr-sec"><small>On stage${stageIds.length ? ' · ' + stageIds.length : ''}</small><div class="kr-stage-ppl">${stageIds.map(id => tile(id, true)).join('') || `<p class="kr-empty">${free ? 'Nobody on stage yet.' : st.phase === 'idle' ? 'The stage is empty until the round starts.' : 'Nobody on stage.'}</p>`}</div></div>
@@ -6642,6 +7068,7 @@ function startAuth(){
   const bg = await DB.get('kv', 'bg');
   if (bg instanceof Blob) { bgURL = URL.createObjectURL(bg); applySettings(); }
   restoreMyFont(); startBootVideo(); playBootSound(false); paintWidgetBtns(); loadCursor();
+  if (!DEMO && S.settings.lang && S.settings.lang !== 'en') Lang.set(S.settings.lang);   // (Settings → Appearance → Language)
   if (DESK2 && DESK2.bootDone) WaveBoot.onEnd(() => DESK2.bootDone());   // Windows opened Wave as a widget / minimized: switch once the start-up is over
   if (DESK2) {
     DESK2.keys.onKey(a => { if (SPECIAL_KEYS.includes(a)) runAction(a); });
@@ -6660,7 +7087,24 @@ function startAuth(){
 const DEMO_SONGS = [['Last Resort', 'Papa Roach'], ['Blinding Lights', 'The Weeknd'], ['Mr. Brightside', 'The Killers'], ['Numb', 'Linkin Park'], ['HUMBLE.', 'Kendrick Lamar'],
   ['Lose Yourself', 'Eminem'], ['SICKO MODE', 'Travis Scott'], ['Smells Like Teen Spirit', 'Nirvana'], ['Bohemian Rhapsody', 'Queen'], ['In the End', 'Linkin Park']];
 /* ----- Discord status extras ----- */
-const PRESENCE_BUTTONS = [{ label: 'Download', url: 'https://evillightskin.github.io/Wave/#download' }, { label: 'Discord', url: 'https://discord.gg/nFFr3zE9Dg' }];
+const PRESENCE_BUTTONS = [{ label: 'Discord', url: 'https://discord.gg/nFFr3zE9Dg' }, { label: 'Download', url: 'https://evillightskin.github.io/Wave/' }];
+// The song's cover for the Discord card: Discord can only show pictures that are online, so it's looked up on Apple's
+// music search by the song's name and artist (once per song; kept on this device). Only with Track artwork on.
+const PresArt = (() => {
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('wave.presArt') || '{}') || {}; } catch (e) {}
+  const busy = new Set();
+  function get(m){
+    const k = (m.title + '|' + m.artist).toLowerCase();
+    if (k in saved) return saved[k] || null;
+    if (!busy.has(k) && DESK2) { busy.add(k); demoLookup(m.title, m.artist === 'Unknown artist' ? '' : m.artist).then(r => {
+      saved[k] = r && r.art || ''; const ks = Object.keys(saved); if (ks.length > 400) delete saved[ks[0]];
+      try { localStorage.setItem('wave.presArt', JSON.stringify(saved)); } catch (e) {}
+      busy.delete(k); Player.presence();
+    }); }
+    return null;
+  }
+  return { get };
+})();
 function demoLookup(t, a){
   return new Promise(res => {
     const norm = x => String(x || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -6716,7 +7160,25 @@ if (DEMO) {
     if (d.wave === 'demo-visible') demoHidden = !d.v;
   });
 }
-window.WaveAPI = { DEMO, get demoHidden(){ return demoHidden; }, Kara, Net, CM, Online,  $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
+/* The Android app talks to Wave through these two: its media buttons (notification, lock screen, headphones), "a newer Wave
+   was downloaded", and the phone's Back button (closes what's open, then goes Home; on Home the app goes to the background). */
+window.__waveNative = (cmd, arg) => {
+  if (cmd === 'updated') { toast('A newer Wave is ready — it’s used the next time you open Wave', 5200); return; }
+  if (cmd === 'noisy') { if (Player.isPlaying()) Player.pause(); return; }   // (headphones unplugged)
+  Player.remote(cmd, arg);
+};
+window.__waveBack = () => {
+  try {
+    if ($('#modal')?.classList.contains('on')) { closeModal(); return true; }
+    if ($('#big')?.classList.contains('open')) { Player.closeBig ? Player.closeBig() : $('#big').classList.remove('open'); return true; }
+    if (!$('#app')?.classList.contains('on')) return false;
+    const cur = ($('.page.on')?.id || '').slice(5);
+    if (cur === 'community' && S.cmView && S.cmView !== 'home') { S.cmView = 'home'; setPage('community', true); return true; }
+    if (cur && cur !== 'home') { setPage('home'); return true; }
+  } catch (e) {}
+  return false;
+};
+window.WaveAPI = { DEMO, get demoHidden(){ return demoHidden; }, Kara, Net, CM, Online, Snow, Lang, LANGS, jumpBack, dailyMixes, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
 })();
 </script>
 <script src="cinema.js" defer></script>
