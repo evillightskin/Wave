@@ -1231,9 +1231,18 @@ html.th-sak .pbar{background:linear-gradient(160deg,color-mix(in srgb,var(--text
 .note-row{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 8px;border-radius:12px;background:var(--field);border:1px solid var(--line)}
 .note-t{flex:none;height:30px;padding:0 10px;border-radius:999px;border:0;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font:inherit;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;cursor:pointer}
 .note-x{flex:1;min-width:0;font-size:14px;word-break:break-word}
-.note-new{display:flex;align-items:center;gap:10px}
-.note-at{flex:none;min-width:48px;text-align:center;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-.note-new .field{flex:1;min-width:0}
+.note-new{display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 8px;margin:4px 0 14px;border-radius:calc(14px*var(--rk));border:1px solid var(--line);background:var(--field)}
+.note-new:focus-within{border-color:var(--accent)}
+.note-at{flex:none;height:32px;min-width:52px;padding:0 10px;display:grid;place-items:center;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);font-weight:800;font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums}
+.note-new input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--text);font:inherit;font-size:15px}
+.note-none{margin:10px 0 4px}
+#loudWarn{position:absolute;inset:0;z-index:90;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#loudWarn.on{display:grid;animation:lwIn .2s ease}
+@keyframes lwIn{from{opacity:0}to{opacity:1}}
+.lw-card{width:min(420px,100%);display:grid;justify-items:center;gap:8px;text-align:center;padding:24px 22px 20px;border-radius:calc(24px*var(--rk));background:var(--panel-solid,#111);border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.95);color:var(--text)}
+.lw-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,#ffb020 20%,transparent);color:#ffb020}
+.lw-card b{font-size:19px}.lw-card p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.lw-row{display:flex;gap:10px;margin-top:10px;width:100%}.lw-row .btn{flex:1;justify-content:center}
 
 /* ----- resting mode ----- */
 #rest{position:fixed;inset:0;z-index:180;background:#000;display:none;cursor:none}
@@ -1274,6 +1283,17 @@ body.resting #app{visibility:hidden}
 .as-try button{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer}.as-try button:hover{color:var(--text);background:var(--hover)}
 @media (max-width:899px){.assist{top:auto;bottom:calc(var(--navh,64px) + var(--sab,0px) + 20px);right:14px;left:14px;width:auto}}
 
+#asPill{position:absolute;left:50%;top:calc(var(--sat,0px) + 14px);z-index:96;transform:translate(-50%,-70px);display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100% - 28px));padding:8px 16px 8px 8px;border-radius:999px;background:var(--panel-solid,#111);border:1px solid var(--line);box-shadow:0 18px 44px -18px rgba(0,0,0,.9);color:var(--text);font-size:14px;font-weight:650;transition:transform .25s;pointer-events:none}
+#asPill.on{transform:translate(-50%,0)}
+#asPill .ap-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--on-btn);flex:none}
+#asPill[data-k="listening"] .ap-ic{animation:apPulse 1s ease-in-out infinite}
+#asPill[data-k="bad"] .ap-ic{background:var(--field);color:var(--muted)}
+@keyframes apPulse{50%{transform:scale(1.15)}}
+.as-help{width:100%;font-size:13px}.as-help summary{cursor:pointer;color:var(--muted);font-weight:650;text-align:center;list-style:none}.as-help summary::-webkit-details-marker{display:none}
+.as-help[open] summary{margin-bottom:8px}.as-help div{max-height:210px;overflow:auto;display:grid;gap:2px;text-align:left}
+.as-help b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:6px}.as-help p{margin:0;color:var(--muted);line-height:1.5}
+.fd-list .vl{color:var(--muted);font-size:12px;margin-left:6px}
+.upd-note{display:block;margin-top:6px;color:var(--muted);font-size:13px}
 /* ----- your own side-panel icons ----- */
 .nav img.ownic{width:24px;height:24px;object-fit:contain;flex:none;border-radius:6px}
 .ownic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
@@ -1781,9 +1801,14 @@ const CAN_SET_VOLUME = (() => { try { const a = document.createElement('audio');
 let toastT;
 let lastInputAt = 0;
 ['pointerdown', 'keydown', 'touchstart', 'drop', 'change'].forEach(ev => addEventListener(ev, () => { lastInputAt = Date.now(); }, true));
-function toast(msg, ms = 2400){
-  let quiet = false; try { quiet = S.settings.notify === false && Date.now() - lastInputAt > 4000; } catch (e) {}
-  if (quiet) return;   // Settings → Notifications off: only messages about something you just did
+// kind: what sort of message this is, for Settings → Notifications ('miles', 'update', 'assist'); none = an ordinary message
+function toast(msg, ms = 2400, kind){
+  let quiet = false;
+  try { const st = S.settings, off = st.notifyOff || {};
+    if (kind) quiet = st.notify === false || !!off[kind];   // that kind is turned off (or all of them)
+    else quiet = (st.notify === false || !!off.other) && Date.now() - lastInputAt > 4000;   // "everything else": only messages about something you just did
+  } catch (e) {}
+  if (quiet) return;
   const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
 
 /* =====================================================================
@@ -1892,8 +1917,8 @@ const DEFAULTS = {
   playerBar: true, plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, tabCommunity: true, lockHold: true, font: 'system', bgOverNav: false,
   theme: 'og', lang: 'en',
   rpcOn: true, rpcArt: true, rpcPaused: true,
-  notesShow: true, restEnv: 'black', restClock: true, assistOn: true, assistTalk: true, assistWake: false, navIcons: {},
-  fallFx: 'theme', fallAmount: 100, fallSpeed: 100, fallSize: 100, fallColor: '', fallPic: null, notify: true, pb8d: true, pbFlow: true, pbSound: true, grayCovers: false, looks: {},
+  notesShow: true, restEnv: 'black', restClock: true, assistOn: true, assistTalk: true, assistWake: false, assistSure: 'normal', assistVoice: '', assistStyle: 'normal', assistRate: 100, navIcons: {},
+  notifyOff: {}, fallFx: 'theme', fallAmount: 100, fallSpeed: 100, fallSize: 100, fallColor: '', fallPic: null, notify: true, pb8d: true, pbFlow: true, pbSound: true, grayCovers: false, looks: {},
   bootOn: true, bootStyle: 'hole', bootVideo: null, bootSound: null, bootVol: 80, myFont: null, tabNames: {},
   cursor: null, cursorSize: 32, cursorPoint: 'tip', cursorFx: 'none', cursorFxColor: '#5ee7ff', cursorFxPic: null, cursorFxSize: 26,
   keySoundsOn: true, keySoundVol: 70, keySounds: {}, soundLib: [], globalKeys: true, panicResume: false,
@@ -1996,7 +2021,7 @@ if (isIOS) document.documentElement.style.setProperty('--topx', '24px');
 /* Phones: Wave is an app, not a web page — no pinch-zoom and no double-tap zoom. (Scrolling with one finger is untouched.) */
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
-if (window.waveDesktop && window.waveDesktop.onUpdate) window.waveDesktop.onUpdate(() => setTimeout(() => toast('A newer Wave was downloaded. Close Wave and open it again to use it.', 7000), 1500));   // newer iPhones blur a strip just under the clock; keep headers and messages below it
+if (window.waveDesktop && window.waveDesktop.onUpdate) window.waveDesktop.onUpdate(() => setTimeout(() => toast('A newer Wave was downloaded. Close Wave and open it again to use it.', 7000, 'update'), 1500));   // newer iPhones blur a strip just under the clock; keep headers and messages below it
 function applySettings(){
   const st = S.settings, root = document.documentElement.style;
   root.setProperty('--font', fontStack(st.font));
@@ -2063,12 +2088,13 @@ const BH = (() => {
   function build(){
     const st = S.settings, q0 = QUALITY[st.quality] || QUALITY.high, q = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? { disk: Math.min(q0.disk, 900), star: Math.min(q0.star, .7), dpr: 2 } : q0, dpr = Math.min(devicePixelRatio || 1, q.dpr);   // (a phone: a lighter one, so it never stutters)
     W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    stars = Array.from({ length: Math.round(Math.min(600, W * H / 4000) * q.star * st.starDensity / 100) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: Math.random() * .8 + .2, tw: Math.random() * 6.28, vy: (Math.random() - .5) * .06 }));
-    disk = Array.from({ length: Math.round(q.disk * (W < 600 ? .6 : 1)) }, newP);
-    near = Array.from({ length: Math.round(90 * q.star * st.starDensity / 100) }, () => ({ x: (Math.random() * 2 - 1) * 3.2, y: (Math.random() * 2 - 1) * 3.2, z: Math.random() * .8 + .2, tw: Math.random() * 6.28 }));
-    built = st.quality + '|' + st.starDensity + '|' + W + 'x' + H; 
+    const none = hasRows() ? 0 : 1;   // (Obsidian and Sakura have their own background: no black hole, nothing worked out for it)
+    stars = Array.from({ length: none * Math.round(Math.min(600, W * H / 4000) * q.star * st.starDensity / 100) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: Math.random() * .8 + .2, tw: Math.random() * 6.28, vy: (Math.random() - .5) * .06 }));
+    disk = Array.from({ length: none * Math.round(q.disk * (W < 600 ? .6 : 1)) }, newP);
+    near = Array.from({ length: none * Math.round(90 * q.star * st.starDensity / 100) }, () => ({ x: (Math.random() * 2 - 1) * 3.2, y: (Math.random() * 2 - 1) * 3.2, z: Math.random() * .8 + .2, tw: Math.random() * 6.28 }));
+    built = st.quality + '|' + st.starDensity + '|' + none + '|' + W + 'x' + H;
   }
-  function refresh(){ const st = S.settings; if (built !== st.quality + '|' + st.starDensity + '|' + (cv.clientWidth || innerWidth) + 'x' + (cv.clientHeight || innerHeight)) build(); }
+  function refresh(){ const st = S.settings; if (built !== st.quality + '|' + st.starDensity + '|' + (hasRows() ? 0 : 1) + '|' + (cv.clientWidth || innerWidth) + 'x' + (cv.clientHeight || innerHeight)) build(); }
   addEventListener('resize', build);
   const wake = () => { idleAt = performance.now(); };
   addEventListener('pointermove', e => { ptr.tx = e.clientX / W; ptr.ty = e.clientY / H; ptr.moved = clock; wake(); }, { passive: true });
@@ -2595,7 +2621,7 @@ const Player = (() => {
     toast({ off: 'Repeat off', all: 'Repeat all', one: 'Repeat this song' }[s.repeat]); refresh();
   }
   function setVolume(v){ if (PHONE_VOLUME) return; const was = S.settings.volume; S.settings.volume = clamp(Math.round(v), 0, volMax()); saveSettings(); applyAudio(); syncVol();
-    if (was <= 100 && S.settings.volume > 100) toast('Past 100% — this boosts the sound and can crackle. Careful with headphones', 3600); }
+    if (was <= 100 && S.settings.volume > 100) loudWarning(); }
   let lastVol = 80;
   function toggleMute(){ const s = S.settings; if (s.volume) { lastVol = s.volume; setVolume(0); } else setVolume(lastVol || 80); refresh(); }
   function syncVol(){ const v = S.settings.volume, M = volMax(), pc = Math.min(100, v / M * 100).toFixed(1) + '%'; $$('.volr').forEach(r => { if (+r.max !== M) r.max = M; if (document.activeElement !== r) r.value = v; r.style.setProperty('--p', pc); }); const sv = document.querySelector('[data-range="volume"]'); if (sv) { if (+sv.max !== M) sv.max = M; sv.value = v; sv.style.setProperty('--p', pc); const lab = document.querySelector('[data-val="volume"]'); if (lab) lab.textContent = v + '%'; } $$('[data-pl-act="mute"]').forEach(b => b.innerHTML = ic(v ? 'vol' : 'mute', 19)); $$('[data-volpct]').forEach(x => { x.textContent = v + '%'; x.classList.toggle('boost', v > 100); }); }
@@ -3518,7 +3544,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 43;
+const APP_VERSION = 1, BUILD = 44;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
    loaded only when a language other than English is picked. Song names, playlists and what people type are never changed. ---------- */
@@ -3642,7 +3668,7 @@ document.addEventListener('click', e => {
   const a = t.dataset.act;
   if (a === 'checkUpd') checkUpdates();
   if (a === 'restartApp' && DESKTOP && DESKTOP.app) DESKTOP.app.restart();
-  if (a === 'installApp' && DESKTOP && DESKTOP.app && DESKTOP.app.install) { t.disabled = true; t.textContent = 'Installing…'; DESKTOP.app.install().then(ok => { if (!ok) { toast('Couldn’t start the installer — get it from the website'); t.disabled = false; t.textContent = 'Install now'; } }); }
+  if (a === 'installApp' && DESKTOP && DESKTOP.app && DESKTOP.app.install) { t.disabled = true; t.textContent = 'Installing…'; const out = $('#updOut'); if (out) out.insertAdjacentHTML('beforeend', ' <span class="upd-note">Wave closes, installs the new version and opens again by itself.</span>'); DESKTOP.app.install().then(ok => { if (!ok) { toast('Couldn’t start the installer — get it from the website'); t.disabled = false; t.textContent = 'Install now'; } }); }
   if (a === 'applyUpd') { if (window.WaveAndroid) { try { window.WaveAndroid.update(); toast('Updating Wave…'); } catch (er) { location.reload(); } } else location.reload(); }
 });
 const FEATURES = [
@@ -3675,10 +3701,10 @@ const FEATURES = [
   'Use Wave as a guest, without an account — make one any time for friends and profiles',
   'Wave for Android phones and tablets (download the APK on the website)',
   'Wave in 20 languages (Settings → Appearance → Language)',
-  'Wave Assistant: say or type “play my most listened song”, “next”, “volume 50”, “resting mode ocean”… (the mic at the top, or press A)',
+  'Wave Assistant: say or type “play my most listened song”, “next”, “volume 50”, “resting mode ocean”… (the mic at the top, or press A). “Hey Wave” only acts when it clearly hears those words first, and you can choose its voice',
   'Resting mode: a black screen, a moonlit ocean, a night forest or a meadow at sunset while your music plays (press Z)',
   'Song notes: leave a note at any moment of a song — it pops up when the song gets there (press N)',
-  'Jump back in and Wave picks (10 songs from all your playlists, new every day) on Home — drag the rows sideways',
+  'Jump back in and Wave picks (5 songs from all your playlists, new every day) on Home — drag the rows sideways',
   'Usage moved into Settings, so the tab bar is tidier',
   'Your own icons for the side panel (Settings → Appearance)',
   'Settings → About: your version, links and “Check for updates”',
@@ -3752,6 +3778,7 @@ async function enterApp(id){
   S.user = id; S.openPl = null;
   const acc = curAcc();
   $('#greetName').textContent = acc.name;
+  setTimeout(() => { try { Assist.syncWake(); } catch (e) {} }, 800);
   paintAvatar(); Stats.load(); Stats.open(); renderVersion(); loadBanner(); store.del('dev');   // (developer mode is gone: badges come from your Wave account)
   updateClock(); clearInterval(clockT); clockT = setInterval(updateClock, 1000);
   setPage('home'); show('app');
@@ -3807,7 +3834,7 @@ function logout(){
   if (Online.on && !DEMO) Net.signOut();
   Object.assign(CM, { tab: 'people', q: '', list: null, page: 0, more: false, friends: null, invites: null, person: null, err: '' }); Online.inbox = { invites: 0, requests: 0 }; paintInbox(); S.cmView = null;
   Player.stop(); Stats.save(); Stats.data = null;
-  store.del('session'); ss.del(); clearInterval(clockT); S.user = null; S.media = []; S.playlists = [];
+  store.del('session'); ss.del(); clearInterval(clockT); S.user = null; S.media = []; S.playlists = []; try { Assist.syncWake(); Assist.close(); } catch (e) {}
   $('#lUser').value = ''; $('#lPass').value = '';
   closeModal(); go('login');
 }
@@ -4494,7 +4521,7 @@ function renderMilestones(){
   for (const [id, name, key, need] of MILES) if (n[key] >= need && !got[id]) { got[id] = Date.now(); fresh.push(name); }
   const peak = { plays: n.plays, hours: n.hours, best: n.best, logged: n.logged };
   if (!saved || fresh.length || JSON.stringify(peak) !== JSON.stringify(saved.peak)) store.set('miles.' + S.user, { got, peak });
-  if (saved && fresh.length && !DEMO) setTimeout(() => toast(fresh.length === 1 ? `Milestone reached: ${fresh[0]}` : `${fresh.length} milestones reached`, 3200), 1400);   // (after any "added…" message)
+  if (saved && fresh.length && !DEMO) setTimeout(() => toast(fresh.length === 1 ? `Milestone reached: ${fresh[0]}` : `${fresh.length} milestones reached`, 3200, 'miles'), 1400);   // (after any "added…" message)
   if (!$('#page-home').classList.contains('on')) return;
   // only days you actually logged in are shown: today, then each new day as you keep coming back (the last seven)
   const days = Stats.data.days, today = dayKey(new Date()), keys = [...new Set([...Object.keys(days).filter(k => loginDay(days[k])), today])].sort().slice(-7);
@@ -4981,7 +5008,7 @@ const UI = [
     { ...R('panelBlur', 'Blur strength', 0, 40, 'px'), when: st => st.blur },
     { t: 'sub', l: 'OLED' },
     T('oled', 'OLED mode', 'True black everywhere — saves battery on OLED screens', { rerender: true }),
-    T('noGlow', 'Turn off the space glow', 'Removes the colored haze around the black hole'),
+    { ...T('noGlow', 'Turn off the space glow', 'Removes the colored haze around the black hole'), when: () => !hasRows() },
     { t: 'sub', l: 'Size & shape' },
     R('fontScale', 'Interface size', 80, 130, '%'),
     R('radius', 'Corner roundness', 0, 150, '%'),
@@ -5058,7 +5085,15 @@ const UI = [
     { ...R('fallSize', 'Size', 40, 300, '%'), when: st => Fall.which(st) !== 'none' },
     { k: 'fallColor', t: 'color', l: 'Color', s: 'Leave it as it is for the usual color', when: st => ['snow', 'rain', 'stars', 'hearts', 'blossom'].includes(Fall.which(st)) }] },
   { id: 'notify', g: 'Notifications', icon: 'info', items: [
-    T('notify', 'Show notifications', 'The little messages that pop up by themselves: milestones, friend requests, a new version. Off: they stay quiet. Messages about something you just did still show')] },
+    T('notify', 'Show notifications', 'The little messages that pop up by themselves. Off: all of them stay quiet. Messages about something you just did still show', { rerender: true }),
+    { t: 'sub', l: 'Which ones', when: st => st.notify !== false },
+    { t: 'nkind', k: 'miles', l: 'Milestones', s: '“Milestone reached…”', when: st => st.notify !== false },
+    { t: 'nkind', k: 'update', l: 'Updates', s: 'A new version of Wave is ready', when: st => st.notify !== false },
+    { t: 'nkind', k: 'friends', l: 'Friend requests', s: 'The number on the Community tab', when: st => st.notify !== false },
+    { t: 'nkind', k: 'assist', l: 'Wave Assistant', s: 'What the assistant did, when its box is closed', when: st => st.notify !== false },
+    { t: 'nkind', k: 'notes', l: 'Song notes', s: 'A note popping up when the song gets to it', when: st => st.notify !== false },
+    { t: 'nkind', k: 'volume', l: 'Loud volume warning', s: 'The warning when you go past 100%', when: st => st.notify !== false },
+    { t: 'nkind', k: 'other', l: 'Everything else', s: 'Any other message that shows up by itself', when: st => st.notify !== false }] },
   { id: 'rest', g: 'Resting mode', icon: 'moon', items: [
     { t: 'info', l: 'The screen goes quiet while your music keeps playing — for falling asleep, or just relaxing. Move the mouse or tap to see the controls; Esc leaves.' },
     { k: 'restEnv', t: 'seg', l: 'What you see', opts: [['black', 'Black'], ['ocean', 'Moonlit ocean'], ['forest', 'Night forest'], ['meadow', 'Meadow at sunset']] },
@@ -5070,9 +5105,17 @@ const UI = [
   { id: 'assistant', g: 'Wave Assistant', icon: 'mic', items: [
     { t: 'info', l: 'Tell Wave what to do: “play my most listened song”, “play Late Nights playlist”, “next”, “volume 50”, “what’s playing?”, “sleep timer 30 minutes”, “resting mode ocean”… Tap the mic at the top, or press A. You can always type instead.' },
     T('assistOn', 'Show the Wave Assistant button', '', { rerender: true }),
-    { ...T('assistTalk', 'Talk back', 'Wave says what it did when you speak to it'), when: st => st.assistOn !== false },
-    { ...T('assistWake', 'Listen for “Hey Wave”', 'Always listening, so you can just say “Hey Wave, next song”. Uses Windows’ own speech recognizer — nothing leaves your computer'), when: st => st.assistOn !== false && !!(DESKTOP && DESKTOP.voice) },
-    { t: 'assistvoice', when: st => st.assistOn !== false }] },
+    { ...T('assistTalk', 'Talk back', 'Wave says what it did when you speak to it', { rerender: true }), when: st => st.assistOn !== false },
+    { t: 'assistvoice', when: st => st.assistOn !== false },
+    { t: 'sub', l: 'Hey Wave', when: st => st.assistOn !== false && !!(DESKTOP && DESKTOP.voice) },
+    { t: 'wakeold', when: st => st.assistOn !== false && !!(DESKTOP && DESKTOP.voice) && !Assist.canWake() },
+    { ...T('assistWake', 'Listen for “Hey Wave”', 'Say “Hey Wave, next song” — or “Hey Wave”, wait for the sound, then the command. Wave only acts when it clearly hears “Hey Wave” first; ordinary talking, videos and the music are ignored. Uses Windows’ own speech recognizer — nothing leaves your computer', { rerender: true }), when: st => st.assistOn !== false && Assist.canWake() },
+    { k: 'assistSure', t: 'seg', l: 'How sure Wave has to be', s: 'Strict makes mistakes very unlikely, but you may have to speak more clearly. Relaxed hears you more easily', opts: [['relaxed', 'Relaxed'], ['normal', 'Normal'], ['strict', 'Strict']], when: st => st.assistOn !== false && Assist.canWake() },
+    { t: 'sub', l: 'Wave’s voice', when: st => st.assistOn !== false && st.assistTalk !== false },
+    { t: 'assistvoices', when: st => st.assistOn !== false && st.assistTalk !== false },
+    { k: 'assistStyle', t: 'seg', l: 'How it speaks', opts: [['normal', 'Normal'], ['deep', 'Deep'], ['bright', 'Bright'], ['calm', 'Calm'], ['quick', 'Quick'], ['soft', 'Soft']], when: st => st.assistOn !== false && st.assistTalk !== false },
+    { ...R('assistRate', 'Speed', 60, 160, '%'), when: st => st.assistOn !== false && st.assistTalk !== false },
+    { t: 'voicetry', when: st => st.assistOn !== false && st.assistTalk !== false }] },
   { id: 'pbar', g: 'Player bar', icon: 'list', items: [
     { t: 'info', l: 'Add buttons from the playlist page to the bar at the bottom. They work on the playlist that’s playing.' },
     T('pbFlow', 'Whole playlist or one song', 'Whether the music carries on to the next song by itself'),
@@ -5088,7 +5131,7 @@ const UI = [
     T('particles', 'Keep particles on screen', 'Floating particles stay when the black hole is off or a custom background is on')]},
   { id: 'background', g: 'Background', icon: 'image', items: [{ t: 'hud' }, { t: 'bg' }, R('bgDim', 'Darken background', 0, 90, '%'), R('bgBlur', 'Blur background', 0, 30, 'px')] },
   { id: 'performance', g: 'Performance', icon: 'bolt', items: [
-    { k: 'quality', t: 'seg', l: 'Black hole quality', s: 'Lower uses less battery', opts: [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']] },
+    { k: 'quality', t: 'seg', l: 'Black hole quality', s: 'Lower uses less battery', opts: [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']], when: () => !hasRows() },
     { k: 'fps', t: 'seg', l: 'Frame rate limit', opts: [[30, '30'], [60, '60'], [0, 'Max']] },
     T('reduceMotion', 'Reduce motion', 'Fewer animations, slower spin'),
     T('pauseIdle', 'Pause background when idle', 'Freezes it after 2 minutes without input'),
@@ -5116,7 +5159,7 @@ function applyLayout(){
   });
 }
 try { applyLayout(); } catch (e) {}
-const visibleUI = () => UI.filter(g => !(g.id === 'keys' && isTouchOnly) && !(window.WaveAndroid && (g.id === 'discord' || g.id === 'desktop')));   // (the Android app has no Discord status or computer settings)
+const visibleUI = () => UI.filter(g => !(g.id === 'keys' && isTouchOnly) && !(window.WaveAndroid && (g.id === 'discord' || g.id === 'desktop')) && !(g.id === 'blackhole' && hasRows()));   // (no black hole — or its settings — in Obsidian and Sakura)   // (the Android app has no Discord status or computer settings)
 const allCtrls = UI.flatMap(g => g.items);
 const rangeP = (o, v) => ((v - o.min) / (o.max - o.min) * 100).toFixed(1) + '%';
 function ctrlHTML(o){
@@ -5124,11 +5167,17 @@ function ctrlHTML(o){
   const v = S.settings[o.k], sub = o.s ? `<small>${esc(o.s)}</small>` : '';
   switch (o.t) {
     case 'sub': return `<div class="subhead">${esc(o.l)}</div>`;
+    case 'nkind': { const on = !(S.settings.notifyOff || {})[o.k]; return `<button class="item" data-nkind="${o.k}" aria-pressed="${on}"><span class="lbl">${esc(o.l)}<small>${esc(o.s)}</small></span><span class="tog${on ? ' on' : ''}"></span></button>`; }
     case 'themes': return themesHTML();
     case 'themereset': return `<div class="stack"><div class="top"><span>Colours<small>Picking a theme sets its colours. Change any of them in Appearance — they're kept for this theme</small></span><button class="btn sm ghost" data-act="themeReset">${ic('reset', 15)}Use the theme's colours again</button></div></div>`;
     case 'usage': return `<div class="usage-in" id="usageBox"></div>`;
     case 'restgo': return `<div class="stack"><div class="btnrow"><button class="btn sm primary" data-act="restGo">${ic('moon', 16)}Start resting mode</button></div></div>`;
-    case 'assistvoice': { const k = Assist.voiceKind(); return `<div class="stack"><div class="top"><span>Voice<small>${k === 'android' ? 'Uses your phone’s own speech — it asks for the microphone itself.' : k === 'desktop' ? 'Uses Windows’ own speech recognizer, right on your computer. Windows may ask to let desktop apps use the microphone.' : k === 'browser' ? 'Uses your browser’s speech recognition.' : DESKTOP ? 'Voice needs the newest computer app (1.6.7, Windows) — it installs itself from About → Check for updates. Typing works now.' : 'Voice isn’t available on this device — typing works.'}</small></span><button class="btn sm ghost" data-act="assist">${ic('mic', 15)}Try it</button></div></div>`; }
+    case 'assistvoice': { const k = Assist.voiceKind(); return `<div class="stack"><div class="top"><span>Speaking to Wave<small>${k === 'android' ? 'Uses your phone’s own speech — it asks for the microphone itself.' : k === 'desktop' ? 'Uses Windows’ own speech recognizer, right on your computer. Windows may ask to let desktop apps use the microphone.' : k === 'browser' ? 'Uses your browser’s speech recognition.' : DESKTOP ? 'Voice needs the newest computer app (1.6.8, Windows): Settings → About → Check for updates. Typing works now.' : 'Voice isn’t available on this device — typing works.'}</small></span><button class="btn sm ghost" data-act="assist">${ic('mic', 15)}Try it</button></div></div>`; }
+    case 'wakeold': return `<div class="stack"><div class="deskcard upd"><span class="dc-ic">${ic('download', 22)}</span><span style="flex:1"><b>“Hey Wave” needs the new computer app (1.6.8)</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">The older app reacted to ordinary talking, so listening is switched off until you update: Settings → About → Check for updates.</small></span></div></div>`;
+    case 'assistvoices': { const vs = Assist.voices(), cur = vs.find(v => v.voiceURI === S.settings.assistVoice || v.name === S.settings.assistVoice);
+      return `<div class="stack"><div class="top"><span>Voice<small>${vs.length ? `${plural(vs.length, 'voice')} on this device. Pick one to hear it` : 'This device has no voices to choose from'}${DESKTOP ? '. More can be added in Windows Settings → Time & language → Speech → Add voices' : ''}</small></span></div>
+        ${vs.length ? `<div class="fdrop" id="voiceDrop"><button class="fd-btn" data-act="fontDrop" aria-label="Voice"><span>${esc(cur ? cur.name : 'The device’s usual voice')}</span>${ic('down', 18)}</button><div class="fd-list" hidden><button data-voicepick="" class="${cur ? '' : 'on'}"><span>The device’s usual voice</span>${cur ? '' : ic('check', 16)}</button>${vs.map(v => `<button data-voicepick="${esc(v.voiceURI || v.name)}" class="${cur === v ? 'on' : ''}"><span>${esc(v.name)} <small class="vl">${esc(v.lang || '')}</small></span>${cur === v ? ic('check', 16) : ''}</button>`).join('')}</div></div>` : ''}</div>`; }
+    case 'voicetry': return `<div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="voiceTry">${ic('vol', 15)}Hear it</button></div></div>`;
     case 'ownicons': return `<div class="stack"><div class="top"><span>Side panel icons<small>Use any picture for each button: PNG, SVG, GIF or WEBP — a see-through background works best</small></span></div><div class="ownic-grid">${NAV_ICONS.filter(([id]) => id !== 'widget' || Widget.available).map(([id, l, icn]) => `<div class="ownic-it"><span class="oi">${navIconURLs[id] ? `<img src="${navIconURLs[id]}" alt="">` : ic(icn, 20)}</span><b>${esc(id === 'widget' ? l : tabName(id))}</b>${navIconURLs[id] ? `<button data-navicon-rm="${id}">Reset</button>` : ''}<button data-navicon-up="${id}">${navIconURLs[id] ? 'Change' : 'Upload'}</button></div>`).join('')}</div></div>`;
     case 'info': return `<div class="stack"><p class="note" style="font-size:13px">${esc(o.l)}</p></div>`;
     case 'font': { const fonts = [...(S.settings.myFont ? [['mine', [S.settings.myFont.name, fontStack('mine')]]] : []), ...Object.entries(FONTS).filter(([, f]) => !f[2] || fontHere(f[2]))];
@@ -5186,94 +5235,55 @@ function hasRows(){ return isObs() || isSak(); }   // (the themes with the pictu
 
 /* ----- The falling effect (Settings → Falling effect): snow, rain, stars, petals, hearts or your own picture, drifting down
    over the background. Obsidian has soft snow unless you pick something else. ----- */
-/* ----- Sakura: a night garden painted by Wave itself — a cherry tree, the moon, a pagoda by a still lake,
-   and blossoms the wind carries off the tree. The sky follows your background colour, the blossoms your accent. ----- */
+/* ----- Sakura: a night garden painted by Wave itself — a cherry tree in bloom, the moon, far mountains and a pagoda
+   by a still lake — with blossom the wind carries off the tree. Nothing is a picture file: the sky follows your
+   background colour and the blossom your accent. The scene is painted once; each frame only moves the blossom
+   clusters a little (never the whole tree, which made it shimmer), the glints on the water and the falling petals. ----- */
 const Sak = (() => {
   const rnd = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const hx = h => { h = String(h || '#000').replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); const n = parseInt(h, 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
   const mx = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const css = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-  let sky = null, tree = null, key = '', W0 = 0, H0 = 0, petals = [], t = 0, wind = .6, gust = 0, pivot = { x: 0, y: 0 };
-  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-
-  function paintSky(g, W, H, P){
-    const { bg, acc } = P, R = rnd(7);
-    const top = mx(bg, [0, 0, 0], .25), mid = mx(bg, acc, .07), low = mx(mx(bg, acc, .16), [40, 20, 40], .25);
-    let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, css(top)); gr.addColorStop(.55, css(mid)); gr.addColorStop(.74, css(low)); gr.addColorStop(1, css(mx(bg, [0, 0, 0], .35)));
-    g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    // stars
-    for (let i = 0; i < Math.round(W * H / 5200); i++) { const y = R() * H * .7; g.fillStyle = css([255, 240, 248], (.15 + R() * .5) * (1 - y / (H * .75))); const s = R() < .08 ? 1.6 : .9; g.fillRect(R() * W, y, s, s); }
-    // the moon, with a soft halo
-    const m = { x: W * .67, y: H * .21, r: Math.max(34, Math.min(92, W * .046)) };
-    gr = g.createRadialGradient(m.x, m.y, m.r * .8, m.x, m.y, m.r * 6); gr.addColorStop(0, css(mx([255, 236, 246], acc, .25), .22)); gr.addColorStop(.35, css(mx(bg, acc, .3), .1)); gr.addColorStop(1, css(acc, 0));
-    g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    const moonC = mx([246, 238, 242], acc, .1);
-    gr = g.createRadialGradient(m.x - m.r * .3, m.y - m.r * .3, m.r * .1, m.x, m.y, m.r); gr.addColorStop(0, css(mx(moonC, [255, 255, 255], .5))); gr.addColorStop(1, css(mx(moonC, [150, 135, 150], .35)));
-    g.fillStyle = gr; g.beginPath(); g.arc(m.x, m.y, m.r, 0, 6.2832); g.fill();
-    g.save(); g.beginPath(); g.arc(m.x, m.y, m.r, 0, 6.2832); g.clip();   // craters: faint darker patches
-    for (let i = 0; i < 22; i++) { const a = R() * 6.2832, d = Math.sqrt(R()) * m.r * .85, r = m.r * (.04 + R() * .16); const x = m.x + Math.cos(a) * d, y = m.y + Math.sin(a) * d;
-      const cg = g.createRadialGradient(x, y, 0, x, y, r); cg.addColorStop(0, css([130, 112, 128], .1 + R() * .1)); cg.addColorStop(1, css([120, 105, 120], 0)); g.fillStyle = cg; g.fillRect(x - r, y - r, r * 2, r * 2); }
-    g.restore();
-    // thin clouds drifting across, a few over the moon
-    const cloud = (cx, cy, w, h, a) => { for (let i = 0; i < 14; i++) { const x = cx + (R() - .5) * w, y = cy + (R() - .5) * h * .6, r = h * (.35 + R() * .6);
-      const cg = g.createRadialGradient(x, y, 0, x, y, r); cg.addColorStop(0, css(mx(mx(bg, acc, .22), [200, 180, 200], .18), a)); cg.addColorStop(1, css(bg, 0)); g.fillStyle = cg; g.beginPath(); g.ellipse(x, y, r * 2.2, r, 0, 0, 6.2832); g.fill(); } };
-    cloud(m.x - m.r * 2.2, m.y + m.r * 1.2, m.r * 6, m.r * .7, .2); cloud(m.x + m.r * 2.6, m.y + m.r * .3, m.r * 4, m.r * .5, .16); cloud(m.x + m.r * 3.5, m.y - m.r * 1.1, m.r * 5, m.r * .6, .12);
-    cloud(W * .32, H * .33, W * .34, H * .05, .07); cloud(W * .86, H * .48, W * .3, H * .045, .1); cloud(W * .55, H * .56, W * .4, H * .04, .07);
-    gr = g.createRadialGradient(W * .7, H * .75, 0, W * .7, H * .75, W * .55); gr.addColorStop(0, css(mx(bg, acc, .28), .35)); gr.addColorStop(1, css(acc, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    // far hills
-    const hills = (base, amp, col, n, seed) => { const r = rnd(seed); g.fillStyle = col; g.beginPath(); g.moveTo(0, H); g.lineTo(0, base);
-      for (let i = 0; i <= n; i++) { const x = i / n * W; g.lineTo(x, base - amp * (.3 + r() * .7) * (0.6 + .4 * Math.sin(i * 1.7))); } g.lineTo(W, H); g.closePath(); g.fill(); };
-    const hz = H * .75;
-    hills(hz - H * .02, H * .1, css(mx(bg, acc, .13), .95), 9, 3);
-    hills(hz, H * .05, css(mx(bg, [0, 0, 0], .05), 1), 14, 5);
-    // the pagoda on the right, with lit windows
-    pagoda(g, W * .835, hz + H * .01, Math.min(H * .62, W * .42), P);
-    // a line of dark trees along the shore
-    const r2 = rnd(11); g.fillStyle = css(mx(bg, [0, 0, 0], .45));
-    for (let x = -10; x < W + 20; x += 7 + r2() * 12) { const h = H * (.02 + r2() * .035) * (x > W * .74 && x < W * .93 ? .5 : 1), w = h * (.35 + r2() * .25);
-      g.beginPath(); g.moveTo(x - w, hz + 2); g.lineTo(x, hz - h); g.lineTo(x + w, hz + 2); g.fill(); }
-    g.fillRect(0, hz, W, H * .01);
-    // the lake: dark water, the moon and the windows reflected in broken lines
-    gr = g.createLinearGradient(0, hz, 0, H); gr.addColorStop(0, css(mx(bg, acc, .08))); gr.addColorStop(1, css(mx(bg, [0, 0, 0], .5)));
-    g.fillStyle = gr; g.fillRect(0, hz + H * .01, W, H - hz);
-    const r3 = rnd(19);
-    for (let y = hz + H * .015; y < H; y += 2 + r3() * 3) { const k = (y - hz) / (H - hz), w = m.r * (1.1 + k * 2.2) * (.4 + r3() * .9);
-      g.fillStyle = css(moonC, .38 * (1 - k) * (.4 + r3() * .6)); g.fillRect(m.x - w / 2 + (r3() - .5) * m.r * .6, y, w, 1.2); }
-    for (const L of P.lights) for (let y = hz + H * .015; y < hz + H * .2; y += 3 + r3() * 4) { const k = (y - hz) / (H * .2); g.fillStyle = css(P.win, .22 * (1 - k)); g.fillRect(L.x - L.w * (1 + k), y, L.w * 2 * (1 + k) * (.5 + r3() * .5), 1); }
-    // keep it dark where the words are, and around the edges
-    gr = g.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, css(bg, .55)); gr.addColorStop(.5, css(bg, .25)); gr.addColorStop(1, css(bg, 0));
-    g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    gr = g.createRadialGradient(W * .55, H * .45, Math.min(W, H) * .3, W * .55, H * .45, Math.max(W, H) * .8); gr.addColorStop(0, css(bg, 0)); gr.addColorStop(1, css(mx(bg, [0, 0, 0], .5), .7));
-    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+  let back = null, limbs = null, clusters = [], glints = [], key = '', petals = [], far = [], t = 0, wind = .6, gust = 0, pinks = null, softPetal = null, M = null, HZ = 0;
+  // a soft round (or flattened) puff of colour: clouds, glows, mist
+  const puff = (g, x, y, rx, ry, c, a) => { g.save(); g.translate(x, y); g.scale(1, ry / rx); const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, css(c, a)); gr.addColorStop(.5, css(c, a * .5)); gr.addColorStop(1, css(c, 0)); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 6.2832); g.fill(); g.restore(); };
+  function ridge(g, W, H, base, amp, col, seed, rough){
+    const R = rnd(seed), ph = [R() * 6.28, R() * 6.28, R() * 6.28, R() * 6.28], n = Math.ceil(W / 5);
+    g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
+    for (let i = 0; i <= n; i++) { const u = i / n, y = base - amp * (.5 + .5 * Math.sin(u * 5.3 + ph[0])) * (.5 + .5 * Math.sin(u * 2.1 + ph[1])) - amp * .3 * (.5 + .5 * Math.sin(u * 11.7 + ph[2])) - amp * rough * (.1 * Math.sin(u * 41 + ph[3]) + .05 * Math.sin(u * 97 + ph[0])); g.lineTo(u * W, y); }
+    g.lineTo(W, H); g.closePath(); g.fill();
   }
+  function pine(g, x, base, h, col){ const w = h * .34; g.fillStyle = col; g.beginPath(); g.moveTo(x, base - h);
+    for (let i = 1; i <= 5; i++) { const y = base - h + h * i / 5.3, ww = w * i / 5; g.lineTo(x + ww, y); g.lineTo(x + ww * .42, y - h * .035); } g.lineTo(x + w * .1, base); g.lineTo(x - w * .1, base);
+    for (let i = 5; i >= 1; i--) { const y = base - h + h * i / 5.3, ww = w * i / 5; g.lineTo(x - ww * .42, y - h * .035); g.lineTo(x - ww, y); } g.closePath(); g.fill(); }
 
   function pagoda(g, cx, base, h, P){
-    const dark = css(mx(P.bg, [0, 0, 0], .6)), wall = css(mx(P.bg, [0, 0, 0], .45)), edge = css(mx(P.bg, P.acc, .3), .5), tiers = 5, lights = [];
+    const dark = css(mx(P.bg, [0, 0, 0], .62)), wall = css(mx(P.bg, [0, 0, 0], .48)), edge = css(mx(P.bg, P.acc, .42), .6), tiers = 5, lights = [];
     let y = base; const bw0 = h * .3;
-    g.fillStyle = dark; g.fillRect(cx - bw0 * .7, base - h * .035, bw0 * 1.4, h * .035 + 2);   // the stone base
-    g.fillRect(cx - bw0 * .58, base - h * .05, bw0 * 1.16, h * .016);
+    g.fillStyle = dark; g.fillRect(cx - bw0 * .72, base - h * .035, bw0 * 1.44, h * .035 + 2); g.fillRect(cx - bw0 * .6, base - h * .05, bw0 * 1.2, h * .016);
     y -= h * .05;
     for (let i = 0; i < tiers; i++) {
-      const k = 1 - i * .12, bw = bw0 * k, th = h * (.1 - i * .004), rw = bw * 1.75, rh = th * .55;
+      const k = 1 - i * .12, bw = bw0 * k, th = h * (.1 - i * .004), rw = bw * 1.78, rh = th * .56;
       g.fillStyle = wall; g.fillRect(cx - bw / 2, y - th, bw, th);
-      g.fillStyle = dark; g.fillRect(cx - bw / 2 - 2, y - th * .22, bw + 4, th * .1);   // a little railing
-      const nw = Math.max(2, 4 - Math.floor(i / 2)), gap = bw / (nw + 1), ww = Math.max(2, bw * .055), wh = th * .42, wy = y - th * .78;
+      g.fillStyle = dark; g.fillRect(cx - bw / 2 - 2, y - th * .22, bw + 4, th * .09);
+      for (let j = 0; j <= 4; j++) g.fillRect(cx - bw / 2 + bw * j / 4 - 1, y - th, 2, th);   // posts
+      const nw = Math.max(2, 4 - Math.floor(i / 2)), gap = bw / (nw + 1), ww = Math.max(2, bw * .06), wh = th * .44, wy = y - th * .8;
       for (let j = 1; j <= nw; j++) { const wx = cx - bw / 2 + gap * j - ww / 2;
-        const gl = g.createRadialGradient(wx + ww / 2, wy + wh / 2, 0, wx + ww / 2, wy + wh / 2, th * .55); gl.addColorStop(0, css(P.win, .3)); gl.addColorStop(1, css(P.win, 0)); g.fillStyle = gl; g.fillRect(wx - th * .55, wy - th * .4, ww + th * 1.1, wh + th * .8);
-        g.fillStyle = css(P.win, .9); g.fillRect(wx, wy, ww, wh); g.fillStyle = css(mx(P.win, [255, 232, 222], .5), .9); g.fillRect(wx + ww * .25, wy + wh * .12, ww * .5, wh * .3);
+        puff(g, wx + ww / 2, wy + wh / 2, th * .7, th * .7, P.win, .3);
+        g.fillStyle = css(P.win, .95); g.fillRect(wx, wy, ww, wh); g.fillStyle = css(mx(P.win, [255, 236, 224], .55), .95); g.fillRect(wx + ww * .22, wy + wh * .1, ww * .56, wh * .34);
         if (i === 0) lights.push({ x: wx + ww / 2, w: ww }); }
       y -= th;
-      // the roof: wide, curving down, with the corners swept up
       g.fillStyle = dark; g.beginPath();
-      g.moveTo(cx - rw / 2, y - rh * .55);
-      g.quadraticCurveTo(cx - rw * .42, y + rh * .2, cx - bw * .5, y + rh * .22);
-      g.lineTo(cx + bw * .5, y + rh * .22);
-      g.quadraticCurveTo(cx + rw * .42, y + rh * .2, cx + rw / 2, y - rh * .55);
-      g.quadraticCurveTo(cx + rw * .36, y - rh * .2, cx + bw * .28, y - rh * .95);
-      g.lineTo(cx - bw * .28, y - rh * .95);
-      g.quadraticCurveTo(cx - rw * .36, y - rh * .2, cx - rw / 2, y - rh * .55);
-      g.fill();
-      g.strokeStyle = edge; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx - rw / 2, y - rh * .55); g.quadraticCurveTo(cx - rw * .42, y + rh * .2, cx - bw * .5, y + rh * .22); g.lineTo(cx + bw * .5, y + rh * .22); g.quadraticCurveTo(cx + rw * .42, y + rh * .2, cx + rw / 2, y - rh * .55); g.stroke();
+      g.moveTo(cx - rw / 2, y - rh * .6);
+      g.quadraticCurveTo(cx - rw * .42, y + rh * .2, cx - bw * .5, y + rh * .22); g.lineTo(cx + bw * .5, y + rh * .22);
+      g.quadraticCurveTo(cx + rw * .42, y + rh * .2, cx + rw / 2, y - rh * .6);
+      g.quadraticCurveTo(cx + rw * .36, y - rh * .2, cx + bw * .28, y - rh * .95); g.lineTo(cx - bw * .28, y - rh * .95);
+      g.quadraticCurveTo(cx - rw * .36, y - rh * .2, cx - rw / 2, y - rh * .6); g.fill();
+      g.strokeStyle = edge; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx - bw * .28, y - rh * .95); g.quadraticCurveTo(cx - rw * .36, y - rh * .2, cx - rw / 2, y - rh * .6); g.stroke();   // moonlight on the side of the roof that faces the moon
+      g.beginPath(); g.moveTo(cx - bw * .28, y - rh * .95); g.lineTo(cx + bw * .28, y - rh * .95); g.stroke();
+      for (const sx of [-1, 1]) { const lx = cx + sx * rw * .46, ly = y + rh * .05; g.strokeStyle = dark; g.lineWidth = 1; g.beginPath(); g.moveTo(lx, ly - rh * .5); g.lineTo(lx, ly + rh * .35); g.stroke();   // a lantern at each corner
+        puff(g, lx, ly + rh * .55, th * .5, th * .5, P.win, .32); g.fillStyle = css(mx(P.win, [255, 220, 200], .3)); g.fillRect(lx - th * .045, ly + rh * .35, th * .09, th * .14); }
       y -= rh * .9;
     }
     const sh = h * .17; g.fillStyle = dark; g.fillRect(cx - h * .005, y - sh, h * .01, sh);
@@ -5282,100 +5292,178 @@ const Sak = (() => {
     P.lights = lights;
   }
 
-  // the cherry tree: one gnarled limb along the top from the left, twigs hanging down, each with a little cluster of blossom
-  function paintTree(g, W, H, P){
-    const R = rnd(23), U = Math.min(W, H), blooms = [];
-    const bark = css(mx(P.bg, [46, 22, 32], .7)), barkHi = css(mx(P.bg, [140, 80, 104], .5), .35);
-    const pink = [mx(P.acc, P.bg, .08), mx(P.acc, P.bg, .3), mx(P.acc, [255, 238, 246], .35), mx(P.acc, [190, 70, 120], .22)];
-    const line = (pts, w0, w1) => {   // a branch through these points, thinner towards the end
-      for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], w = w0 + (w1 - w0) * i / (pts.length - 1);
-        g.strokeStyle = bark; g.lineWidth = Math.max(.8, w); g.lineCap = 'round'; g.beginPath(); g.moveTo(a.x, a.y);
-        g.quadraticCurveTo((a.x + b.x) / 2 + (R() - .5) * w * 2, (a.y + b.y) / 2 + (R() - .5) * w * 2, b.x, b.y); g.stroke();
-        if (w > 4) { g.strokeStyle = barkHi; g.lineWidth = Math.max(.8, w * .16); g.beginPath(); g.moveTo(a.x, a.y - w * .32); g.lineTo(b.x, b.y - w * .32); g.stroke(); } } };
-    const path = (x, y, a, len, n, bend) => { const pts = [{ x, y }]; for (let i = 0; i < n; i++) { a += bend + (R() - .5) * .35; x += Math.cos(a) * len / n; y += Math.sin(a) * len / n; pts.push({ x, y }); } return pts; };
-    const twig = (x, y, a, len, w, depth) => {
-      const pts = path(x, y, a, len, 4, .12); line(pts, w, w * .35);
-      pts.slice(1).forEach((p, i) => { if (R() < .75) blooms.push({ x: p.x, y: p.y, r: U * (.011 + R() * .012) * (i === 3 ? 1.35 : 1) }); });
-      if (depth < 2) for (let i = 1; i < pts.length - 1; i++) if (R() < .45) twig(pts[i].x, pts[i].y, a + (R() < .5 ? -.6 : .7) * (.6 + R() * .5), len * (.4 + R() * .25), w * .55, depth + 1);
-    };
-    // the main limb, coming in from the left and running along the top
-    const limb = [{ x: -U * .06, y: H * .36 }, { x: W * .035, y: H * .24 }, { x: W * .1, y: H * .13 }, { x: W * .19, y: H * .07 }, { x: W * .29, y: H * .045 }, { x: W * .38, y: H * .03 }, { x: W * .47, y: H * .022 }];
-    line(limb, U * .06, U * .012);
-    for (let i = 1; i < limb.length; i++) {
-      const p = limb[i], q = limb[i - 1];
-      for (let j = 0; j < 2; j++) { const t = R(), x = q.x + (p.x - q.x) * t, y = q.y + (p.y - q.y) * t;
-        twig(x, y, 1.1 + R() * .9, U * (.07 + R() * .1) * (i > 3 ? .8 : 1.1), U * (.012 - i * .001), 0);   // hanging down
-        if (R() < .6) twig(x, y, -.6 - R() * .6, U * (.04 + R() * .05), U * .007, 1); }   // reaching up
+  function paintBack(g, W, H, P, dpr){
+    const { bg, acc } = P, R = rnd(7), U = Math.min(W, H), hz = Math.round(H * .745); HZ = hz;
+    let gr = g.createLinearGradient(0, 0, 0, hz); gr.addColorStop(0, css(mx(bg, [0, 0, 0], .5))); gr.addColorStop(.42, css(mx(bg, acc, .045))); gr.addColorStop(.8, css(mx(bg, acc, .15))); gr.addColorStop(1, css(mx(bg, acc, .27)));
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    // stars: mostly tiny, a few brighter ones with a glow
+    for (let i = 0; i < Math.round(W * hz / 2400); i++) { const x = R() * W, y = Math.pow(R(), 1.25) * hz * .94, fade = 1 - y / hz, s = R() < .05 ? 1.6 : R() < .3 ? 1 : .65;
+      g.fillStyle = css(mx([255, 246, 250], acc, .12), (.18 + R() * .8) * fade); g.beginPath(); g.arc(x, y, s, 0, 6.2832); g.fill(); if (s > 1.5) puff(g, x, y, 6, 6, [255, 240, 248], .2 * fade); }
+    // the moon: wide halo, soft seas and craters, darker at the rim
+    const m = { x: W * .665, y: H * .225, r: Math.max(38, Math.min(104, U * .085)) }; M = m;
+    puff(g, m.x, m.y, m.r * 9, m.r * 9, mx(acc, [255, 235, 245], .3), .15); puff(g, m.x, m.y, m.r * 3.4, m.r * 3.4, mx(acc, [255, 242, 248], .5), .24); puff(g, m.x, m.y, m.r * 1.5, m.r * 1.5, [255, 246, 250], .35);
+    const mc = mx([250, 244, 247], acc, .1);
+    gr = g.createRadialGradient(m.x - m.r * .28, m.y - m.r * .3, m.r * .08, m.x, m.y, m.r); gr.addColorStop(0, css(mx(mc, [255, 255, 255], .7))); gr.addColorStop(.72, css(mc)); gr.addColorStop(1, css(mx(mc, mx(bg, acc, .5), .42)));
+    g.fillStyle = gr; g.beginPath(); g.arc(m.x, m.y, m.r, 0, 6.2832); g.fill();
+    g.save(); g.beginPath(); g.arc(m.x, m.y, m.r, 0, 6.2832); g.clip();
+    const sea = mx(mc, [96, 78, 96], .85);
+    [[-.32, -.22, .34], [.12, -.38, .26], [.3, .06, .3], [-.1, .28, .36], [-.46, .2, .2], [.42, .42, .18], [0, -.02, .2]].forEach(([dx, dy, rr]) => puff(g, m.x + dx * m.r, m.y + dy * m.r, rr * m.r, rr * m.r * (.7 + R() * .4), sea, .2 + R() * .08));
+    for (let i = 0; i < 16; i++) { const a = R() * 6.2832, d = Math.sqrt(R()) * m.r * .9, cr = m.r * (.025 + R() * .06), x = m.x + Math.cos(a) * d, y = m.y + Math.sin(a) * d; puff(g, x, y, cr, cr, sea, .28); g.strokeStyle = css([255, 255, 255], .1); g.lineWidth = 1; g.beginPath(); g.arc(x, y, cr * .8, .6, 2.6); g.stroke(); }
+    g.restore();
+    // clouds: long thin bands, brighter where the moon is behind them
+    const cloud = (cx, cy, w, h, a, seed) => { const r = rnd(seed); for (let i = 0; i < 30; i++) { const u = r(), x = cx + (u - .5) * w, k = 1.15 - Math.abs(u - .5) * 1.5, y = cy + (r() - .5) * h * k, rx = h * (.9 + r() * 1.6) * k, ry = rx * (.2 + r() * .14);
+      const near = Math.max(0, 1 - Math.hypot(x - m.x, y - m.y) / (m.r * 6)); puff(g, x, y, rx, ry, mx(mx(bg, acc, .2 + near * .3), [255, 236, 246], near * .4), a * (.45 + near)); } };
+    cloud(m.x - m.r * 1.2, m.y + m.r * 1.05, m.r * 8, m.r * .55, .3, 31); cloud(m.x + m.r * 3.6, m.y - m.r * .2, m.r * 6, m.r * .45, .24, 32); cloud(m.x - m.r * 5, m.y - m.r * 1.3, m.r * 6, m.r * .4, .16, 33);
+    cloud(W * .22, H * .36, W * .34, H * .035, .12, 34); cloud(W * .9, H * .47, W * .3, H * .04, .2, 35); cloud(W * .5, H * .56, W * .5, H * .035, .15, 36);
+    // far mountains, with mist lying between the ranges
+    ridge(g, W, H, hz - H * .01, H * .2, css(mx(bg, acc, .2)), 3, .5);
+    gr = g.createLinearGradient(0, hz - H * .12, 0, hz); gr.addColorStop(0, css(acc, 0)); gr.addColorStop(1, css(mx(bg, acc, .4), .32)); g.fillStyle = gr; g.fillRect(0, hz - H * .12, W, H * .12);
+    ridge(g, W, H, hz, H * .12, css(mx(bg, acc, .1)), 5, .8);
+    gr = g.createLinearGradient(0, hz - H * .06, 0, hz); gr.addColorStop(0, css(acc, 0)); gr.addColorStop(1, css(mx(bg, acc, .34), .28)); g.fillStyle = gr; g.fillRect(0, hz - H * .06, W, H * .06);
+    ridge(g, W, H, hz + 2, H * .05, css(mx(bg, [0, 0, 0], .25)), 8, 1);
+    // the pagoda's hill, with pines, and the pagoda
+    const px = W * .838, dark = css(mx(bg, [0, 0, 0], .6)), r2 = rnd(11);
+    g.fillStyle = dark; g.beginPath(); g.ellipse(px, hz + 2, W * .15, H * .06, 0, Math.PI, 6.2832); g.fill();
+    for (let i = 0; i < 26; i++) { const u = r2() * 2 - 1; if (Math.abs(u) < .22) continue; const x = px + u * W * .14, hy = hz + 2 - Math.sqrt(Math.max(0, 1 - u * u)) * H * .06; pine(g, x, hy + 4, H * (.035 + r2() * .05), dark); }
+    pagoda(g, px, hz - H * .05, Math.min(H * .56, W * .36), P);
+    puff(g, px, hz - H * .1, W * .16, H * .2, P.win, .06);
+    // pines along the far shore
+    for (let x = -10; x < W + 20; x += 6 + r2() * 13) { if (Math.abs(x - px) < W * .15) continue; pine(g, x, hz + 3, H * (.018 + r2() * .04), dark); }
+    g.fillStyle = dark; g.fillRect(0, hz, W, 3);
+    // the lake: everything above it mirrored and dimmed, then broken up by ripples
+    const rh = H - hz - 3, wy = hz + 3, snap = mk(W * dpr, rh * dpr), sg = snap.getContext('2d');
+    sg.drawImage(g.canvas, 0, Math.round((hz - rh) * dpr), Math.round(W * dpr), Math.round(rh * dpr), 0, 0, snap.width, snap.height);
+    gr = g.createLinearGradient(0, wy, 0, H); gr.addColorStop(0, css(mx(bg, acc, .12))); gr.addColorStop(.5, css(mx(bg, acc, .04))); gr.addColorStop(1, css(mx(bg, [0, 0, 0], .55)));
+    g.fillStyle = gr; g.fillRect(0, wy, W, H - wy);
+    g.save(); g.globalAlpha = .5; g.translate(0, wy + rh); g.scale(1, -1); g.drawImage(snap, 0, 0, W, rh); g.restore();
+    gr = g.createLinearGradient(0, wy, 0, H); gr.addColorStop(0, css(mx(bg, [0, 0, 0], .3), .15)); gr.addColorStop(1, css(mx(bg, [0, 0, 0], .6), .9)); g.fillStyle = gr; g.fillRect(0, wy, W, H - wy);
+    const r3 = rnd(19);
+    for (let y = wy + 1; y < H; y += 1.5 + r3() * 3.5) { const k = (y - wy) / (H - wy), n = 2 + Math.floor(r3() * 4); for (let j = 0; j < n; j++) { const w = W * (.03 + r3() * .14) * (.5 + k), x = r3() * W; g.fillStyle = r3() < .7 ? css(mx(bg, [0, 0, 0], .5), .22 + k * .2) : css(mx(acc, [255, 240, 248], .3), .035 + .03 * (1 - k)); g.fillRect(x, y, w, 1 + k * 1.2); } }
+    // the moon's path on the water (it glitters: see draw) and the lit windows
+    glints = [];
+    for (let y = wy + 2; y < H; y += 2 + r3() * 4) { const k = (y - wy) / (H - wy), w = m.r * (.7 + k * 3) * (.3 + r3() * .7); const x = m.x + (r3() - .5) * m.r * (.5 + k * 2.4);
+      g.fillStyle = css(mc, .16 * (1 - k * .7)); g.fillRect(x - w / 2, y, w, 1.2 + k); if (r3() < .6) glints.push({ x, y, w: w * (.3 + r3() * .5), a: .5 * (1 - k * .6), ph: r3() * 6.28, sp: .5 + r3() }); }
+    for (const L of P.lights || []) for (let y = wy + 2; y < wy + H * .16; y += 3 + r3() * 4) { const k = (y - wy) / (H * .16); g.fillStyle = css(P.win, .3 * (1 - k)); g.fillRect(L.x - L.w * (1 + k * 2) * r3(), y, L.w * 2 * (1 + k * 2) * (.4 + r3() * .6), 1.2); }
+    puff(g, W * .5, wy, W * .7, H * .035, mx(bg, acc, .5), .2);   // mist on the water line
+    // darker where the words are (left and top), and around the edges
+    gr = g.createLinearGradient(0, 0, W * .6, 0); gr.addColorStop(0, css(mx(bg, [0, 0, 0], .4), .6)); gr.addColorStop(1, css(bg, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    gr = g.createRadialGradient(W * .58, H * .42, Math.min(W, H) * .35, W * .58, H * .42, Math.max(W, H) * .85); gr.addColorStop(0, css(bg, 0)); gr.addColorStop(1, css(mx(bg, [0, 0, 0], .6), .75)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  }
+
+  // the cherry tree: boughs coming in from the left, branching into twigs heavy with blossom
+  function paintTree(g, W, H, P, dpr){
+    const R = rnd(23), U = Math.min(W, H), all = [], spots = [];
+    const bark = mx([58, 34, 42], P.bg, .18), barkDark = mx(bark, [0, 0, 0], .45), rim = mx([214, 170, 190], P.acc, .35);
+    const spot = (p, r, tip, depth) => spots.push({ x: p.x + (R() - .5) * 6, y: p.y + (R() - .5) * 6, r: U * r, tip, depth });
+    // one branch: a path that wanders a little and bends as told; then its side branches (depth 1) and twigs (depth 2)
+    function grow(x, y, a, len, w, depth, bend, reach){
+      const steps = Math.max(5, Math.round(len / 8)), pts = [{ x, y, a }];
+      for (let i = 0; i < steps; i++) { a += bend / steps + (R() - .5) * (depth === 0 ? .07 : .12); x += Math.cos(a) * len / steps; y += Math.sin(a) * len / steps; pts.push({ x, y, a }); }
+      const w1 = w * (depth >= 2 ? .35 : depth === 1 ? .3 : .34); all.push({ pts, w0: w, w1, depth });
+      const at = f => { const i = Math.min(steps, Math.max(0, Math.round(steps * f))); return [pts[i], w + (w1 - w) * i / steps]; };
+      if (depth === 0) {   // side branches, left and right in turn, shorter towards the tip
+        const n = Math.max(4, Math.round(len / (U * .085)));
+        for (let k = 0; k < n; k++) { const f = .2 + (k + R() * .6) / n * .78, [p, wi] = at(f), side = k % 2 ? 1 : -1, ca = p.a + side * (.55 + R() * .5);
+          grow(p.x, p.y, ca, U * (.1 + R() * .1) * (1.15 - f * .5) * reach, Math.max(2, wi * .5), 1, side > 0 ? .5 : (Math.PI / 2 - ca) * .28, reach); }
+        const [tp, tw] = at(1); grow(tp.x, tp.y, tp.a + .25, U * .12 * reach, Math.max(2, tw * .8), 1, .5, reach);
+      } else if (depth === 1) {   // twigs that droop under their blossom
+        const n = 3 + Math.floor(R() * 2);
+        for (let k = 0; k < n; k++) { const f = .3 + (k + R() * .7) / n * .7, [p, wi] = at(f), ca = p.a + (k % 2 ? 1 : -1) * (.5 + R() * .5);
+          grow(p.x, p.y, ca, U * (.035 + R() * .05) * reach, Math.max(1.1, wi * .55), 2, (Math.PI / 2 - ca) * .45, reach); }
+        for (let f = .5; f <= 1; f += .25) spot(at(f)[0], .019 + R() * .011, f, 1);
+      } else { for (let f = .3; f <= 1.01; f += .35) spot(at(f)[0], (.017 + R() * .012) * (f > .9 ? 1.15 : 1), f, 2); }
     }
-    // a second, thinner branch lower on the left
-    const low = path(-U * .04, H * .5, -.35, W * .16, 5, .03); line(low, U * .03, U * .008);
-    low.slice(1).forEach(p => { twig(p.x, p.y, .9 + R() * .9, U * (.05 + R() * .07), U * .007, 1); blooms.push({ x: p.x, y: p.y, r: U * .016 }); });
-    // a few blossoms hanging in from the top near the moon
-    for (let i = 0; i < 3; i++) twig(W * (.55 + i * .05), -U * .01, 1.4 + R() * .5, U * (.05 + R() * .06), U * .006, 1);
-    // blossom: little five-petal flowers in soft clusters, the deeper ones darker
-    for (const b of blooms) {
-      const n = Math.round(9 + b.r / U * 600);
-      for (let i = 0; i < n; i++) { const a = R() * 6.2832, d = Math.sqrt(R()) * b.r, x = b.x + Math.cos(a) * d * 1.25, y = b.y + Math.sin(a) * d, s = U * (.0028 + R() * .0042);
-        const c = pink[Math.floor(R() * pink.length)];
-        g.globalAlpha = .4 + R() * .45; g.fillStyle = css(mx(c, P.bg, d / b.r * .3));
-        for (let k = 0; k < 5; k++) { const pa = k / 5 * 6.2832 + a; g.beginPath(); g.ellipse(x + Math.cos(pa) * s * .72, y + Math.sin(pa) * s * .72, s * .6, s * .42, pa, 0, 6.2832); g.fill(); }
-        if (R() < .3) { g.fillStyle = css(mx(P.acc, [255, 248, 252], .75)); g.beginPath(); g.arc(x, y, s * .26, 0, 6.2832); g.fill(); } }
+    if (W >= 900) {
+      grow(-U * .06, H * .44, -1.08, U * .84, U * .06, 0, 1.04, 1);        // the big bough: up from the left, then along the top
+      grow(-U * .04, H * .19, -.2, W * .17, U * .026, 0, .3, .8);          // a smaller one high on the left
+      grow(-U * .05, H * .62, .2, U * .3, U * .028, 0, .5, .85);           // a lower one, hanging towards the water
+    } else {   // phones: one bough across the top, its blossom above the greeting
+      grow(-U * .1, H * .15, -.62, W * 1.05, U * .07, 0, .66, .5);
     }
-    g.globalAlpha = 1;
-    // fade the blossom a little where the greeting sits, so the words stay easy to read
-    g.globalCompositeOperation = 'destination-out';
-    const fg = g.createRadialGradient(W * .3, H * .24, 0, W * .3, H * .24, W * .26); fg.addColorStop(0, 'rgba(0,0,0,.6)'); fg.addColorStop(.6, 'rgba(0,0,0,.35)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = fg; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
-    pivot = { x: -U * .06, y: H * .36 };
-    P.blooms = blooms;
+    // branches: thick first, each a tapered shape with moonlight along its upper edge
+    all.sort((a, b) => a.depth - b.depth);
+    for (const b of all) {
+      const n = b.pts.length, L = [], Rr = [];
+      for (let i = 0; i < n; i++) { const p = b.pts[i], w = (b.w0 + (b.w1 - b.w0) * i / (n - 1)) / 2, nx = -Math.sin(p.a), ny = Math.cos(p.a); L.push([p.x - nx * w, p.y - ny * w]); Rr.push([p.x + nx * w, p.y + ny * w]); }
+      g.beginPath(); g.moveTo(L[0][0], L[0][1]); for (let i = 1; i < n; i++) g.lineTo(L[i][0], L[i][1]); for (let i = n - 1; i >= 0; i--) g.lineTo(Rr[i][0], Rr[i][1]); g.closePath();
+      const gr = g.createLinearGradient(b.pts[0].x, b.pts[0].y - b.w0, b.pts[0].x, b.pts[0].y + b.w0); gr.addColorStop(0, css(bark)); gr.addColorStop(1, css(barkDark)); g.fillStyle = b.w0 > 6 ? gr : css(mx(bark, barkDark, .3)); g.fill();
+      g.lineJoin = 'round'; g.lineCap = 'round';
+      g.strokeStyle = css(barkDark, .9); g.lineWidth = Math.max(.6, b.w0 * .05); g.stroke();
+      const up = L.reduce((s, p) => s + p[1], 0) < Rr.reduce((s, p) => s + p[1], 0) ? L : Rr;   // the side that faces up
+      g.strokeStyle = css(rim, b.depth >= 2 ? .5 : .62); g.lineWidth = Math.max(.9, b.w0 * .12); g.beginPath(); g.moveTo(up[0][0], up[0][1]); for (let i = 1; i < n; i++) g.lineTo(up[i][0], up[i][1]); g.stroke();
+      if (b.w0 > 10) { g.strokeStyle = css(barkDark, .55); g.lineWidth = 1; for (let k = 0; k < 5; k++) { const f = .2 + k * .14; g.beginPath(); for (let i = 0; i < n; i += 2) { const x = L[i][0] + (Rr[i][0] - L[i][0]) * f + (R() - .5) * 2, y = L[i][1] + (Rr[i][1] - L[i][1]) * f + (R() - .5) * 2; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } }   // bark lines on the thick ones
+    }
+    // blossom: each cluster is painted once on its own, so it can sway on its twig
+    const deep = mx(mx(P.acc, [120, 34, 76], .55), P.bg, .3), mids = [P.acc, mx(P.acc, [255, 255, 255], .22), mx(P.acc, [206, 90, 140], .3)], light = mx(P.acc, [255, 250, 252], .62), core = mx(P.acc, [196, 58, 108], .65), fs = Math.max(3.4, U * .0056);
+    // where the greeting is written the blossom is thin and dim, so the words stay easy to read
+    const wide = W >= 900, inText = s => wide ? ((s.x + s.r > W * .12 && s.x < W * .47 && s.y + s.r > H * .115 && s.y < H * .46) || (s.x + s.r * .6 > W * .125 && s.y >= H * .46)) : (s.y + s.r * .5 > H * .042 && s.x < W * .8) || s.y > H * .2;
+    let vis = spots.filter(s => s.x > -s.r && s.y > -s.r * 1.5 && s.x < W + s.r && s.y < H + s.r).filter(s => !inText(s));
+    if (vis.length > 330) { const keep = 330 / vis.length; vis = vis.filter(() => R() < keep); }
+    clusters = vis.map(s => {
+      const r = s.r, S = Math.ceil(r * 3.3), c = mk(S * dpr, S * dpr), q = c.getContext('2d'); q.scale(dpr, dpr); const cx = S / 2, cy = S / 2;
+      puff(q, cx, cy, r * 1.6, r * 1.6, P.acc, .1);
+      const fl = (x, y, sz, col, a, rot) => { q.globalAlpha = a; q.fillStyle = css(col); for (let k = 0; k < 5; k++) { const pa = rot + k * 1.2566; q.beginPath(); q.ellipse(x + Math.cos(pa) * sz * .6, y + Math.sin(pa) * sz * .6, sz * .6, sz * .42, pa, 0, 6.2832); q.fill(); } };
+      const at = spread => { const a = R() * 6.2832, d = Math.sqrt(R()) * r * spread; return [cx + Math.cos(a) * d * 1.15, cy + Math.sin(a) * d * .95]; };
+      const n = Math.round(5 + r * .42);
+      for (let i = 0; i < n; i++) { const [x, y] = at(1); fl(x, y, fs * (.9 + R() * .4), deep, .78, R() * 6.28); }
+      for (let i = 0; i < n * 1.25; i++) { const [x, y] = at(.86); fl(x, y, fs * (.85 + R() * .35), mids[Math.floor(R() * 3)], .92, R() * 6.28); }
+      for (let i = 0; i < n * .7; i++) { const [x, y] = at(.66), X = x + r * .12, Y = y - r * .12, sz = fs * (.8 + R() * .3); fl(X, Y, sz, light, .96, R() * 6.28); q.globalAlpha = .9; q.fillStyle = css(core); q.beginPath(); q.arc(X, Y, sz * .24, 0, 6.2832); q.fill(); }
+      return { c, S, x: s.x, y: s.y, r, a: s.dim || 1, ph: s.x * .013 + s.y * .017 + R() * 1.2, amp: (.8 + s.tip * 2.4) * (s.depth >= 2 ? 1.25 : .8) };
+    });
   }
 
   function build(W, H, st){
-    const P = { bg: hx(st.bgColor), acc: hx(st.accent), lights: [] }; P.win = mx(P.acc, [255, 110, 90], .45);
+    const P = { bg: hx(st.bgColor), acc: hx(st.accent), lights: [] }; P.win = mx(P.acc, [255, 112, 92], .5);
     const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-    sky = mk(Math.round(W * dpr), Math.round(H * dpr)); const g = sky.getContext('2d'); g.scale(dpr, dpr); paintSky(g, W, H, P);
-    tree = mk(Math.round(W * dpr), Math.round(H * dpr)); const g2 = tree.getContext('2d'); g2.scale(dpr, dpr); paintTree(g2, W, H, P);
-    Sak.blooms = P.blooms; Sak.pinks = [mx(P.acc, [255, 255, 255], .4), P.acc, mx(P.acc, [255, 230, 240], .65)];
-    W0 = W; H0 = H; petals = [];
+    back = mk(W * dpr, H * dpr); const g = back.getContext('2d'); g.scale(dpr, dpr); paintBack(g, W, H, P, dpr);
+    limbs = mk(W * dpr, H * dpr); const g2 = limbs.getContext('2d'); g2.scale(dpr, dpr); paintTree(g2, W, H, P, dpr);
+    pinks = [mx(P.acc, [255, 255, 255], .4), P.acc, mx(P.acc, [255, 232, 242], .66)];
+    softPetal = mk(64, 64); const sp = softPetal.getContext('2d'); puff(sp, 32, 32, 30, 17, mx(P.acc, [255, 240, 246], .4), .75);   // a big, out-of-focus petal close to you
+    petals = []; far = [];
   }
   function petal(W, H, any){
-    const b = Sak.blooms && Sak.blooms.length && Math.random() < .75 ? Sak.blooms[Math.floor(Math.random() * Sak.blooms.length)] : null, d = Math.random();
+    const b = clusters.length && Math.random() < .75 ? clusters[Math.floor(Math.random() * clusters.length)] : null, d = Math.random();
     return { x: b ? b.x + (Math.random() - .5) * b.r : Math.random() * W * .9 - W * .1, y: any ? Math.random() * H : b ? b.y : -20, d,
-      s: 3 + d * d * 7, vy: .25 + d * .7, vx: .2 + Math.random() * .5, rot: Math.random() * 6.2832, vr: (Math.random() - .5) * .06, fl: Math.random() * 6.2832, vf: .03 + Math.random() * .05,
-      c: Sak.pinks ? Sak.pinks[Math.floor(Math.random() * Sak.pinks.length)] : [244, 169, 196], a: .55 + d * .4 };
+      s: 2.6 + d * d * 6.5, vy: .25 + d * .7, vx: .2 + Math.random() * .5, rot: Math.random() * 6.2832, vr: (Math.random() - .5) * .06, fl: Math.random() * 6.2832, vf: .03 + Math.random() * .05,
+      c: pinks[Math.floor(Math.random() * pinks.length)], a: .55 + d * .4 };
   }
   function draw(ctx, W, H, dt, st, scene){
     const k = [Math.round(W), Math.round(H), st.bgColor, st.accent].join('|');
-    if (k !== key) { key = k; build(W, H, st); }
-    t += dt;
+    if (k !== key || !back) { key = k; build(W, H, st); }
+    const calm = st.reduceMotion ? .3 : 1; t += dt * calm;
     // the wind: a slow swell with the odd gust
-    if (Math.random() < .0025 * dt) gust = 1;
-    gust = Math.max(0, gust - .006 * dt);
-    wind = .55 + .35 * Math.sin(t * .006) + .2 * Math.sin(t * .017 + 1.3) + gust * 1.4;
+    if (Math.random() < .0022 * dt) gust = 1;
+    gust = Math.max(0, gust - .005 * dt);
+    wind = .55 + .3 * Math.sin(t * .006) + .18 * Math.sin(t * .017 + 1.3) + gust * 1.3;
     if (scene) {
-      ctx.drawImage(sky, 0, 0, W, H);
-      const ang = (wind - .6) * .006 + Math.sin(t * .02) * .0015;
-      ctx.save(); ctx.translate(pivot.x, pivot.y); ctx.rotate(ang); ctx.translate(-pivot.x, -pivot.y); ctx.drawImage(tree, 0, 0, W, H); ctx.restore();
+      ctx.drawImage(back, 0, 0, W, H);
+      for (const q of glints) { const a = q.a * Math.max(0, Math.sin(t * .045 * q.sp + q.ph)); if (a > .03) { ctx.fillStyle = `rgba(255,246,250,${a.toFixed(3)})`; ctx.fillRect(q.x - q.w / 2, q.y, q.w, 1.4); } }
+      ctx.drawImage(limbs, 0, 0, W, H);
+      for (const c of clusters) { const s = Math.sin(t * .021 + c.ph), dx = (s * .55 + (wind - .55) * .9) * c.amp, dy = Math.cos(t * .017 + c.ph * 1.3) * c.amp * .3; ctx.globalAlpha = c.a; ctx.drawImage(c.c, c.x - c.S / 2 + dx, c.y - c.S / 2 + dy, c.S, c.S); }
+      ctx.globalAlpha = 1;
     }
     if (!st.fallFx || st.fallFx === 'theme') {
-      const amt = (st.fallAmount ?? 100) / 100, sp = (st.fallSpeed ?? 100) / 100 * (st.reduceMotion ? .35 : 1), sz = (st.fallSize ?? 100) / 100;
-      const want = Math.round(Math.min(220, W * H / 16000) * amt);
+      const amt = (st.fallAmount ?? 100) / 100, sp = (st.fallSpeed ?? 100) / 100 * calm, sz = (st.fallSize ?? 100) / 100;
+      const want = Math.round(Math.min(200, W * H / 17000) * amt), col = st.fallColor ? hx(st.fallColor) : null;
       while (petals.length < want) petals.push(petal(W, H, true));
       if (petals.length > want) petals.length = want;
-      const col = st.fallColor ? hx(st.fallColor) : null;
       for (const p of petals) {
         p.x += (p.vx + wind * (1.1 + p.d)) * dt * sp; p.y += (p.vy + Math.sin(p.fl) * .25) * dt * sp; p.rot += p.vr * dt * sp * (1 + gust); p.fl += p.vf * dt * sp;
         if (p.y > H + 20 || p.x > W + 30) Object.assign(p, petal(W, H, false));
         const s = p.s * sz;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.max(.15, Math.abs(Math.cos(p.fl))));
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.max(.18, Math.abs(Math.cos(p.fl))));
         ctx.globalAlpha = p.a; ctx.fillStyle = css(col || p.c);
-        ctx.beginPath(); ctx.moveTo(0, -s); ctx.bezierCurveTo(s * .9, -s * .6, s * .7, s * .7, 0, s); ctx.bezierCurveTo(-s * .7, s * .7, -s * .9, -s * .6, 0, -s); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0, -s); ctx.bezierCurveTo(s * .95, -s * .55, s * .7, s * .75, s * .12, s); ctx.lineTo(0, s * .8); ctx.lineTo(-s * .12, s); ctx.bezierCurveTo(-s * .7, s * .75, -s * .95, -s * .55, 0, -s); ctx.fill();
         ctx.restore();
       }
+      // a few big, blurred petals drifting past close to you
+      const wantFar = Math.round(7 * amt); while (far.length < wantFar) far.push({ x: Math.random() * W, y: Math.random() * H, s: 26 + Math.random() * 30, vy: 1 + Math.random(), vx: 1.4 + Math.random(), rot: Math.random() * 6.28, vr: (Math.random() - .5) * .02, a: .14 + Math.random() * .14 }); if (far.length > wantFar) far.length = wantFar;
+      if (!col) for (const p of far) { p.x += (p.vx + wind * 2) * dt * sp; p.y += p.vy * dt * sp; p.rot += p.vr * dt * sp; if (p.y > H + 60 || p.x > W + 60) { p.x = Math.random() * W * .8 - W * .2; p.y = -60; }
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = p.a; ctx.drawImage(softPetal, -p.s * sz, -p.s * sz, p.s * 2 * sz, p.s * 2 * sz); ctx.restore(); }
       ctx.globalAlpha = 1;
-    } else petals = [];
+    } else { petals = []; far = []; }
   }
-  return { draw, reset(){ key = ''; } };
+  return { draw, reset(){ key = ''; }, get clusters(){ return clusters.length; } };
 })();
 
 const Fall = (() => {
@@ -5445,7 +5533,7 @@ function jumpBack(){
   Object.keys(days).sort().forEach(k => { const so = days[k].songs || {}; for (const id in so) { const p = +so[id].p || 0; if (!p) continue; const e = seen.get(id) || { id, plays: 0, last: '' }; e.plays += p; e.last = k; seen.set(id, e); } });
   return [...seen.values()].filter(e => mediaById(e.id)).sort((a, b) => b.last.localeCompare(a.last) || b.plays - a.plays).slice(0, 40);
 }
-/* ----- Wave picks: 10 songs, new every day, taken in turn from each of your playlists (so it's a mix of all of them).
+/* ----- Wave picks: 5 songs, new every day, taken in turn from each of your playlists (so it's a mix of all of them).
    No playlists yet: from all your songs. ----- */
 function wavePicks(){
   const ok = id => { const m = mediaById(id); return m && m.kind !== 'video'; }, all = S.media.filter(m => m.kind !== 'video').map(m => m.id);
@@ -5453,8 +5541,9 @@ function wavePicks(){
   const day = dayKey(new Date()), R = (() => { let s = hash(day + '|picks|' + S.user) || 1; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
   const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const lists = mix(S.playlists.map(p => mix([...new Set(p.songs.filter(ok))])).filter(l => l.length)), out = [];
-  for (let round = 0; out.length < 10 && lists.some(l => l.length > round); round++) for (const l of lists) { const id = l[round]; if (id && !out.includes(id)) out.push(id); if (out.length >= 10) break; }
-  if (out.length < 10) for (const id of mix(all)) { if (!out.includes(id)) out.push(id); if (out.length >= 10) break; }
+  const N = 5;
+  for (let round = 0; out.length < N && lists.some(l => l.length > round); round++) for (const l of lists) { const id = l[round]; if (id && !out.includes(id)) out.push(id); if (out.length >= N) break; }
+  if (out.length < N) for (const id of mix(all)) { if (!out.includes(id)) out.push(id); if (out.length >= N) break; }
   return out;
 }
 function rowsHTML(){
@@ -5464,7 +5553,7 @@ function rowsHTML(){
   return `<div class="g-row s-row"><div class="g-row-h"><h2>Your playlists</h2></div><div class="s-scroll pls" data-drag>
       ${pls.map(plCard).join('')}<div class="s-pl s-new" data-gnew role="button" tabindex="0"><div class="s-img">${ic('plus', 34)}</div><div class="s-cap"><b>New playlist</b><small>Make one</small></div></div></div></div>
     <div class="g-row s-row"><div class="g-row-h"><h2>Jump back in</h2></div>${jb.length ? `<div class="s-scroll songs" data-drag>${jb.map(e => songCard(e.id, 'data-sjump')).join('')}</div>` : '<p class="s-empty">Songs you play show up here.</p>'}</div>
-    <div class="g-row s-row"><div class="g-row-h"><h2>Wave picks</h2><small class="s-note">New every day</small></div>${picks.length ? `<div class="s-scroll songs" data-drag>${picks.map(id => songCard(id, 'data-spick')).join('')}</div>` : '<p class="s-empty">Add a few songs and Wave picks 10 for you every day, from all your playlists.</p>'}</div>`;
+    <div class="g-row s-row"><div class="g-row-h"><h2>Wave picks</h2><small class="s-note">New every day</small></div>${picks.length ? `<div class="s-scroll songs" data-drag>${picks.map(id => songCard(id, 'data-spick')).join('')}</div>` : '<p class="s-empty">Add a few songs and Wave picks 5 for you every day, from all your playlists.</p>'}</div>`;
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-sjump],[data-spick]'); if (!t || !hasRows()) return;
@@ -5629,7 +5718,7 @@ function setSetting(k, v){
   if (['songDensity', 'nowPlayingBanner'].includes(k)) renderPlaylistsPage();
   if (k === 'playerBar' || /^pb(8d|Flow|Sound)$/.test(k)) Player.render(true);
   if (k === 'theme') { renderGHome(); Player.render(true); }
-  if (/^assist(On|Wake)$/.test(k)) { Assist.paintBtn(); Assist.syncWake(); }
+  if (/^assist(On|Wake|Sure)$/.test(k)) { Assist.paintBtn(); Assist.syncWake(); }
   if (k === 'autoStart' || k === 'autoStartAs') syncAutoStart();
   if (k === 'globalKeys' || k === 'keysOn') syncGlobalKeys();
   if (k === 'widgetTop' || k === 'widgetAlpha' || k === 'font') Widget.sync();
@@ -5665,6 +5754,8 @@ list.addEventListener('input', e => {
 });
 list.addEventListener('change', e => { if (e.target.closest('[data-tabname]')) { renderPlaylistsPage(); if (window.WaveCinema && $('#page-cinema').classList.contains('on')) WaveCinema.render(); } });
 document.addEventListener('click', e => { $$('.fdrop.open').forEach(d => { if (!d.contains(e.target)) { d.classList.remove('open'); d.querySelector('.fd-list').hidden = true; } }); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-voicepick]'); if (!b) return; setSetting('assistVoice', b.dataset.voicepick); rerenderKeepScroll(); Assist.speak('This is how I sound.', true); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-nkind]'); if (!b) return; const off = { ...(S.settings.notifyOff || {}) }, k = b.dataset.nkind; if (off[k]) delete off[k]; else off[k] = true; setSetting('notifyOff', off); if (k === 'friends') paintInbox(); rerenderKeepScroll(); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-langpick]'); if (!b) return; const c = b.dataset.langpick; setSetting('lang', c); Lang.set(c); rerenderKeepScroll(); });
 list.addEventListener('click', e => {
   const ks = e.target.closest('[data-ksnd]'); if (ks) keySoundMenu(ks.dataset.ksnd);
@@ -5728,6 +5819,7 @@ document.addEventListener('click', async e => {
     case 'btnColorReset': setSetting('btnColor', ''); rerenderKeepScroll(); break;
     case 'themeReset': resetThemeLook(); rerenderKeepScroll(); toast('Back to the theme’s colours'); break;
     case 'restGo': Rest.open(); break;
+    case 'voiceTry': Assist.speak('Hi, I’m Wave. Playing your most listened song.', true); break;
     case 'editProfile': S.profEdit = true; S.cmView = 'me'; setPage('community'); break;
     case 'myProfile': S.cmView = 'me'; S.profEdit = false; refreshProfile(); $('#content').scrollTop = 0; break;
     case 'cmBack': S.cmView = 'home'; S.profEdit = false; refreshProfile(); $('#content').scrollTop = 0; break;
@@ -6112,7 +6204,7 @@ const Notes = (() => {
     const m = Player.cur(); if (!m) return;
     paint();
     if (m.id !== lastId) { lastId = m.id; lastT = t; return; }
-    if (S.settings.notesShow !== false && Player.isPlaying() && t > lastT && t - lastT < 2) { const hit = list(m).find(n => n.t > lastT && n.t <= t); if (hit) pop(hit); }
+    if (S.settings.notesShow !== false && S.settings.notify !== false && !(S.settings.notifyOff || {}).notes && Player.isPlaying() && t > lastT && t - lastT < 2) { const hit = list(m).find(n => n.t > lastT && n.t <= t); if (hit) pop(hit); }
     lastT = t;
   }
   function pop(n){
@@ -6127,7 +6219,7 @@ const Notes = (() => {
     const body = () => list(m).length ? list(m).map(n => `<div class="note-row"><button class="note-t" data-notego="${n.t}">${fmtTime(n.t)}</button><span class="note-x">${esc(n.text)}</span><button class="iconbtn" data-notedel="${n.id}" aria-label="Delete this note">${ic('trash', 16)}</button></div>`).join('') : '<p class="sub note-none">No notes on this song yet.</p>';
     openModal(`<h3>Notes on “${esc(m.title)}”</h3><p class="sub">They show on the progress line and pop up when the song gets there.</p>
       <div class="note-list" id="noteList">${body()}</div>
-      <label class="note-new"><span class="note-at" id="noteAt">${fmtTime(at)}</span><input class="field" id="noteIn" maxlength="200" placeholder="Write a note…" autocomplete="off"></label>
+      <label class="note-new"><span class="note-at" id="noteAt">${fmtTime(at)}</span><input id="noteIn" maxlength="200" placeholder="Write a note…" autocomplete="off" aria-label="Your note"></label>
       <div class="m-row"><button class="btn ghost" data-m="close">Close</button><button class="btn primary" id="noteAdd">${ic('plus', 16)}Add note</button></div>`);
     const tm = setInterval(() => { const a = $('#noteAt'); if (!a) return clearInterval(tm); if (playing()) a.textContent = fmtTime(Player.pos().t); }, 400);
     const go = async () => { const i = $('#noteIn'), v = i.value; if (!v.trim()) return i.focus(); const t = playing() ? Player.pos().t : at; await add(m, t, v); i.value = ''; $('#noteList').innerHTML = body(); toast('Note added at ' + fmtTime(t)); };
@@ -6309,11 +6401,30 @@ const Assist = (() => {
   function findPl(q){ let best = null, b = 0; for (const p of S.playlists) { const s = score(q, p.name); if (s > b) { b = s; best = p; } } return b >= .55 ? best : null; }
   function byArtist(q){ const a = songs().filter(m => score(q, m.artist) >= .8); return a.length ? a : null; }
   const mostPlayed = () => jumpBack().sort((a, b) => b.plays - a.plays)[0]?.id || null;
-  let lastReply = '', fromVoice = false;
+  let lastReply = '', fromVoice = false, pillT = 0;
+  // the voices this device has (English ones first), and a few ways of speaking for each
+  const STYLES = { normal: ['Normal', 1, 1.02], deep: ['Deep', .55, .95], bright: ['Bright', 1.5, 1.05], calm: ['Calm', .9, .82], quick: ['Quick', 1.05, 1.3], soft: ['Soft', 1.2, .9] };
+  const voices = () => { try { return speechSynthesis.getVoices().filter(v => v && v.name).sort((a, b) => (/^en/i.test(b.lang) - /^en/i.test(a.lang)) || a.name.localeCompare(b.name)); } catch (e) { return []; } };
+  const voiceOf = () => voices().find(v => v.voiceURI === S.settings.assistVoice || v.name === S.settings.assistVoice) || null;
+  function speak(text, force){
+    if (!('speechSynthesis' in window) || (!force && S.settings.assistTalk === false)) return;
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(text).replace(/[“”]/g, '')), v = voiceOf(), [, pitch, rate] = STYLES[S.settings.assistStyle] || STYLES.normal;
+      if (v) { u.voice = v; u.lang = v.lang; } u.pitch = pitch; u.rate = Math.max(.5, Math.min(2, rate * (S.settings.assistRate || 100) / 100)); speechSynthesis.speak(u); } catch (e) {}
+  }
+  try { if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', () => { if ($('#voiceDrop') && !$('#voiceDrop.open')) rerenderKeepScroll(); }); } catch (e) {}
+  // a small pill at the top while “Hey Wave” is listening, and for what it heard and did
+  function pill(kind, text, ms){
+    let el = $('#asPill'); if (!el) { el = document.createElement('div'); el.id = 'asPill'; el.setAttribute('role', 'status'); $('#app').appendChild(el); }
+    clearTimeout(pillT); if (!kind) { el.classList.remove('on'); return; }
+    el.dataset.k = kind; el.innerHTML = `<span class="ap-ic">${ic('mic', 16)}</span><span>${esc(text)}</span>`; el.classList.add('on');
+    if (ms) pillT = setTimeout(() => el.classList.remove('on'), ms);
+  }
+  function chime(){ try { const A = window.AudioContext || window.webkitAudioContext, c = chime.c || (chime.c = new A()), o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(880, t0); o.frequency.setValueAtTime(1320, t0 + .09); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.06, t0 + .02); g.gain.linearRampToValueAtTime(0, t0 + .2); o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + .22); } catch (e) {} }
   function reply(text, ok = true){
     lastReply = text; const r = $('#asReply'); if (r) { r.hidden = false; r.textContent = text; r.classList.toggle('bad', !ok); }
-    if (!$('#assist.on')) toast(text, 2600);
-    if (fromVoice && S.settings.assistTalk !== false && 'speechSynthesis' in window) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/[“”]/g, '')); u.rate = 1.05; speechSynthesis.speak(u); } catch (e) {} }
+    if ($('#asPill.on')) pill(ok ? 'done' : 'bad', text, 3200);
+    else if (!$('#assist.on')) toast(text, 2600, 'assist');
+    if (fromVoice) speak(text);
     return ok;
   }
   const playSong = (m, label) => { Player.start(songs().map(x => x.id), { type: 'mix', id: 'assist', name: 'Wave Assistant' }, m.id); return reply(`${label || 'Playing'} “${m.title}” by ${m.artist}`); };
@@ -6327,7 +6438,7 @@ const Assist = (() => {
     if (!q) return reply('I’m listening — try “play my most listened song”.', false);
     const m = Player.cur();
     let done = false; const R2 = (re, f) => { if (!done && q.match(re)) { done = true; f(q.match(re)); } };
-    R2(/^(help|what can you do|what do you do|commands|what can i say)$/, () => reply('Try: play my most listened song · play Late Nights playlist · play Last Resort · pause · next · volume 50 · shuffle on · what’s playing · sleep timer 30 minutes · add a note … · resting mode ocean · open settings'));
+    R2(/^(help|what can you do|what do you do|commands|what can i say)$/, () => { open(); const h = $('#asHelp'); if (h) h.open = true; reply('Here’s what you can say'); });
     R2(/\b(most (listened|played)|top|favou?rite|number one)\b.*\b(song|track|tune)\b|\b(song|track) i (listen|play)(ed)? (to )?(the )?most\b/, () => { const id = mostPlayed(); const s = id && mediaById(id); if (!s) return reply('Play some songs first — then I’ll know your favourite', false); playSong(s, 'Playing your most listened song,'); });
     R2(/^(pause|stop|hold on|wait|stop the music|pause the music|pause the song|pause it|stop it)$/, () => { if (!m) return reply('Nothing is playing', false); Player.pause(); reply('Paused'); });
     R2(/^(resume|continue|unpause|keep playing|play|play music|play the music|start|start the music|go)$/, () => { if (m) { Player.play(); reply('Playing'); } else shuffleAll(); });
@@ -6352,6 +6463,19 @@ const Assist = (() => {
     R2(/^((set )?(a )?sleep timer|stop (the music )?in|turn (the music )?off in|sleep in) (for |in )?(.+?)( minutes?| mins?| hours?)?$/, x => { let n = num(x[7]); if (/hour/.test(x[8] || '') || /hour/.test(x[7])) n = (isFinite(n) ? n : 1) * 60; if (!isFinite(n) || n <= 0) return reply('How many minutes? Try “sleep timer 30 minutes”', false); Player.setSleep(n); reply(`The music stops in ${n} minutes`); });
     R2(/^(cancel|stop|turn off|remove) (the )?sleep timer$/, () => { Player.setSleep(0); reply('Sleep timer off'); });
     R2(/^(add|leave|make|write) (a )?note (that )?(says |saying )?(.+)$/, async x => { if (!m) return reply('Play a song to leave a note on it', false); await Notes.add(m, Player.pos().t, x[5]); reply(`Note added at ${fmtTime(Player.pos().t)}`); });
+    R2(/^(skip|go|jump|fast) ?(forward|ahead)( by)?( (.+?) seconds?)?$/, x => { if (!m) return reply('Nothing is playing', false); const n = x[5] ? num(x[5]) : 10; Player.seekBy(isFinite(n) ? n : 10); reply(`Forward ${isFinite(n) ? n : 10} seconds`); });
+    R2(/^(rewind|go back|jump back|skip back)( by)? (.+?) seconds?$/, x => { if (!m) return reply('Nothing is playing', false); const n = num(x[3]); Player.seekBy(-(isFinite(n) ? n : 10)); reply(`Back ${isFinite(n) ? n : 10} seconds`); });
+    R2(/^rewind$/, () => { if (!m) return reply('Nothing is playing', false); Player.seekBy(-10); reply('Back 10 seconds'); });
+    R2(/^add (this|it|this song|the song) to (my |the )?(playlist )?(.+?)( playlist)?$/, async x => { if (!m) return reply('Nothing is playing', false); const p = findPl(x[4]); if (!p) return reply(`I couldn’t find a playlist called “${x[4]}”`, false); if (p.songs.includes(m.id)) return reply(`“${m.title}” is already in ${p.name}`); await addToPlaylist(p, [m.id], false); reply(`Added “${m.title}” to ${p.name}`); });
+    R2(/^(make|create|new|start) (a |me a )?(new )?playlist (called |named )?(.+)$/, async x => { const name = raw.replace(/^.*?playlist (called |named )?/i, '').trim().slice(0, 60) || x[5]; if (S.playlists.some(p => norm(p.name) === norm(name))) return reply(`You already have a playlist called ${name}`, false); const now = Date.now(), p = { id: uid(), user: S.user, name, icon: null, iconType: '', songs: [], fx: { reverb: 0, room: 'hall' }, pinned: 0, created: now, updated: now }; S.playlists.push(p); await DB.put('playlists', p); try { renderGHome(); if ($('#page-playlists.on')) renderPlaylistsPage(); } catch (e) {} reply(`Made a playlist called ${name}`); });
+    R2(/^(switch to|change to|use|turn on)( the)? (og|glass|obsidian|sakura)( theme)?$|^(og|glass|obsidian|sakura) theme$/, x => { const t = x[3] || x[5]; pickTheme(t); if ($('#page-settings.on')) rerenderKeepScroll(); reply(`${t === 'og' ? 'OG' : t[0].toUpperCase() + t.slice(1)} theme`); });
+    R2(/^(make it |let it |start the |turn on (the )?)(snow|rain|stars|hearts)( falling| effect)?$/, x => { const k = x[3]; setSetting('fallFx', k); reply({ snow: 'Let it snow', rain: 'Here comes the rain', stars: 'Stars falling', hearts: 'Hearts falling' }[k]); });
+    R2(/^(stop|turn off|no more) (the )?(snow|rain|stars|hearts|falling|falling effect)$/, () => { setSetting('fallFx', hasRows() ? 'none' : 'theme'); reply('Stopped'); });
+    R2(/^(what time is it|whats the time|what is the time|tell me the time)$/, () => reply('It’s ' + new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })));
+    R2(/^how (many songs|much music) do i have$/, () => reply(`You have ${plural(songs().length, 'song')} and ${plural(S.playlists.length, 'playlist')}`));
+    R2(/^how (long|much) (is|time is) left$|^how long is this song$/, () => { if (!m) return reply('Nothing is playing', false); const p = Player.pos(); reply(`${fmtTime(Math.max(0, p.d - p.t))} left of ${fmtTime(p.d)}`); });
+    R2(/^(stop listening|go to sleep wave|turn off hey wave)$/, () => { setSetting('assistWake', false); reply('Okay — I’ve stopped listening for “Hey Wave”'); });
+    R2(/^(never ?mind|cancel|nothing|close)$/, () => { close(); pill(null); });
     R2(/^(leave|exit|close|stop|end|quit) (the )?(resting|rest|relax|sleep) mode$/, () => { Rest.close(); reply('Back to Wave'); });
     R2(/\b(resting|rest|relax|relaxing|sleep|chill) mode\b|^(rest|relax|go to sleep)$/, () => { const e = (ENV_WORDS.find(([re]) => re.test(q)) || [])[1]; Rest.open(e); reply('Resting mode'); });
     R2(/^(open|go to|show|show me|take me to) (the |my )?(home|playlists?|cinema|videos|community|friends|settings|usage|stats)( page| tab)?$/, x => { const p = PAGES[x[3]]; close(); if (p === 'usage') openSetAt('usage'); else setPage(p); reply(`Opening ${x[3]}`); });
@@ -6372,13 +6496,18 @@ const Assist = (() => {
   // the words Windows listens for (it's most accurate with a list of what can be said)
   function phrases(){
     const clean = s => String(s || '').replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim(), out = new Set();
-    ['play my most listened song', 'play my most listened to song', 'play my most played song', 'play my top song', 'play my favorite song', 'pause', 'stop', 'resume', 'play', 'continue', 'next', 'next song', 'skip', 'skip this song', 'previous', 'previous song', 'go back', 'restart the song', 'volume up', 'volume down', 'turn it up', 'turn it down', 'louder', 'quieter', 'mute', 'unmute', 'max volume', 'shuffle', 'shuffle on', 'shuffle off', 'shuffle my music', 'shuffle everything', 'play something', 'play anything', 'repeat this song', 'repeat all', 'repeat off', 'turn on 8D', 'turn off 8D', 'what is playing', 'what song is this', 'cancel the sleep timer', 'resting mode', 'ocean resting mode', 'forest resting mode', 'meadow resting mode', 'black resting mode', 'leave resting mode', 'open settings', 'go home', 'open playlists', 'open cinema', 'open community', 'open usage', 'widget mode', 'play wave picks', 'play jump back in', 'what can you do', 'help'].forEach(p => out.add(p));
+    ['play my most listened song', 'play my most listened to song', 'play my most played song', 'play my top song', 'play my favorite song', 'pause', 'stop', 'resume', 'play', 'continue', 'next', 'next song', 'skip', 'skip this song', 'previous', 'previous song', 'go back', 'restart the song', 'volume up', 'volume down', 'turn it up', 'turn it down', 'louder', 'quieter', 'mute', 'unmute', 'max volume', 'shuffle', 'shuffle on', 'shuffle off', 'shuffle my music', 'shuffle everything', 'play something', 'play anything', 'repeat this song', 'repeat all', 'repeat off', 'turn on 8D', 'turn off 8D', 'what is playing', 'what song is this', 'cancel the sleep timer', 'resting mode', 'ocean resting mode', 'forest resting mode', 'meadow resting mode', 'black resting mode', 'leave resting mode', 'open settings', 'go home', 'open playlists', 'open cinema', 'open community', 'open usage', 'widget mode', 'play wave picks', 'play jump back in', 'what can you do', 'help', 'skip forward', 'skip ahead', 'rewind', 'what time is it', 'how many songs do I have', 'how long is left', 'stop listening', 'never mind', 'cancel', 'sakura theme', 'obsidian theme', 'glass theme', 'switch to sakura', 'switch to obsidian', 'switch to glass', 'make it rain', 'make it snow', 'stop the rain', 'stop the snow', 'restart', 'play it again', 'start over'].forEach(p => out.add(p));
+    [10, 15, 30, 60].forEach(n => { out.add(`skip forward ${n} seconds`); out.add(`go back ${n} seconds`); });
     for (let v = 10; v <= 200; v += 10) { out.add(`volume ${v}`); out.add(`set volume to ${v} percent`); }
     [5, 10, 15, 20, 30, 45, 60, 90].forEach(n => { out.add(`sleep timer ${n} minutes`); out.add(`stop the music in ${n} minutes`); });
-    S.playlists.slice(0, 200).forEach(p => { const n = clean(p.name); if (!n) return; out.add(`play ${n} playlist`); out.add(`play playlist ${n}`); out.add(`play my ${n} playlist`); out.add(`shuffle ${n}`); out.add(`open ${n}`); });
+    S.playlists.slice(0, 200).forEach(p => { const n = clean(p.name); if (!n) return; out.add(`play ${n} playlist`); out.add(`play playlist ${n}`); out.add(`play my ${n} playlist`); out.add(`shuffle ${n}`); out.add(`open ${n}`); out.add(`add this to ${n}`); out.add(`add this song to ${n}`); });
     songs().slice(0, 1500).forEach(m => { const t = clean(m.title), a = clean(m.artist); if (!t) return; out.add(`play ${t}`); if (a && a !== 'Unknown artist') { out.add(`play ${t} by ${a}`); out.add(`play ${a}`); } });
     return [...out].slice(0, 6000);
   }
+  const SAY = [['Music', ['play my most listened song', 'play <song>', 'play <song> by <artist>', 'play <playlist> playlist', 'shuffle <playlist>', 'shuffle everything', 'play Wave picks', 'play jump back in']],
+    ['Controls', ['pause', 'resume', 'next', 'previous', 'restart', 'skip forward 30 seconds', 'go back 10 seconds', 'volume 50', 'louder', 'quieter', 'mute', 'shuffle on / off', 'repeat this song', 'repeat off', 'turn on 8D']],
+    ['This song', ['what’s playing?', 'how long is left?', 'add this to <playlist>', 'add a note that says …']],
+    ['Wave', ['sleep timer 30 minutes', 'resting mode ocean / forest / meadow', 'make a playlist called …', 'sakura theme', 'make it rain', 'open settings', 'what time is it?', 'stop listening']]];
   const SR = () => !DESKTOP && (window.SpeechRecognition || window.webkitSpeechRecognition);
   const voiceKind = () => window.WaveAndroid && typeof WaveAndroid.listen === 'function' ? 'android' : DESKTOP && DESKTOP.voice ? 'desktop' : SR() ? 'browser' : '';
   function state(s, msg){ const p = $('#assist'); if (p) p.dataset.st = s; const e = $('#asState'); if (e && msg) e.textContent = msg; }
@@ -6386,10 +6515,10 @@ const Assist = (() => {
   function missed(why){ busy = false; state('idle', why === 'cancel' ? 'Tap the mic and say what you want — or type it.' : why === 'no-mic' ? 'No microphone found. Plug one in, or type your command.' : why === 'no-recognizer' || why === 'no-speech' ? 'This computer has no English speech recognizer (Windows Settings → Time & language → Speech). You can type instead.' : why === 'not-windows' ? 'Voice works in the Windows and Android apps. Type your command here instead.' : 'Didn’t catch that — try again, or type it.'); }
   async function listen(){
     if (busy) return; const k = voiceKind();
-    if (!k) return state('idle', DESKTOP ? 'Voice needs the newest computer app (1.6.7) — Settings → About → Check for updates. You can type instead.' : 'Voice isn’t available here. Type your command instead.');
+    if (!k) return state('idle', DESKTOP ? 'Voice needs the newest computer app (1.6.8) — Settings → About → Check for updates. You can type instead.' : 'Voice isn’t available here. Type your command instead.');
     busy = true; state('listening', 'Listening…');
     if (k === 'android') { try { WaveAndroid.listen('Hey Wave…'); } catch (e) { missed(); } return; }   // (the answer comes back through __waveNative)
-    if (k === 'desktop') { state('listening', 'Getting ready…'); try { const r = await DESKTOP.voice.listen(phrases()); if (r && r.text) heard(r.text); else missed(r && r.error); } catch (e) { missed(); } return; }
+    if (k === 'desktop') { state('listening', 'Getting ready…'); try { const r = await DESKTOP.voice.listen(phrases(), { level: S.settings.assistSure || 'normal' }); if (r && r.text) heard(r.text); else missed(r && r.error); } catch (e) { missed(); } return; }
     try { const rec = new (SR())(); rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 3; let got = false;
       rec.onresult = e => { got = true; heard(e.results[0][0].transcript); }; rec.onerror = e => { if (!got) missed(e.error === 'not-allowed' ? 'no-mic' : e.error); }; rec.onend = () => { if (!got && busy) missed(); }; rec.start();
     } catch (e) { missed(); }
@@ -6403,7 +6532,8 @@ const Assist = (() => {
       <p class="as-state" id="asState">${k ? 'Tap the mic and say what you want — or type it.' : DESKTOP ? 'Voice needs the newest computer app — type here for now.' : 'Type what you want Wave to do.'}</p>
       <form class="as-type" id="asForm"><input class="field" id="asIn" placeholder="Try “play my most listened song”" autocomplete="off" spellcheck="false"><button class="btn primary sm" type="submit">${ic('arrow', 16)}</button></form>
       <div class="as-reply" id="asReply" hidden></div>
-      <div class="as-try">${['Play my most listened song', 'Next', 'Volume 50', 'What’s playing?', 'Resting mode ocean'].map(x => `<button data-as-try="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+      <div class="as-try">${['Play my most listened song', 'Next', 'Volume 50', 'What’s playing?', 'Resting mode ocean'].map(x => `<button data-as-try="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      <details class="as-help" id="asHelp"><summary>Everything you can say</summary><div>${SAY.map(([h, l]) => `<b>${h}</b><p>${l.map(esc).join(' · ')}</p>`).join('')}</div></details>`;
     p.classList.add('on'); p.dataset.st = 'idle';
     $('#asForm').onsubmit = e => { e.preventDefault(); const v = $('#asIn').value; if (!v.trim()) return; $('#asIn').value = ''; state('idle', `“${v}”`); run(v); };
     if (!matchMedia('(hover:none)').matches) setTimeout(() => $('#asIn')?.focus(), 50);
@@ -6417,17 +6547,31 @@ const Assist = (() => {
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#assist.on')) close(); });
   // “Hey Wave”, always listening (Windows app): heard commands come here
+  // (the listener in computer app 1.6.7 acted on ordinary talk, so “Hey Wave” is only switched on from 1.6.8)
+  const canWake = () => !!(DESKTOP && DESKTOP.voice && DESKTOP.api >= 8);
   function syncWake(){
-    const want = !!S.settings.assistWake && S.settings.assistOn !== false && !!(DESKTOP && DESKTOP.voice);
     if (!DESKTOP || !DESKTOP.voice) return;
-    if (want !== wakeOn || want) { wakeOn = want; try { DESKTOP.voice.wake(want, want ? phrases() : []); } catch (e) {} }
+    const want = !!S.settings.assistWake && S.settings.assistOn !== false && canWake() && !!S.user;
+    if (!syncWake.done || want !== wakeOn || want) { syncWake.done = true; wakeOn = want; try { DESKTOP.voice.wake(want, want ? phrases() : [], { level: S.settings.assistSure || 'normal' }); } catch (e) {} }
   }
   if (DESKTOP && DESKTOP.voice && DESKTOP.voice.onReady) DESKTOP.voice.onReady(() => { if (busy) state('listening', 'Listening… say what you want'); });
-  if (DESKTOP && DESKTOP.voice && DESKTOP.voice.onHeard) DESKTOP.voice.onHeard(text => { if (S.user) { open(); state('idle', `“${text}”`); run(text, true); } });
+  if (DESKTOP && DESKTOP.voice && DESKTOP.voice.onWake) DESKTOP.voice.onWake(() => { if (S.user && wakeOn) { chime(); pill('listening', 'Listening…', 7000); } });
+  if (DESKTOP && DESKTOP.voice && DESKTOP.voice.onMiss) DESKTOP.voice.onMiss(() => pill(null));
+  if (DESKTOP && DESKTOP.voice && DESKTOP.voice.onHeard) DESKTOP.voice.onHeard(text => { if (!S.user || !wakeOn) return; pill('heard', `“${text}”`, 4000); state('idle', `“${text}”`); run(text, true); });
   function paintBtn(){ $$('[data-act="assist"]').forEach(b => { b.hidden = S.settings.assistOn === false || DEMO; }); }
-  return { run, open, close, listen, heard, missed, phrases, syncWake, paintBtn, toggle(){ $('#assist.on') ? close() : open(); }, voiceKind, get last(){ return lastReply; } };
+  return { run, open, close, listen, heard, missed, phrases, syncWake, paintBtn, toggle(){ $('#assist.on') ? close() : open(); }, voiceKind, canWake, voices, speak, STYLES, get last(){ return lastReply; } };
 })();
 function openSetAt(id){ S.setCur = id; setPage('settings'); if (!isGlass()) setTimeout(() => document.getElementById('set-' + id)?.scrollIntoView({ block: 'start' }), 60); }
+
+/* ----- going past 100%: a warning in the middle of the screen (Settings → Notifications can turn it off) ----- */
+let loudT = 0;
+function loudWarning(){
+  if (S.settings.notify === false || (S.settings.notifyOff || {}).volume) return;
+  let el = $('#loudWarn'); if (!el) { el = document.createElement('div'); el.id = 'loudWarn'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Volume warning'); $('#app').appendChild(el); }
+  el.innerHTML = `<div class="lw-card"><span class="lw-ic">${ic('vol', 26)}</span><b>You’re past 100% volume</b><p>This boosts the sound beyond its normal level. It can crackle, and it can hurt your ears — be careful with headphones.</p><div class="lw-row"><button class="btn ghost" data-loud="back">Back to 100%</button><button class="btn primary" data-loud="ok">OK, keep it</button></div></div>`;
+  el.classList.add('on'); clearTimeout(loudT); loudT = setTimeout(() => el.classList.remove('on'), 9000);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-loud]'), el = $('#loudWarn'); if (!el || !el.classList.contains('on')) return; if (b) { if (b.dataset.loud === 'back') Player.setVolume(100); el.classList.remove('on'); clearTimeout(loudT); } else if (!e.target.closest('.lw-card') && !e.target.closest('.volr')) { el.classList.remove('on'); clearTimeout(loudT); } });
 
 /* ----- your own icons for the side panel (Settings → Appearance) ----- */
 const NAV_ICONS = [['home', 'Home', 'home'], ['playlists', 'Playlists', 'list'], ['cinema', 'Cinema', 'film'], ['community', 'Community', 'people'], ['settings', 'Settings', 'gear'], ['widget', 'Widget mode', 'mini']];
@@ -7286,7 +7430,7 @@ async function checkInbox(){
     paintInbox();
   } catch (e) {}
 }
-function paintInbox(){ const n = Online.inbox.invites + Online.inbox.requests, b = document.querySelector('.nav button[data-page="community"]'); if (!b) return; let d = b.querySelector('.ol-dot'); if (!n) { if (d) d.remove(); return; } if (!d) { d = document.createElement('i'); d.className = 'ol-dot'; b.appendChild(d); } d.textContent = n > 9 ? '9+' : n; }
+function paintInbox(){ const quiet = S.settings.notify === false || (S.settings.notifyOff || {}).friends, n = quiet ? 0 : Online.inbox.invites + Online.inbox.requests, b = document.querySelector('.nav button[data-page="community"]'); if (!b) return; let d = b.querySelector('.ol-dot'); if (!n) { if (d) d.remove(); return; } if (!d) { d = document.createElement('i'); d.className = 'ol-dot'; b.appendChild(d); } d.textContent = n > 9 ? '9+' : n; }
 
 /* =====================================================================
    Community: people on Wave, profiles, friends and requests
@@ -7411,7 +7555,7 @@ function startAuth(){
   if (DESK2 && DESK2.bootDone) WaveBoot.onEnd(() => DESK2.bootDone());   // Windows opened Wave as a widget / minimized: switch once the start-up is over
   if (DESK2) {
     DESK2.keys.onKey(a => { if (SPECIAL_KEYS.includes(a)) runAction(a); });
-    if (DESK2.app && DESK2.app.onReady) DESK2.app.onReady(v => toast(`Wave ${v} is ready to install — Settings → About`, 6000));   // a new version of the app downloaded itself
+    if (DESK2.app && DESK2.app.onReady) DESK2.app.onReady(v => toast(`Wave ${v} is ready to install — Settings → About`, 6000, 'update'));   // a new version of the app downloaded itself
     DESK2.onPanic(v => { if (!v) { Panic.on = false; $('#panicCover').hidden = true; } });   // brought back by opening Wave again
     syncGlobalKeys(); Widget.sync();
     DESK2.autoStart.get().then(r => { if (r && (r.on !== !!S.settings.autoStart || (r.on && r.as !== S.settings.autoStartAs))) { S.settings.autoStart = !!r.on; if (r.on) S.settings.autoStartAs = r.as; saveSettings(); } }).catch(() => {});
@@ -7511,7 +7655,7 @@ if (DEMO) {
 /* The Android app talks to Wave through these two: its media buttons (notification, lock screen, headphones), "a newer Wave
    was downloaded", and the phone's Back button (closes what's open, then goes Home; on Home the app goes to the background). */
 window.__waveNative = (cmd, arg) => {
-  if (cmd === 'updated') { toast('A newer Wave is ready — it’s used the next time you open Wave', 5200); return; }
+  if (cmd === 'updated') { toast('A newer Wave is ready — it’s used the next time you open Wave', 5200, 'update'); return; }
   if (cmd === 'noisy') { if (Player.isPlaying()) Player.pause(); return; }   // (headphones unplugged)
   if (cmd === 'voice') { Assist.heard(String(arg || '')); return; }   // (Wave Assistant: the phone's speech prompt)
   if (cmd === 'voice-error') { Assist.missed(arg); return; }

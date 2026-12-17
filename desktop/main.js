@@ -256,13 +256,14 @@ else {
       return { updated: !!(web && web.updated), build: updater ? updater.build() : 0, app: inst || { newer: false }, version: app.getVersion() };
     });
     // Wave Assistant: Windows' own speech recognizer listens (one short listen, or always for "Hey Wave")
-    ipcMain.handle('wave:voice-listen', async (e, phrases) => {
+    ipcMain.handle('wave:voice-listen', async (e, phrases, opts) => {
       if (!fromMain(e) || !voice) return { error: 'no-speech' };
-      return voice.listen(phrases, { onReady: () => { try { win.webContents.send('wave:voice-ready'); } catch (er) {} } });
+      return voice.listen(phrases, { level: opts && opts.level, onReady: () => { try { win.webContents.send('wave:voice-ready'); } catch (er) {} } });
     });
-    ipcMain.handle('wave:voice-wake', (e, on, phrases) => {
+    ipcMain.handle('wave:voice-wake', (e, on, phrases, opts) => {
       if (!fromMain(e) || !voice) return false;
-      return voice.wake(!!on, phrases, text => { try { if (win) win.webContents.send('wave:voice-heard', text); } catch (er) {} });
+      const tell = (ch, v) => { try { if (win) win.webContents.send(ch, v); } catch (er) {} };
+      return voice.wake(!!on, phrases, { level: opts && opts.level, onHeard: text => tell('wave:voice-heard', text), onWake: () => tell('wave:voice-wake'), onMiss: () => tell('wave:voice-miss') });
     });
     ipcMain.handle('wave:app-install', e => {
       if (!fromMain(e) || !installer) return false;

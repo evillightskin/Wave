@@ -3,9 +3,11 @@
 ; 1) Wave can be open without a window (hidden widget, panic key, or started with Windows).
 ;    Instead of asking "Wave is running. Click OK to close it.", the installer closes it by itself.
 ;    Only the program called exactly Wave.exe is closed, never this installer ("Wave Setup.exe").
+;    No /T here: /T also closes every program Wave started — and when Wave updates itself, this installer IS one of
+;    those, so it closed itself and nothing got installed ("Install now" only closed Wave). Installer 1.6.8 fixed that.
 !macro customCheckAppRunning
   DetailPrint "Closing Wave if it is open..."
-  nsExec::Exec `"$SYSDIR\cmd.exe" /c taskkill /F /T /IM "Wave.exe" /FI "USERNAME eq %USERNAME%"`
+  nsExec::Exec `"$SYSDIR\cmd.exe" /c taskkill /F /IM "Wave.exe" /FI "USERNAME eq %USERNAME%"`
   Pop $R0
   Sleep 1000
 !macroend
@@ -15,7 +17,7 @@
 ;    click Retry" (a known electron-builder problem: Retry repeats forever). Without the old uninstall entry the new
 ;    installer simply writes the new files over the old ones, then makes a fresh uninstall entry of its own.
 !macro customInit
-  nsExec::Exec `"$SYSDIR\cmd.exe" /c taskkill /F /T /IM "Wave.exe" /FI "USERNAME eq %USERNAME%"`
+  nsExec::Exec `"$SYSDIR\cmd.exe" /c taskkill /F /IM "Wave.exe" /FI "USERNAME eq %USERNAME%"`
   Pop $R0
   Sleep 800
   !ifdef UNINSTALL_REGISTRY_KEY

@@ -34,6 +34,20 @@ Other people see them on your profile; Discord never shows you your own buttons,
 Wave sends the buttons itself (`discord.js` just checks them), so later changes to them come with the normal
 automatic updates — no new installer. (Since build 35 there is no song cover in the small circle any more.)
 
+## Installer 1.6.8
+
+- **"Install now" really installs.** In 1.6.6 and 1.6.7 it only closed Wave: the installer's first step closes Wave with
+  `taskkill /T`, and `/T` also closes every program Wave started — which, when Wave runs the installer itself, includes the
+  installer. `installer.nsh` now closes just `Wave.exe` (no `/T`). The new installer then writes the new version over
+  the old one and opens it; the downloaded installer is deleted the next time Wave checks for updates. (1.6.7 can update
+  itself to 1.6.8 this way, because the step that was wrong is in the new installer, not in the installed app.)
+- **Wave Assistant no longer reacts to ordinary talking.** The old listener only knew Wave's commands, so Windows forced
+  every sound onto the nearest one. `voice.js` now also loads a catch-all (dictation) grammar: plain speech, a video or the
+  music lands there and is thrown away. In "Hey Wave" mode a bare command is never listened for — only "hey wave" + command
+  in one go, or "hey wave" (the page shows "Listening…" and plays a sound) and then a command within 6 seconds. Every result
+  must reach a confidence set by Settings → Wave Assistant → "How sure Wave has to be" (`LEVELS` in `voice.js`), and the two
+  wake words are checked on their own. The listener stops by itself if Wave is gone.
+
 ## Installer 1.6.7
 
 - **Wave Assistant can listen (Windows).** `voice.js` runs Windows' own speech recognizer (System.Speech, through a hidden
