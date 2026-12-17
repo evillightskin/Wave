@@ -251,7 +251,7 @@ details.trim .note{font-size:12px;color:var(--muted);line-height:1.4;margin-bott
 .linkbtn{display:block;margin:14px auto 0;color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .tlink{height:38px;font-size:13px;font-weight:700;color:var(--text);padding:0 14px;border-radius:calc(999px*var(--rk));border:1px solid var(--line);background:var(--panel);opacity:var(--btn-a)}
 .tlink:hover{background:var(--hover)}
-@media (max-width:640px){.topbar{flex-wrap:wrap}.topbar .brand{margin-right:auto}.me{display:contents}.me .logout,.me .avatar{order:2}.links{order:3;flex-basis:100%}.links .donate,.links .tlink{height:34px;padding:0 12px;font-size:12.5px}}
+@media (max-width:640px){.topbar{flex-wrap:wrap}.topbar .brand{margin-right:auto}.me{display:contents}.me .logout,.me .avatar{order:2}.links{order:3;flex-basis:100%;flex-wrap:nowrap;gap:6px;min-width:0}.links>*{flex:1 1 auto;min-width:0;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.links .donate,.links .tlink{height:34px;padding:0 12px;font-size:12.5px}}
 .tos-body.in-modal{padding:0 4px 0 0;max-height:min(54vh,460px);margin-bottom:16px}
 .cr{border:1px solid var(--line);border-radius:calc(16px*var(--rk));padding:14px;margin-bottom:12px;display:grid;gap:5px}
 .cr small{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
@@ -338,6 +338,7 @@ body.is-playing .song.playing .eqm{display:flex}
 .q-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}
 @media (max-width:640px){.qinfo .badge{display:none}.q-actions .btn{flex:1 1 auto}}
 @media (max-width:480px){.dur{display:none}.song .qbtns .iconbtn{width:32px}.song .qicon{width:40px;height:40px}}
+@media (max-width:420px){.song{gap:8px}.song .qbtns .iconbtn{width:30px}.song .rowplay~.qicon{display:none}}   /* small phones: in a playlist the row keeps its play button and gives the cover's room to the song's name */
 
 /* playlists */
 .np-banner{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:calc(18px*var(--rk));margin:16px 0 4px}
@@ -690,8 +691,9 @@ html.hud-off #app,html.hud-off #big,html.hud-off #fps,html.hud-off #toast{opacit
 .big-in{width:100%;max-width:1100px;display:flex;flex-direction:column;min-height:100%}
 .big-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .big-acts{display:flex;align-items:center;gap:2px}
-.big-head .lbl{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:center;min-width:0}
-.big-head .lbl button{display:block;margin:2px auto 0;color:var(--text);text-transform:none;letter-spacing:0;font-size:14px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big-head .lbl{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:center;min-width:0;flex:1;overflow:hidden}
+.big-head>.iconbtn,.big-head .big-acts{flex:none}
+.big-head .lbl button{display:block;margin:2px auto 0;color:var(--text);text-transform:none;letter-spacing:0;font-size:14px;max-width:min(260px,100%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .big-body{flex:1;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;min-width:0}
 .big-left,.big-right{min-width:0;width:100%}
 .big-body.single{grid-template-columns:minmax(0,460px);justify-content:center;align-content:center;padding-bottom:6vh}
@@ -799,6 +801,8 @@ html.hud-off #app,html.hud-off #big,html.hud-off #fps,html.hud-off #toast{opacit
 .edit-top .links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
 .edit-top .links .linkbtn{display:inline-block;margin:0;text-align:left}
 .filemeta{font-size:12px;color:var(--muted);margin:-4px 2px 16px;word-break:break-all}
+.svol{margin-bottom:14px}.svol>span{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted);margin:0 2px 8px}.svol>span b{color:var(--text);font-variant-numeric:tabular-nums}
+.svol-row{display:flex;align-items:center;gap:12px;min-height:34px}.svol-row input{flex:1;min-width:0}.svol-row .btn[hidden]{display:none}.svol small{display:block;margin:8px 2px 0;font-size:12px;line-height:1.4;color:var(--muted)}
 .pick-list{display:flex;flex-direction:column;gap:2px;max-height:min(46vh,380px);overflow-y:auto;margin:4px -6px 14px}
 .pick-row{display:flex;align-items:center;gap:12px;padding:8px;border-radius:calc(14px*var(--rk));text-align:left;width:100%;cursor:pointer}
 .pick-row:hover{background:var(--hover)}
@@ -813,8 +817,8 @@ html.hud-off #app,html.hud-off #big,html.hud-off #fps,html.hud-off #toast{opacit
 @keyframes fade{from{opacity:0}}
 @media (max-width:560px){#modal{align-items:flex-end;padding:0 10px max(12px,var(--sab))}#modal.kb{padding-bottom:10px}.m-card{max-width:none;max-height:calc(100% - var(--sat) - var(--topx,0px) - 12px);border-radius:calc(26px*var(--rk))}#modal.kb .m-card{max-height:100%}}
 
-#toast{position:absolute;left:50%;top:calc(var(--sat) + var(--topx,0px) + 12px);z-index:95;transform:translate(-50%,-24px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:92%;text-align:center}
-#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast{position:absolute;left:14px;right:14px;margin:0 auto;width:fit-content;top:calc(var(--sat) + var(--topx,0px) + 12px);z-index:95;transform:translateY(-24px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:22px;line-height:1.3;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:min(calc(100% - 28px),560px);text-align:center}
+#toast.show{opacity:1;transform:translateY(0)}
 #dropAll{position:absolute;inset:12px;z-index:60;border:2px dashed var(--accent);border-radius:24px;background:rgba(0,0,0,.6);display:none;place-items:center;font-weight:800;font-size:20px;color:var(--accent);pointer-events:none;text-align:center;padding:20px}
 #dropAll.on{display:grid}
 html.demo #addFiles,html.demo #addFolder,html.demo [data-hb="ver"],html.demo #dropAll,html.demo [data-c="add"]{display:none!important}
@@ -997,8 +1001,11 @@ html.th-glass .hb[data-hb="greet"] .greet{position:relative;overflow:hidden;padd
   border:1px solid var(--gedge);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 70px -36px rgba(0,0,0,.85)}
 html.th-glass .g-hero{display:block}
 html.th-glass .gh-sub{margin-top:16px;color:var(--muted);font-weight:600}
+@media (min-width:761px){html.th-glass:not(.th-sak) .hb[data-hb="greet"] .greet{padding-right:calc(min(26%,260px) + clamp(30px,4vw,60px) + 26px)}}
+html.th-glass #greetH,html.th-glass .gh-sub{min-width:0;overflow-wrap:anywhere}
 html.th-glass .gh-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-html.th-glass .gh-btns .btn{height:46px;padding:0 20px;font-size:15px}
+html.th-glass .gh-btns .btn{height:46px;padding:0 20px;font-size:15px;max-width:100%;min-width:0}
+.gh-btns .btn svg{flex:none}.gh-pl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.th-glass .gh-np{position:absolute;right:clamp(20px,2.6vw,36px);top:50%;transform:translateY(-50%);width:min(22%,196px);padding:11px;border-radius:24px;text-align:left;color:var(--text);background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05));background-clip:padding-box;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 24px 50px -24px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);cursor:pointer}
 html.th-glass .gh-np .qicon{width:100%;height:auto;aspect-ratio:1;border-radius:16px;font-size:54px;max-height:150px}
 html.th-glass .gh-np .qicon img{width:100%;height:100%;object-fit:cover}
@@ -1038,7 +1045,8 @@ html.th-glass .main-col{position:relative}
 html.th-glass .pbar{position:absolute;z-index:8;left:0;right:0;bottom:14px;width:min(900px,calc(100% - 28px));margin:0 auto;padding:8px 16px 8px 8px;border-radius:calc(26px*var(--rk));grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.85fr);gap:14px}
 html.th-glass .pb-who .qicon{width:48px;height:48px;border-radius:15px}
 html.th-glass .pb-ctl .playbtn{width:40px;height:40px}
-@media (max-width:899px){html.th-glass .pbar{width:calc(100% - 24px);bottom:calc(var(--navh) + var(--sab) + 30px)}}
+@media (max-width:899px){html.th-glass .pbar{width:calc(100% - 24px);bottom:calc(var(--navh) + var(--sab) + 30px);grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 12px 8px 8px}}
+@media (max-width:420px){.pb-ctl [data-pl-act="prev"]{display:none}}
 html.th-glass .main-col:has(>.pbar:not([hidden])) .page{padding-bottom:130px}
 html.th-glass .main-col:has(>.pbar:not([hidden])) #page-settings.on{height:calc(100% - 124px - var(--sat))}
 html.th-glass .selbar{position:absolute;z-index:9;left:0;right:0;bottom:calc(14px + var(--pbh,0px));width:min(900px,calc(100% - 28px));margin:0 auto;padding:10px 12px 10px 18px;border-radius:calc(22px*var(--rk))}
@@ -1088,7 +1096,21 @@ html.th-glass .gs-close:hover{background:rgba(255,255,255,.2)}
 .help-list .help-it .hi{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--accent);flex:none}
 .help-list .help-it b{display:block;font-size:15px}
 .help-list .help-it small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
-@media (max-width:899px){html.th-glass #page-settings.on{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);height:calc(100% - 20px);margin:10px}html.th-glass #setNav{grid-row:1;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);max-height:38vh}html.th-glass #setList{grid-column:1;grid-row:3;padding:18px 18px 36px}}
+.set-back{display:none}
+@media (max-width:899px){
+  html.th-glass #page-settings.on{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:calc(100% - 12px - var(--sat));margin:calc(6px + var(--sat)) 8px 6px}
+  html.th-glass #setNav{grid-column:1;grid-row:1;border-right:0;max-height:none;padding:18px 12px 28px}
+  html.th-glass #setNav .gs-item{flex-direction:row;justify-content:flex-start;height:50px;padding:0 12px;font-size:15.5px;color:var(--text)}
+  html.th-glass #setNav .gs-item::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);opacity:.45;flex:none}
+  html.th-glass #setNav .gs-item.on{background:none}
+  html.th-glass #setNav .gs-item span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html.th-glass #setList{display:none;grid-column:1;grid-row:2;padding:6px 16px 40px}
+  html.th-glass #page-settings.sec-open{grid-template-rows:66px minmax(0,1fr)}
+  html.th-glass #page-settings.sec-open #setNav{display:none}
+  html.th-glass #page-settings.sec-open #setList{display:block}
+  html.th-glass #page-settings.sec-open .set-back{display:inline-flex;align-items:center;gap:6px;position:absolute;z-index:3;left:12px;top:16px;height:40px;padding:0 16px 0 10px;border-radius:999px;font-size:14.5px;font-weight:700;color:var(--text);background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid var(--gedge)}
+  html.th-glass #setList>.group>h4{font-size:22px}
+}
 /* ============ Obsidian and Sakura: Glass's layout with the picture rows on Home.
    Every colour comes from Settings → Appearance — picking a theme just sets those colours, and you can change any of them. ============ */
 html.th-rows{--o-line:color-mix(in srgb,var(--text) 12%,transparent);--o-line2:color-mix(in srgb,var(--text) 20%,transparent);--o-hover:color-mix(in srgb,var(--text) 8%,transparent);--o-tile:color-mix(in srgb,var(--bg) 93%,var(--text) 7%);--o-tile2:color-mix(in srgb,var(--bg) 88%,var(--text) 12%);--o-tile3:color-mix(in srgb,var(--bg) 82%,var(--text) 18%);--o-solid:color-mix(in srgb,var(--bg) 94%,var(--text) 6%);--o-sheen:linear-gradient(160deg,color-mix(in srgb,var(--text) 5%,transparent),color-mix(in srgb,var(--text) 1.2%,transparent));--gedge:var(--o-line);--line:var(--o-line);--hover:var(--o-hover)}
@@ -1195,13 +1217,14 @@ html.th-rows .pb-ctl .iconbtn,html.th-rows .pb-right .iconbtn{color:color-mix(in
 html.th-rows .iconbtn.on{color:var(--accent)}
 html.th-rows .pb-close{background:var(--o-solid);border-color:var(--o-line2)}
 html.th-rows .selbar{width:calc(100% - 28px);background:var(--o-sheen),color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--o-line)}
-@media (max-width:899px){html.th-rows .pbar{width:calc(100% - 24px)}}
+@media (max-width:899px){html.th-rows .pbar{width:calc(100% - 24px);bottom:calc(var(--navh) + var(--sab) + 30px);padding:8px 12px 8px 8px}}
 /* Settings, pop-ups */
 html.th-rows #page-settings.on{background:var(--o-sheen),color-mix(in srgb,var(--bg) 86%,transparent)}
 html.th-rows #setNav .gs-item.on{background:var(--o-tile3);color:var(--text)}html.th-rows #setNav .gs-item.on svg{color:var(--accent)}
 html.th-rows .m-card{background:var(--o-solid);border-color:var(--o-line)}
 html.th-rows .tog input:checked+span,html.th-rows .seg button.on{background:var(--accent);color:var(--on-accent)}
 @media (max-width:600px){html.th-rows #greetH{font-size:clamp(34px,10.5vw,46px)}html.th-rows .hb[data-hb="greet"] .greet{min-height:0}.s-scroll.songs{grid-auto-columns:128px}.s-song .s-cov{width:128px;height:128px}.s-pl{height:136px}html.th-rows .topbar .me .links .donate,html.th-rows .topbar .tlink,html.th-rows .topbar .logout{height:38px;padding:0 14px;font-size:14px}}
+@media (max-width:420px){html.th-rows .topbar .me .links .donate,html.th-rows .topbar .tlink{padding:0 9px;font-size:13px}.links .donate,.links .tlink{padding:0 8px}}
 /* ============ Sakura: the rows layout over a painted night garden ============ */
 html.th-sak .glass{background:linear-gradient(160deg,color-mix(in srgb,var(--text) 6%,transparent),color-mix(in srgb,var(--text) 1.5%,transparent)),var(--panel)}
 html.th-sak .hb[data-hb="greet"] .greet{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-height:0;padding:clamp(8px,1.6vw,20px) clamp(18px,2.4vw,32px) 6px}
@@ -1294,12 +1317,15 @@ body.resting #app{visibility:hidden}
 .as-type{width:100%;display:flex;gap:8px}.as-type .field{flex:1;min-width:0;height:42px}.as-type .btn{height:42px;width:46px;padding:0;justify-content:center}
 .as-reply{width:100%;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--text);font-size:14px;font-weight:600;text-align:center}
 .as-reply.bad{background:var(--field);color:var(--muted)}
+.as-reply{line-height:1.4;overflow-wrap:anywhere}.as-reply .as-go{display:flex;margin:10px auto 2px}
 .as-try{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .as-try button{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer}.as-try button:hover{color:var(--text);background:var(--hover)}
 @media (max-width:899px){.assist{top:auto;bottom:calc(var(--navh,64px) + var(--sab,0px) + 20px);right:14px;left:14px;width:auto}}
 
-#asPill{position:absolute;left:50%;top:calc(var(--sat,0px) + 14px);z-index:96;transform:translate(-50%,-70px);display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100% - 28px));padding:8px 16px 8px 8px;border-radius:999px;background:var(--panel-solid,#111);border:1px solid var(--line);box-shadow:0 18px 44px -18px rgba(0,0,0,.9);color:var(--text);font-size:14px;font-weight:650;transition:transform .25s;pointer-events:none}
-#asPill.on{transform:translate(-50%,0)}
+#asPill{position:absolute;left:14px;right:14px;margin:0 auto;width:fit-content;top:calc(var(--sat,0px) + 14px);z-index:96;transform:translateY(-90px);display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100% - 28px));padding:8px 16px 8px 8px;border-radius:999px;background:var(--panel-solid,#111);border:1px solid var(--line);box-shadow:0 18px 44px -18px rgba(0,0,0,.9);color:var(--text);font-size:14px;font-weight:650;transition:transform .25s;pointer-events:none}
+#asPill.on{transform:translateY(0)}
+#asPill[data-k="listening"]>span:last-of-type{white-space:nowrap}
+@media (max-width:420px){#asPill[data-k="listening"]{font-size:14.5px;padding-right:16px}}
 body.as-pill #toast{top:calc(var(--sat) + var(--topx,0px) + 76px)}
 #asPill[data-k="listening"]{padding:10px 22px 10px 10px;gap:12px;font-size:15.5px;font-weight:750;border-color:var(--accent);box-shadow:0 18px 44px -18px rgba(0,0,0,.9),0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent);overflow:hidden}
 #asPill[data-k="listening"] .ap-ic{width:36px;height:36px;background:var(--accent);color:var(--on-accent)}
@@ -1709,6 +1735,7 @@ window.WaveBoot = (() => {
         <h1 class="page-title" id="setTitle">Settings</h1>
         <p class="sub" style="margin-top:6px">Changes save automatically.</p>
         <div class="demo-note" id="demoNote" hidden>Settings are locked in this preview. Download Wave to change everything.</div>
+        <button class="set-back" data-act="setBack" aria-label="Back to all settings"><span data-ic="back" data-s="17"></span>Settings</button>
         <div class="set-nav" id="setNav"></div>
         <div class="set-list" id="setList"></div>
       </div>
@@ -1957,10 +1984,10 @@ const DEFAULTS = {
   volume: 100, autoplay: true, crossfade: 0, smoothPause: true, prevRestarts: true, resume: true,
   speed: 100, keepPitch: true, eqPreset: 'flat', eqBass: 0, eqMid: 0, eqTreble: 0, shuffle: false, repeat: 'all',
   fxEngine: !isIOS, sleepFade: 30, keepReady: -1, autoResume: true, vizStyle: 'bars',
-  playerBar: true, plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, tabCommunity: true, lockHold: true, font: 'system', bgOverNav: false,
+  playerBar: true, plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, tabCommunity: false, lockHold: true, font: 'system', bgOverNav: false,
   theme: 'og', lang: 'en',
   rpcOn: true, rpcArt: true, rpcPaused: true,
-  notesShow: true, restEnv: 'black', restClock: true, assistOn: true, assistTalk: true, assistWake: false, assistSure: 'normal', assistVoice: '', assistRate: 100, navIcons: {},
+  notesShow: true, restEnv: 'black', restClock: true, assistOn: true, assistTalk: true, assistWake: false, assistSure: 'normal', assistVoice: '', assistRate: 100, mono: false, navIcons: {},
   notifyOff: {}, fallFx: 'theme', fallAmount: 100, fallSpeed: 100, fallSize: 100, fallColor: '', fallPic: null, notify: true, pb8d: true, pbFlow: true, pbSound: true, pbAB: true, grayCovers: false, looks: {},
   bootOn: true, bootStyle: 'hole', bootVideo: null, bootSound: null, bootVol: 80, myFont: null, tabNames: {},
   cursor: null, cursorSize: 32, cursorPoint: 'tip', cursorFx: 'none', cursorFxColor: '#5ee7ff', cursorFxPic: null, cursorFxSize: 26,
@@ -1996,7 +2023,7 @@ function loadSettings(){
   if (st.theme === 'snow') st.theme = 'obsidian';   // (Snowfall became Obsidian)
   if (st.theme && !['og', 'glass', 'obsidian', 'sakura'].includes(st.theme)) st.theme = 'og';   // never a look that doesn't exist
   if (st.fallFx === 'petals') st.fallFx = 'theme';   // (petals were taken out)
-  if (!st.comm39) { st.tabCommunity = true; st.comm39 = true; }   // (the Community tab is on for everyone from build 39; it can still be hidden in Settings)   // (the Ambient theme was taken out again)
+  if (!st.comm46) { st.tabCommunity = false; st.comm46 = st.comm39 = true; }   // build 46: the Community tab is off until you switch it on (Settings → Appearance), on phones and computers alike   // (the Community tab is on for everyone from build 39; it can still be hidden in Settings)   // (the Ambient theme was taken out again)
   delete st.cursorClick; delete st.discordCovers; try { localStorage.removeItem('wave.covers'); } catch (e) {}   // (song covers on Discord were taken out again)
   if ('btnColorOn' in st) { if (!st.btnColorOn) st.btnColor = ''; delete st.btnColorOn; }   // the button colour is just a colour now (empty = same as the accent)
   if (Array.isArray(st.tabOrder) && st.tabOrder.join() === 'home,playlists,cinema,wrapped,community,settings') st.tabOrder = ['home', 'playlists', 'cinema', 'community', 'wrapped', 'settings'];   // Community moved to after Cinema
@@ -2407,6 +2434,7 @@ const Player = (() => {
       analyser.fftSize = 2048; analyser.smoothingTimeConstant = .8;
       low.connect(mid); mid.connect(high); high.connect(dry); high.connect(conv); conv.connect(wet);
       dry.connect(master); wet.connect(master); master.connect(sleepGain); sleepGain.connect(analyser); analyser.connect(c.destination);
+      const mono = c.createGain(); mono.channelCount = 1; mono.channelCountMode = 'explicit'; mono.channelInterpretation = 'speakers'; mono.connect(c.destination);   // Mono audio: left and right are mixed into one, and that goes to both ears
       const lim = c.createDynamicsCompressor(); lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .003; lim.release.value = .25; lim.connect(analyser);   // past 100%: keeps the loudest bits from crackling
       const pre = c.createGain(); pre.connect(low);   // (both players meet here; the pitch shifter goes between this and the EQ when a playlist asks for it)
       els.forEach((e, k) => { const s = c.createMediaElementSource(e), g = c.createGain(); s.connect(g); g.connect(pre); P.fades[k] = g; g.gain.value = P.lvl[k]; e.volume = 1; });
@@ -2424,7 +2452,7 @@ const Player = (() => {
         const t0 = c.currentTime + .05; ox.start(t0); oz.start(t0);
         pan.connect(sleepGain);
       } catch (e) { pan = null; }
-      Object.assign(P, { ctx: c, master, sleepGain, eq: [low, mid, high], dry, wet, conv, analyser, lim, boosted: false, pan, is8d: false, pre, shift: null, shifting: false, shiftLoad: null });
+      Object.assign(P, { ctx: c, master, sleepGain, eq: [low, mid, high], dry, wet, conv, analyser, lim, mono, isMono: false, boosted: false, pan, is8d: false, pre, shift: null, shifting: false, shiftLoad: null });
     } catch (e) { P.failed = true; }
     applyAudio();
   }
@@ -2529,14 +2557,17 @@ const Player = (() => {
   function set8D(on){ if (!P.pan || P.is8d === on) return; try { P.master.disconnect(); P.master.connect(on ? P.pan : P.sleepGain); P.is8d = on; } catch (e) {} }
   function fxFor(){ const fx = plFx(), r = clamp(+(fx && fx.reverb) || 0, 0, 100); return { reverb: Math.max(r, on8d() ? 14 : 0), room: (fx && ['room', 'hall', 'cathedral'].includes(fx.room)) ? fx.room : 'hall' }; }   // (8D adds a little room by itself)
   const canFade = () => !!P.master || CAN_SET_VOLUME;
-  const vol01 = () => S.pmute ? 0 : (PHONE_VOLUME ? 1 : st().volume / 100) * (P.duckBy || 1);
+  const songVol = () => { const m = cur(), v = m ? +m.vol : 0; return v > 0 ? clamp(v, 10, 200) / 100 : 1; };   // (Edit song → This song's volume: louder or quieter than the rest)
+  const vol01 = () => S.pmute ? 0 : (PHONE_VOLUME ? 1 : st().volume / 100) * (P.duckBy || 1) * songVol();
   function duck(on){ const v = on ? .22 : 1; if ((P.duckBy || 1) === v) return; P.duckBy = v; try { applyAudio(); } catch (e) {} }   // (while Wave Assistant listens, so it hears you and not the song)
   // up to 200% when the sound engine is on (it can make the sound louder than the file); otherwise 100%
   const volMax = () => PHONE_VOLUME ? 100 : (!isIOS && st().fxEngine && !P.failed && !!(window.AudioContext || window.webkitAudioContext)) ? 200 : 100;
   function boost(on){ if (!P.lim || P.boosted === on) return; try { P.sleepGain.disconnect(); P.sleepGain.connect(on ? P.lim : P.analyser); P.boosted = on; } catch (e) {} }
+  function setMono(on){ if (!P.mono || P.isMono === on) return; try { P.analyser.disconnect(); P.analyser.connect(on ? P.mono : P.ctx.destination); P.isMono = on; } catch (e) {} }
   function applyAudio(){
     const s = st(), v = vol01();
     if (P.master) {
+      setMono(!!s.mono);
       P.master.gain.value = v <= 1 ? v * v : 2 * v - 1; boost(v > 1.001);   // (past 100% it keeps getting louder at the same rate)
       P.eq[0].gain.value = s.eqBass; P.eq[1].gain.value = s.eqMid; P.eq[2].gain.value = s.eqTreble;
       const fx = fxFor(), w = fx.reverb / 100;
@@ -3173,7 +3204,7 @@ const Player = (() => {
   // the bar at the bottom of every page, like other music apps
   function paintBar(m, force){
     const b = $('#pbar'); if (!b) return;
-    const on = !!m && !!S.settings.playerBar && !!S.user && !(P.barHidden && !playing());
+    const on = barOn(m);
     b.hidden = !on; document.body.classList.toggle('has-pbar', on);
     if (!on) { b.innerHTML = ''; b.dataset.id = ''; return; }
     const so = S.settings, fxk = String(!!P.is8d) + (plFx() ? +plFx().speed || 1 : 1) + [so.pb8d, so.pbFlow, so.pbSound, so.autoplay, so.pbAB !== false].map(Number).join('');
@@ -3186,6 +3217,7 @@ const Player = (() => {
       <button class="pb-close" data-pl-act="hidebar" aria-label="Hide the player bar">${ic('x', 14)}</button>`;
     tipBar(b);
   }
+  function barOn(m = cur()){ return !!m && !!S.settings.playerBar && !!S.user && !(P.barHidden && !playing()); }   // is the song on the bottom player right now?
   function tipBar(b){ b.querySelectorAll('button,[data-pl-act]').forEach(x => { if (x.classList.contains('pb-close')) return; const l = x.getAttribute('aria-label') || x.getAttribute('title'); if (l) x.dataset.tip = l; }); }
   // Settings → Player bar: buttons from the playlist page you can add to the bar
   function pbExtras(){
@@ -3319,7 +3351,7 @@ const Player = (() => {
     ({ toggle, next: () => next(false), prev, shuffle: toggleShuffle, repeat: cycleRepeat, mute: toggleMute,
        big: openBig, close: closeBig, sleep: sleepMenu, cast: castMenu,
        fx: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) openFx(p); },
-       hidebar: () => { P.barHidden = true; paintBar(cur(), true); },
+       hidebar: () => { P.barHidden = true; paintBar(cur(), true); try { renderGHero(); } catch (e) {} },
        flow: () => { S.settings.autoplay = !S.settings.autoplay; saveSettings(); paintBar(cur(), true); toast(S.settings.autoplay ? 'Plays the whole playlist, one song after another' : 'One song at a time: the music stops when a song ends', 2800); },
        sound: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) openSound(p); else toast('Speed & pitch is for playlists — play a playlist first'); },
        e8d: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) toggle8D(p).then?.(() => paintBar(cur(), true)); else toast('8D audio is for playlists — play a playlist first'); },
@@ -3452,7 +3484,8 @@ const Player = (() => {
     // no seekforward/seekbackward handlers: on iPhone they replace the lock screen's next/previous buttons with ±10s
   } catch (e) {}
 
-  return { start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop, remote, androidState, setSleep, duck, get ducked(){ return (P.duckBy || 1) < 1; }, abPress, abSet, get ab(){ return abOf() ? { ...P.ab } : null; },
+  return { start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop, remote, androidState, setSleep, duck, get ducked(){ return (P.duckBy || 1) < 1; }, barOn, songVol, get monoOn(){ return !!P.isMono; }, get monoNode(){ return P.mono || null; },
+    upNext(){ if (!P.order.length || P.i < 0) return null; const k = P.i < P.order.length - 1 ? P.i + 1 : 0; return P.order.length > 1 || st().repeat === 'all' ? mediaById(P.order[k]) : null; }, get sleepLeft(){ return !P.sleep ? 0 : P.sleep.end === 'song' ? -1 : Math.max(0, P.sleep.end - Date.now()); }, abPress, abSet, abClear(){ P.ab = null; paintAB(); }, get ab(){ return abOf() ? { ...P.ab } : null; },
     pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, is8D: () => !!P.is8d, soundState: () => ({ rate: els[P.active].playbackRate, keep: els[P.active].preservesPitch, shifting: !!P.shifting, ratio: P.shift ? P.shift.parameters.get('ratio').value : 1, reverb: P.wet ? Math.round(P.wet.gain.value / 1.1 * 100) : 0 }), audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, boosted: !!P.boosted }), toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
     get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
     syncSet(ids){   // the setlist was reordered or changed while it is playing
@@ -3646,7 +3679,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 45;
+const APP_VERSION = 1, BUILD = 46;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
    loaded only when a language other than English is picked. Song names, playlists and what people type are never changed. ---------- */
@@ -3930,7 +3963,7 @@ function setPage(p, sure){
   if (p === 'cinema') { if (window.WaveCinema) WaveCinema.render(); else $('#page-cinema').innerHTML = `<h1 class="page-title">Cinema</h1><div class="empty"><div class="big">${ic('film', 30)}</div><b>Cinema isn\'t installed</b>The file cinema.js is missing next to index.html. Upload it and reopen Wave.</div>`; }
   else if (window.WaveCinema) WaveCinema.leave();
 }
-$$('.nav button[data-page]').forEach(b => b.addEventListener('click', () => { if (b.dataset.page === 'playlists') { S.openPl = null; S.setView = false; S.songSearch = ''; } if (b.dataset.page === 'community') { S.cmView = 'home'; S.profEdit = false; } setPage(b.dataset.page); }));
+$$('.nav button[data-page]').forEach(b => b.addEventListener('click', () => { if (b.dataset.page === 'playlists') { S.openPl = null; S.setView = false; S.songSearch = ''; } if (b.dataset.page === 'community') { S.cmView = 'home'; S.profEdit = false; } if (b.dataset.page === 'settings') { S.setOpen = false; $('#page-settings').classList.remove('sec-open'); } setPage(b.dataset.page); }));
 function logout(){
   if (window.WaveCinema) WaveCinema.leave(true);
   if (Online.on && !DEMO) Net.signOut();
@@ -4899,6 +4932,7 @@ function openEditSong(m){
     <div class="edit-top"><div id="eIconWrap"></div><div class="links"><button class="linkbtn" id="eIconChange">Change picture</button><button class="linkbtn muted" id="eIconReset">Remove picture</button></div></div>
     <label class="f"><span>Name</span><input class="field" id="eName" maxlength="120"></label>
     <label class="f"><span>Artist</span><input class="field" id="eArtist" maxlength="120"></label>
+    <div class="f svol"><span>This song’s volume<b id="eVolV"></b></span><div class="svol-row"><input type="range" id="eVol" min="10" max="${!isIOS && S.settings.fxEngine !== false ? 200 : 100}" step="5" aria-label="This song’s volume"><button type="button" class="btn sm ghost" id="eVolReset">Reset</button></div><small>How loud this song plays next to your other songs. 100% changes nothing — turn a loud song down or a quiet one up.</small></div>
     <details class="trim" id="eTrim"${m.trim ? ' open' : ''}><summary><span>Trim</span><small id="trState">${m.trim ? 'On' : 'Off'}</small></summary>
       <div class="tr-top"><button type="button" class="tr-play" id="trPlay" aria-label="Listen">${ic('play', 16)}</button><button type="button" class="tr-nudge" id="trBack" aria-label="Move the line back one second">${ic('prev', 13)}1s</button><span id="trTime">0:00</span><button type="button" class="tr-nudge" id="trFwd" aria-label="Move the line forward one second">1s${ic('next', 13)}</button><span class="tr-keep" id="trKeep"></span></div>
       <div class="tr-strip" id="trStrip"><canvas id="trWave"></canvas><div class="tr-dim l" id="trDimL"></div><div class="tr-dim r" id="trDimR"></div><div id="trSegs"></div><div class="tr-h" id="trA"><i></i></div><div class="tr-h" id="trB"><i></i></div><div class="tr-ph" id="trPh"></div></div>
@@ -5011,13 +5045,18 @@ function openEditSong(m){
     return { trim: t.a || t.b || x.length ? t : null };
   };
   $('#eName').value = m.title; $('#eArtist').value = m.artist;
+  const vol0 = m.vol, eVol = $('#eVol'), volShow = () => { const v = +eVol.value; $('#eVolV').textContent = v + '%'; eVol.style.setProperty('--p', (v - eVol.min) / (eVol.max - eVol.min) * 100 + '%'); $('#eVolReset').hidden = v === 100; };
+  const volTry = () => { volShow(); const v = +eVol.value; if (v === 100) delete m.vol; else m.vol = v; if (Player.cur() === m) Player.applyAudio(); };   // (you hear it straight away if the song is on)
+  eVol.value = Math.min(+eVol.max, m.vol > 0 ? m.vol : 100); volShow(); eVol.oninput = volTry; $('#eVolReset').onclick = () => { eVol.value = 100; volTry(); };
+  let saved = false; { const mo = new MutationObserver(() => { if (!$('#eVol')) { mo.disconnect(); if (!saved) { if (vol0 > 0) m.vol = vol0; else delete m.vol; if (Player.cur() === m) Player.applyAudio(); } } }); mo.observe($('#modal'), { childList: true, subtree: true }); }   // (Cancel puts the volume back)
   const paint = () => { $('#eIconWrap').innerHTML = songIcon({ ...m, icon, title: $('#eName').value || m.title }).replace('<div class="qicon', '<div id="eIcon" class="qicon'); $('#eIcon').onclick = change; $('#eIconReset').hidden = !icon; };
   const change = () => pickImage((data, err) => { if (err) return toast(err); icon = data; paint(); }, { title: 'The song’s cover' });
   paint(); $('#eIconChange').onclick = change; $('#eIconReset').onclick = () => { icon = null; paint(); };
   const save = async () => {
     const tr = readTrim(); if (tr.trim) m.trim = tr.trim; else delete m.trim;
     m.title = $('#eName').value.trim() || m.title; m.artist = $('#eArtist').value.trim() || 'Unknown artist'; m.icon = icon;
-    await DB.put('media', m); closeModal();
+    { const v = +$('#eVol').value; if (v === 100 || !(v > 0)) delete m.vol; else m.vol = v; saved = true; }
+    await DB.put('media', m); closeModal(); if (Player.cur() === m) Player.applyAudio();
     renderQueue(); if ($('#page-playlists').classList.contains('on')) renderPlaylistsPage(); Player.render(true);
     toast('Saved');
   };
@@ -5121,7 +5160,7 @@ const UI = [
     { t: 'layout' },
     { t: 'sub', l: 'Tabs' },
     T('tabCinema', 'Show the Cinema tab', 'Turn off to take it out of the tab bar. Your videos are kept'),
-    T('tabCommunity', 'Show the Community tab', 'Your profile and friends'),
+    T('tabCommunity', 'Show the Community tab', 'Your profile and friends. Off until you switch it on'),
     { t: 'sub', l: 'Home screen' },
     T('greetCaps', 'Greeting in capitals'), T('showDate', 'Show date'), T('showTime', 'Show time'), T('clock24', '24-hour clock'), T('showSeconds', 'Show seconds')]},
   { id: 'startup', g: 'Start-up', icon: 'spark', items: [
@@ -5138,6 +5177,7 @@ const UI = [
     Object.defineProperties(R('volume', 'Volume', 0, 100, '%'), { max: { get: () => Player.volMax(), enumerable: true }, s: { get: () => Player.volMax() > 100 ? 'Past 100% turns quiet songs up — all the way to 200%' : '', enumerable: true }, when: { value: () => !PHONE_VOLUME, enumerable: true } }),
     { t: 'info', l: 'Volume follows your phone’s volume buttons and slider.', when: () => PHONE_VOLUME },
     T('autoplay', 'Play the next song automatically'),
+    { ...T('mono', 'Mono audio', 'Left and right are mixed together, so both ears get the whole song — for one earbud, or songs that only play on one side'), when: st => !isIOS && st.fxEngine !== false },
     { ...R('crossfade', 'Crossfade', 0, 12, ' s', 'Blends the end of one song into the next. 0 turns it off'), when: () => CAN_SET_VOLUME || !isIOS },
     { ...T('smoothPause', 'Smooth play & pause', 'Fades in and out instead of cutting'), when: () => CAN_SET_VOLUME || !isIOS },
     T('prevRestarts', 'Previous restarts the song first', 'After 3 seconds, Previous jumps to the start'),
@@ -5799,13 +5839,13 @@ document.addEventListener('click', e => {
   if (pb && 'ResizeObserver' in window) new ResizeObserver(setH).observe(pb); }   // (the select bar sits just above the player bar)
 function renderGHero(){
   const box = $('#gHero'); if (!box || !isGlass() || !S.user) { gHeroKey = ''; return; }
-  const m = Player.cur(), pls = sortedPls(), songs = S.media.length, on = !!m && Player.isPlaying();
+  const m0 = Player.cur(), pls = sortedPls(), songs = S.media.length, on = !!m0 && Player.isPlaying(), m = m0 && (on || Player.barOn()) ? m0 : null;   // (a paused song that isn't on the bottom player any more is not shown here either)
   const key = [m?.id, m?.title, m?.artist, m?.icon ? m.icon.length + m.icon.slice(-32) : '', on, songs, pls.length, pls.slice(0, 3).map(p => p.id + p.updated + (p.icon ? p.icon.size : '')).join()].join('|'); if (key === gHeroKey) return; gHeroKey = key;
   const top = pls.find(p => p.songs.some(mediaById));
   const stat = [songs ? plural(songs, 'song') : 'No songs yet', pls.length ? plural(pls.length, 'playlist') : ''].filter(Boolean).join(' · ');
   const right = m ? `<div class="gh-np" data-gh="big" role="button" tabindex="0" aria-label="Open big view">${songIcon(m)}<small>${on ? 'Now playing' : 'Paused'}</small><b>${esc(m.title)}</b><span>${esc(m.artist)}</span></div>`
     : pls.length ? `<div class="gh-stack" aria-hidden="true">${pls.slice(0, 3).reverse().map(p => plIcon(p, 'gs-c')).join('')}</div>` : '';
-  box.innerHTML = `<p class="gh-sub">${stat}</p><div class="gh-btns">${m ? `<button class="btn primary" data-gh="toggle">${ic(on ? 'pause' : 'play', 18)}${on ? 'Pause' : 'Resume'}</button>` : top ? `<button class="btn primary" data-gh="play" data-id="${top.id}">${ic('play', 18)}Play ${esc(top.name)}</button>` : ''}
+  box.innerHTML = `<p class="gh-sub">${stat}</p><div class="gh-btns">${m ? `<button class="btn primary" data-gh="toggle">${ic(on ? 'pause' : 'play', 18)}${on ? 'Pause' : 'Resume'}</button>` : top ? `<button class="btn primary" data-gh="play" data-id="${top.id}">${ic('play', 18)}<span class="gh-pl">Play ${esc(top.name)}</span></button>` : ''}
 </div>${right}`;
 }
 function renderGHome(){
@@ -5838,6 +5878,7 @@ function renderSettings(){
   $('#setNav').innerHTML = glass ? glassSetNav() : visibleUI().map(g => `<button data-jump="${g.id}">${ic(g.icon, 16)}${esc(g.g)}</button>`).join('') + supportLink('set-sup');
   $('#setList').innerHTML = visibleUI().map(g => `<section class="group glass" id="set-${g.id}"><h4>${ic(g.icon, 19)}${esc(g.g)}</h4>${g.items.map(ctrlHTML).join('')}</section>`).join('');
   if (glass) showSetGroup(S.setCur, true);
+  $('#page-settings').classList.toggle('sec-open', !!S.setOpen);   // (phones: the list of sections first, then one section)
   paintAvatar(); paintBgPreview(); updateUndo(); paintKeys();
   try { renderWrapped(); } catch (e) {}
 }
@@ -5856,7 +5897,8 @@ function setSetting(k, v){
   saveSettings(); applySettings(); updateUndo();
   if (k === 'volume') Player.setVolume(v);
   if (['songDensity', 'nowPlayingBanner'].includes(k)) renderPlaylistsPage();
-  if (k === 'playerBar' || /^pb(8d|Flow|Sound|AB)$/.test(k)) Player.render(true);
+  if (k === 'playerBar' || /^pb(8d|Flow|Sound|AB)$/.test(k)) { Player.render(true); if (k === 'playerBar') { try { renderGHero(); } catch (e) {} } }
+  if (k === 'mono') Player.applyAudio();
   if (k === 'theme') { renderGHome(); Player.render(true); }
   if (/^assist(On|Wake|Sure)$/.test(k)) { Assist.paintBtn(); Assist.syncWake(); }
   if (k === 'autoStart' || k === 'autoStartAs') syncAutoStart();
@@ -5866,7 +5908,7 @@ function setSetting(k, v){
   if (k === 'cursorSize' || k === 'cursorPoint') applyCursor();
   if (['cursorFx', 'cursorFxColor', 'cursorFxSize', 'accent'].includes(k)) CurFx.apply();
 }
-$('#setNav').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (b && isGlass()) { showSetGroup(b.dataset.jump); return; } if (b) $('#set-' + b.dataset.jump).scrollIntoView({ behavior: S.settings.reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
+$('#setNav').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (b && isGlass()) { showSetGroup(b.dataset.jump); S.setOpen = true; $('#page-settings').classList.add('sec-open'); return; } if (b) $('#set-' + b.dataset.jump).scrollIntoView({ behavior: S.settings.reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
 const list = $('#setList');
 list.addEventListener('input', e => {
   const r = e.target.closest('[data-range]'), c = e.target.closest('[data-color]');
@@ -5878,7 +5920,7 @@ list.addEventListener('change', e => {
   if (e.target.matches('[data-lang]')) { setSetting('lang', e.target.value); Lang.set(e.target.value); }
 });   // (shows “Use the accent” once you've picked a colour)
 list.addEventListener('click', e => {
-  const tp = e.target.closest('[data-theme-pick]'); if (tp) { const t = tp.dataset.themePick; if (S.settings.theme !== t) { pickTheme(t); S.setCur = 'themes'; rerenderKeepScroll(); toast(t === 'glass' ? 'Glass theme on — everything works the same, it just looks new' : t === 'obsidian' ? 'Obsidian theme on' : t === 'sakura' ? 'Sakura theme on' : 'Back to the OG look'); } return; }
+  const tp = e.target.closest('[data-theme-pick]'); if (tp) { const t = tp.dataset.themePick; if (S.settings.theme !== t) { pickTheme(t); S.setCur = 'themes'; S.setOpen = true; rerenderKeepScroll(); toast(t === 'glass' ? 'Glass theme on — everything works the same, it just looks new' : t === 'obsidian' ? 'Obsidian theme on' : t === 'sakura' ? 'Sakura theme on' : 'Back to the OG look'); } return; }
   const kb = e.target.closest('[data-kb]'); if (kb) { capturing = capturing === kb.dataset.kb ? null : kb.dataset.kb; paintKeys(); return; }
   const hm = e.target.closest('[data-hbmove]'); if (hm) { const [id, d] = hm.dataset.hbmove.split(':'), ord = homeOrder(), i = ord.indexOf(id), j = i + +d; if (i >= 0 && j >= 0 && j < ord.length) { [ord[i], ord[j]] = [ord[j], ord[i]]; S.settings.homeOrder = ord; saveSettings(); applyLayout(); rerenderKeepScroll(); } return; }
   const hs = e.target.closest('[data-hbset]'); if (hs) { const [what, id] = hs.dataset.hbset.split(':'), key = what === 'size' ? 'homeHalf' : 'homeHide'; S.settings[key] = { ...(S.settings[key] || {}), [id]: !(S.settings[key] || {})[id] }; saveSettings(); applyLayout(); rerenderKeepScroll(); return; }
@@ -5935,6 +5977,7 @@ document.addEventListener('click', async e => {
     case 'copyLog': copyLog(); break;
     case 'viewLog': viewLog(); break;
     case 'credits': openCredits(); break;
+    case 'setBack': S.setOpen = false; $('#page-settings').classList.remove('sec-open'); break;
     case 'setClose': setPage(S.lastPage && S.lastPage !== 'settings' ? S.lastPage : 'home'); break;
     case 'bgUpload': $('#bgIn').click(); break;
     case 'bgRemove': await DB.del('kv', 'bg'); if (bgURL) URL.revokeObjectURL(bgURL); bgURL = null; setSetting('bgImage', false); paintBgPreview(); toast('Background removed'); break;
@@ -6687,12 +6730,12 @@ const Assist = (() => {
   }
   try { if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', () => { if ($('#voiceDrop') && !$('#voiceDrop.open')) rerenderKeepScroll(); }); } catch (e) {}
   // the pill at the top: big and moving while Wave is listening, then what it heard and what it did
-  const LISTEN_MS = 7000;
+  const LISTEN_MS = 10000;   // you have ten seconds to say what you want
   function pill(kind, text, ms){
     let el = $('#asPill'); if (!el) { el = document.createElement('div'); el.id = 'asPill'; el.setAttribute('role', 'status'); $('#app').appendChild(el); }
     clearTimeout(pillT); if (!kind) { el.classList.remove('on'); document.body.classList.remove('as-pill'); return; }
     el.dataset.k = kind; document.body.classList.add('as-pill');
-    el.innerHTML = kind === 'listening' ? `<span class="ap-ic">${ic('mic', 18)}</span><span class="ap-bars"><i></i><i></i><i></i><i></i><i></i></span><span>${esc(text)}</span><i class="ap-time" style="animation-duration:${ms || LISTEN_MS}ms"></i>` : `<span class="ap-ic">${ic('mic', 16)}</span><span>${esc(text)}</span>`;
+    el.innerHTML = kind === 'listening' ? `<span class="ap-ic">${ic('mic', 18)}</span><span class="ap-bars"><i></i><i></i><i></i><i></i><i></i></span><span>${esc(text)}</span>` : `<span class="ap-ic">${ic('mic', 16)}</span><span>${esc(text)}</span>`;
     el.classList.add('on');
     if (ms) pillT = setTimeout(() => { el.classList.remove('on'); document.body.classList.remove('as-pill'); }, ms);
   }
@@ -6710,10 +6753,10 @@ const Assist = (() => {
   }
   function hearEnd(miss){
     const was = hearing; hearing = false; clearTimeout(hearT); Player.duck(false); paintBtn();
-    if (miss && was) { chime(true); pill('bad', 'Didn’t catch that — say “Hey Wave” again', 2800); }
+    if (miss && was) { chime(true); pill('bad', 'I didn’t hear you — say “Hey Wave” to try again', 3400); if (S.settings.assistTalk !== false) speak('I didn’t hear you.'); }
   }
   function reply(text, ok = true){
-    lastReply = text; const r = $('#asReply'); if (r) { r.hidden = false; r.textContent = text; r.classList.toggle('bad', !ok); }
+    lastReply = text; const r = $('#asReply'); if (r) { r.hidden = false; r.textContent = text; r.classList.toggle('bad', !ok); if (pendingBtn) { const b = document.createElement('button'), f = pendingBtn[1]; b.type = 'button'; b.className = 'btn sm primary as-go'; b.textContent = pendingBtn[0]; b.onclick = f; r.appendChild(b); } } pendingBtn = null;
     if ($('#asPill.on')) pill(ok ? 'done' : 'bad', text, 3200);
     else if (!$('#assist.on')) toast(text, 2600, 'assist');
     if (fromVoice) speak(text);
@@ -6725,13 +6768,14 @@ const Assist = (() => {
   const ENV_WORDS = [[/ocean|sea|beach|water|moon/, 'ocean'], [/forest|woods|trees|firefl/, 'forest'], [/meadow|outside|field|sunset|grass/, 'meadow'], [/black|dark|blank/, 'black']];
   const PAGES = { home: 'home', playlists: 'playlists', playlist: 'playlists', cinema: 'cinema', videos: 'cinema', community: 'community', friends: 'community', settings: 'settings', usage: 'usage', stats: 'usage' };
   function run(raw, voice, quiet){
-    fromVoice = !!voice;
-    let q = norm(raw).replace(/^(hey|hi|ok|okay|yo) wave\b ?/, '').replace(/^wave\b ?/, '').replace(/\b(please|for me|can you|could you|would you|i want to|i wanna|lets|let s)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    fromVoice = !!voice; rawText = String(raw || '').trim();
+    let q = norm(raw).replace(/^(hey|hi|ok|okay|yo) wave\b ?/, '').replace(/^wave\b ?/, '').replace(/^((please|can you|could you|would you|will you|i want you to|i need you to|id like you to|i want to|i wanna|i need to|id like to|lets|go ahead and|just) )+/, '').replace(/( (please|for me|thanks|thank you))+$/, '').replace(/\s+/g, ' ').trim();
+    const q0 = norm(raw).replace(/^(hey|hi|ok|okay|yo) wave\b ?/, '').trim();   // (what was said, before “can you…” and the like were taken off the front)
     if (!q) return quiet ? false : reply('I’m listening — try “play my most listened song”.', false);
     const m = Player.cur();
-    let done = false; const R2 = (re, f) => { if (!done && q.match(re)) { done = true; f(q.match(re)); } };
+    let done = false, notFound = ''; const R2 = (re, f) => { if (!done && q.match(re)) { done = true; f(q.match(re)); } };
     R2(/^(help|what can you do|what do you do|commands|what can i say)$/, () => { open(); const h = $('#asHelp'); if (h) h.open = true; reply('Here’s what you can say'); });
-    R2(/\b(most (listened|played)|top|favou?rite|number one)\b.*\b(song|track|tune)\b|\b(song|track) i (listen|play)(ed)? (to )?(the )?most\b/, () => { const id = mostPlayed(); const s = id && mediaById(id); if (!s) return reply('Play some songs first — then I’ll know your favourite', false); playSong(s, 'Playing your most listened song,'); });
+    R2(/^(?!(what|whats|which|who|whos|tell me|do you know|name|how)\b).*(\b(most (listened|played)|top|favou?rite|number one)\b.*\b(song|track|tune)\b|\b(song|track) i (listen|play)(ed)? (to )?(the )?most\b)/, () => { const id = mostPlayed(); const s = id && mediaById(id); if (!s) return reply('Play some songs first — then I’ll know your favourite', false); playSong(s, 'Playing your most listened song,'); });
     R2(/^(pause|stop|hold on|wait|stop the music|pause the music|pause the song|pause it|stop it)$/, () => { if (!m) return reply('Nothing is playing', false); Player.pause(); reply('Paused'); });
     R2(/^(resume|continue|unpause|keep playing|play|play music|play the music|start|start the music|go)$/, () => { if (m) { Player.play(); reply('Playing'); } else shuffleAll(); });
     R2(/^(next|skip|next song|next track|skip this|skip it|skip this song|skip song|play the next song)$/, () => { if (!m) return reply('Nothing is playing', false); Player.next(); reply('Next song'); });
@@ -6769,7 +6813,7 @@ const Assist = (() => {
     R2(/^(stop listening|go to sleep wave|turn off hey wave)$/, () => { setSetting('assistWake', false); reply('Okay — I’ve stopped listening for “Hey Wave”'); });
     R2(/^(never ?mind|cancel|nothing|close)$/, () => { close(); pill(null); });
     R2(/^(leave|exit|close|stop|end|quit) (the )?(resting|rest|relax|sleep) mode$/, () => { Rest.close(); reply('Back to Wave'); });
-    R2(/\b(resting|rest|relax|relaxing|sleep|chill) mode\b|^(rest|relax|go to sleep)$/, () => { const e = (ENV_WORDS.find(([re]) => re.test(q)) || [])[1]; Rest.open(e); reply('Resting mode'); });
+    R2(/^(?!(what|whats|how|explain|tell me|why|is|does)\b).*\b(resting|rest|relax|relaxing|sleep|chill) mode\b|^(rest|relax|go to sleep)$/, () => { const e = (ENV_WORDS.find(([re]) => re.test(q)) || [])[1]; Rest.open(e); reply('Resting mode'); });
     R2(/^(open|go to|show|show me|take me to) (the |my )?(home|playlists?|cinema|videos|community|friends|settings|usage|stats)( page| tab)?$/, x => { const p = PAGES[x[3]]; close(); if (p === 'usage') openSetAt('usage'); else setPage(p); reply(`Opening ${x[3]}`); });
     R2(/^(go home|home)$/, () => { close(); setPage('home'); reply('Home'); });
     R2(/^(open |turn on |start )?(the )?widget( mode)?$/, () => { if (!Widget.available) return reply('Widget mode is in the computer app', false); Widget.toggle(); reply('Widget mode'); });
@@ -6781,24 +6825,294 @@ const Assist = (() => {
       if (p && (isPl || !s || score(name, p.name) >= score(name, s.title))) return x[1] === 'open' ? (close(), S.openPl = p.id, S.setView = false, setPage('playlists'), reply(`Opening “${p.name}”`)) : playPl(p, shuffle);
       if (s) return playSong(s);
       const a = byArtist(name); if (a) { Player.start(a.map(x => x.id), { type: 'mix', id: 'assist', name: a[0].artist }); return reply(`Playing songs by ${a[0].artist}`); }
-      reply(`I couldn’t find “${name}” in your music`, false); });
-    if (!done && !quiet) reply('I can’t do that yet. Try “play my most listened song”, “next”, or “volume 50”.', false);
+      done = false; notFound = name; });   // (not a song or playlist: maybe it's a question or a part of Wave — see “understand” below)
+    if (!done) { try { done = !!understand(q, q0); } catch (e) { done = false; } }
+    if (!done && !quiet) reply(notFound && /^(play|shuffle|put on|start) /.test(q) ? `I couldn’t find “${notFound}” in your music` : 'I’m not sure about that one. I can play your music, change any setting by its name, and answer questions about Wave — say “help” for examples.', false);
     return done;
+  }
+  /* ----- Things said in your own words (build 46) -----
+     When what you said isn't one of the exact commands above, Wave works it out, in this order:
+       1. your music and your listening — "how much time is left", "what's next", "how long did I listen today";
+       2. any switch, slider, choice or colour in Settings, by its name — "turn on mono audio", "set crossfade to 5",
+          "is autoplay on", "make the accent colour red";
+       3. any part of Wave, by its name — "open appearance", "where do I change the font";
+       4. questions about Wave itself — how it works, the terms, donating, who made it, what it can and can't do. The
+          answers are written from the same text as the How it works, Terms and Credits boxes;
+       5. a song, playlist or artist it recognises in what you said.
+     Everything is worked out here, on your device: Wave doesn't send what you say anywhere, and it only knows Wave and
+     your music — it can't look things up on the internet. */
+  const LINKS = { donate: 'https://cash.app/$pcxclipz', discord: 'https://discord.gg/nFFr3zE9Dg' };
+  let pendingBtn = null;   // a button shown under the answer in the assistant's box
+  const visit = url => { try { if (window.WaveAndroid) { const l = document.createElement('a'); l.href = url; l.target = '_blank'; l.rel = 'noopener noreferrer'; document.body.appendChild(l); l.click(); l.remove(); } else window.open(url, '_blank', 'noopener'); } catch (e) {} };   // (on Android a link is the way out to the browser, like the Donate button)
+  // a link opens straight away when you asked out loud or said "open…"; otherwise the answer gets a button for it
+  const link = (q, url, label) => { if (fromVoice || /^(open|join|take me|go to|launch|bring me|donate|let me donate)\b/.test(q)) visit(url); else pendingBtn = [label, () => visit(url)]; };
+  const secsText = s => { s = Math.round(s); const hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60); return hh ? plural(hh, 'hour') + (mm ? ' and ' + plural(mm, 'minute') : '') : mm ? plural(mm, 'minute') : s > 0 ? 'less than a minute' : 'no time at all'; };
+  const statDays = () => (Stats.data && Stats.data.days) || {};
+  function period(q){ const back = n => { const x = new Date(); x.setDate(x.getDate() - n); return dayKey(x); };
+    if (/\byesterday\b/.test(q)) return ['yesterday', k => k === back(1)];
+    if (/\b(week|7 days|seven days)\b/.test(q)) return ['in the last 7 days', k => k > back(7)];
+    if (/\b(month|30 days|thirty days)\b/.test(q)) return ['in the last 30 days', k => k > back(30)];
+    if (/\b(year|all time|ever|in total|altogether|overall|so far|in all)\b/.test(q)) return ['in all', () => true];
+    return ['today', k => k === dayKey()]; }
+  const sumDays = (pick, f) => Object.entries(statDays()).reduce((n, [k, d]) => pick(k) ? n + (+f(d) || 0) : n, 0);
+  function topOf(pick, field){ const t = {}, names = {}; for (const [k, d] of Object.entries(statDays())) { if (!pick(k)) continue; const o = d[field] || {}; for (const id in o) { t[id] = (t[id] || 0) + (field === 'artists' ? +o[id] || 0 : +o[id].s || 0); if (o[id] && o[id].t) names[id] = o[id]; } } const e = Object.entries(t).sort((a, b) => b[1] - a[1])[0]; return e ? { id: e[0], secs: e[1], info: names[e[0]] } : null; }
+  const playsOf = id => Object.values(statDays()).reduce((n, d) => n + ((d.songs && d.songs[id] && +d.songs[id].p) || 0), 0);
+  const COLORS = { red: '#ef4444', blue: '#3b82f6', green: '#22c55e', pink: '#f472b6', purple: '#a855f7', violet: '#8b5cf6', orange: '#fb923c', yellow: '#facc15', gold: '#eab308', white: '#ffffff', black: '#000000', teal: '#14b8a6', cyan: '#22d3ee', gray: '#9ca3af', grey: '#9ca3af', brown: '#92400e', lime: '#84cc16', magenta: '#d946ef', turquoise: '#2dd4bf', navy: '#1e3a8a', maroon: '#7f1d1d' };
+  // ---- Settings by name ----
+  const ctrlWords = o => norm(String(o.l || '').replace(/&/g, ' and '));
+  const ALIAS = [[/^(the )?(community|friends)( tab| page)?$/, 'tabCommunity'], [/^(the )?cinema( tab| page)?$/, 'tabCinema'], [/^(the )?(player bar|bottom player|bottom bar|play bar|mini player bar)$/, 'playerBar'],
+    [/^(auto ?play|autoplay next|play next automatically)$/, 'autoplay'], [/^mono( audio| sound| mode)?$/, 'mono'], [/^(all )?notifications?$/, 'notify'], [/^(hey wave|the wake word|wake word|listening for hey wave)$/, 'assistWake'],
+    [/^(talk(ing)? back|your voice|speaking|voice replies|voice answers|spoken answers)$/, 'assistTalk'], [/^(the )?bass$/, 'eqBass'], [/^(the )?(treble|highs)$/, 'eqTreble'], [/^(the )?(mids?|middle)$/, 'eqMid'], [/^(the )?cross ?fade$/, 'crossfade'],
+    [/^(start(ing)? with (the |my )?(pc|computer|windows)|auto ?start|launch (at|on) start ?up|open (at|on) start ?up|start ?up launch)$/, 'autoStart'], [/^(the )?discord( status| rpc| presence| rich presence)?$/, 'rpcOn'], [/^(the )?(equali[sz]er|eq)( preset)?$/, 'eqPreset'],
+    [/^(the )?(playback |song |music )?speed$/, 'speed'], [/^(the )?(falling effect|what falls)$/, 'fallFx'], [/^(the )?(black ?hole)$/, 'bhOn'], [/^(the )?(start ?up|boot|intro) (animation|video)$/, 'bootOn'], [/^(the )?(accent|main|theme) colou?r$/, 'accent'], [/^(the )?background colou?r$/, 'bgColor'], [/^(the )?text colou?r$/, 'textColor'],
+    [/^(the )?(date)$/, 'showDate'], [/^(the )?(clock|time)$/, 'showTime'], [/^(the )?seconds$/, 'showSeconds'], [/^(24 hour|twenty four hour|military) (clock|time)$/, 'clock24'], [/^(the )?(fps|frame rate)( counter)?$/, 'showFps'], [/^(the )?(key ?board )?shortcuts?$/, 'keysOn'], [/^(song )?notes$/, 'notesShow'], [/^(the )?(a b|ab)( repeat)?( button)?$/, 'pbAB'], [/^(the )?(interface|text|ui|font) size$/, 'fontScale'], [/^(the )?(corners?|roundness|rounded corners)$/, 'radius'], [/^(the )?blur$/, ['blur', 'panelBlur']], [/^(the )?(smooth (play|pause)|fade)$/, 'smoothPause']];
+  const PRI = ['playback', 'appearance', 'pbar', 'notify', 'assistant', 'fall', 'desktop', 'discord', 'keys', 'startup', 'rest', 'notes', 'background', 'performance', 'blackhole'];
+  let ctrlAll = false;   // (true while looking for a setting that exists but isn't offered right now)
+  function ctrls(){ const out = []; for (const g of (ctrlAll ? UI : visibleUI())) for (const o of g.items) { if (!o || !o.k || !o.l || !['toggle', 'range', 'seg', 'tiles', 'color'].includes(o.t)) continue; if (!ctrlAll) { try { if (o.when && !o.when(S.settings)) continue; } catch (e) { continue; } } out.push({ o, g }); } return out; }
+  const hiddenCtrl = name => { ctrlAll = true; let c = null; try { c = findCtrl(name); } catch (e) {} ctrlAll = false; return c; };
+  function findCtrl(name, types, min){
+    const full = norm(name).replace(/^(the|my|a|an) /, '').trim(); name = full.replace(/ (setting|option|switch|toggle|slider|feature|mode)$/, '').trim(); if (!name) return null;
+    const all = ctrls().filter(c => !types || types.includes(c.o.t)), al = ALIAS.find(([re]) => re.test(name)); if (al) { const c = [].concat(al[1]).map(k => all.find(c => c.o.k === k)).find(Boolean); if (c) return c; }
+    let best = null, b = 0; for (const c of all) { const w = ctrlWords(c.o), gw = norm(c.g.g); let s = Math.max(score(name, w), score(full, w), score(name, gw + ' ' + w) * .97, score(name, w + ' ' + gw) * .97, score(name, w.replace(/^(show|use|play|keep|turn off|open) (the )?/, '')) * .98);
+      s -= Math.max(0, PRI.indexOf(c.g.id)) * .002; if (s > b) { b = s; best = c; } }
+    return b >= (min || .56) ? best : null; }
+  const ctrlValue = o => { const v = S.settings[o.k]; if (o.t === 'toggle') return v ? 'on' : 'off'; if (o.t === 'range') return v + (o.u || ''); if (o.t === 'seg' || o.t === 'tiles') { const e = (o.opts || []).find(x => String(x[0]) === String(v)); return e ? String(e[1]) : String(v); } return String(v); };
+  const ctrlLabel = o => String(o.l).replace(/[“”]/g, '');
+  function setCtrl(c, v){ const o = c.o; setSetting(o.k, v); if (o.k === 'lang') { try { Lang.set(v); } catch (e) {} } if ($('#page-settings.on')) { try { rerenderKeepScroll(); } catch (e) {} } if (o.k === 'resume' && !v && S.user) store.del('resume.' + S.user);
+    return reply(`${ctrlLabel(o)}: ${ctrlValue(o)}${o.reload ? ' — restart Wave to apply it' : ''}`); }
+  function rangeTo(c, word){ const o = c.o, min = +o.min, max = +(typeof o.max === 'number' ? o.max : o.max), cur = +S.settings[o.k] || 0, step = Math.max(+o.step || 1, Math.round((max - min) / 10));
+    word = String(word || '').replace(/\b(percent|seconds?|secs?|minutes?|pixels?|px|db|decibels?|times|x)\b/g, '').trim();
+    let v = /^(max|maximum|full|highest|all the way( up)?|the most)$/.test(word) ? max : /^(min|minimum|lowest|zero|nothing|none|off|all the way down|the least)$/.test(word) ? min : /^(up|more|higher|increase)$/.test(word) ? cur + step : /^(down|less|lower|decrease)$/.test(word) ? cur - step : /^minus /.test(word) ? -num(word.slice(6)) : num(word);
+    if (!isFinite(v)) return reply(`Say a number for ${ctrlLabel(o)} — it goes from ${min} to ${max}`, false);
+    if (o.k === 'volume') { Player.setVolume(v); return reply(`Volume ${S.settings.volume}%`); }
+    return setCtrl(c, clamp(Math.round(v / (+o.step || 1)) * (+o.step || 1), min, max)); }
+  function choiceTo(c, word){ const o = c.o, opts = o.opts || []; let best = null, b = 0; for (const e of opts) { const s = Math.max(score(word, String(e[1])), norm(String(e[0])) === norm(word) ? 1 : 0); if (s > b) { b = s; best = e; } }
+    if (!best || b < .5) return reply(`${ctrlLabel(o)} can be ${opts.map(e => String(e[1])).join(', ')}`, false); return setCtrl(c, best[0]); }
+  function colorTo(c, word){ const w = norm(word).replace(/ /g, ''), hex = COLORS[w] || (/^#?[0-9a-f]{6}$/.test(String(word).trim().toLowerCase()) ? '#' + String(word).trim().toLowerCase().replace('#', '') : null);
+    if (!hex) return reply('Say a colour like red, blue, pink, purple, green, orange, white or black', false); if (c.o.k === 'textColor') setSetting('autoText', false); return setCtrl(c, hex); }
+  function settingsTalk(q){
+    let x;
+    // "turn on X" / "turn X off" / "enable X" / "hide X" …
+    if ((x = q.match(/^(?:turn|switch|put) (on|off) (.+)$/)) || (x = q.match(/^(?:turn|switch|put) (.+) (on|off)$/)) && (x = [0, x[2], x[1]]) || (x = q.match(/^(enable|activate|show|use|start using|bring back|unhide) (.+)$/)) && (x = [0, 'on', x[2]]) || (x = q.match(/^(disable|deactivate|hide|stop using|dont use|dont show|get rid of|remove|no more) (.+)$/)) && (x = [0, 'off', x[2]])) {
+      const on = x[1] === 'on', c = findCtrl(x[2], ['toggle']);
+      if (c) { if (c.o.k === 'assistOn' && !on) return reply('I’ll stay — you can hide my button in Settings → Wave Assistant'), true; setCtrl(c, c.o.k === 'noGlow' ? !on : on); return true; }
+      const r = findCtrl(x[2], ['range']); if (r && !on) { rangeTo(r, 'min'); return true; }
+      const hid = !r && hiddenCtrl(x[2]); if (hid && hid.o.t === 'toggle') { reply(`${ctrlLabel(hid.o)} isn’t available right now — it depends on the theme or the device you’re using`, false); return true; }
+    }
+    // "set X to Y" / "change X to Y" / "make X Y" / "X to Y"
+    if ((x = q.match(/^(?:set|change|put|switch|make|turn) (.+?) (?:to|at|as|into) (.+)$/)) || (x = q.match(/^(.+?) (?:to|at) (.+)$/)) || (x = q.match(/^(?:set|change|make) (.+?) (max|maximum|min|minimum|higher|lower|more|less|up|down)$/))) {
+      const c = findCtrl(x[1]); if (c) { const t = c.o.t; if (t === 'toggle') { const on = /^(on|yes|true|enabled?|show|visible)$/.test(x[2]), off = /^(off|no|false|disabled?|hide|hidden)$/.test(x[2]); if (on || off) { setCtrl(c, on); return true; } } else if (t === 'range') { rangeTo(c, x[2]); return true; } else if (t === 'color') { colorTo(c, x[2]); return true; } else { choiceTo(c, x[2]); return true; } }
+    }
+    if ((x = q.match(new RegExp('^(?:make|turn|set|change|paint) (.+?) (?:colou?r )?(' + Object.keys(COLORS).join('|') + ')$')))) { const c = findCtrl(x[1], ['color']) || findCtrl(x[1] + ' color', ['color']); if (c) { colorTo(c, x[2]); return true; } }
+    // "more bass" / "less blur" / "increase the crossfade" / "bass up"
+    if ((x = q.match(/^(more|less|increase|decrease|raise|lower|turn up|turn down|boost|reduce) (.+)$/)) || (x = q.match(/^(.+) (up|down)$/)) && (x = [0, x[2], x[1]])) { const c = findCtrl(x[2], ['range']); if (c && c.o.k !== 'volume') { rangeTo(c, /^(more|increase|raise|turn up|boost|up)$/.test(x[1]) ? 'up' : 'down'); return true; } }
+    // "is X on" / "what is X set to" / "whats my X"
+    if ((x = q.match(/^is (.+?) (on|off|enabled|disabled|turned on|turned off|showing|hidden)$/)) || (x = q.match(/^(?:what is|whats|what s|how (?:much|high|low|fast|big) is)(?: the| my)? (.+?) (?:set to|set at|at|on)$/))) { const c = findCtrl(x[1]); if (c) { reply(`${ctrlLabel(c.o)} is ${ctrlValue(c.o)}`); return true; } }
+    if ((x = q.match(/^(?:what is|whats|what s|how (?:much|high|low|fast|big) is)(?: the| my)? (.+)$/))) { const c = findCtrl(x[1], ['range', 'seg', 'tiles', 'color'], .8); if (c) { if (!/^(what is|whats|what s) (the|my) /.test(q) && wikiTalk(q)) return true; reply(`${ctrlLabel(c.o)} is ${ctrlValue(c.o)}`); return true; } }
+    return false;
+  }
+  // ---- Parts of Wave by name ----
+  const AREAS = [[/^(the )?(big view|big player|full ?screen( player)?|now playing( screen)?|expand(ed)? (view|player))$/, () => { if (!Player.cur()) return reply('Play a song first', false); close(); Player.openBig(); reply('Big view'); }],
+    [/^(the )?(terms|terms of service|terms and conditions|tos|rules)$/, () => { close(); openTerms(); reply('Here are the Terms'); }], [/^(the )?(how it works|guide|tutorial|instructions|help page)$/, () => { close(); openHow(); reply('Here’s how Wave works'); }], [/^(the )?credits$/, () => { close(); openCredits(); reply('Here are the credits'); }],
+    [/^(my )?(profile|my profile page)$/, () => { close(); S.cmView = 'me'; setPage('community'); reply('Your profile'); }], [/^(the )?(notes|song notes|my notes)$/, () => { const s = Player.cur(); if (!s) return reply('Play a song to see its notes', false); close(); Notes.open(s); reply('Notes for this song'); }],
+    [/^(the )?(sleep timer)( menu)?$/, () => { close(); Player.sleepMenu(); reply('Sleep timer'); }], [/^(the )?(donate|donation)( page| link| button)?$/, () => { visit(LINKS.donate); reply('Opening Cash App — thank you!'); }], [/^(the )?discord( server| invite| link)?$/, () => { visit(LINKS.discord); reply('Opening the Discord server'); }],
+    [/^(the )?(website|site|download page|downloads)$/, () => { visit('https://evillightskin.github.io/Wave/'); reply('Opening the Wave website'); }]];
+  function areaTalk(q){
+    const x = q.match(/^(?:open|go to|show|show me|take me to|bring up|pull up|launch|see|view|i want to see|where is|where are|where s|wheres|find)(?: the| my)? (.+?)(?: page| tab| settings?| section| screen| menu| options)?$/); if (!x) return false;
+    const name = x[1].trim(), a = AREAS.find(([re]) => re.test(name)); if (a) { a[1](); return true; }
+    let best = null, b = 0; for (const g of visibleUI()) { const s = Math.max(score(name, g.g), score(name.replace(/ settings?$/, ''), g.g)); if (s > b) { b = s; best = g; } }
+    if (best && b >= .6) { close(); openSetAt(best.id); reply(`Settings → ${best.g}`); return true; }
+    const c = findCtrl(name); if (c) { close(); openSetAt(c.g.id); reply(`${ctrlLabel(c.o)} is in Settings → ${c.g.g}`); return true; }
+    return false;
+  }
+  // "where/how do I change X" → the place in Settings that has it
+  function whereTalk(q){
+    const x = q.match(/^(?:where|how) (?:do|can|would|should) (?:i|you|we) (?:change|set|turn (?:on|off)|switch|adjust|edit|pick|choose|find|get to|customi[sz]e|enable|disable|use|hide|show) (?:the |my |a |an )?(.+?)(?: setting| option)?$/) || q.match(/^where (?:is|are|s)(?: the| my)? (.+?)(?: setting| option)s?$/); if (!x) return false;
+    if (/^(background|theme|themes|look|font|fonts|language|name|user ?name|password|voice|profile|picture|colou?rs?)$/.test(x[1])) return false;   // (these have a fuller answer further down)
+    const c = findCtrl(x[1]); if (!c) return false; close(); openSetAt(c.g.id); reply(`${ctrlLabel(c.o)} is in Settings → ${c.g.g} — it’s ${ctrlValue(c.o)} right now. Or just tell me what to set it to.`); return true;
+  }
+  // ---- Your music and your listening ----
+  let rawText = '';   // what was typed or heard, capitals and all (for names)
+  function musicTalk(q){
+    const m = Player.cur(), has = re => re.test(q), np = () => reply('Nothing is playing right now', false); let x;
+    if (has(/\b(whats|what is|what s|which (song|one) is|what song is|what plays|what comes|what will play|whats coming|what is coming)( up)? next\b|\b(the )?next (song|track|one)\b.*\b(what|which|called|name)\b|^(what|which) (is|s) (the )?next (song|track)$|^next song name$|^(whats|what is) (up )?after this( song)?$/)) { if (!m) return np(), true; const n = Player.upNext(); reply(n ? `Next is “${n.title}” by ${n.artist}` : 'This is the last song — nothing comes after it'), true; return true; }
+    if (has(/\bhow (much|long)\b.*\b(left|remain|remaining|to go)\b|\btime (is )?(left|remaining)\b|\bwhen (does|will) (this|the|it)( song| track)? (end|finish|stop)\b|\bhow long (until|till|before) (it|this|the song) (ends|is over|finishes)\b/)) { if (!m) return np(), true; const p = Player.pos(); reply(`${fmtTime(Math.max(0, p.d - p.t))} left — it’s ${fmtTime(p.d)} long`); return true; }
+    if (has(/\bhow long is (this|the|that)( song| track| one)?\b|\b(length|duration) of (this|the)( song| track)?\b|^how long is it$/)) { if (!m) return np(), true; reply(`“${m.title}” is ${fmtTime(Player.pos().d)} long`); return true; }
+    if (has(/\b(how far|where am i|what (time|minute|part)|how much (of|have i)).*\b(song|track|in|into|through|heard|played)\b|^how far( in| along)?$/) && m) { const p = Player.pos(); reply(`${fmtTime(p.t)} of ${fmtTime(p.d)}`); return true; }
+    if (has(/\bhow many times\b.*\b(play|played|listen|listened|heard)\b/)) { const s = (x = q.match(/(?:to|played|heard) (.+)$/)) && !/^(this|it|this song|that|the song)( song)?$/.test(x[1]) ? findSong(x[1].replace(/^(the song |song )/, '')) : m; if (!s) return np(), true; const n = playsOf(s.id); reply(n ? `You’ve played “${s.title}” ${n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times'}` : `You haven’t played “${s.title}” all the way yet`); return true; }
+    if (has(/\b(what|which|whats|who|whos|who is)\b.*\b(most (listened|played|heard)|top|favou?rite|number one|listen to (the )?most|play (the )?most)\b|\bmy (top|most (played|listened)|favou?rite) (song|track|artist|singer|band)\b/) && !has(/^play\b/)) { const [lab, pick] = period(/\b(today|yesterday|week|month)\b/.test(q) ? q : 'all time');
+      if (has(/artist|singer|band|who/)) { const t = topOf(pick, 'artists'); reply(t && t.secs > 0 ? `Your most listened artist ${lab === 'in all' ? '' : lab + ' '}is ${t.id} — ${secsText(t.secs)}`.replace('  ', ' ') : 'Listen to a few songs first — then I’ll know', !!t); return true; }
+      if (has(/playlist/)) { const t = topOf(pick, 'pls'), p = t && plById(t.id); reply(p ? `Your most played playlist is “${p.name}” — ${secsText(t.secs)}` : 'Play a playlist for a while first — then I’ll know', !!p); return true; }
+      const t = topOf(pick, 'songs'), s = t && mediaById(t.id); reply(s ? `Your most listened song ${lab === 'in all' ? '' : lab + ' '}is “${s.title}” by ${s.artist} — ${secsText(t.secs)}`.replace('  ', ' ') : 'Listen to a few songs first — then I’ll know your favourite', !!s); return true; }
+    if (has(/\bhow (long|much|many (hours|minutes))\b.*\b(listen|listened|listening|played|music)\b|\b(listening|play) time\b/)) { const [lab, pick] = period(q), s = sumDays(pick, d => d.listen); reply(`You’ve listened for ${secsText(s)} ${lab}`); return true; }
+    if (has(/\bhow (long|much)\b.*\b(used|use|using|on wave|in wave|on the app|in the app|screen time)\b|\bscreen time\b/)) { const [lab, pick] = period(q), s = sumDays(pick, d => d.app); reply(`Wave has been open for ${secsText(s)} ${lab}`); return true; }
+    if (has(/\bhow many (songs|tracks)\b.*\b(played|listened|heard)\b.*\b(today|yesterday|week|month)\b|\bhow many (songs|tracks) (did|have) i (play|played|listen|listened|hear|heard)\b/)) { const [lab, pick] = period(q), n = sumDays(pick, d => d.plays); reply(`You’ve played ${plural(n, 'song')} ${lab}`); return true; }
+    if (has(/\bstreak\b|\bdays in a row\b|\bhow many days\b.*\b(row|straight|streak|opened|used)\b/)) { const n = dayStreak(); reply(n ? `Your streak is ${plural(n, 'day')} in a row` : 'No streak yet — it starts today'); return true; }
+    if ((x = q.match(/\bhow many (?:songs|tracks)\b.*\b(?:by|from|of) (.+?)(?: do i have| are there| have i got)?$/)) && !/^(this|the) (playlist|queue)/.test(x[1])) { const pl = /playlist$/.test(x[1]) || /\bin\b/.test(q) ? findPl(x[1].replace(/ playlist$/, '')) : null; if (pl) { reply(`“${pl.name}” has ${plural(pl.songs.filter(mediaById).length, 'song')}`); return true; } const a = byArtist(x[1]); reply(a ? `You have ${plural(a.length, 'song')} by ${a[0].artist}` : `I couldn’t find any songs by “${x[1]}”`, !!a); return true; }
+    if ((x = q.match(/\bhow many (?:songs|tracks)\b.*\b(?:in|on) (?:the |my )?(.+?)(?: playlist)?$/))) { const pl = /^(this|it|this one|here|the current)$/.test(x[1]) ? (Player.src?.type === 'playlist' ? plById(Player.src.id) : S.openPl ? plById(S.openPl) : null) : findPl(x[1]); if (!pl && /^(this|it|this one|here|the current)$/.test(x[1])) { reply('You’re not playing a playlist right now', false); return true; } if (pl) { const ids = pl.songs.filter(mediaById), secs = ids.reduce((n, id) => n + (mediaById(id).duration || 0), 0); reply(`“${pl.name}” has ${plural(ids.length, 'song')}${secs ? ' — ' + secsText(secs) + ' of music' : ''}`); return true; } }
+    if (has(/\bhow many (songs|tracks|music)\b|\bhow much music\b|\bhow big is my library\b/)) { const all = songs(), secs = all.reduce((n, s) => n + (s.duration || 0), 0); reply(`You have ${plural(all.length, 'song')} in ${plural(S.playlists.length, 'playlist')}${secs ? ' — ' + secsText(secs) + ' of music' : ''}`); return true; }
+    if (has(/\bhow many playlists\b/)) { reply(`You have ${plural(S.playlists.length, 'playlist')}`); return true; }
+    if (has(/\bhow many (videos|movies|films)\b/)) { const n = S.media.filter(v => v.kind === 'video').length; reply(`You have ${plural(n, 'video')}`); return true; }
+    if (has(/\b(what|which|whats) playlists\b|\b(list|name|tell me) (my |all my |the )?playlists\b|^my playlists$/)) { const n = S.playlists.map(p => p.name); reply(n.length ? `Your playlists: ${n.slice(0, 8).join(', ')}${n.length > 8 ? ` and ${n.length - 8} more` : ''}` : 'You don’t have any playlists yet — say “make a playlist called …”', !!n.length); return true; }
+    if (has(/\b(what|which|whats) playlist\b|\bplaying from\b|\bwhere is this (song )?(playing )?from\b/)) { if (!m) return np(), true; reply(`This is playing from ${Player.src?.type === 'playlist' ? 'your playlist “' + Player.srcName() + '”' : Player.srcName() || 'your music'}`); return true; }
+    if (has(/\b(what|which) (artist|band|singer)\b|^who is (it|this|that)$/) || has(/\b(who|whos)\b/) && !has(/\b(wave|you|your|app|nightmare|i|my|me)\b/) && has(/\b(sing|sings|singing|sang|artist|made|wrote|this|that|it|playing|by|plays)\b/)) { if (!m) return np(), true; reply(`This is ${m.artist} — “${m.title}”`); return true; }
+    if (has(/^(what|whats|which)( is| s)?( this| the| that)? (song|track|tune|music)( is)?( this| that| it| playing| on| called)*( now| right now)?$|\bwhat (am i|are we|is it|s it) (listening to|hearing|playing)\b|\b(name|title) of (this|the|that) (song|track|tune)\b|^(whats|what is|what s) (this|that|playing|on)( called| song| now| right now)*$|^(song name|name this song|name that song|what is this called|whats this called)$/) && (m || !has(/^(whats|what is|what s) (this|that)$/))) { if (!m) return np(), true; reply(`This is “${m.title}” by ${m.artist}${Player.isPlaying() ? '' : ' — paused'}`); return true; }
+    if (has(/\b(is (it|the music|the song|anything|something|music) (playing|paused|on)|are you playing|is anything on)\b/)) { reply(m ? (Player.isPlaying() ? `Yes — “${m.title}” by ${m.artist}` : `“${m.title}” is paused`) : 'Nothing is playing right now'); return true; }
+    if (has(/\b(whats|what is|what s|how (loud|high|low) is|tell me) (the |my )?volume\b|^how loud( is it)?$|^volume$/)) { reply(PHONE_VOLUME ? 'Volume follows your phone’s buttons here' : `Volume is at ${S.settings.volume}%${m && m.vol > 0 ? ` — and this song is set to ${m.vol}% of that` : ''}`); return true; }
+    if (has(/\bis (it on |the )?shuffle\b|\bshuffle (on|off)\?*$|^am i (on|in) shuffle$|\bis it shuffl/)) { reply(`Shuffle is ${S.settings.shuffle ? 'on' : 'off'}`); return true; }
+    if (has(/\bis (it on |the )?repeat\b|^am i (on|in) repeat$|\bis (it|this) (looping|repeating)\b/)) { const ab = Player.ab; reply(ab && ab.b != null ? `A-B repeat is on, from ${fmtTime(ab.a)} to ${fmtTime(ab.b)}` : `Repeat is ${S.settings.repeat === 'one' ? 'on for this song' : S.settings.repeat === 'all' ? 'on for the whole playlist' : 'off'}`); return true; }
+    if (has(/\bis (8 ?d|eight d)( audio)? on\b/)) { reply(`8D is ${Player.is8D() ? 'on' : 'off'}`); return true; }
+    if (has(/\bis (the |a |my )?sleep timer (on|set|running|going|active)\b|\bsleep timer\b.*\b(left|remaining|status)\b|\bhow (long|much)\b.*\bsleep timer\b|\bwhen (does|will) the (music|sleep timer) (stop|end|go off)\b|\bis there a sleep timer\b/)) { const l = Player.sleepLeft; reply(l < 0 ? 'The music stops when this song ends' : l > 0 ? `The music stops in ${secsText(l / 1000)}` : 'No sleep timer is set — say “sleep timer 30 minutes”'); return true; }
+    // this song's own volume
+    if ((x = q.match(/^(?:set|change|make|put|turn) (?:this|the|that) (?:songs?|tracks?) (?:own )?volume (?:to |at )?(.+?)(?: percent)?$/)) || (x = q.match(/^(?:this|the) (?:songs?|tracks?) volume (?:to |at )?(.+?)(?: percent)?$/)) || (x = q.match(/^(?:make|turn) (?:this|the|that) (?:song|track|one) (louder|quieter|softer|a (?:bit|little) louder|a (?:bit|little) quieter|up|down)$/)) || (x = q.match(/^(?:reset|clear|remove) (?:this|the|that) (?:songs?|tracks?) (?:own )?volume()$/)) && (x = [0, 'reset'])) {
+      if (!m) return np(), true; const w = x[1], curv = m.vol > 0 ? m.vol : 100, max = !isIOS && S.settings.fxEngine !== false ? 200 : 100;
+      let v = w === 'reset' ? 100 : /louder|up/.test(w) ? curv + 15 : /quieter|softer|down/.test(w) ? curv - 15 : num(w);
+      if (!isFinite(v)) return reply('Say a number, like “set this song’s volume to 70”', false), true; v = clamp(Math.round(v / 5) * 5, 10, max);
+      if (v === 100) delete m.vol; else m.vol = v; DB.put('media', m); Player.applyAudio(); reply(v === 100 ? `“${m.title}” plays at your normal volume again` : `“${m.title}” now always plays at ${v}% of your volume`); return true; }
+    if (!PHONE_VOLUME && (x = q.match(/\b(louder|turn (?:it|that|this|the (?:music|volume|sound|song)) up|(?:volume|sound|music) up|crank it|pump it up|raise (?:it|the volume)|too quiet|cant hear (?:it|the music|anything)|quieter|softer|turn (?:it|that|this|the (?:music|volume|sound|song)) down|(?:volume|sound|music) down|too loud|lower (?:it|the volume)|not so loud|keep it down)\b/))) {
+      const up = /louder|up|crank|pump|raise|too quiet|cant hear/.test(x[1]), step = (/\b(a bit|a little|slightly|a tad|a touch|just a)\b/.test(q) ? 5 : /\b(a lot|way|much|really)\b/.test(q) ? 20 : 10) * (up ? 1 : -1);
+      const v0 = S.settings.volume; Player.setVolume(up ? Math.max(v0, Math.min(100, v0 + step)) : Math.max(0, v0 + step)); reply(up && v0 >= 100 ? `Volume is at ${S.settings.volume}% — say a number to go higher, like “volume 120”` : `Volume ${S.settings.volume}%`); return true; }   // (“louder” stops at 100%; past that you ask for it by number)
+    // editing the song that is on
+    if ((x = q.match(/^(?:rename|call|name) (?:this|the|that)(?: song| track| one)? (?:to |as )?(.+)$/)) || (x = q.match(/^(?:change|set) (?:this|the|that) (?:songs?|tracks?) (?:name|title) to (.+)$/))) { if (!m) return np(), true; const name = (rawText.match(/\b(?:to|as)\s+(.+)$/i) || [0, x[1]])[1].trim().slice(0, 120); if (!name) return false; m.title = name; DB.put('media', m); try { renderQueue(); if ($('#page-playlists').classList.contains('on')) renderPlaylistsPage(); Player.render(true); } catch (e) {} reply(`This song is now called “${name}”`); return true; }
+    if ((x = q.match(/^(?:change|set) (?:this|the|that) (?:songs?|tracks?)? ?artist to (.+)$/)) || (x = q.match(/^(?:this|the) (?:song|track) is by (.+)$/))) { if (!m) return np(), true; const name = (rawText.match(/\b(?:to|by)\s+(.+)$/i) || [0, x[1]])[1].trim().slice(0, 120); m.artist = name; DB.put('media', m); try { renderQueue(); if ($('#page-playlists').classList.contains('on')) renderPlaylistsPage(); Player.render(true); } catch (e) {} reply(`“${m.title}” is now by ${name}`); return true; }
+    if (has(/^(edit|change|fix) (this|the|that) (song|track)$|^(rename|edit) (this|it|this song|the song)$|^(change|set) (this|the) (songs?|tracks?) (picture|cover|art|artwork|image)$|^trim (this|the|that) (song|track)$/)) { if (!m) return np(), true; close(); openEditSong(m); reply('Here’s the song’s editor — name, artist, picture, its own volume and Trim'); return true; }
+    // A-B repeat
+    if (has(/^(start |turn on |set |do )?(an? )?(a b|ab|a to b)( repeat| loop)?$|^(repeat|loop) (this|a|one|that) (part|bit|section)$|^(mark|set|start) (point )?a$|^(start|begin) (the )?(loop|part) here$/)) { if (!m) return np(), true; const a = Player.ab; if (a && a.b != null) { reply(`Already repeating ${fmtTime(a.a)} to ${fmtTime(a.b)} — say “stop A-B repeat” to end it`); return true; } Player.abPress(); const n = Player.ab; reply(n && n.b != null ? `Repeating ${fmtTime(n.a)} to ${fmtTime(n.b)}` : n ? `A is at ${fmtTime(n.a)} — say “set B” where the part should end` : 'Let the song play a little further, then say it again', !!n); return true; }
+    if (has(/^(mark|set) (point )?b$|^(end|stop) (the )?(loop|part) here$/)) { if (!m) return np(), true; const a = Player.ab; if (!a) { reply('Say “set A” first, where the part should start', false); return true; } if (a.b == null) Player.abPress(); const n = Player.ab; reply(n && n.b != null ? `Repeating ${fmtTime(n.a)} to ${fmtTime(n.b)}` : 'That’s too short — let it play a little further, then say “set B”', !!(n && n.b != null)); return true; }
+    if (has(/^(stop|end|turn off|cancel|clear|no more) (the )?(a b|ab|a to b|loop|part)( repeat| loop)?$|^(a b|ab)( repeat)? off$/)) { const a = Player.ab; if (a) { Player.abClear(); reply('A-B repeat off'); } else reply('A-B repeat isn’t on'); return true; }
+    if (has(/^(close|leave|exit|hide|minimi[sz]e) (the )?(big view|big player|full ?screen|now playing)$/)) { Player.closeBig(); reply('Closed'); return true; }
+    if (has(/\b(what time is it|whats the time|what is the time|tell me the time|current time|time is it|what day is it|what day is today|whats the date|what is the date|todays date|what date is it|what is today)\b/)) { const d = new Date(); reply(has(/day|date/) ? 'It’s ' + d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) : 'It’s ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })); return true; }
+    return false;
+  }
+  // ---- Questions about Wave itself ----
+  const KB = [
+    [/\bdonat|\bsupport (you|wave|the (app|dev|developer|creator)|nightmare)\b|\bcash ?app\b|\b(give|send) (you |him |them )?money\b|\b(tip|pay) (you|the|wave)\b|\bis (wave|it|this|the app)( mp4)? free\b|\b(does|do) (wave|it|i|you)\b.*\b(cost|pay|price|charge)\b|\bhow much (does|is) (wave|it|this)\b|\bpremium\b|\bsubscription\b/,
+      q => { link(q, LINKS.donate, 'Open Cash App'); return 'Wave is free. If you want to support it, you can donate through Cash App to $pcxclipz — the Donate button at the top of Home. Donations are gifts: they don’t unlock anything and can’t be refunded.'; }],
+    [/\b(terms|conditions|tos|agreement|legal|policy|policies)\b|\bwhat (did|do) i agree\b|\b(the|any|what are the) rules\b|\bam i allowed\b|\bis (it|this|wave) legal\b|\bcopyright\b/,
+      () => { close(); openTerms(); return 'In short: Wave only plays files you add, and you’re responsible for having the right to them. Your music stays on your device — only your account and the profile you choose to show are kept on Wave’s server. Wave comes as it is, with no warranty. I’ve opened the full Terms.'; }],
+    [/\b(privacy|private|my data|personal (data|info)|collect|tracking|track me|spy|listening to me|recording me|sell my)\b|\bwhere (is|are|does) (my |the )?(music|songs|files|data|stuff)\b.*\b(stored|kept|saved|go|live)\b|\bdo you (upload|send|share|store|keep|save|see)\b|\bis (my (music|data)|it) (safe|uploaded|private|secure)\b|\bcan (anyone|people|others) see\b/,
+      () => 'Your music, playlists, settings and listening numbers stay on this device — nothing is uploaded. Only your account and the profile you choose to show are kept on Wave’s server, so friends can find you. What you say to me is worked out on this device too.'],
+    [/\bwho (made|created|built|developed|designed|is behind|owns|wrote|coded|programmed)\b|\bwho s the (dev|developer|creator|owner)\b|\bwho is the (dev|developer|creator|owner)\b|\bcredits?\b|\bwho is nightmare\b|\b(the )?testers?\b/,
+      q => { if (!fromVoice) { close(); openCredits(); } return 'Wave was made by Nightmare — lightskinsuicide on Discord. The app testers are Siah Wonger and Yadiel Rodriguez.'; }],
+    [/\bdiscord (status|rpc|presence|activity|profile)\b|\brich presence\b|\b(show|display|put)\b.*\bon (my )?discord\b/,
+      () => window.WaveAndroid ? 'The Discord status is part of the computer app — phones can’t show it.' : (close(), openSetAt('discord'), 'In the computer app, Wave shows the song you’re playing on your Discord profile while Discord is open. I’ve opened Settings → Discord RPC, where you can switch it on or off.')],
+    [/\bdiscord\b|\b(get|need|want|find) (some )?(help|support)\b|\bcontact\b|\breport (a |an |this )?(bug|problem|issue|error)\b|\b(send|give) feedback\b|\bsuggest(ion)?s?\b|\b(talk|speak) to (someone|somebody|a person|the dev|the developer|nightmare)\b|\bcustomer (service|support)\b/,
+      q => { link(q, LINKS.discord, 'Join the Discord server'); return 'The Wave Discord server is the place for help, problems and ideas — Nightmare reads it.'; }],
+    [/\b(offline|internet|wi ?fi|mobile data|connection|online)\b|\bwithout (data|signal|service)\b|\bairplane mode\b/,
+      () => 'Yes — Wave works with no internet. Your music is stored on this device and plays anywhere. Only the Community tab, checking for updates and fetching a new voice for me use the internet.'],
+    [/\bhow (do|can|would) (i|you|we) (add|put|move|get)\b.*\b(to|in|into|on) (a |my |the )?playlist\b/, () => 'Press the + on a song in the Queue and pick the playlist. While a song is playing you can also tell me “add this to” and the playlist’s name.'],
+    [/\bhow (do|can|would|should) (i|you|we) (add|upload|import|get|put|load|bring)\b.*\b(music|songs?|files?|tracks?|mp3s?|albums?|folders?)\b|^(add|upload|import) (some |my |more )?(music|songs|files|tracks)$|\bwhere (do|can) i (add|upload|import|put)\b/,
+      () => { close(); setPage('home'); return 'On Home, press Add files and pick songs or a whole folder — any audio or video file works. They wait in the Queue until you add them to a playlist.'; }],
+    [/\bhow (do|can|would) (i|you|we) (make|create|start|build|add) (a |an |my |my own |new |a new )*playlist\b/, () => 'Go to Playlists and press New playlist — or just tell me: “make a playlist called Road trip”.'],
+    [/\bhow (do|can|would) (i|you|we) (delete|remove|get rid of|erase)\b.*\b(song|track|playlist|music|video)s?\b|^(delete|remove|erase|get rid of|trash|bin)\b.*\b(song|track|playlist|music|video|it|this|that)s?\b/, () => 'Open the playlist: the × next to a song takes that song out, and the bin at the top deletes the whole playlist. I don’t delete things for you — it can’t be undone.'],
+    [/^(?!.*\b(profile|avatar|pfp|banner|my picture|my name|user ?name)\b).*(\bhow (do|can|would) (i|you|we) (rename|edit|change)\b.*\b(song|track|title|artist|cover|picture|name of)\b|\b(song|album) (cover|picture|art|artwork)\b)/, () => 'Press the pencil next to a song: you can change its name, artist and picture, trim it, and set that song’s own volume.'],
+    [/\b(what|which) (kind of |type of |types of |sort of )?(file ?types?|formats?|files)\b|\b(does|can) (it|wave|you) (play|open|support|read)\b.*\b(mp3|mp4|flac|wav|m4a|ogg|aac|opus|wma|mov|mkv|webm|videos?)\b|\bsupported (files|formats)\b/,
+      () => 'Any audio or video file this device can play — MP3, M4A, WAV, FLAC, OGG, AAC, MP4, WebM and more. In playlists a video plays as sound; in Cinema it plays with its picture.'],
+    [/\b(back ?up|export|restore|transfer)\b|\bmove (my |all my )?(music|songs|playlists|stuff|data)\b|\b(new|another|different|other) (phone|computer|pc|device|laptop)\b|\bsave (my|all my) (music|data|playlists|stuff)\b|\b(share|send) (a |my )?playlist\b/,
+      () => { close(); openSetAt('backup'); return 'Settings → Backup & sharing saves everything — or one playlist — in a file you can open on another device. I’ve opened it.'; }],
+    [/\b(delete|remove|erase|wipe|close|deactivate) (my )?(account|profile)\b|\b(reset|wipe|erase|clear|delete) (wave|everything|all|my data|all my data|the app|settings|all settings)\b|\bfactory reset\b|\bstart (all )?over\b|\bstart from scratch\b/,
+      () => { close(); openSetAt('reset'); return 'That’s in Settings → Reset. I’ve opened it, but I won’t press those buttons for you — they can’t be undone.'; }],
+    [/\b(log|sign) ?(out|off)\b|\b(switch|change) (account|user)s?\b|\bdifferent account\b/, () => { close(); openSetAt('account'); return 'Log out is at the top of Home and in Settings → Account, which I’ve opened. Your music stays on this device.'; }],
+    [/\b(change|reset|forgot|forgotten|new|lost) (my )?(password|pass)\b|\brecovery e ?mail\b|\b(add|change|set) (my |an |a )?e ?mail\b/, () => { close(); openSetAt('account'); return 'Password and recovery email are in Settings → Account, which I’ve opened. If you’re locked out, “Forgot password” on the sign-in screen sends a link to your recovery email.'; }],
+    [/\b(change|edit|set|update) (my )?(user ?name|name|display name|nickname)\b|\bwhat can my name be\b/, () => { close(); openSetAt('account'); return 'Your name is changed in Settings → Account — 3 to 20 letters, numbers or underscores. I’ve opened it.'; }],
+    [/\b(profile|avatar|pfp|banner|bio)\b|\bprofile (picture|pic|photo)\b|\bmy picture\b/, () => { close(); S.cmView = 'me'; setPage('community'); return 'Your profile — picture, banner, colours, bio and favourites — is edited on the Community page. I’ve opened it.'; }],
+    [/\bwhat (is|s) my (user ?name|name|account)\b|\bwho am i\b|\bwhat am i called\b|\bwhats my (user ?name|name)\b|\bwhich account\b|\bam i (logged|signed) in\b/, () => { const a = curAcc(); return a && !a.guest && a.name ? `You’re signed in as ${a.name}` : a && a.name ? `You’re using Wave as ${a.name}` : 'You’re using Wave as a guest'; }],
+    [/\bwhen did i (join|sign up|start|make my account|create my account)\b|\bhow long have i (been|had|used)\b.*\b(member|account|wave|here)\b|\bmember since\b/, () => { const a = curAcc(); let l = ''; try { l = a ? joinedLine(a) : ''; } catch (e) {} return l || 'I can’t tell — guests don’t have a join date'; }],
+    [/\b(what|which|how many) themes?\b|\b(change|switch|pick|choose|different|another|new)\b.*\b(theme|look|style|skin)\b|\bhow (do|can) i (change|make)\b.*\b(look|colou?rs?|theme)\b|\bdark mode\b|\blight mode\b/,
+      () => { close(); openSetAt('themes'); return 'There are four themes: OG, Glass, Obsidian and Sakura. Tell me “sakura theme”, or pick one in Settings → Themes, which I’ve opened. Colours, font and background are in Appearance, and work in every theme.'; }],
+    [/\b(background|wallpaper)\b.*\b(picture|image|photo|video|change|set|custom|own)\b|\b(change|set|custom|own)\b.*\b(background|wallpaper)\b/, () => { close(); openSetAt('background'); return 'Settings → Background lets you use your own picture or video behind Wave, and darken or blur it. I’ve opened it.'; }],
+    [/\b(font|fonts|typeface|lettering)\b/, () => { close(); openSetAt('appearance'); return 'Fonts are in Settings → Appearance, which I’ve opened — there are a lot to pick from.'; }],
+    [/\b(language|languages|translate|translation|spanish|french|german|portuguese|italian|japanese|korean|chinese|russian|hindi|espanol|english)\b/,
+      q => { const NAMES = { english: 'en', spanish: 'es', espanol: 'es', french: 'fr', portuguese: 'pt', german: 'de', italian: 'it', dutch: 'nl', polish: 'pl', turkish: 'tr', romanian: 'ro', swedish: 'sv', russian: 'ru', ukrainian: 'uk', indonesian: 'id', vietnamese: 'vi', filipino: 'fil', tagalog: 'fil', japanese: 'ja', korean: 'ko', chinese: 'zh', hindi: 'hi' };
+        const w = Object.keys(NAMES).find(n => new RegExp('\\b' + n + '\\b').test(q)); if (w && /\b(change|switch|set|use|put|make|speak|in|to)\b/.test(q)) { const c = NAMES[w]; setSetting('lang', c); try { Lang.set(c); } catch (e) {} if ($('#page-settings.on')) { try { rerenderKeepScroll(); } catch (e) {} } return `Wave is now in ${(LANGS.find(l => l[0] === c) || [0, w])[1]}. Song names and what you type are never changed.`; }
+        close(); openSetAt('appearance'); return `Wave’s buttons and menus come in ${LANGS.length} languages — Settings → Appearance → Language, or tell me “change the language to Spanish”. I only understand English myself.`; }],
+    [/\bwhat version\b|\bwhich version\b|\bversion (number|of wave)\b|\bbuild( number)?\b|\bwhat release\b|\bwave version\b|\bam i up to date\b/, () => `This is Wave Release ${RELEASE}, build ${BUILD}${DESKTOP && DESKTOP.version ? ` — computer app ${DESKTOP.version}` : window.WaveAndroid ? ' — the Android app' : ''}. Say “check for updates” to look for a newer one.`],
+    [/\b(check|look|search|any|is there|get|install|download)\b.*\bupdates?\b|\bupdate (wave|the app|it|now)\b|\bnew(er)? version\b|\bwhats new\b|\blatest version\b/, () => { close(); openSetAt('about'); setTimeout(() => { try { checkUpdates(); } catch (e) {} }, 400); return 'Checking for updates — it’s in Settings → About.'; }],
+    [/\b(download|find|get|search for|look up|buy)\b.*\b(songs?|music|albums?|tracks?)\b|\b(spotify|youtube|apple music|soundcloud|deezer|tidal|pandora)\b|\bstream(ing)? (music|songs)\b|\bwhere (do|can) i get (music|songs)\b/, () => 'Wave doesn’t download or stream music — it plays the files you already have on this device. Add them on Home with Add files.'],
+    [/\b(iphone|ios|ipad|apple|android|samsung|phone|mobile|tablet|mac|macbook|windows|linux|chromebook|chrome ?os|pc|computer|laptop|desktop)\b.*\b(app|version|download|support|work|works|available|get|use|install|run)\b|\b(is there|do you have|got) an? (app|version)\b|\bwhere (do|can) i (download|get|install)\b|\bhow (do|can) i (download|install|get) (wave|the app|it)\b|\bapk\b/,
+      q => { link(q, 'https://evillightskin.github.io/Wave/', 'Open the Wave website'); return 'Wave is an app for Windows, Linux and Chromebooks, and an APK for Android — all on the Wave website. There’s no iPhone or Mac app yet.'; }],
+    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\bcinema\b|\bcinema (tab|page|mode)\b|\b(watch|play|add)\b.*\b(videos?|movies?|films?)\b/, () => 'Cinema is for watching your own video files: add an MP4 or other video and it plays with its picture, with skip, shuffle, repeat, a sleep timer and Stream. Say “open cinema”.'],
+    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\bcommunity\b|\b(add|find|make|search for|look for)\b.*\b(friends?|people|users?)\b|\bfriend requests?\b|\bother (people|users)\b|\bmy friends\b/,
+      () => S.settings.tabCommunity === false ? 'Community is where your profile lives and where you find people and add friends. Its tab is switched off — tell me “turn on the community tab”, or use Settings → Appearance.' : 'Community is where your profile lives: search for people by name, open their profile and send a friend request. Say “open community”.'],
+    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\busage\b|\busage (page|tab)\b|\bmy (stats|statistics|numbers)\b/, () => { close(); openSetAt('usage'); return 'Usage shows how long you listen and use Wave, on which days, and your top songs, artists and playlists. Those numbers never leave your device. I’ve opened it — or ask me, like “how long did I listen this week?”'; }],
+    [/\bmilestones?\b/, () => 'Milestones on Home count songs added, songs played, the days you opened Wave and your streak. They’re worked out and kept on this device only.'],
+    [/\bwidget mode\b|\b(what is|whats|what s) (the |a )?widget\b|\bmini ?player\b|\bsmall (player|window)\b|\bpicture in picture\b|\balways on top\b|\bfloating (player|window)\b/, () => DESKTOP ? 'Widget mode shrinks Wave to a small player that can stay on top of other windows. Say “widget mode”, or press the button at the bottom of the side panel.' : 'Widget mode — a small player that stays on top of other windows — is part of the computer app.'],
+    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\b(resting|rest|relax) mode\b/, () => 'Resting mode turns Wave into a black screen or a calm scene — a moonlit ocean, a night forest or a meadow — while the music keeps playing. Say “resting mode ocean”.'],
+    [/\b(what are|what is|whats|what s|how do|how does|how can|explain|tell me about)\b.*\bnotes?\b|\btime ?stamps?\b|\bcomment on (a|the|this) song\b/, () => 'Song notes are little messages you leave at a moment in a song, like on SoundCloud — they pop up when the song gets there. Press N, or tell me “add a note that says …” while the song plays.'],
+    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\b(a b|ab)\b|\bhow (do|can) i (repeat|loop|replay)\b.*\b(part|section|bit|piece|chorus|verse)\b|\b(repeat|loop) (just )?(a |one |the )?(part|section|chorus|verse)\b/, () => 'A-B repeat plays one part of a song over and over. Press A-B (or the B key) where the part starts and again where it ends — or tell me “set A”, then “set B”. “Stop A-B repeat” ends it.'],
+    [/\b(what is|whats|what s|how does|how do i (use|set)|explain|tell me about)\b.*\bsleep timer\b|\bfall(ing)? asleep\b|\bstop (the music |playing )?(by itself|automatically|after a while)\b/, () => 'The sleep timer fades the music out and stops it after a while. Tell me “sleep timer 30 minutes”, or “stop the music in an hour”.'],
+    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\b(8 ?d|eight d)\b/, () => '8D audio makes the music slowly circle around your head — best with headphones. It’s set per playlist: play a playlist and say “turn on 8D”.'],
+    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\bmono\b|\bone (ear ?bud|ear ?phone|ear|headphone)\b|\bonly (one|left|right) (ear|side|speaker)\b/, () => 'Mono audio mixes left and right together, so both ears get the whole song — good with one earbud, or songs that only play on one side. Tell me “turn on mono audio”.'],
+    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\bcross ?fade\b/, () => 'Crossfade blends the end of one song into the start of the next. Tell me “set crossfade to 5”, or “turn off crossfade”.'],
+    [/\b(equali[sz]er|bass boost|more bass|treble)\b|\beq\b/, () => { close(); openSetAt('playback'); return 'The equalizer — bass, mids and treble, with presets — is in Settings → Playback, which I’ve opened. Or tell me “more bass” or “set the equalizer to vocal”.'; }],
+    [/\b(volume|loud|quiet)\b.*\b(each|every|per|one|single|certain|some|this|different) (songs?|tracks?)\b|\b(songs?|tracks?) (is|are) (too |way too |so )?(loud|quiet|low)\b|\bsong volume\b|\bper song volume\b|\bdifferent volumes?\b/, () => 'Every song can have its own volume. While it plays, tell me “set this song’s volume to 70” (or “make this song louder”), or press the pencil next to the song. 100% means no change.'],
+    [/\btrim\b|\bcut\b.*\b(song|part|intro|outro|start|end|beginning)\b|\bshorten\b|\bskip the (intro|outro)\b/, () => 'Press the pencil next to a song, then Trim: drag the ends to start later or stop earlier, and cut parts out of the middle. The file itself is never changed.'],
+    [/\b(key ?board|shortcuts?|hot ?keys?|key ?binds?|keys)\b/, q => { const x = q.match(/\b(?:key|shortcut|hotkey|button) (?:for|to) (.+)$/) || q.match(/\bhow do i (.+?) with (?:the )?keyboard$/); if (x) { let best = null, b = 0; for (const a of KEY_ACTIONS) { const s = score(x[1], a[1]); if (s > b) { b = s; best = a; } } if (best && b >= .45) return `${best[1]}: ${prettyKey((S.settings.keys || {})[best[0]])}`; }
+        if (isTouchOnly) return 'Keyboard shortcuts are for computers — there’s nothing to press on a phone.'; close(); openSetAt('keys'); return `Play and pause is ${prettyKey((S.settings.keys || {}).toggle || (S.settings.keys || {}).play)}, A opens me, B is A-B repeat and N adds a note. All of them are in Settings → Keyboard shortcuts, which I’ve opened — you can change every one.`; }],
+    [/\b(lyrics|sing along|words to (this|the) song)\b/, () => 'Wave doesn’t show lyrics — it plays your music files and shows the name, artist and picture you gave them.'],
+    [/\b(cast|casting|chromecast|airplay|bluetooth|tv|television|speaker|speakers|another device|stream to)\b/, () => 'Play a playlist and press Stream on its player to send the sound to a TV, speaker or headphones — your device’s own casting or Bluetooth does the sending.'],
+    [/\b(wave picks|jump back in)\b/, () => 'Wave picks is five songs chosen for you each day from all your playlists. Jump back in is the songs you’ve been coming back to. Both are on Home — say “play Wave picks”.'],
+    [/\b(slowed|sped up|nightcore|speed up|slow down|slower|faster|pitch|reverb|echo)\b|\bslow\b.*\bdown\b|\bspeed\b.*\bup\b/, () => 'Speed & pitch and reverb belong to a playlist: play one and use the Speed & pitch button on the player — slowed, sped up, or anything in between, with or without the pitch changing. Playback speed for everything is in Settings → Playback: tell me “set speed to 90”.'],
+    [/\b(lag|laggy|lagging|stutter|stutters|choppy|fps|frame rate|performance|battery|overheat|overheating|freez\w*)\b|\b(is|so|too|very|really|running|runs|feels|gets|got|kinda|pretty) (slow|hot)\b/, () => { close(); openSetAt('performance'); return 'Settings → Performance, which I’ve opened, makes Wave lighter: lower the frame rate, reduce motion, or pause the background when you’re not using it. Obsidian and Sakura have no black hole to draw at all.'; }],
+    [/\b(wont|will not|doesnt|does not|cant|cannot|isnt|not) (play|playing|work|working|load|loading|hear|open|start)\b|\bno sound\b|\b(broken|bug|glitch|crash|crashes|crashing|error|stuck|problem|issue)\b/, q => { link(q, LINKS.discord, 'Report it on Discord'); return 'First check the volume here and on your device, and that the file plays elsewhere on this device — some file types don’t play everywhere. If it keeps happening, tell us on the Discord server.'; }],
+    [/\b(customi[sz]e|personali[sz]e|make it mine|rearrange|move (the |things |boxes )|layout|home (boxes|page layout)|picture widgets?|widgets? on home)\b/, () => { close(); openSetAt('appearance'); return 'Settings → Appearance, which I’ve opened, is where you make Wave yours: colours, font, your own side-panel icons, the order of the tabs and of the boxes on Home, and pictures of any size on Home.'; }],
+    [/\bhey wave\b|\bwake word\b|\bhow (do|can) i (talk|speak) to you\b|\b(do|can|are) you (hear|listen|listening)\b|\bmicrophone\b|\bmic\b/, () => { const k = voiceKind(); return k === 'windows' ? `Press the mic and speak — or switch on “Hey Wave” in Settings → Wave Assistant and just say my name. “Hey Wave” is ${S.settings.assistWake ? 'on' : 'off'} right now. I only listen for my name, and nothing you say leaves this computer.` : k ? 'Tap the mic and say what you want. You can also type to me.' : 'Voice works in the Windows app and on Android. Here you can type to me.'; }],
+    [/\b(your|a different|another|change the|new) voice\b|\bsound(s)? (different|like)\b|\bvoices\b/, () => { close(); openSetAt('assistant'); return 'My voices are in Settings → Wave Assistant, which I’ve opened: press ▶ to hear one and Get to use it.'; }],
+    [/\bwho are you\b|\bwhat are you\b|\b(whats|what is|what s) your name\b|\bare you (an? )?(ai|a i|robot|bot|human|person|real|alive|chat ?gpt|siri|alexa)\b|\bwhat is wave assistant\b|\bintroduce yourself\b/, () => 'I’m Wave Assistant. I live inside Wave, on your device: I can play your music, change any setting and answer questions about Wave and what you listen to. I’m not an internet AI — I can’t look things up online.'],
+    [/\b(how does|how do) (wave|this|the app|it|you|this app)( mp4)? work\b|\bhow (do|can|should) i (use|start|begin|get started)\b|\bwhat (is|s|does) (wave|this app|this|the app)( mp4)?( do| for| about)?$|\bwhat is this\b|\bgetting started\b|\btutorial\b|\binstructions\b|\bguide\b|\bwhat can (wave|this app|it) do\b|\bfeatures\b|\bhow it works\b/,
+      () => { close(); openHow(); return 'Wave plays your own music files, offline. Add files on Home, put them in a playlist, then open the playlist and press a song. There’s also Cinema for videos, themes, a sleep timer, notes, resting mode and more — I’ve opened How it works.'; }],
+    [/^(hi|hello|hey|hey there|hi there|yo|sup|whats up|what s up|good (morning|afternoon|evening)|howdy|hola)( wave)?$/, () => { const s = Player.cur(); return s ? `Hi! “${s.title}” is ${Player.isPlaying() ? 'playing' : 'ready'} — what do you need?` : 'Hi! What should I play?'; }],
+    [/^(thanks|thank you|thank you so much|thanks a lot|thx|ty|cheers|nice|nice one|good job|well done|great|cool|awesome|perfect|love (you|it)|you(re| are) (the best|great|awesome|amazing))( wave)?$/, () => 'Any time.'],
+    [/^(how are you|how are you doing|hows it going|how s it going|you good|you okay|are you ok(ay)?)$/, () => 'Ready when you are. What should I play?'],
+    [/^(bye|goodbye|good night|goodnight|see you|see ya|later|thats all|that s all|im done|i m done)( wave)?$/, () => { setTimeout(close, 1200); return 'See you.'; }],
+    [/\bjokes?\b|\bmake me laugh\b|\bsay something funny\b/, () => 'Why did the playlist break up with the radio? It wanted to pick its own songs.'],
+    [/\b(weather|forecast|temperature outside|news|headlines|sports? scores?|who won|stock|bitcoin|capital of|president|prime minister|how old is|how tall is|translate|calculate|what is \d|whats \d|plus|minus|multiplied|divided by|square root|search (the web|the internet|google|online)|google|wikipedia|look (it|that|this) up|open (youtube|spotify|chrome|tiktok|instagram|netflix)|call |text |send a message|set an alarm|remind me|directions to|navigate to)\b/, () => 'That’s outside what I know. I live inside Wave: I can play your music, change any setting and answer questions about Wave and what you listen to — but I can’t look things up online or use other apps.'],
+    [/\bwhat can (you|i) (do|say|ask)\b|\bwhat do you (do|know|understand)\b|\bhelp\b|\bcommands?\b|\bwhat are you (able|capable)\b/, () => { open(); const hl = $('#asHelp'); if (hl) hl.open = true; return 'Ask me to play anything in your music, to change any setting by its name, or about Wave itself — how it works, the terms, donating, your listening numbers, what’s next. Here are some examples.'; }]
+  ];
+  function wikiTalk(q){ for (const [re, f] of KB) if (re.test(q)) { const a = f(q); if (a) { reply(a); return true; } } return false; }
+  // the last try: a song, playlist or artist somewhere in what you said ("can I hear some Slipknot", "I want Psychosocial")
+  function guessMusic(q){
+    const x = q.match(/^(?:i want|i wanna|i d like|id like|i would like|give me|let me|can i|lets)?\s*(?:to )?(?:hear|listen to|have|get|play|put on|some|a little|a bit of)\s+(?:some |a little |a bit of |the song |the track |the artist |something by |songs by |music by |anything by )?(.+)$/); if (!x) return false;
+    const name = x[1].replace(/ (please|now|right now|for me)$/, ''); if (/^(something|anything|music|some music|a song|songs|some songs|whatever|random|something random|something good|my music|tunes|some tunes)$/.test(name)) { shuffleAll(); return true; }
+    const p = findPl(name), s = findSong(name);
+    if (s && (!p || score(name, s.title) >= score(name, p.name))) { playSong(s); return true; } if (p) { playPl(p); return true; }
+    const a = byArtist(name); if (a) { Player.start(a.map(v => v.id), { type: 'mix', id: 'assist', name: a[0].artist }); reply(`Playing songs by ${a[0].artist}`); return true; }
+    return false;
+  }
+  function understand(q, q0){
+    const ask = q.replace(/^(so|um|uh|well|and|also|ok|okay|alright|right|now|then|hmm|wave)\s+/g, '').replace(/^(tell me|do you know|i need to know|i d like to know|id like to know|i would like to know|i want to know|let me know|i was wondering|i wonder|just wondering|quick question|question|explain to me|remind me)\s+(about |if |whether |what |how )?/, (s, _a, b) => (b && /what|how/.test(b) ? b : '')).replace(/\s+(thanks|thank you|right now|at the moment|currently|exactly)$/g, '').trim() || q;
+    return musicTalk(ask) || settingsTalk(ask) || whereTalk(ask) || areaTalk(ask) || wikiTalk(ask) || (!!q0 && q0 !== ask && wikiTalk(q0)) || guessMusic(ask);
   }
   // the words Windows listens for (it's most accurate with a list of what can be said)
   function phrases(){
     const clean = s => String(s || '').replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim(), out = new Set();
     ['play my most listened song', 'play my most listened to song', 'play my most played song', 'play my top song', 'play my favorite song', 'pause', 'stop', 'resume', 'play', 'continue', 'next', 'next song', 'skip', 'skip this song', 'previous', 'previous song', 'go back', 'restart the song', 'volume up', 'volume down', 'turn it up', 'turn it down', 'louder', 'quieter', 'mute', 'unmute', 'max volume', 'shuffle', 'shuffle on', 'shuffle off', 'shuffle my music', 'shuffle everything', 'play something', 'play anything', 'repeat this song', 'repeat all', 'repeat off', 'turn on 8D', 'turn off 8D', 'what is playing', 'what song is this', 'cancel the sleep timer', 'resting mode', 'ocean resting mode', 'forest resting mode', 'meadow resting mode', 'black resting mode', 'leave resting mode', 'open settings', 'go home', 'open playlists', 'open cinema', 'open community', 'open usage', 'widget mode', 'play wave picks', 'play jump back in', 'what can you do', 'help', 'skip forward', 'skip ahead', 'rewind', 'what time is it', 'how many songs do I have', 'how long is left', 'stop listening', 'never mind', 'cancel', 'sakura theme', 'obsidian theme', 'glass theme', 'switch to sakura', 'switch to obsidian', 'switch to glass', 'make it rain', 'make it snow', 'stop the rain', 'stop the snow', 'restart', 'play it again', 'start over'].forEach(p => out.add(p));
     [10, 15, 30, 60].forEach(n => { out.add(`skip forward ${n} seconds`); out.add(`go back ${n} seconds`); });
+    ASKS.forEach(a => out.add(a));
+    try { for (const c of ctrls()) { const w = clean(ctrlWords(c.o)); if (!w || w.split(' ').length > 6) continue; if (c.o.t === 'toggle') { out.add(`turn on ${w}`); out.add(`turn off ${w}`); out.add(`is ${w} on`); } else if (c.o.t === 'range') { out.add(`more ${w}`); out.add(`less ${w}`); } }
+      for (const g of visibleUI()) { const w = norm(g.g); if (w) { out.add(`open ${w}`); out.add(`open ${w} settings`); } } } catch (e) {}
+    ['mono audio', 'the community tab', 'the cinema tab', 'crossfade', 'autoplay', 'notifications', 'the player bar'].forEach(w => { out.add(`turn on ${w}`); out.add(`turn off ${w}`); });
+    for (let v = 20; v <= 200; v += 10) out.add(`set this songs volume to ${v}`);
+    [0, 2, 3, 5, 8, 10].forEach(n => out.add(`set crossfade to ${n}`));
     for (let v = 10; v <= 200; v += 10) { out.add(`volume ${v}`); out.add(`set volume to ${v} percent`); }
     [5, 10, 15, 20, 30, 45, 60, 90].forEach(n => { out.add(`sleep timer ${n} minutes`); out.add(`stop the music in ${n} minutes`); });
     S.playlists.slice(0, 200).forEach(p => { const n = clean(p.name); if (!n) return; out.add(`play ${n} playlist`); out.add(`play playlist ${n}`); out.add(`play my ${n} playlist`); out.add(`shuffle ${n}`); out.add(`open ${n}`); out.add(`add this to ${n}`); out.add(`add this song to ${n}`); });
     songs().slice(0, 1500).forEach(m => { const t = clean(m.title), a = clean(m.artist); if (!t) return; out.add(`play ${t}`); if (a && a !== 'Unknown artist') { out.add(`play ${t} by ${a}`); out.add(`play ${a}`); } });
     return [...out].slice(0, 6000);
   }
+  // (questions Windows should be ready to hear word for word; anything else after “Hey Wave” is worked out from what it thinks you said)
+  const ASKS = ['how can i donate', 'how do i donate', 'i want to donate', 'is wave free', 'how does the app work', 'how does wave work', 'how do i use wave', 'what are the terms and conditions', 'what are the terms', 'show me the terms', 'open the terms', 'what are the rules', 'who made wave', 'who made you', 'show the credits', 'open the credits', 'who are you', 'what can you do', 'what can i ask', 'help',
+    'how much time is left', 'how much time is left in the song', 'how much time is left in this song', 'how long is left', 'how long is this song', 'whats next', 'what song is next', 'what is the next song', 'whats playing', 'what song is this', 'who sings this', 'who is this', 'what playlist is this', 'how many songs do i have', 'how many playlists do i have', 'how many songs are in this playlist', 'how many times have i played this', 'what is my most listened song', 'who is my most listened artist', 'what is my top song', 'what is my top artist',
+    'how long have i listened today', 'how long did i listen today', 'how long have i listened this week', 'how long have i listened this month', 'how much have i listened today', 'whats my streak', 'what is my streak', 'whats the volume', 'what is the volume', 'is shuffle on', 'is repeat on', 'is the sleep timer on', 'what time is it', 'what day is it', 'whats the date',
+    'does wave work offline', 'do i need internet', 'where is my music stored', 'is my music private', 'how do i add music', 'how do i add songs', 'how do i make a playlist', 'how do i add a song to a playlist', 'how do i delete a song', 'how do i delete a playlist', 'how do i edit a song', 'what files can it play', 'how do i back up my music', 'how do i change the theme', 'what themes are there', 'how do i change the background', 'how do i change my name', 'how do i change my password', 'whats my username', 'when did i join',
+    'what version is this', 'check for updates', 'is there an update', 'is there a phone app', 'is there an iphone app', 'where can i download wave', 'what is cinema', 'what is community', 'what is usage', 'what is widget mode', 'what is resting mode', 'what are song notes', 'what is a b repeat', 'what is the sleep timer', 'what is eight d', 'what is mono audio', 'what is crossfade', 'what are the keyboard shortcuts', 'does wave have lyrics', 'how do i play on my tv', 'how do i get help', 'join the discord', 'open the discord', 'how do i report a bug',
+    'set a', 'set b', 'a b repeat', 'stop a b repeat', 'repeat this part', 'make this song louder', 'make this song quieter', 'reset this songs volume', 'open big view', 'close big view', 'open my profile', 'open the notes', 'more bass', 'less bass', 'more treble', 'less treble', 'hello', 'thank you', 'thanks', 'good night', 'tell me a joke', 'how are you'];
   const SAY = [['Music', ['play my most listened song', 'play <song>', 'play <song> by <artist>', 'play <playlist> playlist', 'shuffle <playlist>', 'shuffle everything', 'play Wave picks', 'play jump back in']],
     ['Controls', ['pause', 'resume', 'next', 'previous', 'restart', 'skip forward 30 seconds', 'go back 10 seconds', 'volume 50', 'louder', 'quieter', 'mute', 'shuffle on / off', 'repeat this song', 'repeat off', 'turn on 8D']],
-    ['This song', ['what’s playing?', 'how long is left?', 'add this to <playlist>', 'add a note that says …']],
+    ['This song', ['what’s playing?', 'how much time is left?', 'what’s next?', 'how many times have I played this?', 'set this song’s volume to 70', 'set A … set B (repeat a part)', 'add this to <playlist>', 'add a note that says …']],
+    ['Settings — any of them, by name', ['turn on mono audio', 'turn off notifications', 'set crossfade to 5', 'more bass', 'make the accent colour pink', 'is autoplay on?', 'turn on the community tab', 'open appearance', 'where do I change the font?']],
+    ['Your listening', ['how long did I listen today?', 'what’s my most listened song?', 'who’s my top artist this week?', 'what’s my streak?', 'how many songs do I have?']],
+    ['About Wave', ['how does the app work?', 'what are the terms and conditions?', 'how can I donate?', 'who made Wave?', 'does it work offline?', 'where is my music stored?', 'check for updates', 'how do I get help?']],
     ['Wave', ['sleep timer 30 minutes', 'resting mode ocean / forest / meadow', 'make a playlist called …', 'sakura theme', 'make it rain', 'open settings', 'what time is it?', 'stop listening']]];
   const SR = () => !DESKTOP && (window.SpeechRecognition || window.webkitSpeechRecognition);
   const voiceKind = () => window.WaveAndroid && typeof WaveAndroid.listen === 'function' ? 'android' : DESKTOP && DESKTOP.voice ? 'desktop' : SR() ? 'browser' : '';
@@ -6844,7 +7158,7 @@ const Assist = (() => {
   function syncWake(){
     if (!DESKTOP || !DESKTOP.voice) return;
     const want = !!S.settings.assistWake && S.settings.assistOn !== false && canWake() && !!S.user;
-    if (!syncWake.done || want !== wakeOn || want) { syncWake.done = true; wakeOn = want; armed = false; if (!want) hearEnd(); try { DESKTOP.voice.wake(want, want ? phrases() : [], { level: S.settings.assistSure || 'normal' }); } catch (e) {} paintBtn(); }
+    if (!syncWake.done || want !== wakeOn || want) { syncWake.done = true; wakeOn = want; armed = false; if (!want) hearEnd(); try { DESKTOP.voice.wake(want, want ? phrases() : [], { level: S.settings.assistSure || 'normal', wait: LISTEN_MS / 1000 }); } catch (e) {} paintBtn(); }
   }
   const V = DESKTOP && DESKTOP.voice;
   if (V && V.onReady) V.onReady(() => { if (busy) { chime(); Player.duck(true); state('listening', 'Listening… say what you want'); } });
@@ -6861,7 +7175,7 @@ const Assist = (() => {
   function paintBtn(){ const on = wakeOn && (armed || !(V && V.onArmed)); $$('[data-act="assist"]').forEach(b => { b.hidden = S.settings.assistOn === false || DEMO; b.classList.toggle('armed', on && !hearing); b.classList.toggle('hearing', hearing); }); }
   return { run, open, close, listen, heard, missed, phrases, syncWake, paintBtn, toggle(){ $('#assist.on') ? close() : open(); }, voiceKind, canWake, voices, speak, hearStart, hearEnd, get hearing(){ return hearing; }, get chimes(){ return chime.n || 0; }, get last(){ return lastReply; } };
 })();
-function openSetAt(id){ S.setCur = id; setPage('settings'); if (!isGlass()) setTimeout(() => document.getElementById('set-' + id)?.scrollIntoView({ block: 'start' }), 60); }
+function openSetAt(id){ S.setCur = id; S.setOpen = true; setPage('settings'); $('#page-settings').classList.add('sec-open'); if (!isGlass()) setTimeout(() => document.getElementById('set-' + id)?.scrollIntoView({ block: 'start' }), 60); }
 
 /* ----- going past 100%: a warning in the middle of the screen (Settings → Notifications can turn it off) ----- */
 let loudT = 0;
@@ -7968,6 +8282,7 @@ window.__waveBack = () => {
     if (!$('#app')?.classList.contains('on')) return false;
     const cur = ($('.page.on')?.id || '').slice(5);
     if (cur === 'community' && S.cmView && S.cmView !== 'home') { S.cmView = 'home'; setPage('community', true); return true; }
+    if (cur === 'settings' && S.setOpen && isGlass() && innerWidth < 900) { S.setOpen = false; $('#page-settings').classList.remove('sec-open'); return true; }   // (Android's Back: from a section to the list of sections)
     if (cur && cur !== 'home') { setPage('home'); return true; }
   } catch (e) {}
   return false;

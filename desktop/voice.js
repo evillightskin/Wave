@@ -4,7 +4,8 @@
 // It must not act on ordinary talking, a video or the music itself, so:
 //  - next to Wave's commands a second, catch-all grammar (free dictation) is loaded. Anything that is just speech lands
 //    there and is thrown away, instead of being forced onto the nearest command (which is what made it do random things);
-//  - "Hey Wave" mode only acts on "hey wave" + a command in one go, or "hey wave", a pause, then a command within 7 seconds;
+//  - "Hey Wave" mode only acts on "hey wave" + a command in one go, or "hey wave", a pause, then a command within 10 seconds
+//    (7 before 1.6.10; the page can ask for 4 to 20);
 //  - every result must be this sure (the confidence Windows reports): see LEVELS. Stricter = fewer mistakes.
 // One press of the mic = one short listen. "Hey Wave" mode keeps listening until it's turned off or Wave closes.
 //
@@ -93,6 +94,7 @@ if ($env:WAVE_MODE -ne 'wake') {
   else { Say @{ error = 'nothing' } }
   exit 0
 }
+$WAIT = 10; if ($env:WAVE_WAIT) { try { $WAIT = [Math]::Max(4, [Math]::Min(20, [double]$env:WAVE_WAIT)) } catch {} }   # how long you have to say the command after "Hey Wave"
 while (Alive) {
   $gWake.Enabled = $true; $gWakeCmd.Enabled = $true; $gCmd.Enabled = $false
   $r = $rec.Recognize([TimeSpan]::FromSeconds(4))
@@ -108,7 +110,7 @@ while (Alive) {
   if ($woke) {
     Say @{ wake = $true }
     $gWake.Enabled = $false; $gCmd.Enabled = $true
-    $c = Command 7 $true
+    $c = Command $WAIT $true
     if ($c -and $c.text) { Say @{ text = $c.text; conf = $c.conf } }
     elseif ($c -and $c.guess) { Say @{ guess = $c.guess; conf = $c.conf } }
     else { Say @{ miss = $true } }
@@ -131,9 +133,9 @@ class Voice {
   }
   available() { return this.platform === 'win32'; }
   file(name, list) { fs.mkdirSync(this.dir, { recursive: true }); const f = path.join(this.dir, name); fs.writeFileSync(f, cleanPhrases(list).join('\n'), 'utf8'); return f; }
-  run(mode, phrasesFile, { secs = 7, t, tw } = {}) {
+  run(mode, phrasesFile, { secs = 7, t, tw, wait } = {}) {
     return this.spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', encoded()],
-      { windowsHide: true, env: { ...process.env, WAVE_PHRASES: phrasesFile, WAVE_MODE: mode, WAVE_SECS: String(secs), WAVE_T: String(t), WAVE_TW: String(tw), WAVE_PID: String(this.pid) } });
+      { windowsHide: true, env: { ...process.env, WAVE_PHRASES: phrasesFile, WAVE_MODE: mode, WAVE_SECS: String(secs), WAVE_T: String(t), WAVE_TW: String(tw), WAVE_WAIT: String(wait || 10), WAVE_PID: String(this.pid) } });
   }
   // lines of JSON from the script
   lines(proc, onMsg) {
@@ -159,11 +161,11 @@ class Voice {
   // "Hey Wave": keeps listening. onArmed = the microphone is open and it is listening for its name; onWake = it heard
   // "hey wave" and is waiting for the command; onHeard = a command, word for word; onGuess = something else was said
   // after the wake word; onMiss = nothing (clear enough) followed; onError = no microphone / no recognizer / it stopped.
-  wake(on, phrases, { level, onHeard, onWake, onMiss, onGuess, onArmed, onError } = {}) {
+  wake(on, phrases, { level, wait, onHeard, onWake, onMiss, onGuess, onArmed, onError } = {}) {
     if (this.wakeProc) { try { this.wakeProc.kill(); } catch (e) {} this.wakeProc = null; }
     if (!on || !this.available()) return false;
     const L = levelOf(level); let proc;
-    try { proc = this.run('wake', this.file('voice-wake.txt', phrases), { t: L.t, tw: L.tw }); } catch (e) { return false; }
+    try { proc = this.run('wake', this.file('voice-wake.txt', phrases), { t: L.t, tw: L.tw, wait: Math.max(4, Math.min(20, +wait || 10)) }); } catch (e) { return false; }
     this.wakeProc = proc;
     this.lines(proc, m => {
       if (m.text) { if (onHeard) onHeard(String(m.text).replace(/^(hey|okay) wave\s*/i, '')); }

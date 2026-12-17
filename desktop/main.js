@@ -269,7 +269,7 @@ else {
     ipcMain.handle('wave:voice-wake', (e, on, phrases, opts) => {
       if (!fromMain(e) || !voice) return false;
       const tell = (ch, v) => { try { if (win) win.webContents.send(ch, v); } catch (er) {} };
-      return voice.wake(!!on, phrases, { level: opts && opts.level, onHeard: text => tell('wave:voice-heard', text), onWake: () => tell('wave:voice-wake'), onMiss: () => tell('wave:voice-miss'),
+      return voice.wake(!!on, phrases, { level: opts && opts.level, wait: opts && opts.wait, onHeard: text => tell('wave:voice-heard', text), onWake: () => tell('wave:voice-wake'), onMiss: () => tell('wave:voice-miss'),
         onGuess: text => tell('wave:voice-guess', text), onArmed: () => tell('wave:voice-armed'), onError: why => tell('wave:voice-error', why) });
     });
     // Wave Assistant's own voices: which are here, fetch one (with the speech engine the first time), stop, remove

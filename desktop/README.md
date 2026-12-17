@@ -34,6 +34,16 @@ Other people see them on your profile; Discord never shows you your own buttons,
 Wave sends the buttons itself (`discord.js` just checks them), so later changes to them come with the normal
 automatic updates — no new installer. (Since build 35 there is no song cover in the small circle any more.)
 
+## Installer 1.6.10
+
+- **Ten seconds to answer.** After "Hey Wave" the listener now waits 10 seconds for the command (it was 7). The page
+  says how long (`wake(on, phrases, { level, wait })`, 4 to 20 seconds); `voice.js` passes it to the script as
+  `WAVE_WAIT`. If nothing clear is said in that time the page is told (`wave:voice-miss`) and shows and says
+  "I didn't hear you".
+- The page now also sends the questions it can answer ("how can I donate", "what are the terms and conditions",
+  "how much time is left in the song"…) and every switch in Settings by name ("turn on mono audio") as phrases to listen
+  for, so they are recognised word for word. Nothing in the app itself had to change for that.
+
 ## Installer 1.6.9
 
 - **Saying just "Hey Wave" starts the listening, reliably.** `voice.js`: Wave's own phrases now win over the catch-all
