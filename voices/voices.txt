@@ -1,3 +1,4 @@
+en_GB-jenny_dioco-medium
 en_US-kristin-medium
 en_US-ljspeech-medium
 en_GB-cori-medium

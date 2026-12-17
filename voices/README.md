@@ -1,7 +1,7 @@
 # Wave Assistant's voices
 
 Windows only comes with two or three speaking voices, and they sound alike. So Wave Assistant has its own:
-nine real, different voices you can listen to and pick in **Settings → Wave Assistant → Wave's voices**
+ten real, different voices you can listen to and pick in **Settings → Wave Assistant → Wave's voices**
 (computer app 1.6.9 and newer).
 
 How it works:
@@ -22,6 +22,7 @@ They are voices of the open-source [Piper](https://github.com/rhasspy/piper) pro
 
 | In Wave | Piper voice | Licence of the recordings it was made from |
 |---|---|---|
+| Wave Mommy | `en_GB-jenny_dioco-medium` | Jenny (Dioco) — free to use, including commercially; the voice has to be credited as “Jenny (Dioco)”, which Wave does on the voice's card and under the list (github.com/dioco-group/jenny-tts-dataset) |
 | Kristin | `en_US-kristin-medium` | public domain (LibriVox) |
 | Linda | `en_US-ljspeech-medium` | public domain (LJ Speech) |
 | Cori | `en_GB-cori-medium` | public domain (LibriVox) |
@@ -43,3 +44,7 @@ Each voice's own `MODEL_CARD` is published next to it on the release.
   (`piper_phonemize.js`, `.wasm`, `.data`). The source code of all of these is at the links above.
 
 Both are taken unchanged from their npm packages by the workflow.
+
+## Wave Mommy (build 48)
+
+A soft, calm voice, added in build 48. It is the open voice “Jenny (Dioco)”, played a little slower (×1.08), steadier (noise scale 0.55 instead of 0.667) and a little louder (×1.6, because the voice is quiet by nature). It is **not** a copy of any person's or product's voice — Wave doesn't imitate real voices.
