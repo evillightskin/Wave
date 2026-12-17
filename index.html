@@ -1007,8 +1007,10 @@ html.th-glass .gh-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 html.th-glass .gh-btns .btn{height:46px;padding:0 20px;font-size:15px;max-width:100%;min-width:0}
 .gh-btns .btn svg{flex:none}.gh-pl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.th-glass .gh-np{position:absolute;right:clamp(20px,2.6vw,36px);top:50%;transform:translateY(-50%);width:min(22%,196px);padding:11px;border-radius:24px;text-align:left;color:var(--text);background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05));background-clip:padding-box;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 24px 50px -24px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);cursor:pointer}
-html.th-glass .gh-np .qicon{width:100%;height:auto;aspect-ratio:1;border-radius:16px;font-size:54px;max-height:150px}
-html.th-glass .gh-np .qicon img{width:100%;height:100%;object-fit:cover}
+html.th-glass .gh-np{top:16px;bottom:16px;transform:none;display:flex;flex-direction:column;min-height:0}
+html.th-glass .gh-np .qicon{position:relative;overflow:hidden;width:100%;height:auto;flex:1 1 0;min-height:0;aspect-ratio:auto;border-radius:16px;font-size:clamp(30px,5vh,54px)}
+html.th-glass .gh-np .qicon img,html.th-glass .gh-np .qicon video,html.th-glass .gh-np .qicon canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html.th-glass .gh-np small,html.th-glass .gh-np b,html.th-glass .gh-np span{flex:none;min-width:0}
 html.th-glass .gh-np small{display:block;margin-top:12px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 html.th-glass .gh-np b{display:block;font-size:16px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.th-glass .gh-np span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1152,7 +1154,7 @@ html.th-rows #dateLine{color:var(--muted)}
 html.th-rows .gh-sub{font-size:17px;color:var(--muted);font-weight:600}
 html.th-rows .gh-btns .btn{height:50px;padding:0 24px;font-size:16px;border-radius:999px}
 html.th-rows .gh-np{width:min(26%,260px);padding:12px;border-radius:22px;background:color-mix(in srgb,var(--bg) 86%,transparent);border:1px solid var(--o-line);box-shadow:0 24px 50px -24px rgba(0,0,0,.95)}
-html.th-rows .gh-np .qicon{border-radius:14px;max-height:136px;aspect-ratio:16/9}
+html.th-rows .gh-np .qicon{border-radius:14px}
 html.th-rows .gh-np small{color:var(--muted);letter-spacing:.06em}
 html.th-rows .gh-np span{color:var(--muted)}
 html.th-rows .gh-stack>div{border-color:var(--o-line2)}
@@ -1240,6 +1242,58 @@ html.th-sak .topbar .me .links .donate,html.th-sak .topbar .tlink,html.th-sak .t
 html.th-sak .topbar .me .links .donate{background:var(--btn)}
 html.th-sak .s-pl,html.th-sak .s-song .s-cov{border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
 html.th-sak .pbar{background:linear-gradient(160deg,color-mix(in srgb,var(--text) 5%,transparent),transparent),color-mix(in srgb,var(--bg) 72%,transparent)}
+/* ============ Blood Moon: a quiet layout over a painted red night — no boxes around things, thin type, the picture left to breathe ============ */
+html.th-blood .glass{background:color-mix(in srgb,var(--bg) 58%,transparent);border-color:color-mix(in srgb,var(--text) 9%,transparent);box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.th-blood .hb[data-hb="greet"] .greet{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-height:0;padding:clamp(14px,5vh,58px) clamp(18px,2.4vw,32px) clamp(8px,2vh,22px)}
+html.th-blood .gh-np,html.th-blood .gh-stack{display:none}
+html.th-blood #dateLine{font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--text) 62%,transparent)}
+html.th-blood #dateLine::before{content:"";display:block;width:40px;height:2px;margin-bottom:18px;border-radius:2px;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+html.th-blood #greetH{margin-top:14px;font-size:clamp(34px,4.3vw,62px);font-weight:300;letter-spacing:-.012em;line-height:1.1}
+html.th-blood #greetWord,html.th-blood #greetSep{font-weight:300;-webkit-text-fill-color:color-mix(in srgb,var(--text) 66%,transparent);color:color-mix(in srgb,var(--text) 66%,transparent)}
+html.th-blood #greetName{font-weight:600}
+html.th-blood .gh-sub{margin-top:14px;font-size:14px;font-weight:500;letter-spacing:.06em;color:color-mix(in srgb,var(--text) 60%,transparent)}
+html.th-blood #greetH,html.th-blood .gh-sub,html.th-blood #dateLine,html.th-blood .g-row-h h2{text-shadow:0 2px 18px rgba(0,0,0,.7)}
+html.th-blood .gh-btns .btn.primary{background:color-mix(in srgb,var(--bg) 40%,transparent);border:1px solid color-mix(in srgb,var(--text) 30%,transparent);color:var(--text);font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.th-blood .gh-btns .btn.primary:hover{border-color:var(--accent);filter:none}
+/* the top links: words, not buttons */
+html.th-blood .topbar .tlink,html.th-blood .topbar .logout{height:40px;padding:0 13px;font-size:14px;font-weight:500;letter-spacing:.02em;background:transparent;border-color:transparent;color:color-mix(in srgb,var(--text) 74%,transparent);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+html.th-blood .topbar .tlink:hover,html.th-blood .topbar .logout:hover{background:transparent;color:var(--text)}
+html.th-blood .topbar .me .links .donate{height:40px;padding:0 18px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--bg) 45%,transparent);border:1px solid color-mix(in srgb,var(--accent) 75%,transparent);color:var(--text);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.th-blood .topbar .avatar{width:42px;height:42px}
+/* the rows: quiet headings with a line running off, tall cards for playlists */
+html.th-blood .g-row-h h2{display:flex;align-items:center;gap:16px;width:100%;font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--text) 66%,transparent)}
+html.th-blood .g-row-h h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--text) 18%,transparent),transparent)}
+html.th-blood .s-scroll.pls{grid-auto-columns:150px}
+html.th-blood .s-pl{height:198px;border-radius:10px;border-color:color-mix(in srgb,var(--text) 10%,transparent);box-shadow:none;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+html.th-blood .s-pl .s-cap{padding:40px 13px 12px}html.th-blood .s-pl .s-cap b{font-size:15px;font-weight:600}html.th-blood .s-pl .s-cap small{font-size:12.5px}
+html.th-blood .s-pl.s-new .s-img{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+html.th-blood .s-scroll.songs{grid-auto-columns:132px}
+html.th-blood .s-song .s-cov{width:132px;height:132px;border-radius:8px;border-color:color-mix(in srgb,var(--text) 10%,transparent)}
+html.th-blood .s-song b{font-weight:600}
+html.th-blood .s-pl:hover,html.th-blood .s-song:hover{transform:none}html.th-blood .s-pl:hover,html.th-blood .s-song:hover .s-cov{border-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+@media (min-width:900px){
+  /* the rail: bare icons, a red mark beside the page you're on */
+  html.th-blood .nav{width:calc(78px + var(--sal));background:transparent;border-right-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  html.th-blood .nav button{width:46px;height:46px;border-radius:50%;background:transparent;border-color:transparent;box-shadow:none;color:color-mix(in srgb,var(--text) 58%,transparent)}
+  html.th-blood .nav button:hover{background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);transform:none}
+  html.th-blood .nav button.on{background:transparent;border-color:transparent;box-shadow:none;color:var(--accent)}
+  html.th-blood .nav button.on::before{content:"";position:absolute;left:-16px;top:50%;width:3px;height:22px;margin-top:-11px;border-radius:3px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  /* the player: a slim bar in the middle */
+  html.th-blood .pbar{width:min(1000px,calc(100% - 28px));border-radius:20px;background:color-mix(in srgb,var(--bg) 70%,transparent);border-color:color-mix(in srgb,var(--text) 10%,transparent)}
+  html.th-blood .pb-who .qicon{width:50px;height:50px;border-radius:10px}
+  html.th-blood .pb-ctl .playbtn{width:44px;height:44px}
+}
+@media (max-width:899px){html.th-blood .nav{background:color-mix(in srgb,var(--bg) 82%,transparent)}html.th-blood .pbar{background:color-mix(in srgb,var(--bg) 80%,transparent)}}
+@media (max-width:600px){html.th-blood #greetH{font-size:clamp(30px,9vw,40px)}html.th-blood .s-scroll.pls{grid-auto-columns:128px}html.th-blood .s-pl{height:170px}html.th-blood .s-scroll.songs{grid-auto-columns:118px}html.th-blood .s-song .s-cov{width:118px;height:118px}html.th-blood .topbar .me .links .donate,html.th-blood .topbar .tlink,html.th-blood .topbar .logout{height:36px;padding:0 10px;font-size:13.5px}}
+@media (max-width:420px){html.th-blood .topbar .me .links .donate,html.th-blood .topbar .tlink{padding:0 7px;font-size:13px}}
+.th-prev.blood{background:radial-gradient(circle at 66% 36%,#e0503c 0 13%,rgba(160,20,24,.5) 14% 19%,transparent 34%),linear-gradient(180deg,#0a0203,#2a070a 74%,#060102)}
+.th-prev.blood i{background:rgba(255,255,255,.12)}
+.th-prev.blood .a{left:5%;top:30%;width:2%;height:14%;border-radius:2px;background:#d8333b}
+.th-prev.blood .g{left:10%;top:20%;width:9%;height:2.5%;background:#d8333b}
+.th-prev.blood .b{left:10%;top:29%;width:30%;height:6%;background:rgba(247,235,232,.85)}
+.th-prev.blood .c,.th-prev.blood .d,.th-prev.blood .e{top:52%;width:11%;height:26%;border-radius:4px;background:linear-gradient(180deg,rgba(120,20,24,.6),rgba(10,2,3,.8));border:1px solid rgba(255,255,255,.12)}
+.th-prev.blood .c{left:10%}.th-prev.blood .d{left:24%}.th-prev.blood .e{left:38%}
+.th-prev.blood .f{left:22%;right:22%;bottom:5%;height:8%;border-radius:6px;background:rgba(10,2,3,.75);border:1px solid rgba(255,255,255,.14)}
 .th-prev.sakura{background:radial-gradient(circle at 70% 26%,#f3e4ea 0 6%,transparent 7%),radial-gradient(ellipse at 18% 4%,#e69ab8 0 18%,transparent 19%),linear-gradient(180deg,#140a10,#25131d 70%,#0b0609)}
 .th-prev.sakura .a{left:3%;top:8%;bottom:8%;width:8%;border-radius:6px;background:rgba(20,10,16,.85);border:1px solid rgba(244,169,196,.45)}
 .th-prev.sakura .g{left:16%;top:16%;width:26%;height:8%;background:#fbeff4}
@@ -1285,21 +1339,21 @@ html.th-sak .pbar{background:linear-gradient(160deg,color-mix(in srgb,var(--text
 /* ----- resting mode ----- */
 #rest{position:fixed;inset:0;z-index:180;background:#000;display:none;cursor:none}
 #rest.on{display:block}#rest.ui{cursor:default}
-#rest canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.rest-clock{position:absolute;left:50%;top:calc(var(--sat,0px) + 7vh);transform:translateX(-50%);font-size:clamp(40px,8vw,96px);font-weight:200;letter-spacing:-.02em;color:rgba(255,255,255,.72);text-shadow:0 4px 30px rgba(0,0,0,.5);font-variant-numeric:tabular-nums;pointer-events:none}
+.rest-mid{position:absolute;left:0;right:0;top:50%;margin-top:-18vh;display:grid;justify-items:center;gap:22px;pointer-events:none;transition:transform 2s ease}
+.rest-clock{font-size:clamp(56px,11vw,150px);font-weight:200;letter-spacing:-.03em;line-height:1;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+.rest-timer{display:grid;justify-items:center;gap:4px}.rest-timer small{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.34)}
+.rest-timer b{font-size:clamp(20px,2.6vw,30px);font-weight:400;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
 .rest-clock[hidden]{display:none}
 .rest-bar{position:absolute;left:50%;bottom:calc(var(--sab,0px) + 24px);transform:translate(-50%,16px);width:min(760px,calc(100% - 28px));display:grid;justify-items:center;gap:12px;padding:16px 18px;border-radius:24px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
 #rest.ui .rest-bar{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .rest-np{display:grid;justify-items:center;text-align:center}.rest-np b{font-size:17px}.rest-np span{font-size:13.5px;color:rgba(255,255,255,.65)}
 .rest-btns{display:flex;align-items:center;gap:14px}.rest-btns .iconbtn{color:#fff}
 .rest-play{width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;background:#fff;color:#000;cursor:pointer}
-.rest-envs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.rest-envs button{height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
-.rest-envs button.on{background:#fff;color:#000;border-color:#fff}
 .rest-bar .btn.ghost{color:#fff;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.05)}
 .rest-hint{position:absolute;left:50%;top:calc(var(--sat,0px) + 18px);transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);font-size:13px;white-space:nowrap;pointer-events:none;animation:restHint 4.5s forwards}
 @keyframes restHint{0%,70%{opacity:1}100%{opacity:0}}
 body.resting #app{visibility:hidden}
+body.resting #app *,body.resting #bh{animation-play-state:paused!important;transition:none!important}body.resting #bh{visibility:hidden}
 
 /* ----- Wave Assistant ----- */
 .topbar .tmic{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--field);color:var(--text);cursor:pointer;position:relative}
@@ -1987,7 +2041,7 @@ const DEFAULTS = {
   playerBar: true, plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, tabCommunity: false, lockHold: true, font: 'system', bgOverNav: false,
   theme: 'og', lang: 'en',
   rpcOn: true, rpcArt: true, rpcPaused: true,
-  notesShow: true, restEnv: 'black', restClock: true, assistOn: true, assistTalk: true, assistWake: false, assistSure: 'normal', assistVoice: '', assistRate: 100, mono: false, navIcons: {},
+  notesShow: true, restClock: true, assistOn: true, assistTalk: true, assistWake: false, assistSure: 'normal', assistVoice: '', assistRate: 100, mono: false, navIcons: {},
   notifyOff: {}, fallFx: 'theme', fallAmount: 100, fallSpeed: 100, fallSize: 100, fallColor: '', fallPic: null, notify: true, pb8d: true, pbFlow: true, pbSound: true, pbAB: true, grayCovers: false, looks: {},
   bootOn: true, bootStyle: 'hole', bootVideo: null, bootSound: null, bootVol: 80, myFont: null, tabNames: {},
   cursor: null, cursorSize: 32, cursorPoint: 'tip', cursorFx: 'none', cursorFxColor: '#5ee7ff', cursorFxPic: null, cursorFxSize: 26,
@@ -2021,7 +2075,7 @@ function loadSettings(){
   if (['trail', 'comet', 'glow'].includes(st.cursorFx)) st.cursorFx = 'sparkle';   // those effects were removed
   if (st.theme === 'amb') st.theme = 'glass'; delete st.ambBlur; delete st.ambDim;
   if (st.theme === 'snow') st.theme = 'obsidian';   // (Snowfall became Obsidian)
-  if (st.theme && !['og', 'glass', 'obsidian', 'sakura'].includes(st.theme)) st.theme = 'og';   // never a look that doesn't exist
+  if (st.theme && !['og', 'glass', 'obsidian', 'sakura', 'blood'].includes(st.theme)) st.theme = 'og';   // never a look that doesn't exist
   if (st.fallFx === 'petals') st.fallFx = 'theme';   // (petals were taken out)
   if (!st.comm46) { st.tabCommunity = false; st.comm46 = st.comm39 = true; }   // build 46: the Community tab is off until you switch it on (Settings → Appearance), on phones and computers alike   // (the Community tab is on for everyone from build 39; it can still be hidden in Settings)   // (the Ambient theme was taken out again)
   delete st.cursorClick; delete st.discordCovers; try { localStorage.removeItem('wave.covers'); } catch (e) {}   // (song covers on Discord were taken out again)
@@ -2252,6 +2306,7 @@ const BH = (() => {
     const site = document.documentElement.classList.contains('siteon');
     if (isObs() && !site) { Fall.draw(ctx, W, H, dt, st); return; }   // (Obsidian: your background colour, with soft snow — or your own falling effect)
     if (isSak() && !site) { Sak.draw(ctx, W, H, dt, st, !bgOn); Fall.draw(ctx, W, H, dt, st); return; }   // (Sakura: the night garden — or your own picture — with blossom on the wind)
+    if (isBlood() && !site) { Blood.draw(ctx, W, H, dt, st, !bgOn); Fall.draw(ctx, W, H, dt, st); return; }   // (Blood Moon: the red moon over the grass — or your own picture — with red leaves on the wind)
     if (bgOn || !st.bhOn || !pos.ready) { if (st.particles) particles(SP); if (!site) Fall.draw(ctx, W, H, dt, st); return; }
 
     if (!st.bhInteractive || clock - ptr.moved > 180) { ptr.tx = .5 + .18 * Math.sin(clock * .004); ptr.ty = .5 + .14 * Math.cos(clock * .003); }
@@ -3351,7 +3406,7 @@ const Player = (() => {
     ({ toggle, next: () => next(false), prev, shuffle: toggleShuffle, repeat: cycleRepeat, mute: toggleMute,
        big: openBig, close: closeBig, sleep: sleepMenu, cast: castMenu,
        fx: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) openFx(p); },
-       hidebar: () => { P.barHidden = true; paintBar(cur(), true); try { renderGHero(); } catch (e) {} },
+       hidebar: () => { P.barHidden = true; paintBar(cur(), true); try { renderGHero(); } catch (e) {} desktopPresence(); },
        flow: () => { S.settings.autoplay = !S.settings.autoplay; saveSettings(); paintBar(cur(), true); toast(S.settings.autoplay ? 'Plays the whole playlist, one song after another' : 'One song at a time: the music stops when a song ends', 2800); },
        sound: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) openSound(p); else toast('Speed & pitch is for playlists — play a playlist first'); },
        e8d: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) toggle8D(p).then?.(() => paintBar(cur(), true)); else toast('8D audio is for playlists — play a playlist first'); },
@@ -3427,9 +3482,11 @@ const Player = (() => {
   function desktopPresence(){
     const d = window.waveDesktop; if (!d) return;
     const m = cur(), e = el(), on = !!m && playing() && !!S.user;
+    // (between two songs the next one is still loading for a moment: that is neither paused nor idle — leave the status as it is, for a few seconds at most)
+    if (m && !on && S.user && P.intent === 'play' && !P.barHidden) { if (!P.presWait) P.presWait = Date.now(); if (Date.now() - P.presWait < 4000) { clearTimeout(P.presT); P.presT = setTimeout(desktopPresence, 4100); return; } } else P.presWait = 0;
     if (on) P.idleAt = 0; else if (!P.idleAt) P.idleAt = Date.now();
     const vid = Bus.video && Bus.video.now ? Bus.video.now() : null;
-    const so = S.settings, paused = !!m && !on && !!S.user && !vid && so.rpcPaused !== false;
+    const so = S.settings, begun = (e.currentTime || P.pos || 0) > .5, paused = !!m && !on && !!S.user && !vid && so.rpcPaused !== false && begun && !P.barHidden;   // (a song that hasn't started yet, or whose player you closed with X, isn't “paused”: that's idle)
     const info = S.user && so.rpcOn === false ? { off: true, playing: false }
       : on || paused ? { playing: on, paused: !on, title: m.title, artist: m.artist, playlist: srcName(), position: e.currentTime || 0, duration: (isFinite(e.duration) && e.duration) || m.duration || 0, rate: e.playbackRate || 1 }
       : !S.user ? { playing: false, idle: true, status: 'launcher', since: P.idleAt }
@@ -3679,7 +3736,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 46;
+const APP_VERSION = 1, BUILD = 47;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
    loaded only when a language other than English is picked. Song names, playlists and what people type are never changed. ---------- */
@@ -3832,12 +3889,12 @@ const FEATURES = [
   'Speed, pitch and reverb for any playlist (with Slowed + reverb and Nightcore presets)',
   'Discord RPC (Settings → Discord RPC): turn it on or off, keep it up while paused (“Song name – Paused”), and show the cover you gave the song',
   'The computer app updates itself: Settings → About → Check for updates downloads a new version and installs it',
-  'Themes (Settings → Themes): OG, Glass, Obsidian (black and white with soft snow) and Sakura — a night garden with a cherry tree, the moon and blossom on the wind. Every colour can be changed in any theme',
+  'Themes (Settings → Themes): OG, Glass, Obsidian (black and white with soft snow), Sakura — a night garden with a cherry tree, the moon and blossom on the wind — and Blood Moon: a red moon over tall grass, red leaves on the wind and a quiet layout. Every colour can be changed in any theme',
   'Use Wave as a guest, without an account — make one any time for friends and profiles',
   'Wave for Android phones and tablets (download the APK on the website)',
   'Wave in 20 languages (Settings → Appearance → Language)',
-  'Wave Assistant: say or type “play my most listened song”, “next”, “volume 50”, “resting mode ocean”… (the mic at the top, or press A). “Hey Wave” only acts when it clearly hears those words first, and you can choose its voice',
-  'Resting mode: a black screen, a moonlit ocean, a night forest or a meadow at sunset while your music plays (press Z)',
+  'Wave Assistant: say or type “play my most listened song”, “next”, “volume 50”, “resting mode”… (the mic at the top, or press A). “Hey Wave” only acts when it clearly hears those words first, and you can choose its voice',
+  'Resting mode: a black screen with the time and how long you’ve been resting, while your music plays (press Z)',
   'Song notes: leave a note at any moment of a song — it pops up when the song gets there (press N)',
   'Jump back in and Wave picks (5 songs from all your playlists, new every day) on Home — drag the rows sideways',
   'Usage moved into Settings, so the tab bar is tidier',
@@ -5220,7 +5277,7 @@ const UI = [
     { ...T('autoStart', 'Open Wave when the computer starts', 'Wave opens by itself after you sign in to Windows', { rerender: true }), when: () => !!DESK2 },
     { k: 'autoStartAs', t: 'seg', l: 'Open as', opts: [['full', 'Full window'], ['widget', 'Widget'], ['min', 'Minimized']], when: st => !!DESK2 && st.autoStart }] },
   { id: 'fall', g: 'Falling effect', icon: 'spark', items: [
-    { k: 'fallFx', t: 'tiles', l: 'What falls', s: 'Drifts down over the background, in every theme. “Theme’s own” is snow in Obsidian, blossom in Sakura and nothing in the others', opts: [['theme', 'Theme’s own', 'theme'], ['none', 'Nothing', 'none'], ['snow', 'Snow', 'snow'], ['rain', 'Rain', 'drop'], ['stars', 'Stars', 'star'], ['hearts', 'Hearts', 'heart'], ['mine', 'My picture', 'image']], rerender: true },
+    { k: 'fallFx', t: 'tiles', l: 'What falls', s: 'Drifts down over the background, in every theme. “Theme’s own” is snow in Obsidian, blossom in Sakura, red leaves in Blood Moon and nothing in the others', opts: [['theme', 'Theme’s own', 'theme'], ['none', 'Nothing', 'none'], ['snow', 'Snow', 'snow'], ['rain', 'Rain', 'drop'], ['stars', 'Stars', 'star'], ['hearts', 'Hearts', 'heart'], ['mine', 'My picture', 'image']], rerender: true },
     { t: 'fallpic', when: st => st.fallFx === 'mine' },
     { ...R('fallAmount', 'Amount', 10, 250, '%'), when: st => Fall.which(st) !== 'none' },
     { ...R('fallSpeed', 'Speed', 20, 300, '%'), when: st => Fall.which(st) !== 'none' },
@@ -5237,17 +5294,16 @@ const UI = [
     { t: 'nkind', k: 'volume', l: 'Loud volume warning', s: 'The warning when you go past 100%', when: st => st.notify !== false },
     { t: 'nkind', k: 'other', l: 'Everything else', s: 'Any other message that shows up by itself', when: st => st.notify !== false }] },
   { id: 'rest', g: 'Resting mode', icon: 'moon', items: [
-    { t: 'info', l: 'The screen goes quiet while your music keeps playing — for falling asleep, or just relaxing. Move the mouse or tap to see the controls; Esc leaves.' },
-    { k: 'restEnv', t: 'seg', l: 'What you see', opts: [['black', 'Black'], ['ocean', 'Moonlit ocean'], ['forest', 'Night forest'], ['meadow', 'Meadow at sunset']] },
+    { t: 'info', l: 'A black screen while your music keeps playing — for falling asleep, or just resting your eyes. It shows the time and how long you’ve been resting, and Wave stops drawing everything else so your device has almost nothing to do. Move the mouse or tap for the music’s buttons; Esc leaves.' },
     T('restClock', 'Show the time'),
     { t: 'restgo' }] },
   { id: 'notes', g: 'Song notes', icon: 'note', items: [
     { t: 'info', l: 'Leave a note at any moment of a song — open the big player and press the note button (or the N key). Notes show as small dots on the progress line.' },
     T('notesShow', 'Show notes while a song plays', 'A note pops up when the song gets to it')] },
   { id: 'assistant', g: 'Wave Assistant', icon: 'mic', items: [
-    { t: 'info', l: 'Tell Wave what to do: “play my most listened song”, “play Late Nights playlist”, “next”, “volume 50”, “what’s playing?”, “sleep timer 30 minutes”, “resting mode ocean”… Tap the mic at the top, or press A. You can always type instead.' },
+    { t: 'info', l: 'Tell Wave what to do: “play my most listened song”, “play Late Nights playlist”, “next”, “volume 50”, “what’s playing?”, “sleep timer 30 minutes”, “resting mode”… Tap the mic at the top, or press A. You can always type instead.' },
     T('assistOn', 'Show the Wave Assistant button', '', { rerender: true }),
-    { ...T('assistTalk', 'Talk back', 'Wave says what it did when you speak to it', { rerender: true }), when: st => st.assistOn !== false },
+    { ...T('assistTalk', 'Talk back', 'Wave says what it did when you speak to it — and then nothing pops up at the top. Off: it shows a short message instead', { rerender: true }), when: st => st.assistOn !== false },
     { t: 'assistvoice', when: st => st.assistOn !== false },
     { t: 'sub', l: 'Hey Wave', when: st => st.assistOn !== false && !!(DESKTOP && DESKTOP.voice) },
     { t: 'wakeold', when: st => st.assistOn !== false && !!(DESKTOP && DESKTOP.voice) && !Assist.canWake() },
@@ -5378,15 +5434,17 @@ function ctrlHTML(o){
    ===================================================================== */
 function isObs(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'obsidian' && !DEMO); }
 function isSak(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'sakura' && !DEMO); }
-function hasRows(){ return isObs() || isSak(); }   // (the themes with the picture rows on Home)
+function isBlood(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'blood' && !DEMO); }
+function hasRows(){ return isObs() || isSak() || isBlood(); }   // (the themes with the picture rows on Home)
 
 /* ----- The falling effect (Settings → Falling effect): snow, rain, stars, petals, hearts or your own picture, drifting down
    over the background. Obsidian has soft snow unless you pick something else. ----- */
 /* ----- Sakura: a night garden painted by Wave itself — a cherry tree in bloom, the moon, far mountains and a pagoda
    by a still lake — with blossom the wind carries off the tree. Nothing is a picture file: the sky follows your
-   background colour and the blossom your accent. The scene is painted once and the tree stands perfectly still (moving
-   it, or its blossom, made it look like it glitched); each frame only moves the glints on the water and the petals
-   the wind carries off — every petal a small painted shape with a notched tip, a vein and a light and a dark side. ----- */
+   background colour and the blossom your accent. The tree is one tree: a trunk standing on the near bank, every bough
+   growing out of the wood below it. Clouds and skylines are grown from noise, and the lake mirrors what is above it
+   through its ripples. The scene is painted once and stands perfectly still; each frame only moves the glints on the
+   water and the petals the wind carries off. ----- */
 const Sak = (() => {
   const rnd = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const hx = h => { h = String(h || '#000').replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); const n = parseInt(h, 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
@@ -5394,20 +5452,47 @@ const Sak = (() => {
   const css = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
   const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
   let back = null, limbs = null, clusters = [], glints = [], key = '', petals = [], far = [], t = 0, wind = .6, gust = 0, gustTo = 0, pinks = null, softPetal = null, M = null, HZ = 0, sprites = null, spriteKey = '';
-  // a soft round (or flattened) puff of colour: clouds, glows, mist
-  const puff = (g, x, y, rx, ry, c, a) => { g.save(); g.translate(x, y); g.scale(1, ry / rx); const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, css(c, a)); gr.addColorStop(.5, css(c, a * .5)); gr.addColorStop(1, css(c, 0)); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 6.2832); g.fill(); g.restore(); };
-  function ridge(g, W, H, base, amp, col, seed, rough){
-    const R = rnd(seed), ph = [R() * 6.28, R() * 6.28, R() * 6.28, R() * 6.28], n = Math.ceil(W / 5);
-    g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
-    for (let i = 0; i <= n; i++) { const u = i / n, y = base - amp * (.5 + .5 * Math.sin(u * 5.3 + ph[0])) * (.5 + .5 * Math.sin(u * 2.1 + ph[1])) - amp * .3 * (.5 + .5 * Math.sin(u * 11.7 + ph[2])) - amp * rough * (.1 * Math.sin(u * 41 + ph[3]) + .05 * Math.sin(u * 97 + ph[0])); g.lineTo(u * W, y); }
-    g.lineTo(W, H); g.closePath(); g.fill();
+  const cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, ss = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); };
+  // noise that never repeats where you can see it: smooth random values, layered at finer and finer scales (each layer turned, so no grid shows)
+  function noise(seed){
+    const R = rnd(seed), N = 256, tb = new Float32Array(N * N); for (let i = 0; i < N * N; i++) tb[i] = R();
+    const at = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), r0 = (yi & 255) * N, r1 = ((yi + 1) & 255) * N, x0 = xi & 255, x1 = (xi + 1) & 255, a = tb[r0 + x0], b = tb[r0 + x1], c = tb[r1 + x0], d = tb[r1 + x1]; return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+    return (x, y, oct) => { let s = 0, amp = .5, n = 0; for (let o = 0; o < oct; o++) { s += at(x + o * 17.31, y + o * 9.17) * amp; n += amp; amp *= .5; const nx = (x * .8 - y * .6) * 2.03, ny = (x * .6 + y * .8) * 2.03; x = nx; y = ny; } return s / n; };
   }
-  function pine(g, x, base, h, col){ const w = h * .34; g.fillStyle = col; g.beginPath(); g.moveTo(x, base - h);
-    for (let i = 1; i <= 5; i++) { const y = base - h + h * i / 5.3, ww = w * i / 5; g.lineTo(x + ww, y); g.lineTo(x + ww * .42, y - h * .035); } g.lineTo(x + w * .1, base); g.lineTo(x - w * .1, base);
-    for (let i = 5; i >= 1; i--) { const y = base - h + h * i / 5.3, ww = w * i / 5; g.lineTo(x - ww * .42, y - h * .035); g.lineTo(x - ww, y); } g.closePath(); g.fill(); }
+  // a soft round (or flattened) puff of colour: glows, mist
+  const puff = (g, x, y, rx, ry, c, a) => { g.save(); g.translate(x, y); g.scale(1, ry / rx); const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, css(c, a)); gr.addColorStop(.5, css(c, a * .5)); gr.addColorStop(1, css(c, 0)); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 6.2832); g.fill(); g.restore(); };
+  function ridge(g, W, H, base, amp, top, foot, fbm, off, freq, wood){
+    const n = Math.ceil(W / 3); let minY = base; const ys = [];
+    g.beginPath(); g.moveTo(0, H);
+    for (let i = 0; i <= n; i++) { const u = i / n, y = base - amp * (fbm(u * freq + off, off * .37, 5) - .3) * 1.7 - (wood ? (fbm(u * 140 + off, 1.5, 2) - .5) * H * .014 : 0); if (y < minY) minY = y; ys.push(y); g.lineTo(u * W, y); }
+    g.lineTo(W, H); g.closePath();
+    const gr = g.createLinearGradient(0, minY, 0, base + amp * .2); gr.addColorStop(0, top); gr.addColorStop(1, foot); g.fillStyle = gr; g.fill();
+    return x => ys[Math.max(0, Math.min(n, Math.round(x / W * n)))];
+  }
+  // a conifer: ragged tiers, never quite the same twice
+  function pine(g, x, base, h, col, R){ const w = h * (.28 + R() * .14), tiers = 4 + Math.floor(R() * 3), lean = (R() - .5) * h * .05; g.fillStyle = col; g.beginPath(); g.moveTo(x + lean, base - h);
+    for (let i = 1; i <= tiers; i++) { const y = base - h + h * i / (tiers + .3), ww = w * i / tiers * (.8 + R() * .4); g.lineTo(x + ww + lean * (1 - i / tiers), y); g.lineTo(x + ww * (.3 + R() * .2), y - h * .03); } g.lineTo(x + w * .08, base); g.lineTo(x - w * .08, base);
+    for (let i = tiers; i >= 1; i--) { const y = base - h + h * i / (tiers + .3), ww = w * i / tiers * (.8 + R() * .4); g.lineTo(x - ww * (.3 + R() * .2), y - h * .03); g.lineTo(x - ww + lean * (1 - i / tiers), y); } g.closePath(); g.fill(); }
+  // clouds, grown from noise: thin veils, lit silver-pink on the side that faces the moon
+  function paintClouds(g, W, H, m, P, fbm, hz){
+    const U = Math.min(W, H), cw = Math.ceil(W / 2.5), ch = Math.ceil(hz / 2.5), c = mk(cw, ch), q = c.getContext('2d'), im = q.createImageData(cw, ch), d = im.data;
+    const dk = mx(P.bg, P.acc, .1), md = mx(P.bg, P.acc, .28), lt = mx(P.acc, [255, 240, 248], .6), sx = 1 / (U * .7), sy = 1 / (U * .17);
+    const dens = (X, Y) => { const wx = (fbm(X * sx * .7 + 31, Y * sy * .7 + 7, 3) - .5) * 1.1, n = fbm(X * sx + wx, Y * sy + wx * .6 + 5.1, 6), dy = (Y - m.y) / m.r, dxm = (X - m.x) / m.r;
+      let cover = .05 + .15 * Math.exp(-Math.pow((dy - 1.05) / .5, 2)) + .1 * Math.exp(-Math.pow((Y / hz - .64) / .1, 2)) + .08 * Math.exp(-Math.pow((dy + 1.2) / .45, 2));
+      cover -= .2 * Math.exp(-(dxm * dxm + dy * dy) / 1.3); cover *= 1 - .6 * ss(.8, 1, Y / hz);
+      return ss(.56 - cover, .84 - cover, n); };
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+      const X = (x + .5) * W / cw, Y = (y + .5) * hz / ch, de = dens(X, Y); if (de < .004) continue;
+      const vx = m.x - X, vy = m.y - Y, dm = Math.hypot(vx, vy) || 1, st = U * .03, d2 = dens(X + vx / dm * st, Y + vy / dm * st);
+      const near = Math.exp(-Math.max(0, dm / m.r - 1) * .34), edge = cl((de - d2) * 3 + (1 - de) * .4), li = cl(near * (edge * .7 + .06), 0, .8), i = (y * cw + x) * 4;
+      for (let k = 0; k < 3; k++) { const v = dk[k] + (md[k] - dk[k]) * cl(near + .1); d[i + k] = v + (lt[k] - v) * li; }
+      d[i + 3] = Math.pow(de, .9) * 200;
+    }
+    q.putImageData(im, 0, 0); g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, W, hz); g.restore();
+  }
 
   function pagoda(g, cx, base, h, P){
-    const dark = css(mx(P.bg, [0, 0, 0], .62)), wall = css(mx(P.bg, [0, 0, 0], .48)), edge = css(mx(P.bg, P.acc, .42), .6), tiers = 5, lights = [];
+    const dark = css(mx(P.bg, [0, 0, 0], .62)), wall = css(mx(P.bg, [0, 0, 0], .48)), edge = css(mx(P.bg, P.acc, .42), .5), tiers = 5, lights = [], PR = rnd(77);
     let y = base; const bw0 = h * .3;
     g.fillStyle = dark; g.fillRect(cx - bw0 * .72, base - h * .035, bw0 * 1.44, h * .035 + 2); g.fillRect(cx - bw0 * .6, base - h * .05, bw0 * 1.2, h * .016);
     y -= h * .05;
@@ -5417,9 +5502,11 @@ const Sak = (() => {
       g.fillStyle = dark; g.fillRect(cx - bw / 2 - 2, y - th * .22, bw + 4, th * .09);
       for (let j = 0; j <= 4; j++) g.fillRect(cx - bw / 2 + bw * j / 4 - 1, y - th, 2, th);   // posts
       const nw = Math.max(2, 4 - Math.floor(i / 2)), gap = bw / (nw + 1), ww = Math.max(2, bw * .06), wh = th * .44, wy = y - th * .8;
-      for (let j = 1; j <= nw; j++) { const wx = cx - bw / 2 + gap * j - ww / 2;
-        puff(g, wx + ww / 2, wy + wh / 2, th * .7, th * .7, P.win, .3);
-        g.fillStyle = css(P.win, .95); g.fillRect(wx, wy, ww, wh); g.fillStyle = css(mx(P.win, [255, 236, 224], .55), .95); g.fillRect(wx + ww * .22, wy + wh * .1, ww * .56, wh * .34);
+      for (let j = 1; j <= nw; j++) { const wx = cx - bw / 2 + gap * j - ww / 2, on = PR() < .62, br = on ? .5 + PR() * .5 : 0;
+        if (!on) { g.fillStyle = css(mx(P.bg, [0, 0, 0], .75)); g.fillRect(wx, wy, ww, wh); continue; }
+        puff(g, wx + ww / 2, wy + wh / 2, th * .55, th * .55, P.win, .2 * br);
+        const wg = g.createLinearGradient(0, wy, 0, wy + wh); wg.addColorStop(0, css(mx(P.win, [255, 226, 200], .4), .9 * br)); wg.addColorStop(1, css(mx(P.win, [150, 40, 40], .4), .85 * br)); g.fillStyle = wg; g.fillRect(wx, wy, ww, wh);
+        g.fillStyle = dark; g.fillRect(wx + ww / 2 - .5, wy, 1, wh); g.fillRect(wx, wy + wh * .5, ww, 1);   // the lattice
         if (i === 0) lights.push({ x: wx + ww / 2, w: ww }); }
       y -= th;
       g.fillStyle = dark; g.beginPath();
@@ -5430,8 +5517,8 @@ const Sak = (() => {
       g.quadraticCurveTo(cx - rw * .36, y - rh * .2, cx - rw / 2, y - rh * .6); g.fill();
       g.strokeStyle = edge; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx - bw * .28, y - rh * .95); g.quadraticCurveTo(cx - rw * .36, y - rh * .2, cx - rw / 2, y - rh * .6); g.stroke();   // moonlight on the side of the roof that faces the moon
       g.beginPath(); g.moveTo(cx - bw * .28, y - rh * .95); g.lineTo(cx + bw * .28, y - rh * .95); g.stroke();
-      for (const sx of [-1, 1]) { const lx = cx + sx * rw * .46, ly = y + rh * .05; g.strokeStyle = dark; g.lineWidth = 1; g.beginPath(); g.moveTo(lx, ly - rh * .5); g.lineTo(lx, ly + rh * .35); g.stroke();   // a lantern at each corner
-        puff(g, lx, ly + rh * .55, th * .5, th * .5, P.win, .32); g.fillStyle = css(mx(P.win, [255, 220, 200], .3)); g.fillRect(lx - th * .045, ly + rh * .35, th * .09, th * .14); }
+      if (i === 0 || i === 2) for (const sx of [-1, 1]) { const lx = cx + sx * rw * .46, ly = y + rh * .05; g.strokeStyle = dark; g.lineWidth = 1; g.beginPath(); g.moveTo(lx, ly - rh * .5); g.lineTo(lx, ly + rh * .35); g.stroke();   // a lantern at each corner
+        puff(g, lx, ly + rh * .55, th * .42, th * .42, P.win, .22); g.fillStyle = css(mx(P.win, [255, 220, 200], .3)); g.fillRect(lx - th * .045, ly + rh * .35, th * .09, th * .14); }
       y -= rh * .9;
     }
     const sh = h * .17; g.fillStyle = dark; g.fillRect(cx - h * .005, y - sh, h * .01, sh);
@@ -5441,7 +5528,7 @@ const Sak = (() => {
   }
 
   function paintBack(g, W, H, P, dpr){
-    const { bg, acc } = P, R = rnd(7), U = Math.min(W, H), hz = Math.round(H * .745); HZ = hz;
+    const { bg, acc } = P, R = rnd(7), U = Math.min(W, H), hz = Math.round(H * .745), fbm = noise(2024); HZ = hz;
     let gr = g.createLinearGradient(0, 0, 0, hz); gr.addColorStop(0, css(mx(bg, [0, 0, 0], .5))); gr.addColorStop(.42, css(mx(bg, acc, .045))); gr.addColorStop(.8, css(mx(bg, acc, .15))); gr.addColorStop(1, css(mx(bg, acc, .27)));
     g.fillStyle = gr; g.fillRect(0, 0, W, H);
     // stars: mostly tiny, a few brighter ones with a glow
@@ -5458,47 +5545,54 @@ const Sak = (() => {
     [[-.32, -.22, .34], [.12, -.38, .26], [.3, .06, .3], [-.1, .28, .36], [-.46, .2, .2], [.42, .42, .18], [0, -.02, .2]].forEach(([dx, dy, rr]) => puff(g, m.x + dx * m.r, m.y + dy * m.r, rr * m.r, rr * m.r * (.7 + R() * .4), sea, .2 + R() * .08));
     for (let i = 0; i < 16; i++) { const a = R() * 6.2832, d = Math.sqrt(R()) * m.r * .9, cr = m.r * (.025 + R() * .06), x = m.x + Math.cos(a) * d, y = m.y + Math.sin(a) * d; puff(g, x, y, cr, cr, sea, .28); g.strokeStyle = css([255, 255, 255], .1); g.lineWidth = 1; g.beginPath(); g.arc(x, y, cr * .8, .6, 2.6); g.stroke(); }
     g.restore();
-    // clouds: long thin bands, brighter where the moon is behind them
-    const cloud = (cx, cy, w, h, a, seed) => { const r = rnd(seed); for (let i = 0; i < 30; i++) { const u = r(), x = cx + (u - .5) * w, k = 1.15 - Math.abs(u - .5) * 1.5, y = cy + (r() - .5) * h * k, rx = h * (.9 + r() * 1.6) * k, ry = rx * (.2 + r() * .14);
-      const near = Math.max(0, 1 - Math.hypot(x - m.x, y - m.y) / (m.r * 6)); puff(g, x, y, rx, ry, mx(mx(bg, acc, .2 + near * .3), [255, 236, 246], near * .4), a * (.45 + near)); } };
-    cloud(m.x - m.r * 1.2, m.y + m.r * 1.05, m.r * 8, m.r * .55, .3, 31); cloud(m.x + m.r * 3.6, m.y - m.r * .2, m.r * 6, m.r * .45, .24, 32); cloud(m.x - m.r * 5, m.y - m.r * 1.3, m.r * 6, m.r * .4, .16, 33);
-    cloud(W * .22, H * .36, W * .34, H * .035, .12, 34); cloud(W * .9, H * .47, W * .3, H * .04, .2, 35); cloud(W * .5, H * .56, W * .5, H * .035, .15, 36);
-    // far mountains, with mist lying between the ranges
-    ridge(g, W, H, hz - H * .01, H * .2, css(mx(bg, acc, .2)), 3, .5);
-    gr = g.createLinearGradient(0, hz - H * .12, 0, hz); gr.addColorStop(0, css(acc, 0)); gr.addColorStop(1, css(mx(bg, acc, .4), .32)); g.fillStyle = gr; g.fillRect(0, hz - H * .12, W, H * .12);
-    ridge(g, W, H, hz, H * .12, css(mx(bg, acc, .1)), 5, .8);
-    gr = g.createLinearGradient(0, hz - H * .06, 0, hz); gr.addColorStop(0, css(acc, 0)); gr.addColorStop(1, css(mx(bg, acc, .34), .28)); g.fillStyle = gr; g.fillRect(0, hz - H * .06, W, H * .06);
-    ridge(g, W, H, hz + 2, H * .05, css(mx(bg, [0, 0, 0], .25)), 8, 1);
-    // the pagoda's hill, with pines, and the pagoda
-    const px = W * .838, dark = css(mx(bg, [0, 0, 0], .6)), r2 = rnd(11);
-    g.fillStyle = dark; g.beginPath(); g.ellipse(px, hz + 2, W * .15, H * .06, 0, Math.PI, 6.2832); g.fill();
-    for (let i = 0; i < 26; i++) { const u = r2() * 2 - 1; if (Math.abs(u) < .22) continue; const x = px + u * W * .14, hy = hz + 2 - Math.sqrt(Math.max(0, 1 - u * u)) * H * .06; pine(g, x, hy + 4, H * (.035 + r2() * .05), dark); }
-    pagoda(g, px, hz - H * .05, Math.min(H * .56, W * .36), P);
-    puff(g, px, hz - H * .1, W * .16, H * .2, P.win, .06);
-    // pines along the far shore
-    for (let x = -10; x < W + 20; x += 6 + r2() * 13) { if (Math.abs(x - px) < W * .15) continue; pine(g, x, hz + 3, H * (.018 + r2() * .04), dark); }
+    paintClouds(g, W, H, m, P, fbm, hz);
+    // far mountains, each range a little clearer than the one behind, with mist lying between them
+    ridge(g, W, H, hz - H * .02, H * .24, css(mx(bg, acc, .2)), css(mx(bg, acc, .3)), fbm, 3.1, 1.9);
+    ridge(g, W, H, hz, H * .15, css(mx(bg, acc, .11)), css(mx(bg, acc, .25)), fbm, 9.4, 2.8);
+    gr = g.createLinearGradient(0, hz - H * .07, 0, hz); gr.addColorStop(0, css(acc, 0)); gr.addColorStop(1, css(mx(bg, acc, .34), .26)); g.fillStyle = gr; g.fillRect(0, hz - H * .07, W, H * .07);
+    // the far shore: wooded, with the pagoda on its headland
+    const px = W * .835, dark = css(mx(bg, [0, 0, 0], .58)), r2 = rnd(11);
+    const shore = ridge(g, W, H, hz + H * .022, H * .075, dark, dark, fbm, 17.3, 6, true);
+    g.fillStyle = dark; g.beginPath(); g.moveTo(px - W * .17, hz + 3);
+    for (let i = 0; i <= 60; i++) { const u = i / 60 * 2 - 1; g.lineTo(px + u * W * .17, hz + 3 - Math.pow(Math.max(0, 1 - u * u), .7) * H * .05 - (fbm(u * 6 + 3, 2, 3) - .5) * H * .012); } g.closePath(); g.fill();
+    for (let x = -10; x < W + 20; x += 3 + r2() * 12) { const near = Math.abs(x - px) < W * .16; if (Math.abs(x - px) < W * .034) continue; if (!near && fbm(x * .004, 9, 2) < .46) continue;
+      const u = (x - px) / (W * .17), by = near ? hz + 3 - Math.pow(Math.max(0, 1 - u * u), .7) * H * .05 + 4 : shore(x) + 5; pine(g, x, by, H * (.014 + r2() * r2() * .042) * (near ? 1.35 : 1), dark, r2); }
+    const pg = mk(W * dpr * .4, H * dpr * .62), pq = pg.getContext('2d'), ph = Math.min(H * .46, W * .3); pq.scale(dpr, dpr); pq.translate(-px + W * .2, -(hz - H * .58));
+    pagoda(pq, px, hz - H * .04, ph, P);
+    g.save(); try { g.filter = 'blur(.5px)'; } catch (e) {} g.drawImage(pg, px - W * .2, hz - H * .58, W * .4, H * .62); g.restore();
+    puff(g, px, hz - H * .08, W * .13, H * .16, P.win, .05);
+    gr = g.createLinearGradient(0, hz - H * .16, 0, hz + 4); gr.addColorStop(0, css(mx(bg, acc, .34), 0)); gr.addColorStop(1, css(mx(bg, acc, .3), .34)); g.fillStyle = gr; g.fillRect(px - W * .2, hz - H * .16, W * .4, H * .16 + 4);   // night mist at its foot
     g.fillStyle = dark; g.fillRect(0, hz, W, 3);
-    // the lake: everything above it mirrored and dimmed, then broken up by ripples
+    // the lake: what is above it, mirrored — each line of the mirror pushed a little sideways by the ripples, more the nearer it is to you
     const rh = H - hz - 3, wy = hz + 3, snap = mk(W * dpr, rh * dpr), sg = snap.getContext('2d');
     sg.drawImage(g.canvas, 0, Math.round((hz - rh) * dpr), Math.round(W * dpr), Math.round(rh * dpr), 0, 0, snap.width, snap.height);
     gr = g.createLinearGradient(0, wy, 0, H); gr.addColorStop(0, css(mx(bg, acc, .12))); gr.addColorStop(.5, css(mx(bg, acc, .04))); gr.addColorStop(1, css(mx(bg, [0, 0, 0], .55)));
     g.fillStyle = gr; g.fillRect(0, wy, W, H - wy);
-    g.save(); g.globalAlpha = .5; g.translate(0, wy + rh); g.scale(1, -1); g.drawImage(snap, 0, 0, W, rh); g.restore();
-    gr = g.createLinearGradient(0, wy, 0, H); gr.addColorStop(0, css(mx(bg, [0, 0, 0], .3), .15)); gr.addColorStop(1, css(mx(bg, [0, 0, 0], .6), .9)); g.fillStyle = gr; g.fillRect(0, wy, W, H - wy);
-    const r3 = rnd(19);
-    for (let y = wy + 1; y < H; y += 1.5 + r3() * 3.5) { const k = (y - wy) / (H - wy), n = 2 + Math.floor(r3() * 4); for (let j = 0; j < n; j++) { const w = W * (.03 + r3() * .14) * (.5 + k), x = r3() * W; g.fillStyle = r3() < .7 ? css(mx(bg, [0, 0, 0], .5), .22 + k * .2) : css(mx(acc, [255, 240, 248], .3), .035 + .03 * (1 - k)); g.fillRect(x, y, w, 1 + k * 1.2); } }
+    g.save(); g.beginPath(); g.rect(0, wy, W, H - wy); g.clip(); g.globalAlpha = .62;
+    for (let y = 0; y < rh; y++) { const k = y / rh, off = (Math.sin(y * (.9 - k * .5) + fbm(y * .05, 3, 2) * 9) * (1 + k * 9) + (fbm(y * .21, 7, 3) - .5) * (4 + k * 34)), st = 1 + k * .25;
+      g.drawImage(snap, 0, Math.max(0, Math.round((rh - 1 - y * st / (1 + .25)) * dpr)), snap.width, Math.max(1, Math.round(dpr)), off - 12, wy + y, W + 24, 1.02); }
+    g.restore();
+    gr = g.createLinearGradient(0, wy, 0, H); gr.addColorStop(0, css(mx(bg, [0, 0, 0], .3), .22)); gr.addColorStop(1, css(mx(bg, [0, 0, 0], .6), .86)); g.fillStyle = gr; g.fillRect(0, wy, W, H - wy);
+    // long, soft ripples: dark troughs and the odd pale crest
+    const r3 = rnd(19); g.lineCap = 'round';
+    for (let y = wy + 2; y < H; y += 2 + r3() * 5) { const k = (y - wy) / (H - wy), n = 1 + Math.floor(r3() * 3); for (let j = 0; j < n; j++) { const w = W * (.02 + r3() * .1) * (.5 + k * 1.2), x = r3() * W, pale = r3() < .3;
+      const lg = g.createLinearGradient(x, 0, x + w, 0), c0 = pale ? mx(acc, [255, 240, 248], .35) : mx(bg, [0, 0, 0], .55), a0 = pale ? .05 + .05 * (1 - k) : .16 + k * .16; lg.addColorStop(0, css(c0, 0)); lg.addColorStop(.5, css(c0, a0)); lg.addColorStop(1, css(c0, 0));
+      g.strokeStyle = lg; g.lineWidth = .8 + k * 1.4; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w / 2, y + (r3() - .5) * 1.5, x + w, y); g.stroke(); } }
     // the moon's path on the water (it glitters: see draw) and the lit windows
     glints = [];
     for (let y = wy + 2; y < H; y += 2 + r3() * 4) { const k = (y - wy) / (H - wy), w = m.r * (.7 + k * 3) * (.3 + r3() * .7); const x = m.x + (r3() - .5) * m.r * (.5 + k * 2.4);
-      g.fillStyle = css(mc, .16 * (1 - k * .7)); g.fillRect(x - w / 2, y, w, 1.2 + k); if (r3() < .6) glints.push({ x, y, w: w * (.3 + r3() * .5), a: .5 * (1 - k * .6), ph: r3() * 6.28, sp: .5 + r3() }); }
+      { const lg = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0); lg.addColorStop(0, css(mc, 0)); lg.addColorStop(.5, css(mc, .2 * (1 - k * .7))); lg.addColorStop(1, css(mc, 0)); g.fillStyle = lg; g.fillRect(x - w / 2, y, w, 1.1 + k); } if (r3() < .6) glints.push({ x, y, w: w * (.3 + r3() * .5), a: .5 * (1 - k * .6), ph: r3() * 6.28, sp: .5 + r3() }); }
     for (const L of P.lights || []) for (let y = wy + 2; y < wy + H * .16; y += 3 + r3() * 4) { const k = (y - wy) / (H * .16); g.fillStyle = css(P.win, .3 * (1 - k)); g.fillRect(L.x - L.w * (1 + k * 2) * r3(), y, L.w * 2 * (1 + k * 2) * (.4 + r3() * .6), 1.2); }
     puff(g, W * .5, wy, W * .7, H * .035, mx(bg, acc, .5), .2);   // mist on the water line
     // darker where the words are (left and top), and around the edges
     gr = g.createLinearGradient(0, 0, W * .6, 0); gr.addColorStop(0, css(mx(bg, [0, 0, 0], .4), .6)); gr.addColorStop(1, css(bg, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
     gr = g.createRadialGradient(W * .58, H * .42, Math.min(W, H) * .35, W * .58, H * .42, Math.max(W, H) * .85); gr.addColorStop(0, css(bg, 0)); gr.addColorStop(1, css(mx(bg, [0, 0, 0], .6), .75)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    // grain, so nothing looks airbrushed
+    const GN = 256, gn = mk(GN, GN), nq = gn.getContext('2d'), nim = nq.createImageData(GN, GN); for (let i = 0; i < GN * GN; i++) { const v = 128 + (R() - .5) * 150; nim.data[i * 4] = nim.data[i * 4 + 1] = nim.data[i * 4 + 2] = v; nim.data[i * 4 + 3] = 255; } nq.putImageData(nim, 0, 0);
+    g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = .075; g.fillStyle = g.createPattern(gn, 'repeat'); g.fillRect(0, 0, W, H); g.restore();
   }
 
-  // the cherry tree: boughs coming in from the left, branching into twigs heavy with blossom
+  // the cherry tree: a trunk standing on the near bank, its boughs growing out of it and branching into twigs heavy with blossom
   function paintTree(g, W, H, P, dpr){
     const R = rnd(23), U = Math.min(W, H), all = [], spots = [];
     const bark = mx([58, 34, 42], P.bg, .18), barkDark = mx(bark, [0, 0, 0], .45), rim = mx([214, 170, 190], P.acc, .35);
@@ -5521,30 +5615,49 @@ const Sak = (() => {
         for (let f = .5; f <= 1; f += .25) spot(at(f)[0], .019 + R() * .011, f, 1);
       } else { for (let f = .3; f <= 1.01; f += .35) spot(at(f)[0], (.017 + R() * .012) * (f > .9 ? 1.15 : 1), f, 2); }
     }
-    if (W >= 900) {
-      grow(-U * .06, H * .44, -1.08, U * .84, U * .06, 0, 1.04, 1);        // the big bough: up from the left, then along the top
-      grow(-U * .04, H * .19, -.2, W * .17, U * .026, 0, .3, .8);          // a smaller one high on the left
-      grow(-U * .05, H * .62, .2, U * .3, U * .028, 0, .5, .85);           // a lower one, hanging towards the water
-    } else {   // phones: one bough across the top, its blossom above the greeting
-      grow(-U * .1, H * .15, -.62, W * 1.05, U * .07, 0, .66, .5);
+    // the trunk: up out of the bank, leaning a little, with a slow bend — the boughs start inside its wood, so they are part of it
+    const wideT = W >= 900, tw = U * (wideT ? .07 : .1);
+    function trunk(x, y, a, len, w, bend, taper){ const steps = Math.max(8, Math.round(len / 9)), pts = [{ x, y, a }]; for (let i = 0; i < steps; i++) { a += bend / steps + Math.sin(i * .3 + 1) * .012 + (R() - .5) * .04; x += Math.cos(a) * len / steps; y += Math.sin(a) * len / steps; pts.push({ x, y, a }); }
+      all.push({ pts, w0: w, w1: w * taper, depth: -1 }); return f => { const i = Math.min(steps, Math.max(0, Math.round(steps * f))); return [pts[i], w + (w * taper - w) * i / steps]; }; }
+    if (wideT) {
+      const at = trunk(W * .092, H * 1.05, -Math.PI / 2 - .2, H * .57, tw, .16, .6);
+      const b = (f, a, len, k, bend, reach) => { const [p, wi] = at(f); grow(p.x, p.y, a, len, wi * k, 0, bend, reach); };
+      b(1, -1.36, U * .9, .86, 1.3, 1);          // the big bough: up, then over along the top
+      b(.96, -2.05, U * .34, .6, -.2, .8);       // up and out of the top-left corner
+      b(.62, -2.7, U * .2, .42, -.25, .75);      // a low one to the left
+      P.root = { x: W * .092, y: H * 1.05 };
+    } else {   // phones: the trunk climbs the left edge, its bough reaching across the top, above the greeting
+      const at = trunk(-U * .02, H * .62, -Math.PI / 2 + .12, H * .5, tw, -.2, .7), [p, wi] = at(1);
+      grow(p.x, p.y, -.72, W * 1.0, wi * .82, 0, .74, .5); P.root = null;
     }
+    // the near bank the tree stands on, and its roots
+    if (P.root) { const rx = P.root.x, soil = css(mx(P.bg, [0, 0, 0], .7)); g.fillStyle = soil; g.beginPath(); g.moveTo(-10, H + 10); g.lineTo(-10, H * .93);
+      for (let i = 0; i <= 40; i++) { const u = i / 40; g.lineTo(u * W * .34, H * (.93 + .075 * u * u) + Math.sin(u * 23) * H * .003); } g.lineTo(W * .34, H + 10); g.closePath(); g.fill();
+      for (let i = 0; i < 150; i++) { const x = R() * W * .33, u = x / (W * .34), y0 = H * (.93 + .075 * u * u) + 2, hh = U * (.008 + R() * .022); g.strokeStyle = soil; g.lineWidth = 1 + R(); g.beginPath(); g.moveTo(x, y0); g.quadraticCurveTo(x + hh * .1, y0 - hh * .6, x + hh * (.2 + R() * .4), y0 - hh); g.stroke(); }
+ }
     // branches: thick first, each a tapered shape with moonlight along its upper edge
     all.sort((a, b) => a.depth - b.depth);
     for (const b of all) {
       const n = b.pts.length, L = [], Rr = [];
-      for (let i = 0; i < n; i++) { const p = b.pts[i], w = (b.w0 + (b.w1 - b.w0) * i / (n - 1)) / 2, nx = -Math.sin(p.a), ny = Math.cos(p.a); L.push([p.x - nx * w, p.y - ny * w]); Rr.push([p.x + nx * w, p.y + ny * w]); }
+      for (let i = 0; i < n; i++) { const p = b.pts[i], fl = b.depth === -1 ? 1 + .85 * Math.pow(Math.max(0, 1 - i / (n * .26)), 2) : 1, w = (b.w0 + (b.w1 - b.w0) * i / (n - 1)) / 2 * fl, nx = -Math.sin(p.a), ny = Math.cos(p.a); L.push([p.x - nx * w, p.y - ny * w]); Rr.push([p.x + nx * w, p.y + ny * w]); }
       g.beginPath(); g.moveTo(L[0][0], L[0][1]); for (let i = 1; i < n; i++) g.lineTo(L[i][0], L[i][1]); for (let i = n - 1; i >= 0; i--) g.lineTo(Rr[i][0], Rr[i][1]); g.closePath();
-      const gr = g.createLinearGradient(b.pts[0].x, b.pts[0].y - b.w0, b.pts[0].x, b.pts[0].y + b.w0); gr.addColorStop(0, css(bark)); gr.addColorStop(1, css(barkDark)); g.fillStyle = b.w0 > 6 ? gr : css(mx(bark, barkDark, .3)); g.fill();
+      g.fillStyle = css(mx(bark, barkDark, .3)); g.fill();
       g.lineJoin = 'round'; g.lineCap = 'round';
-      g.strokeStyle = css(barkDark, .9); g.lineWidth = Math.max(.6, b.w0 * .05); g.stroke();
-      const up = L.reduce((s, p) => s + p[1], 0) < Rr.reduce((s, p) => s + p[1], 0) ? L : Rr;   // the side that faces up
-      g.strokeStyle = css(rim, b.depth >= 2 ? .5 : .62); g.lineWidth = Math.max(.9, b.w0 * .12); g.beginPath(); g.moveTo(up[0][0], up[0][1]); for (let i = 1; i < n; i++) g.lineTo(up[i][0], up[i][1]); g.stroke();
-      if (b.w0 > 10) { g.strokeStyle = css(barkDark, .55); g.lineWidth = 1; for (let k = 0; k < 5; k++) { const f = .2 + k * .14; g.beginPath(); for (let i = 0; i < n; i += 2) { const x = L[i][0] + (Rr[i][0] - L[i][0]) * f + (R() - .5) * 2, y = L[i][1] + (Rr[i][1] - L[i][1]) * f + (R() - .5) * 2; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } }   // bark lines on the thick ones
+      g.strokeStyle = css(mx(bark, barkDark, .3)); g.lineWidth = 1; g.stroke();
+      b.L = L; b.R = Rr;
+    }
+    // light and shade go on after all the wood is down, so they run across the joints instead of stopping at them
+    for (const b of all) { const n = b.pts.length, L = b.L, Rr = b.R;
+      const right = b.depth === -1, up = right ? Rr : (L.reduce((s, p) => s + p[1], 0) < Rr.reduce((s, p) => s + p[1], 0) ? L : Rr), dn = up === L ? Rr : L;   // the side that faces the moon (for the trunk: its right)
+      const i0 = b.depth === -1 ? 0 : Math.min(n - 2, 2);   // (not at the very start of a bough, which sits inside the wood it grows from)
+      if (b.w0 > 5) { g.strokeStyle = css(barkDark, .55); g.lineWidth = Math.max(1, b.w0 * .3); g.beginPath(); for (let i = i0; i < n; i++) { const x = dn[i][0] + (up[i][0] - dn[i][0]) * .16, y = dn[i][1] + (up[i][1] - dn[i][1]) * .16; i > i0 ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }   // the shaded side
+      g.strokeStyle = css(rim, b.depth >= 2 ? .4 : b.depth === -1 ? .3 : .46); g.lineWidth = Math.max(.9, b.w0 * (b.depth === -1 ? .05 : .09)); g.beginPath(); for (let i = i0; i < n; i++) { const x = up[i][0] + (dn[i][0] - up[i][0]) * .07, y = up[i][1] + (dn[i][1] - up[i][1]) * .07; i > i0 ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+      if (b.w0 > 10) { g.strokeStyle = css(barkDark, .5); g.lineWidth = 1; for (let k = 0; k < (b.depth === -1 ? 8 : 5); k++) { const f = b.depth === -1 ? .1 + k * .11 : .2 + k * .14; g.beginPath(); for (let i = 0; i < n; i += 2) { const x = L[i][0] + (Rr[i][0] - L[i][0]) * f + (R() - .5) * 2, y = L[i][1] + (Rr[i][1] - L[i][1]) * f + (R() - .5) * 2; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } }   // bark lines on the thick ones
     }
     // blossom: every cluster is painted straight onto the tree — it never moves
     const deep = mx(mx(P.acc, [120, 34, 76], .55), P.bg, .3), mids = [P.acc, mx(P.acc, [255, 255, 255], .22), mx(P.acc, [206, 90, 140], .3)], light = mx(P.acc, [255, 250, 252], .62), core = mx(P.acc, [196, 58, 108], .65), fs = Math.max(3.4, U * .0056);
     // where the greeting is written the blossom is thin and dim, so the words stay easy to read
-    const wide = W >= 900, inText = s => wide ? ((s.x + s.r > W * .12 && s.x < W * .47 && s.y + s.r > H * .115 && s.y < H * .46) || (s.x + s.r * .6 > W * .125 && s.y >= H * .46)) : (s.y + s.r * .5 > H * .042 && s.x < W * .8) || s.y > H * .2;
+    const wide = W >= 900, inText = s => wide ? ((s.x + s.r > W * .1 && s.x < W * .47 && s.y + s.r > H * .115 && s.y < H * .46) || (s.x + s.r * .6 > W * .125 && s.y >= H * .46)) : (s.y + s.r * .5 > H * .042 && s.x < W * .8) || s.y > H * .2;
     let vis = spots.filter(s => s.x > -s.r && s.y > -s.r * 1.5 && s.x < W + s.r && s.y < H + s.r).filter(s => !inText(s));
     if (vis.length > 330) { const keep = 330 / vis.length; vis = vis.filter(() => R() < keep); }
     clusters = vis.map(s => {
@@ -5645,7 +5758,274 @@ const Sak = (() => {
   }
   return { draw, reset(){ key = ''; }, get clusters(){ return clusters.length; } };
 })();
+/* ----- Blood Moon: a still night painted by Wave itself — a red moon behind drifting cloud, far hills, a maple on the
+   right and tall grass at your feet — with the maple's red leaves carried off on the wind. Nothing is a picture file:
+   the clouds and the face of the moon are grown from noise (so no two patches repeat), the sky follows your background
+   colour and the moon and leaves your accent. The scene is painted once and stands still; each frame only moves the
+   leaves and a few sparks. ----- */
+const Blood = (() => {
+  const rnd = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const hx = h => { h = String(h || '#000').replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); const n = parseInt(h, 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  const mx = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const css = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+  const cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, ss = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); };
+  let back = null, key = '', leaves = [], sparks = [], sources = [], t = 0, wind = .6, gust = 0, gustTo = 0, sprites = null, spriteKey = '', reds = null, softLeaf = null, M = null;
+  const puff = (g, x, y, rx, ry, c, a) => { g.save(); g.translate(x, y); g.scale(1, ry / rx); const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, css(c, a)); gr.addColorStop(.5, css(c, a * .45)); gr.addColorStop(1, css(c, 0)); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 6.2832); g.fill(); g.restore(); };
+  // noise that never repeats where you can see it: smooth random values, layered at finer and finer scales
+  function noise(seed){
+    const R = rnd(seed), N = 256, tb = new Float32Array(N * N); for (let i = 0; i < N * N; i++) tb[i] = R();
+    const at = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), r0 = (yi & 255) * N, r1 = ((yi + 1) & 255) * N, x0 = xi & 255, x1 = (xi + 1) & 255, a = tb[r0 + x0], b = tb[r0 + x1], c = tb[r1 + x0], d = tb[r1 + x1]; return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+    return (x, y, oct) => { let s = 0, amp = .5, n = 0; for (let o = 0; o < oct; o++) { s += at(x + o * 17.31, y + o * 9.17) * amp; n += amp; amp *= .5; const nx = (x * .8 - y * .6) * 2.03, ny = (x * .6 + y * .8) * 2.03; x = nx; y = ny; } return s / n; };
+  }
 
+  // the moon: copper where the light still reaches it, deep red towards the far limb, with seas and highlands
+  function paintMoon(g, m, P, fbm){
+    const D = Math.min(720, Math.ceil(m.r * 2.4)), c = mk(D, D), q = c.getContext('2d'), im = q.createImageData(D, D), d = im.data, r = D / 2;
+    const hot = mx(P.acc, [255, 150, 92], .56), mid = mx(P.acc, [206, 44, 30], .5), dark = mx(mx(P.acc, [92, 8, 10], .66), P.bg, .08);
+    for (let y = 0; y < D; y++) for (let x = 0; x < D; x++) {
+      const dx = (x + .5 - r) / r, dy = (y + .5 - r) / r, rr = dx * dx + dy * dy; if (rr > 1.01) continue;
+      const nz = Math.sqrt(Math.max(0, 1 - rr)), wob = fbm(dx * 1.3 + 9, dy * 1.3 + 4, 3) - .5;
+      const n1 = fbm(dx * 2.5 + 5 + wob, dy * 2.5 + 3 - wob, 5), n2 = fbm(dx * 7.5 + 11, dy * 7.5 + 2, 4), n3 = fbm(dx * 26, dy * 26, 3);
+      const sea = ss(.485, .575, n1 + (n2 - .5) * .14), tex = 1 - sea * .23 - (n2 - .5) * .2 - (n3 - .5) * .2;
+      const lit = cl(.66 + .34 * (-dx * .5 - dy * .6) + (n2 - .5) * .08);
+      const a = ss(.0, .6, lit), b = ss(.45, 1, lit) * .78 * (1 - sea * .45), sh = tex * (.5 + .5 * Math.pow(nz, .55)) * 1.06;
+      const i = (y * D + x) * 4;
+      for (let k = 0; k < 3; k++) { const v = dark[k] + (mid[k] - dark[k]) * a; d[i + k] = cl((v + (hot[k] - v) * b) * sh, 0, 255); }
+      d[i + 3] = cl((1 - Math.sqrt(rr)) * r, 0, 1) * 255;
+    }
+    q.putImageData(im, 0, 0);
+    // craters: small bowls, each with a lit far wall; and one young one with pale rays
+    const R = rnd(88); q.globalCompositeOperation = 'source-atop';
+    for (let i = 0; i < 70; i++) { const a = R() * 6.2832, dd = Math.sqrt(R()) * r * .93, cr = r * (.008 + R() * R() * .05), x = r + Math.cos(a) * dd, y = r + Math.sin(a) * dd, sq = Math.sqrt(Math.max(.05, 1 - dd * dd / (r * r)));
+      q.save(); q.translate(x, y); q.rotate(a); q.scale(sq, 1);   // (bowls near the limb are seen edge-on)
+      const gr = q.createRadialGradient(0, 0, 0, 0, 0, cr); gr.addColorStop(0, 'rgba(46,2,6,.3)'); gr.addColorStop(.75, 'rgba(46,2,6,.2)'); gr.addColorStop(1, 'rgba(46,2,6,0)'); q.fillStyle = gr; q.beginPath(); q.arc(0, 0, cr, 0, 6.2832); q.fill();
+      q.rotate(-a); q.strokeStyle = css(hot, .2); q.lineWidth = Math.max(.7, cr * .16); q.beginPath(); q.arc(0, 0, cr * .86, .1, 1.9); q.stroke(); q.restore(); }
+    { const x = r * 1.16, y = r * 1.58, cr = r * .028; for (let k = 0; k < 11; k++) { const a = k * .571 + R() * .3, L = r * (.16 + R() * .3); const gr = q.createLinearGradient(x, y, x + Math.cos(a) * L, y + Math.sin(a) * L); gr.addColorStop(0, css(hot, .1)); gr.addColorStop(1, css(hot, 0)); q.strokeStyle = gr; q.lineWidth = r * .01; q.beginPath(); q.moveTo(x, y); q.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); q.stroke(); }
+      const gr = q.createRadialGradient(x, y, 0, x, y, cr * 2.2); gr.addColorStop(0, css(hot, .3)); gr.addColorStop(1, css(hot, 0)); q.fillStyle = gr; q.beginPath(); q.arc(x, y, cr * 2.2, 0, 6.2832); q.fill(); }
+    g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(c, m.x - m.r, m.y - m.r, m.r * 2, m.r * 2); g.restore();
+  }
+
+  // clouds, grown from noise: thick where the noise is high, lit along the side that faces the moon
+  function paintClouds(g, W, H, m, P, fbm, hz){
+    const U = Math.min(W, H), cw = Math.ceil(W / 2.5), ch = Math.ceil(hz / 2.5), c = mk(cw, ch), q = c.getContext('2d'), im = q.createImageData(cw, ch), d = im.data;
+    const dk = mx(mx(P.bg, [16, 2, 4], .6), P.acc, .03), md = mx(mx(P.bg, P.acc, .22), [58, 8, 10], .4), lt = mx(P.acc, [244, 84, 50], .34), deepR = mx(P.acc, [120, 12, 12], .5), sx = 1 / (U * .62), sy = 1 / (U * .2);
+    const dens = (X, Y) => {
+      const wx = (fbm(X * sx * .7 + 31, Y * sy * .7 + 7, 3) - .5) * 1.1, n = fbm(X * sx + wx, Y * sy + wx * .6 + 2.4, 6);
+      const dy = (Y - m.y) / m.r, dxm = (X - m.x) / m.r;
+      // where the cloud lies: a bank under and across the lower moon, a band high up, thinning towards the hills — and a clearing around the moon's face
+      let cover = .1 + .2 * Math.exp(-Math.pow((dy - .78) / .55, 2)) + .13 * Math.exp(-Math.pow((Y / hz - .1) / .13, 2)) + .1 * Math.exp(-Math.pow((dy + 1.5) / .5, 2)) * ss(-4, -1, dxm);
+      cover -= .17 * Math.exp(-(dxm * dxm + Math.pow(dy + .22, 2)) / 1.05);
+      cover *= 1 - .55 * ss(.74, 1, Y / hz);
+      return ss(.54 - cover, .8 - cover, n);
+    };
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+      const X = (x + .5) * W / cw, Y = (y + .5) * hz / ch, de = dens(X, Y); if (de < .004) continue;
+      const vx = m.x - X, vy = m.y - Y, dm = Math.hypot(vx, vy) || 1, st = U * .03, d2 = dens(X + vx / dm * st, Y + vy / dm * st);
+      const near = Math.exp(-Math.max(0, dm / m.r - .8) * .8), edge = cl((de - d2) * 3.4 + (1 - de) * .42), over = ss(1.12, .9, dm / m.r);
+      const li = cl(near * (edge * .78 + .03) * (.55 + .9 * fbm(X * sx * 3.1 + 40, Y * sy * 2.2 + 13, 3)), 0, .7) * (1 - .45 * ss(.3, .05, Y / hz)), i = (y * cw + x) * 4;
+      for (let k = 0; k < 3; k++) { let v = dk[k] + (md[k] - dk[k]) * cl(near * .85 + .06); v = v + (lt[k] - v) * li; d[i + k] = v + (deepR[k] - v) * over * (1 - de) * .8; }   // (in front of the moon the thin parts let its red through)
+      d[i + 3] = Math.pow(de, .8) * 240;
+    }
+    q.putImageData(im, 0, 0);
+    g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, W, hz); g.restore();
+  }
+
+  function ridge(g, W, H, base, amp, top, foot, fbm, off, freq, wood){
+    const n = Math.ceil(W / 3); let minY = base;
+    g.beginPath(); g.moveTo(0, H);
+    for (let i = 0; i <= n; i++) { const u = i / n, y = base - amp * (fbm(u * freq + off, off * .37, 5) - .3) * 1.7 - (wood ? (fbm(u * 150 + off, 1.5, 2) - .5) * H * .012 + Math.abs(Math.sin(u * 900 + off)) * H * .003 : 0); if (y < minY) minY = y; g.lineTo(u * W, y); }
+    g.lineTo(W, H); g.closePath();
+    const gr = g.createLinearGradient(0, minY, 0, base + amp * .25); gr.addColorStop(0, top); gr.addColorStop(1, foot); g.fillStyle = gr; g.fill();
+  }
+
+  // a leaf on the wind, painted once and then only moved
+  function leafSprite(col, kind){
+    const N = 80, c = mk(N, N), q = c.getContext('2d'), deep = mx(col, [60, 3, 8], .6), hot = mx(col, [255, 138, 76], .45), s = N * .4;
+    q.translate(N / 2, N / 2); q.lineCap = 'round'; q.lineJoin = 'round';
+    const shape = kind ? () => { q.beginPath(); q.moveTo(0, s * 1.0); q.bezierCurveTo(-s * .62, s * .5, -s * .52, -s * .45, 0, -s * 1.02); q.bezierCurveTo(s * .52, -s * .45, s * .62, s * .5, 0, s * 1.0); q.closePath(); }   // a plain pointed leaf
+      : () => { const L = [[0, 1.0], [.07, .5], [.44, .68], [.33, .34], [.86, .3], [.56, .02], [.74, -.3], [.36, -.24], [.36, -.62], [.13, -.46], [0, -1.04]];                                                                   // a maple leaf: five pointed lobes
+        q.beginPath(); q.moveTo(0, s); for (let i = 1; i < L.length; i++) q.lineTo(L[i][0] * s * .92, L[i][1] * s); for (let i = L.length - 2; i >= 1; i--) q.lineTo(-L[i][0] * s * .92, L[i][1] * s); q.closePath(); };
+    shape(); const gr = q.createLinearGradient(-s * .7, -s, s * .7, s); gr.addColorStop(0, css(hot)); gr.addColorStop(.42, css(col)); gr.addColorStop(1, css(deep)); q.fillStyle = gr; q.fill();
+    q.strokeStyle = css(deep, .75); q.lineWidth = Math.max(.9, s * .05); q.beginPath(); q.moveTo(0, s * 1.36); q.quadraticCurveTo(s * .05, s * .3, 0, -s * .8); q.stroke();        // the stalk and the vein up the middle
+    q.lineWidth = Math.max(.6, s * .028); q.strokeStyle = css(deep, .5);
+    if (kind) for (const sg of [-1, 1]) for (const f of [.55, .15, -.25]) { q.beginPath(); q.moveTo(0, s * f); q.quadraticCurveTo(sg * s * .2, s * (f - .12), sg * s * .38, s * (f - .34)); q.stroke(); }
+    else for (const sg of [-1, 1]) for (const [ex, ey] of [[.7, .26], [.62, -.24], [.3, -.52]]) { q.beginPath(); q.moveTo(0, s * .46); q.lineTo(sg * ex * s, ey * s); q.stroke(); }
+    shape(); q.strokeStyle = css(hot, .3); q.lineWidth = Math.max(.6, s * .028); q.stroke();
+    return c;
+  }
+  function spritesFor(colHex){
+    const k = (colHex || '') + '|' + reds.map(c => c.join()).join('|'); if (k === spriteKey && sprites) return sprites;
+    const cols = colHex ? [hx(colHex), mx(hx(colHex), [0, 0, 0], .25), mx(hx(colHex), [255, 190, 130], .3)] : reds;
+    spriteKey = k; sprites = [cols.map(c => leafSprite(c, 0)), cols.map(c => leafSprite(c, 1))]; return sprites;
+  }
+
+  // the maple: one trunk out of the ground, every bough growing out of the wood below it
+  function paintTree(g, W, H, P, m, wide){
+    const R = rnd(41), U = Math.min(W, H), all = [], spots = [];
+    const wood = mx(mx(P.bg, [0, 0, 0], .55), [20, 4, 6], .3), rim = mx(P.acc, [255, 150, 96], .4);
+    function grow(x, y, a, len, w, depth, bend){
+      const steps = Math.max(6, Math.round(len / (U * .011))), ph = R() * 6.28, pts = [{ x, y, a }], wEnd = depth >= 3 ? Math.max(.7, w * .3) : w * (depth === 0 ? .56 : .34);
+      for (let i = 0; i < steps; i++) { a += bend / steps + (R() - .5) * [.07, .15, .2, .26][depth] + Math.sin(i * .42 + ph) * [.018, .03, .04, .04][depth]; x += Math.cos(a) * len / steps; y += Math.sin(a) * len / steps; pts.push({ x, y, a }); }
+      all.push({ pts, w0: w, w1: wEnd, depth });
+      const at = f => { const i = Math.min(steps, Math.max(0, Math.round(steps * f))); return [pts[i], w + (wEnd - w) * i / steps]; };
+      if (depth === 3) { for (let f = .4; f <= 1.01; f += .3) spots.push({ x: at(f)[0].x, y: at(f)[0].y, r: U * (.014 + R() * .014) }); return; }
+      const n = depth === 0 ? 0 : depth === 1 ? 4 + Math.floor(R() * 2) : 3 + Math.floor(R() * 2);
+      for (let k = 0; k < n; k++) {
+        const f = (depth === 1 ? .28 : .3) + (k + R() * .6) / n * .68, [p, wi] = at(f), side = (k + depth) % 2 ? 1 : -1, ca = p.a + side * (.5 + R() * .55);
+        const L = depth === 1 ? len * (.34 + R() * .22) * (1.1 - f * .45) : U * (.035 + R() * .05);
+        grow(p.x, p.y, ca, L, Math.max(depth === 1 ? 2.2 : 1.2, wi * (depth === 1 ? .6 : .62)), depth + 1, (-Math.PI / 2 - ca) * (depth === 1 ? .12 : -.1) + (R() - .5) * .3);
+      }
+      if (depth >= 1) { const [tp, tw] = at(1); grow(tp.x, tp.y, tp.a + (R() - .5) * .5, depth === 1 ? len * .3 : U * .04, Math.max(1.2, tw * .9), Math.min(3, depth + 1), (R() - .5) * .4); }
+      return at;
+    }
+    const bx = wide ? W * .94 : W * 1.05, by = H * 1.03, tw = U * (wide ? .086 : .1);
+    const at = grow(bx, by, -Math.PI / 2 - (wide ? .34 : .14), H * (wide ? .5 : .52), tw, 0, wide ? .42 : .14);
+    const bough = (f, a, len, k, bend) => { const [p, wi] = at(f); grow(p.x, p.y, a, len, wi * k, 1, bend); };
+    if (wide) {
+      bough(1, -2.55, U * .5, .78, .4);        // the long one: out towards the moon
+      bough(1, -1.34, U * .42, .7, -.25);       // up and out of the top
+      bough(.72, -.62, U * .3, .5, -.3);        // to the right, off the edge
+      bough(.56, -2.86, U * .3, .46, .5);       // a low one, reaching left over the grass
+      bough(.86, -2.0, U * .3, .5, .2);
+    } else {
+      bough(1, -2.98, W * .82, .8, .1); bough(.78, -2.8, W * .5, .55, .3); bough(.56, -3.02, W * .46, .46, .3); bough(1, -1.42, U * .4, .6, -.2);   // (phones: the boughs reach out below the greeting, never across it)
+    }
+    // the roots spreading into the ground
+    const base = all[0].pts[0];
+    g.fillStyle = css(wood);
+    for (const [sx, k] of [[-1, 1.5], [1, 1.2], [-1, .8]]) { g.beginPath(); g.moveTo(base.x + sx * tw * .2, base.y - H * .1); g.quadraticCurveTo(base.x + sx * tw * .6, base.y - H * .03, base.x + sx * tw * k, base.y); g.lineTo(base.x, base.y); g.closePath(); g.fill(); }
+    all.sort((a, b) => a.depth - b.depth);
+    g.lineJoin = 'round'; g.lineCap = 'round';
+    for (const b of all) {
+      const n = b.pts.length, L = [], Rr = [];
+      for (let i = 0; i < n; i++) { const p = b.pts[i], w = (b.w0 + (b.w1 - b.w0) * i / (n - 1)) / 2, nx = -Math.sin(p.a), ny = Math.cos(p.a); L.push([p.x - nx * w, p.y - ny * w]); Rr.push([p.x + nx * w, p.y + ny * w]); }
+      g.beginPath(); g.moveTo(L[0][0], L[0][1]); for (let i = 1; i < n; i++) g.lineTo(L[i][0], L[i][1]); g.arc(b.pts[n - 1].x, b.pts[n - 1].y, b.w1 / 2, b.pts[n - 1].a - 1.57, b.pts[n - 1].a + 1.57); for (let i = n - 1; i >= 0; i--) g.lineTo(Rr[i][0], Rr[i][1]); g.closePath();
+      g.fillStyle = css(wood); g.fill(); g.strokeStyle = css(wood); g.lineWidth = .8; g.stroke();
+    }
+    // moonlight along the wood that faces the moon — soft, and only where the wood is thick enough to catch it
+    for (const b of all) { if (b.depth > 1 || b.w0 < 2.6) continue; const n = b.pts.length, mid = b.pts[n >> 1], tx = m.x - mid.x, ty = m.y - mid.y, dm = Math.hypot(tx, ty) || 1, nx0 = -Math.sin(mid.a), ny0 = Math.cos(mid.a), sgn = (nx0 * tx + ny0 * ty) > 0 ? 1 : -1, face = Math.abs(nx0 * tx + ny0 * ty) / dm, near = Math.exp(-dm / (U * .9));
+      g.strokeStyle = css(rim, cl(.3 * face * (.25 + near))); g.lineWidth = Math.max(.8, b.w0 * .07); g.beginPath();
+      for (let i = 0; i < n; i++) { const p = b.pts[i], w = (b.w0 + (b.w1 - b.w0) * i / (n - 1)) / 2, x = p.x - Math.sin(p.a) * sgn * w * .74, y = p.y + Math.cos(p.a) * sgn * w * .74; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+      g.stroke(); }
+    // bark: a few dark seams along the trunk
+    { const b = all[0], n = b.pts.length; g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 1.1; for (let k = 0; k < 6; k++) { const f = -.7 + k * .28 + (R() - .5) * .1; g.beginPath(); for (let i = 0; i < n; i += 2) { const p = b.pts[i], w = (b.w0 + (b.w1 - b.w0) * i / (n - 1)) / 2, nx = -Math.sin(p.a), ny = Math.cos(p.a), o = f * w + (R() - .5) * 2.5; i ? g.lineTo(p.x + nx * o, p.y + ny * o) : g.moveTo(p.x + nx * o, p.y + ny * o); } g.stroke(); } }
+    // the leaves still on the tree: dark on the far side, catching red light towards the moon
+    const shade = mx(mx(P.acc, [22, 1, 4], .86), P.bg, .3), body = mx(P.acc, [84, 6, 10], .62), lit = mx(P.acc, [240, 84, 44], .22), ls = Math.max(2.4, U * .0046);
+    const dab = (x, y, s, col, a, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.globalAlpha = a; g.fillStyle = css(col); g.beginPath(); g.moveTo(-s * 1.5, 0); g.quadraticCurveTo(-s * .2, -s * .72, s * 1.5, 0); g.quadraticCurveTo(-s * .2, s * .72, -s * 1.5, 0); g.fill(); g.restore(); };
+    let vis = spots.filter(s => s.x > -s.r * 2 && s.y > -s.r * 2 && s.x < W + s.r * 2 && s.y < H + s.r);
+    if (vis.length > 340) { const keep = 340 / vis.length; vis = vis.filter(() => R() < keep); }
+    sources = [];
+    for (const s of vis) {
+      if (R() < .22) continue;                                    // (late in the year: some twigs are already bare)
+      const n = Math.round(26 + s.r * 1.5), tx = m.x - s.x, ty = m.y - s.y, dm = Math.hypot(tx, ty) || 1, ux = tx / dm, uy = ty / dm, near = cl(1.2 - dm / (U * .8), .12, 1), full = .55 + R() * .45;
+      puff(g, s.x, s.y + s.r * .15, s.r * 1.5, s.r * 1.15, shade, .5 * full);
+      for (let i = 0; i < n * full; i++) { const a = R() * 6.2832, d = Math.pow(R(), .7) * s.r, x = s.x + Math.cos(a) * d * 1.25, y = s.y + Math.sin(a) * d * .85 + d * .15, f = ((x - s.x) * ux + (y - s.y) * uy) / s.r;   // f: how far towards the moon this leaf sits in its cluster
+        const u = R(), col = f > .3 && u < .5 * near ? mx(body, lit, cl((f - .2) * near * 1.2 + u * .2)) : u < .62 ? shade : mx(shade, body, R() * (.25 + near * .6));
+        dab(x, y, ls * (.7 + R() * .7), col, .86 + R() * .14, 2.3 + (R() - .5) * 1.5); }
+      sources.push({ x: s.x, y: s.y, r: s.r });
+    }
+    g.globalAlpha = 1;
+  }
+
+  // tall grass at your feet, leaning with the wind, and a few feathered plumes catching the light
+  function paintGrass(g, W, H, P, m, wide){
+    const R = rnd(67), U = Math.min(W, H), far = mx(mx(P.bg, P.acc, .2), [40, 6, 8], .4), nearC = mx(P.bg, [0, 0, 0], .7), rim = mx(P.acc, [255, 150, 100], .45);
+    const rows = [[H * .9, H * .07, far, .9, 2.4], [H * .95, H * .1, mx(far, nearC, .55), 1.2, 3], [H * 1.01, H * .15, nearC, 1.6, 3.6]];
+    rows.forEach(([base, hh, col, lw, gap], ri) => {
+      // the ground this row stands on
+      g.fillStyle = css(col); g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 24) g.lineTo(x, base + Math.sin(x * .004 + ri * 2) * H * .008); g.lineTo(W, H); g.closePath(); g.fill();
+      for (let x = -20; x < W + 40; x += gap * (.5 + R())) {
+        const h = hh * (.35 + R() * R() * 1.25), lean = -(.18 + R() * .5) * h + Math.sin(x * .01 + ri) * h * .08, y0 = base + Math.sin(x * .004 + ri * 2) * H * .008 + 3;
+        g.strokeStyle = css(col, 1); g.lineWidth = lw * (.6 + R() * .8); g.beginPath(); g.moveTo(x, y0); g.quadraticCurveTo(x + lean * .15, y0 - h * .6, x + lean, y0 - h); g.stroke();
+        if (R() < .09 + ri * .03) { const near = Math.exp(-Math.abs(x + lean - m.x) / (U * .55)); g.strokeStyle = css(rim, .12 + .3 * near); g.lineWidth = .9; g.beginPath(); g.moveTo(x + lean * .12, y0 - h * .5); g.quadraticCurveTo(x + lean * .4, y0 - h * .78, x + lean, y0 - h); g.stroke(); }
+      }
+      if (ri < 2) { const gr = g.createLinearGradient(0, base - hh, 0, base + hh * .3); gr.addColorStop(0, css(mx(P.bg, P.acc, .3), 0)); gr.addColorStop(1, css(mx(P.bg, P.acc, .28), .18)); g.fillStyle = gr; g.fillRect(0, base - hh, W, hh * 1.3); }   // mist between the rows
+    });
+    // plumes: a bending stem, and a feather of fine hairs trailing downwind
+    const np = wide ? 10 : 5, pl = mx([226, 164, 140], P.acc, .42);
+    for (let k = 0; k < np; k++) {
+      const x = W * (R() * R() * .5 + (k % 3 === 0 ? R() * .82 : .18 + R() * .5)), front = R() < .5, h = H * (front ? .17 + R() * .15 : .1 + R() * .08), y0 = H * (front ? 1.01 : .95), lean = -h * (.2 + R() * .34);
+      if (wide && x > W * .86) continue;
+      const cx1 = x + lean * .05, cy1 = y0 - h * (.55 + R() * .15), ex = x + lean, ey = y0 - h, near = Math.exp(-Math.abs(ex - m.x) / (U * .6)), al = (front ? .34 : .2) * (.4 + .8 * near);
+      g.strokeStyle = css(front ? nearC : mx(far, nearC, .5)); g.lineWidth = front ? 1.8 : 1.2; g.beginPath(); g.moveTo(x, y0); g.quadraticCurveTo(cx1, cy1, ex, ey); g.stroke();
+      const N = Math.round((front ? 170 : 90) * (.7 + R() * .6)), len = h * (.3 + R() * .16), wd = .03 + R() * .035;
+      for (let i = 0; i < N; i++) { const u = R(), tt = 1 - u * (len / h) * 1.05, ix = (1 - tt) * (1 - tt) * x + 2 * (1 - tt) * tt * cx1 + tt * tt * ex, iy = (1 - tt) * (1 - tt) * y0 + 2 * (1 - tt) * tt * cy1 + tt * tt * ey;
+        const fl = h * (wd + R() * .07) * Math.sin(Math.PI * Math.min(1, u * 1.1 + .1)), a = Math.PI + (R() - .5) * 1.3 - .6 * (1 - u);
+        g.strokeStyle = css(mx(pl, P.acc, R() * .4), al * (.3 + R() * .7)); g.lineWidth = .7 + R() * .5; g.beginPath(); g.moveTo(ix, iy); g.quadraticCurveTo(ix + Math.cos(a) * fl * .6, iy + Math.sin(a) * fl * .3 - fl * .1, ix + Math.cos(a) * fl, iy + Math.sin(a) * fl + fl * .4); g.stroke(); }
+    }
+  }
+
+  function paint(g, W, H, P, dpr){
+    const { bg, acc } = P, U = Math.min(W, H), wide = W >= 900, R = rnd(5), fbm = noise(1907), hz = Math.round(H * .8);
+    const m = wide ? { x: W * .585, y: H * .37, r: cl(U * .205, 90, 300) } : { x: W * .68, y: H * .155, r: U * .27 }; M = m;
+    // the sky: black-red overhead, glowing towards the moon and the horizon
+    let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, css(mx(bg, [0, 0, 0], .5))); gr.addColorStop(.45, css(mx(bg, acc, .05))); gr.addColorStop(.8, css(mx(bg, acc, .15))); gr.addColorStop(1, css(mx(bg, acc, .1)));
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < Math.round(W * hz / 5200); i++) { const x = R() * W, y = Math.pow(R(), 1.3) * hz * .8, fade = 1 - y / hz; if (Math.hypot(x - m.x, y - m.y) < m.r * 2.2) continue; g.fillStyle = css(mx([255, 226, 214], acc, .3), (.12 + R() * .55) * fade); g.beginPath(); g.arc(x, y, R() < .08 ? 1.3 : .7, 0, 6.2832); g.fill(); }
+    puff(g, m.x, m.y, m.r * 7, m.r * 7, mx(acc, [130, 8, 12], .45), .3); puff(g, m.x, m.y, m.r * 3.2, m.r * 3.2, mx(acc, [230, 60, 40], .3), .26); puff(g, m.x, m.y, m.r * 1.5, m.r * 1.5, mx(acc, [255, 120, 80], .4), .3);
+    paintMoon(g, m, P, fbm);
+    paintClouds(g, W, H, m, P, fbm, hz + H * .04);
+    // far hills, each one a little clearer than the one behind it, with haze lying in the valleys
+    ridge(g, W, H, hz - H * .03, H * .2, css(mx(mx(bg, acc, .3), [0, 0, 0], .1)), css(mx(bg, acc, .36)), fbm, 3.7, 2.3);
+    ridge(g, W, H, hz + H * .005, H * .15, css(mx(mx(bg, acc, .17), [0, 0, 0], .2)), css(mx(bg, acc, .3)), fbm, 11.2, 2.6);
+    ridge(g, W, H, hz + H * .045, H * .1, css(mx(mx(bg, acc, .07), [0, 0, 0], .4)), css(mx(bg, acc, .2)), fbm, 23.9, 4.2, true);
+    gr = g.createLinearGradient(0, hz - H * .1, 0, hz + H * .1); gr.addColorStop(0, css(mx(bg, acc, .4), 0)); gr.addColorStop(.6, css(mx(bg, acc, .4), .16)); gr.addColorStop(1, css(mx(bg, acc, .3), 0)); g.fillStyle = gr; g.fillRect(0, hz - H * .1, W, H * .2);
+    paintGrass(g, W, H, P, m, wide);
+    paintTree(g, W, H, P, m, wide);
+    // darker where the words are, and around the edges
+    gr = g.createLinearGradient(0, 0, W * .5, 0); gr.addColorStop(0, css(mx(bg, [0, 0, 0], .5), .55)); gr.addColorStop(1, css(bg, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    if (!wide) { gr = g.createLinearGradient(0, H * .14, 0, H * .46); gr.addColorStop(0, css(bg, 0)); gr.addColorStop(.4, css(mx(bg, [0, 0, 0], .5), .4)); gr.addColorStop(1, css(bg, 0)); g.fillStyle = gr; g.fillRect(0, H * .14, W, H * .32); }
+    gr = g.createRadialGradient(m.x, m.y, wide ? U * .4 : H * .5, m.x, m.y, Math.max(W, H) * (wide ? .95 : 1.15)); gr.addColorStop(0, css(bg, 0)); gr.addColorStop(1, css(mx(bg, [0, 0, 0], .7), .8)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    // grain, so nothing looks airbrushed
+    const N = 256, n = mk(N, N), nq = n.getContext('2d'), im = nq.createImageData(N, N); for (let i = 0; i < N * N; i++) { const v = 128 + (R() - .5) * 150; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } nq.putImageData(im, 0, 0);
+    g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = .085; g.fillStyle = g.createPattern(n, 'repeat'); g.fillRect(0, 0, W, H); g.restore();
+  }
+
+  function build(W, H, st){
+    const P = { bg: hx(st.bgColor), acc: hx(st.accent) }, dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    back = mk(W * dpr, H * dpr); const g = back.getContext('2d'); g.scale(dpr, dpr); paint(g, W, H, P, dpr);
+    reds = [mx(P.acc, [150, 12, 18], .35), mx(P.acc, [255, 96, 48], .3), mx(P.acc, [92, 6, 12], .5)];
+    softLeaf = mk(64, 64); puff(softLeaf.getContext('2d'), 32, 32, 30, 16, mx(P.acc, [255, 110, 70], .3), .7);
+    leaves = []; sparks = []; sprites = null; spriteKey = '';
+  }
+  function leaf(W, H, any){
+    const b = sources.length && Math.random() < .7 ? sources[Math.floor(Math.random() * sources.length)] : null, d = Math.random();
+    return { x: any ? Math.random() * W : b ? b.x + (Math.random() - .5) * b.r : W + 20 + Math.random() * W * .1, y: any ? Math.random() * H : b ? b.y : Math.random() * H * .7 - 20, d,
+      s: 5 + d * d * 10, vy: .22 + d * .6, vx: .25 + Math.random() * .5, rot: Math.random() * 6.2832, vr: (Math.random() - .5) * .05, fl: Math.random() * 6.2832, vf: .02 + Math.random() * .04,
+      sw: Math.random() * 6.2832, vs: .01 + Math.random() * .018, k: Math.floor(Math.random() * 3), kind: Math.random() < .45 ? 0 : 1, a: .62 + d * .38 };
+  }
+  function draw(ctx, W, H, dt, st, scene){
+    const k = [Math.round(W), Math.round(H), st.bgColor, st.accent].join('|');
+    if (k !== key || !back) { key = k; build(W, H, st); }
+    const calm = st.reduceMotion ? .3 : 1; t += dt * calm;
+    if (Math.random() < .002 * dt) gustTo = 1;                        // (a gust builds up and dies down — it never jumps)
+    gustTo = Math.max(0, gustTo - .005 * dt); gust += (gustTo - gust) * Math.min(1, .03 * dt);
+    wind = .5 + .28 * Math.sin(t * .0055) + .16 * Math.sin(t * .016 + 1.1) + gust * 1.2;
+    if (scene) ctx.drawImage(back, 0, 0, W, H);
+    if (!st.fallFx || st.fallFx === 'theme') {
+      const amt = (st.fallAmount ?? 100) / 100, sp = (st.fallSpeed ?? 100) / 100 * calm, sz = (st.fallSize ?? 100) / 100;
+      const want = Math.round(Math.min(90, W * H / 30000) * amt);
+      while (leaves.length < want) leaves.push(leaf(W, H, true));
+      if (leaves.length > want) leaves.length = want;
+      const SP = spritesFor(st.fallColor);
+      for (const p of leaves) {
+        p.sw += p.vs * dt * sp; p.fl += p.vf * dt * sp * (1 + gust * .8);
+        p.x -= (p.vx + wind * (1 + p.d) + Math.sin(p.sw) * .4) * dt * sp; p.y += (p.vy + Math.sin(p.fl) * .25 - gust * .14 * p.d) * dt * sp; p.rot -= (p.vr + Math.cos(p.sw) * .012) * dt * sp * (1 + gust);
+        if (p.y > H + 26 || p.x < -36) Object.assign(p, leaf(W, H, false));
+        const s = p.s * sz, f = Math.cos(p.fl), fx = Math.abs(f) < .16 ? (f < 0 ? -.16 : .16) : f;   // it turns over as it falls
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(fx, 1); ctx.globalAlpha = p.a * (fx < 0 ? .8 : 1);
+        ctx.drawImage(SP[p.kind][p.k], -s * 1.25, -s * 1.25, s * 2.5, s * 2.5); ctx.restore();
+      }
+      // sparks: a few slow, warm points drifting up out of the grass
+      const wantS = Math.round((W >= 900 ? 16 : 8) * amt); while (sparks.length < wantS) sparks.push({ x: Math.random() * W, y: H * (.55 + Math.random() * .45), vy: .1 + Math.random() * .22, ph: Math.random() * 6.28, s: .8 + Math.random() * 1.3 }); if (sparks.length > wantS) sparks.length = wantS;
+      if (!st.fallColor) for (const p of sparks) { p.y -= p.vy * dt * sp; p.x -= (wind * .35 + Math.sin(t * .01 + p.ph) * .25) * dt * sp; if (p.y < H * .3 || p.x < -10) { p.x = Math.random() * W * 1.05; p.y = H * (.82 + Math.random() * .2); }
+        const a = (.35 + .45 * Math.sin(t * .03 + p.ph)) * cl((p.y - H * .3) / (H * .2)); if (a > .03) { ctx.globalAlpha = a; ctx.drawImage(softLeaf, p.x - p.s * 5, p.y - p.s * 5, p.s * 10, p.s * 10); ctx.globalAlpha = Math.min(1, a * 1.6); ctx.fillStyle = 'rgba(255,196,150,1)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.s * .7, 0, 6.2832); ctx.fill(); } }
+      ctx.globalAlpha = 1;
+    } else { leaves = []; sparks = []; }
+  }
+  return { draw, reset(){ key = ''; }, get sources(){ return sources.length; }, get leaves(){ return leaves.length; } };
+})();
 const Fall = (() => {
   let parts = [], kind = '', want = 0, t = 0, pic = null;
   const COLORS = { snow: '#ffffff', rain: '#b4c8e4', stars: '#ffffff', hearts: '#ff6b98' };
@@ -5658,7 +6038,7 @@ const Fall = (() => {
     const g2 = document.createElement('canvas'); g2.width = g2.height = 64; const x = g2.getContext('2d'); x.globalAlpha = 1; x.drawImage(c, 0, 0);
     sprites.set(col, g2); return g2;
   }
-  const which = st => { const k = st.fallFx || 'theme'; return k === 'theme' ? (isObs() ? 'snow' : isSak() ? 'blossom' : 'none') : k === 'petals' ? 'none' : k; };   // (Sakura draws its own blossom)
+  const which = st => { const k = st.fallFx || 'theme'; return k === 'theme' ? (isObs() ? 'snow' : isSak() || isBlood() ? 'blossom' : 'none') : k === 'petals' ? 'none' : k; };   // (Sakura draws its own blossom, Blood Moon its own leaves)
   function spawn(W, H, k, anywhere){
     const d = Math.random(), near = d * d;   // most far away and small, a few close and big
     return { x: Math.random() * W, y: anywhere ? Math.random() * H : -30 - Math.random() * H * .3, d,
@@ -5764,14 +6144,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.ma
   addEventListener('resize', () => window.paintEdges());
 }
 /* ---------- Themes: OG (the original look), Glass, and Obsidian (Glass's layout in black and white) ---------- */
-const THEMES = [['og', 'OG'], ['glass', 'Glass'], ['obsidian', 'Obsidian'], ['sakura', 'Sakura']];
+const THEMES = [['og', 'OG'], ['glass', 'Glass'], ['obsidian', 'Obsidian'], ['sakura', 'Sakura'], ['blood', 'Blood Moon']];
 // Picking a theme sets these colours (Settings → Appearance), and you can change any of them afterwards.
 // Your changes are kept for that theme: switch away and back, and they're still there.
 const LOOK_KEYS = ['accent', 'accent2', 'btnColor', 'bgColor', 'autoText', 'textColor', 'grayCovers'];
 const OG_LOOK = { accent: '#5ee7ff', accent2: '#7b5cff', btnColor: '', bgColor: '#01020a', autoText: true, textColor: '#eef2ff', grayCovers: false };
 const THEME_LOOKS = { og: OG_LOOK, glass: OG_LOOK,
   obsidian: { accent: '#ececec', accent2: '#9a9a9a', btnColor: '#e6e6e6', bgColor: '#000000', autoText: false, textColor: '#f4f4f4', grayCovers: true },
-  sakura: { accent: '#f4a9c4', accent2: '#b65a85', btnColor: '#f2a6c1', bgColor: '#0c0609', autoText: false, textColor: '#fbeff4', grayCovers: false } };
+  sakura: { accent: '#f4a9c4', accent2: '#b65a85', btnColor: '#f2a6c1', bgColor: '#0c0609', autoText: false, textColor: '#fbeff4', grayCovers: false },
+  blood: { accent: '#d8333b', accent2: '#7a1218', btnColor: '#c4262e', bgColor: '#090304', autoText: false, textColor: '#f7ebe8', grayCovers: false } };
 const lookOf = st => Object.fromEntries(LOOK_KEYS.map(k => [k, st[k]]));
 function pickTheme(t){
   const st = S.settings; if (!THEME_LOOKS[t] || st.theme === t) return;
@@ -5780,11 +6161,12 @@ function pickTheme(t){
   saveSettings(); applySettings(); updateUndo(); renderGHome(); Player.render(true);
 }
 function resetThemeLook(){ const st = S.settings, t = st.theme || 'og'; Object.assign(st, THEME_LOOKS[t] || OG_LOOK); if (st.looks) delete st.looks[t]; saveSettings(); applySettings(); updateUndo(); renderGHome(); Player.render(true); }
-const isGlass = () => ['glass', 'obsidian', 'sakura'].includes(S.settings.theme) && !DEMO;
+const isGlass = () => ['glass', 'obsidian', 'sakura', 'blood'].includes(S.settings.theme) && !DEMO;
 function applyTheme(){
   document.documentElement.classList.toggle('th-glass', isGlass());
   document.documentElement.classList.toggle('th-obs', isObs());
   document.documentElement.classList.toggle('th-sak', isSak());
+  document.documentElement.classList.toggle('th-blood', isBlood());
   document.documentElement.classList.toggle('th-rows', hasRows());
   document.documentElement.classList.toggle('gray-covers', !!S.settings.grayCovers);
   $$('.nav button[data-page]').forEach(b => { b.dataset.tip = b.querySelector('.tl')?.textContent || ''; });
@@ -5920,7 +6302,7 @@ list.addEventListener('change', e => {
   if (e.target.matches('[data-lang]')) { setSetting('lang', e.target.value); Lang.set(e.target.value); }
 });   // (shows “Use the accent” once you've picked a colour)
 list.addEventListener('click', e => {
-  const tp = e.target.closest('[data-theme-pick]'); if (tp) { const t = tp.dataset.themePick; if (S.settings.theme !== t) { pickTheme(t); S.setCur = 'themes'; S.setOpen = true; rerenderKeepScroll(); toast(t === 'glass' ? 'Glass theme on — everything works the same, it just looks new' : t === 'obsidian' ? 'Obsidian theme on' : t === 'sakura' ? 'Sakura theme on' : 'Back to the OG look'); } return; }
+  const tp = e.target.closest('[data-theme-pick]'); if (tp) { const t = tp.dataset.themePick; if (S.settings.theme !== t) { pickTheme(t); S.setCur = 'themes'; S.setOpen = true; rerenderKeepScroll(); toast(t === 'glass' ? 'Glass theme on — everything works the same, it just looks new' : t === 'obsidian' ? 'Obsidian theme on' : t === 'sakura' ? 'Sakura theme on' : t === 'blood' ? 'Blood Moon theme on' : 'Back to the OG look'); } return; }
   const kb = e.target.closest('[data-kb]'); if (kb) { capturing = capturing === kb.dataset.kb ? null : kb.dataset.kb; paintKeys(); return; }
   const hm = e.target.closest('[data-hbmove]'); if (hm) { const [id, d] = hm.dataset.hbmove.split(':'), ord = homeOrder(), i = ord.indexOf(id), j = i + +d; if (i >= 0 && j >= 0 && j < ord.length) { [ord[i], ord[j]] = [ord[j], ord[i]]; S.settings.homeOrder = ord; saveSettings(); applyLayout(); rerenderKeepScroll(); } return; }
   const hs = e.target.closest('[data-hbset]'); if (hs) { const [what, id] = hs.dataset.hbset.split(':'), key = what === 'size' ? 'homeHalf' : 'homeHide'; S.settings[key] = { ...(S.settings[key] || {}), [id]: !(S.settings[key] || {})[id] }; saveSettings(); applyLayout(); rerenderKeepScroll(); return; }
@@ -6425,151 +6807,47 @@ const Notes = (() => {
 })();
 
 /* =====================================================================
-   Resting mode: the screen goes quiet while the music keeps playing — pure black, or a calm place
-   (a moonlit ocean, a night forest, a meadow at sunset), painted by Wave itself.
+   Resting mode (build 47): one calm, black screen while the music keeps playing.
+   It shows the time and how long you've been resting — nothing else moves. While it is up, Wave stops drawing its
+   background and everything behind it (so the computer or phone has almost nothing to do), and the time shifts a few
+   pixels now and then so it never burns into the screen. Move the mouse or tap for the song and its buttons.
    ===================================================================== */
 const Rest = (() => {
-  const ENVS = [['black', 'Black'], ['ocean', 'Moonlit ocean'], ['forest', 'Night forest'], ['meadow', 'Meadow at sunset']];
-  let on = false, env = 'black', raf = 0, cv = null, ctx = null, W = 0, H = 0, still = null, t = 0, last = 0, hideT = 0, lock = null, P = {};
-  const R = (() => { let s = 1234567; return () => { s = s + 0x6D2B79F5 | 0; let x = Math.imul(s ^ s >>> 15, 1 | s); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; })();
-  const lin = (g, y0, y1, stops) => { const gr = g.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, c]) => gr.addColorStop(o, c)); return gr; };
-  const glow = (g, x, y, r, c0, c1) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c0); gr.addColorStop(1, c1); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); };
-  function stars(g, n, maxY, a = 1){ const out = []; for (let i = 0; i < n; i++) { const s = { x: R() * W, y: Math.pow(R(), 1.4) * maxY, r: R() < .1 ? 1.4 : .8, a: (.25 + R() * .75) * a, ph: R() * 6.28 }; out.push(s); g.fillStyle = `rgba(255,255,255,${s.a * .6})`; g.fillRect(s.x, s.y, s.r, s.r); } return out; }
-  function moon(g, x, y, r, tint){
-    glow(g, x, y, r * 7, `rgba(${tint},.18)`, 'rgba(0,0,0,0)'); glow(g, x, y, r * 2.2, `rgba(${tint},.22)`, 'rgba(0,0,0,0)');
-    const gr = g.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r); gr.addColorStop(0, '#fbfaf4'); gr.addColorStop(1, '#cfd3d8'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
-    g.save(); g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.clip(); for (let i = 0; i < 14; i++) { const a = R() * 6.28, d = Math.sqrt(R()) * r * .8, cr = r * (.05 + R() * .16); glow(g, x + Math.cos(a) * d, y + Math.sin(a) * d, cr, 'rgba(120,125,135,.18)', 'rgba(120,125,135,0)'); } g.restore();
-  }
-  function pine(g, x, base, h, col){ const w = h * .32; g.fillStyle = col; g.beginPath(); g.moveTo(x, base - h);
-    for (let i = 1; i <= 5; i++) { const y = base - h + h * i / 5.4, ww = w * i / 5; g.lineTo(x + ww, y); g.lineTo(x + ww * .45, y - h * .03); } g.lineTo(x + w * .12, base); g.lineTo(x - w * .12, base);
-    for (let i = 5; i >= 1; i--) { const y = base - h + h * i / 5.4, ww = w * i / 5; g.lineTo(x - ww * .45, y - h * .03); g.lineTo(x - ww, y); } g.closePath(); g.fill(); }
-  const PAINT = {
-    ocean(g){
-      const hz = H * .62; P.hz = hz; P.moon = { x: W * .7, y: H * .24, r: Math.max(26, Math.min(70, W * .035)) };
-      g.fillStyle = lin(g, 0, hz, [[0, '#02040b'], [.6, '#0a1530'], [1, '#1d2c4d']]); g.fillRect(0, 0, W, hz);
-      P.stars = stars(g, Math.round(W * hz / 3000), hz * .9);
-      moon(g, P.moon.x, P.moon.y, P.moon.r, '200,215,255');
-      g.fillStyle = lin(g, hz - H * .14, hz, [[0, 'rgba(40,60,100,0)'], [1, 'rgba(60,82,130,.35)']]); g.fillRect(0, hz - H * .14, W, H * .14);   // haze over the sea
-      for (let i = 0; i < 7; i++) { const x = R() * W, y = hz - H * (.04 + R() * .1), w = W * (.18 + R() * .22); g.save(); g.translate(x, y); g.scale(1, .18); glow(g, 0, 0, w * .5, 'rgba(14,22,44,.55)', 'rgba(14,22,44,0)'); g.restore(); }   // long thin clouds
-      g.fillStyle = lin(g, hz, H, [[0, '#0c1830'], [.25, '#071022'], [1, '#01030a']]); g.fillRect(0, hz, W, H - hz);
-      g.fillStyle = 'rgba(160,180,230,.22)'; g.fillRect(0, hz, W, 1);
-    },
-    forest(g){
-      const hz = H * .78; P.moon = { x: W * .22, y: H * .2, r: Math.max(18, Math.min(46, W * .024)) };
-      g.fillStyle = lin(g, 0, H, [[0, '#010207'], [.55, '#071222'], [.8, '#0e1d2c'], [1, '#03060a']]); g.fillRect(0, 0, W, H);
-      P.stars = stars(g, Math.round(W * H / 3600), H * .6);
-      moon(g, P.moon.x, P.moon.y, P.moon.r, '190,220,255');
-      const layers = [['#0d1a26', .5, .16], ['#0a141e', .62, .22], ['#060d14', .76, .3], ['#020509', .92, .42]];
-      layers.forEach(([col, base, hgt], li) => {
-        for (let x = -20; x < W + 40; x += W * (.012 + R() * .02) * (1 + li * .5)) pine(g, x, H * base + R() * H * .02, H * hgt * (.55 + R() * .5), col);
-        g.fillStyle = col; g.fillRect(0, H * base, W, H - H * base);
-        if (li < 3) g.fillStyle = lin(g, H * base - H * .08, H * base + H * .02, [[0, 'rgba(120,150,180,0)'], [1, 'rgba(120,150,180,.12)']]), g.fillRect(0, H * base - H * .08, W, H * .1);   // mist between the rows of trees
-      });
-      P.hz = hz;
-    },
-    meadow(g){
-      const hz = H * .64; P.hz = hz; P.sun = { x: W * .64, y: hz - H * .015, r: Math.max(30, Math.min(70, W * .036)) };
-      g.fillStyle = lin(g, 0, hz, [[0, '#26315f'], [.35, '#6a4f8e'], [.68, '#e0846c'], [.9, '#f9b27a'], [1, '#ffd59c']]); g.fillRect(0, 0, W, H);
-      glow(g, P.sun.x, P.sun.y, W * .45, 'rgba(255,190,120,.35)', 'rgba(255,190,120,0)');
-      glow(g, P.sun.x, P.sun.y, P.sun.r * 1.8, 'rgba(255,240,200,.9)', 'rgba(255,220,160,0)');
-      g.fillStyle = '#fff1cf'; g.beginPath(); g.arc(P.sun.x, P.sun.y, P.sun.r, 0, 6.2832); g.fill();
-      const hill = (base, amp, col, n, ph) => {   // rolling hills: a smooth line through gentle bumps
-        const pts = Array.from({ length: n + 1 }, (_, i) => ({ x: i / n * W, y: base - amp * (Math.sin(i * .9 + ph) * .5 + .5) - amp * .25 * Math.sin(i * 2.3 + ph * 2) }));
-        g.fillStyle = col; g.beginPath(); g.moveTo(0, H); g.lineTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; g.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2); }
-        g.lineTo(W, pts[n].y); g.lineTo(W, H); g.closePath(); g.fill(); };
-      hill(hz + H * .01, H * .05, '#8a6a92', 9, 1);
-      hill(hz + H * .05, H * .06, '#5c4a6c', 8, 2.2);
-      hill(hz + H * .1, H * .07, '#3a3648', 7, .4);
-      hill(hz + H * .16, H * .05, '#23252e', 6, 3.1);
-      g.fillStyle = lin(g, hz + H * .18, H, [[0, '#1d2027'], [1, '#0d0f13']]); g.fillRect(0, hz + H * .2, W, H);
-      P.clouds = Array.from({ length: 6 }, (_, i) => ({ x: R() * W, y: H * (.08 + R() * .3), w: W * (.14 + R() * .16), sp: .04 + R() * .06, c: i % 2 ? 'rgba(255,216,200,.34)' : 'rgba(250,176,176,.3)', puffs: Array.from({ length: 9 }, () => ({ dx: (R() - .5) * 1.1, dy: (R() - .5) * .16, r: .1 + R() * .14 })) }));
-      P.grass = Array.from({ length: Math.round(W / 2.2) }, () => ({ x: R() * W, h: H * (.05 + Math.pow(R(), 1.6) * .17), w: .8 + R() * 2, ph: R() * 6.28, c: R() < .5 ? '#0c0e12' : '#15181d' })).sort((a, b) => a.h - b.h);
-      P.motes = Array.from({ length: 26 }, () => ({ x: R() * W, y: hz + R() * (H - hz) * .8, ph: R() * 6.28, sp: .2 + R() * .4 }));
-    }
-  };
-  const ANIM = {
-    black(){},
-    ocean(c){
-      const { hz, moon: m } = P;
-      for (const s of P.stars) { const a = s.a * (.55 + .45 * Math.sin(t * .04 + s.ph)); c.fillStyle = `rgba(255,255,255,${a})`; c.fillRect(s.x, s.y, s.r, s.r); }
-      // the moon's path on the water, glittering
-      for (let y = hz + 2, i = 0; y < H; y += 2 + (y - hz) / (H - hz) * 6, i++) {
-        const k = (y - hz) / (H - hz), w = m.r * (.6 + k * 4), n = 2 + Math.round(k * 3);
-        for (let j = 0; j < n; j++) { const s = Math.sin(t * .05 + i * 1.7 + j * 2.1), x = m.x + (s * .5 + (j - n / 2) * .35) * w; c.fillStyle = `rgba(230,236,255,${(.1 + .32 * (1 - k)) * (s * .5 + .5)})`; c.fillRect(x, y, w * (.25 + .2 * Math.abs(s)), 1 + k * 1.5); }
-      }
-      // the swell: faint lines drifting across the water
-      for (let i = 0; i < 26; i++) { const k = ((i / 26) + t * .0006) % 1, y = hz + Math.pow(k, 1.6) * (H - hz), a = .06 * (1 - k * .5); c.fillStyle = `rgba(150,175,230,${a})`;
-        for (let x = (i * 137) % 220 - 220; x < W; x += 220 + k * 180) c.fillRect(x + Math.sin(t * .01 + i) * 30, y, 70 + k * 140, 1 + k); }
-    },
-    forest(c){
-      for (const s of P.stars) { const a = s.a * (.5 + .5 * Math.sin(t * .03 + s.ph)); c.fillStyle = `rgba(255,255,255,${a})`; c.fillRect(s.x, s.y, s.r, s.r); }
-      // fog drifting over the trees
-      for (let i = 0; i < 5; i++) { const x = ((i * .27 + t * .00025 * (1 + i * .3)) % 1.4 - .2) * W, y = H * (.62 + i * .07), r = W * .3; glow(c, x, y, r, 'rgba(140,170,200,.07)', 'rgba(140,170,200,0)'); }
-      // fireflies
-      if (!P.flies) P.flies = Array.from({ length: 34 }, () => ({ x: R() * W, y: H * (.55 + R() * .42), ph: R() * 6.28, sp: .4 + R() * .6 }));
-      for (const f of P.flies) {
-        f.x += Math.sin(t * .01 * f.sp + f.ph) * .4; f.y += Math.cos(t * .013 * f.sp + f.ph * 2) * .25;
-        const b = Math.max(0, Math.sin(t * .025 * f.sp + f.ph)); if (b < .05) continue;
-        glow(c, f.x, f.y, 9, `rgba(214,255,140,${.45 * b})`, 'rgba(214,255,140,0)'); c.fillStyle = `rgba(240,255,200,${.9 * b})`; c.fillRect(f.x - 1, f.y - 1, 2, 2);
-      }
-    },
-    meadow(c){
-      for (const k of P.clouds) { k.x += k.sp; if (k.x - k.w > W) k.x = -k.w; for (const p of k.puffs) { c.save(); c.translate(k.x + p.dx * k.w, k.y + p.dy * k.w); c.scale(1, .55); glow(c, 0, 0, p.r * k.w, k.c, 'rgba(255,200,180,0)'); c.restore(); } }
-      // pollen catching the light
-      for (const p of P.motes) { p.x += p.sp; p.y += Math.sin(t * .02 + p.ph) * .2; if (p.x > W) p.x = 0; c.fillStyle = `rgba(255,230,170,${.35 + .3 * Math.sin(t * .05 + p.ph)})`; c.fillRect(p.x, p.y, 2, 2); }
-      // the grass, swaying in the breeze
-      const wind = Math.sin(t * .012) * .5 + Math.sin(t * .031) * .25;
-      for (const g of P.grass) { const sw = (wind + Math.sin(t * .04 + g.ph + g.x * .004) * .3) * g.h * .35;
-        c.strokeStyle = g.c; c.lineWidth = g.w; c.beginPath(); c.moveTo(g.x, H + 2); c.quadraticCurveTo(g.x + sw * .3, H - g.h * .55, g.x + sw, H - g.h); c.stroke(); }
-    }
-  };
-  function size(){
-    W = innerWidth; H = innerHeight; const dpr = Math.min(1.5, devicePixelRatio || 1);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    still = document.createElement('canvas'); still.width = cv.width; still.height = cv.height; const g = still.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    P = {}; if (PAINT[env]) PAINT[env](g); else { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); }
-  }
-  function frame(now){
-    if (!on) return; raf = requestAnimationFrame(frame);
-    const dt = Math.min(3, (now - last) / 16.67 || 1); last = now; t += dt * (S.settings.reduceMotion ? .3 : 1);
-    ctx.drawImage(still, 0, 0, W, H); (ANIM[env] || ANIM.black)(ctx);
-    if (Math.round(t) % 30 === 0) info();
-  }
+  let on = false, since = 0, tick = 0, hideT = 0;
+  const two = n => String(n).padStart(2, '0');
+  const span = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ':' + two(m) : m) + ':' + two(s % 60); };
   function info(){
-    const np = $('#restNp'), m = Player.cur(), c = $('#restClock');
-    if (np) np.innerHTML = m ? `<b>${esc(m.title)}</b><span>${esc(m.artist)}</span>` : '<span>Nothing playing</span>';
-    const tb = $('#rest [data-rest="toggle"]'); if (tb) tb.innerHTML = ic(Player.isPlaying() ? 'pause' : 'play', 22);
+    if (!on) return;
+    const np = $('#restNp'), m = Player.cur(), c = $('#restClock'), tm = $('#restTimer'), secs = (Date.now() - since) / 1000;
+    if (np) { const h = m ? `<b>${esc(m.title)}</b><span>${esc(m.artist)}</span>` : '<span>Nothing playing</span>'; if (np.dataset.h !== h) { np.dataset.h = h; np.innerHTML = h; } }
+    const tb = $('#rest [data-rest="toggle"]'), st = Player.isPlaying() ? 'pause' : 'play'; if (tb && tb.dataset.st !== st) { tb.dataset.st = st; tb.innerHTML = ic(st, 22); }
     if (c) { c.hidden = S.settings.restClock === false; c.textContent = new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', hour12: !S.settings.clock24 }); }
+    if (tm) tm.textContent = span(secs);
+    const mid = $('#rest .rest-mid'); if (mid) { const k = Math.floor(secs / 60); mid.style.transform = `translate(${[0, 10, -8, 6, -12, 4][k % 6]}px, ${[0, -8, 10, 12, -6, -12][(k + 2) % 6]}px)`; }   // (a few pixels each minute: nothing stays lit in one place)
   }
   function wake(){ const el = $('#rest'); if (!el) return; el.classList.add('ui'); clearTimeout(hideT); hideT = setTimeout(() => el.classList.remove('ui'), 3200); }
-  async function open(e){
-    env = ENVS.some(x => x[0] === e) ? e : (S.settings.restEnv || 'black');
+  async function open(){
+    if (on) return;
     let el = $('#rest'); if (!el) { el = document.createElement('div'); el.id = 'rest'; document.body.appendChild(el); }
-    el.innerHTML = `<canvas id="restCv"></canvas><div class="rest-clock" id="restClock"></div>
+    el.innerHTML = `<div class="rest-mid"><div class="rest-clock" id="restClock"></div><div class="rest-timer"><small>Resting for</small><b id="restTimer">0:00</b></div></div>
       <div class="rest-bar"><div class="rest-np" id="restNp"></div><div class="rest-btns"><button class="iconbtn" data-rest="prev" aria-label="Previous">${ic('prev', 20)}</button><button class="rest-play" data-rest="toggle" aria-label="Play or pause">${ic('play', 22)}</button><button class="iconbtn" data-rest="next" aria-label="Next">${ic('next', 20)}</button></div>
-      <div class="rest-envs">${ENVS.map(([k, l]) => `<button data-rest-env="${k}" class="${k === env ? 'on' : ''}">${esc(l)}</button>`).join('')}</div><button class="btn sm ghost" data-rest="close">${ic('x', 15)}Leave resting mode</button></div>
-      <div class="rest-hint">Move the mouse or tap to see the controls · Esc to leave</div>`;
-    cv = $('#restCv'); ctx = cv.getContext('2d'); on = true; t = 0; last = performance.now();
-    el.classList.add('on'); document.body.classList.add('resting'); size(); info(); wake();
-    cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+      <button class="btn sm ghost" data-rest="close">${ic('x', 15)}Leave resting mode</button></div>
+      <div class="rest-hint">Move the mouse or tap for the music · Esc to leave</div>`;
+    on = true; since = Date.now(); el.classList.add('on'); document.body.classList.add('resting'); info(); wake();
+    clearInterval(tick); tick = setInterval(info, 1000);
     try { if (DESKTOP && !document.fullscreenElement) await document.documentElement.requestFullscreen(); } catch (er) {}
-    try { if (env !== 'black' && navigator.wakeLock) lock = await navigator.wakeLock.request('screen'); } catch (er) { lock = null; }
   }
   function close(){
-    if (!on) return; on = false; cancelAnimationFrame(raf); clearTimeout(hideT);
+    if (!on) return; on = false; clearInterval(tick); clearTimeout(hideT);
     const el = $('#rest'); if (el) { el.classList.remove('on', 'ui'); el.innerHTML = ''; }
     document.body.classList.remove('resting');
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch (er) {}
-    try { lock && lock.release(); } catch (er) {} lock = null;
   }
-  addEventListener('resize', () => { if (on) size(); });
   document.addEventListener('pointermove', () => { if (on) wake(); });
-  document.addEventListener('pointerdown', e => { if (!on) return; wake(); const b = e.target.closest('[data-rest],[data-rest-env]'); if (!b) return;
-    if (b.dataset.restEnv) { env = b.dataset.restEnv; S.settings.restEnv = env; saveSettings(); size(); $$('#rest [data-rest-env]').forEach(x => x.classList.toggle('on', x === b)); return; }
+  document.addEventListener('pointerdown', e => { if (!on) return; wake(); const b = e.target.closest('[data-rest]'); if (!b) return;
     ({ toggle: () => Player.toggle(), next: () => Player.next(), prev: () => Player.prev(), close })[b.dataset.rest]?.(); setTimeout(info, 80); });
   document.addEventListener('keydown', e => { if (!on) return; if (e.key === 'Escape') { e.preventDefault(); close(); } else wake(); }, true);
-  return { open, close, toggle(e){ on ? close() : open(e); }, get on(){ return on; }, ENVS };
+  return { open, close, toggle(){ on ? close() : open(); }, get on(){ return on; }, get secs(){ return on ? (Date.now() - since) / 1000 : 0; } };
 })();
 
 /* =====================================================================
@@ -6753,11 +7031,14 @@ const Assist = (() => {
   }
   function hearEnd(miss){
     const was = hearing; hearing = false; clearTimeout(hearT); Player.duck(false); paintBtn();
-    if (miss && was) { chime(true); pill('bad', 'I didn’t hear you — say “Hey Wave” to try again', 3400); if (S.settings.assistTalk !== false) speak('I didn’t hear you.'); }
+    if (miss && was) { chime(true); if (S.settings.assistTalk !== false && canSpeak()) { pill(null); speak('I didn’t hear you.'); } else pill('bad', 'I didn’t hear you — say “Hey Wave” to try again', 3400); }
   }
+  const canSpeak = () => !!Talk.cur() || ('speechSynthesis' in window);
   function reply(text, ok = true){
     lastReply = text; const r = $('#asReply'); if (r) { r.hidden = false; r.textContent = text; r.classList.toggle('bad', !ok); if (pendingBtn) { const b = document.createElement('button'), f = pendingBtn[1]; b.type = 'button'; b.className = 'btn sm primary as-go'; b.textContent = pendingBtn[0]; b.onclick = f; r.appendChild(b); } } pendingBtn = null;
-    if ($('#asPill.on')) pill(ok ? 'done' : 'bad', text, 3200);
+    const aloud = fromVoice && S.settings.assistTalk !== false && canSpeak();   // (it says it: no need to also show it)
+    if (aloud) pill(null);
+    else if ($('#asPill.on')) pill(ok ? 'done' : 'bad', text, 3200);
     else if (!$('#assist.on')) toast(text, 2600, 'assist');
     if (fromVoice) speak(text);
     return ok;
@@ -6765,7 +7046,6 @@ const Assist = (() => {
   const playSong = (m, label) => { Player.start(songs().map(x => x.id), { type: 'mix', id: 'assist', name: 'Wave Assistant' }, m.id); return reply(`${label || 'Playing'} “${m.title}” by ${m.artist}`); };
   const playPl = (p, shuffle) => { if (!p.songs.some(mediaById)) return reply(`“${p.name}” is empty`, false); if (shuffle && !S.settings.shuffle) Player.toggleShuffle(); Player.start(p.songs, { type: 'playlist', id: p.id }); return reply(`${shuffle ? 'Shuffling' : 'Playing'} your playlist “${p.name}”`); };
   const shuffleAll = () => { const ids = songs().map(m => m.id); if (!ids.length) return reply('Add some music first', false); if (!S.settings.shuffle) Player.toggleShuffle(); Player.start(ids, { type: 'mix', id: 'assist', name: 'All your music' }); return reply('Shuffling all your music'); };
-  const ENV_WORDS = [[/ocean|sea|beach|water|moon/, 'ocean'], [/forest|woods|trees|firefl/, 'forest'], [/meadow|outside|field|sunset|grass/, 'meadow'], [/black|dark|blank/, 'black']];
   const PAGES = { home: 'home', playlists: 'playlists', playlist: 'playlists', cinema: 'cinema', videos: 'cinema', community: 'community', friends: 'community', settings: 'settings', usage: 'usage', stats: 'usage' };
   function run(raw, voice, quiet){
     fromVoice = !!voice; rawText = String(raw || '').trim();
@@ -6804,7 +7084,7 @@ const Assist = (() => {
     R2(/^rewind$/, () => { if (!m) return reply('Nothing is playing', false); Player.seekBy(-10); reply('Back 10 seconds'); });
     R2(/^add (this|it|this song|the song) to (my |the )?(playlist )?(.+?)( playlist)?$/, async x => { if (!m) return reply('Nothing is playing', false); const p = findPl(x[4]); if (!p) return reply(`I couldn’t find a playlist called “${x[4]}”`, false); if (p.songs.includes(m.id)) return reply(`“${m.title}” is already in ${p.name}`); await addToPlaylist(p, [m.id], false); reply(`Added “${m.title}” to ${p.name}`); });
     R2(/^(make|create|new|start) (a |me a )?(new )?playlist (called |named )?(.+)$/, async x => { const name = raw.replace(/^.*?playlist (called |named )?/i, '').trim().slice(0, 60) || x[5]; if (S.playlists.some(p => norm(p.name) === norm(name))) return reply(`You already have a playlist called ${name}`, false); const now = Date.now(), p = { id: uid(), user: S.user, name, icon: null, iconType: '', songs: [], fx: { reverb: 0, room: 'hall' }, pinned: 0, created: now, updated: now }; S.playlists.push(p); await DB.put('playlists', p); try { renderGHome(); if ($('#page-playlists.on')) renderPlaylistsPage(); } catch (e) {} reply(`Made a playlist called ${name}`); });
-    R2(/^(switch to|change to|use|turn on)( the)? (og|glass|obsidian|sakura)( theme)?$|^(og|glass|obsidian|sakura) theme$/, x => { const t = x[3] || x[5]; pickTheme(t); if ($('#page-settings.on')) rerenderKeepScroll(); reply(`${t === 'og' ? 'OG' : t[0].toUpperCase() + t.slice(1)} theme`); });
+    R2(/^(switch to|change to|use|turn on)( the)? (og|glass|obsidian|sakura|blood ?moon|blood|red moon)( theme)?$|^(og|glass|obsidian|sakura|blood ?moon|blood|red moon) theme$/, x => { const t0 = x[3] || x[5], t = /blood|red/.test(t0) ? 'blood' : t0; pickTheme(t); if ($('#page-settings.on')) rerenderKeepScroll(); reply(`${t === 'og' ? 'OG' : t[0].toUpperCase() + t.slice(1)} theme`); });
     R2(/^(make it |let it |start the |turn on (the )?)(snow|rain|stars|hearts)( falling| effect)?$/, x => { const k = x[3]; setSetting('fallFx', k); reply({ snow: 'Let it snow', rain: 'Here comes the rain', stars: 'Stars falling', hearts: 'Hearts falling' }[k]); });
     R2(/^(stop|turn off|no more) (the )?(snow|rain|stars|hearts|falling|falling effect)$/, () => { setSetting('fallFx', hasRows() ? 'none' : 'theme'); reply('Stopped'); });
     R2(/^(what time is it|whats the time|what is the time|tell me the time)$/, () => reply('It’s ' + new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })));
@@ -6813,7 +7093,7 @@ const Assist = (() => {
     R2(/^(stop listening|go to sleep wave|turn off hey wave)$/, () => { setSetting('assistWake', false); reply('Okay — I’ve stopped listening for “Hey Wave”'); });
     R2(/^(never ?mind|cancel|nothing|close)$/, () => { close(); pill(null); });
     R2(/^(leave|exit|close|stop|end|quit) (the )?(resting|rest|relax|sleep) mode$/, () => { Rest.close(); reply('Back to Wave'); });
-    R2(/^(?!(what|whats|how|explain|tell me|why|is|does)\b).*\b(resting|rest|relax|relaxing|sleep|chill) mode\b|^(rest|relax|go to sleep)$/, () => { const e = (ENV_WORDS.find(([re]) => re.test(q)) || [])[1]; Rest.open(e); reply('Resting mode'); });
+    R2(/^(?!(what|whats|how|explain|tell me|why|is|does)\b).*\b(resting|rest|relax|relaxing|sleep|chill) mode\b|^(rest|relax|go to sleep)$/, () => { Rest.open(); reply('Resting mode — move the mouse or tap for the music'); });
     R2(/^(open|go to|show|show me|take me to) (the |my )?(home|playlists?|cinema|videos|community|friends|settings|usage|stats)( page| tab)?$/, x => { const p = PAGES[x[3]]; close(); if (p === 'usage') openSetAt('usage'); else setPage(p); reply(`Opening ${x[3]}`); });
     R2(/^(go home|home)$/, () => { close(); setPage('home'); reply('Home'); });
     R2(/^(open |turn on |start )?(the )?widget( mode)?$/, () => { if (!Widget.available) return reply('Widget mode is in the computer app', false); Widget.toggle(); reply('Widget mode'); });
@@ -7019,7 +7299,7 @@ const Assist = (() => {
     [/\bwhat (is|s) my (user ?name|name|account)\b|\bwho am i\b|\bwhat am i called\b|\bwhats my (user ?name|name)\b|\bwhich account\b|\bam i (logged|signed) in\b/, () => { const a = curAcc(); return a && !a.guest && a.name ? `You’re signed in as ${a.name}` : a && a.name ? `You’re using Wave as ${a.name}` : 'You’re using Wave as a guest'; }],
     [/\bwhen did i (join|sign up|start|make my account|create my account)\b|\bhow long have i (been|had|used)\b.*\b(member|account|wave|here)\b|\bmember since\b/, () => { const a = curAcc(); let l = ''; try { l = a ? joinedLine(a) : ''; } catch (e) {} return l || 'I can’t tell — guests don’t have a join date'; }],
     [/\b(what|which|how many) themes?\b|\b(change|switch|pick|choose|different|another|new)\b.*\b(theme|look|style|skin)\b|\bhow (do|can) i (change|make)\b.*\b(look|colou?rs?|theme)\b|\bdark mode\b|\blight mode\b/,
-      () => { close(); openSetAt('themes'); return 'There are four themes: OG, Glass, Obsidian and Sakura. Tell me “sakura theme”, or pick one in Settings → Themes, which I’ve opened. Colours, font and background are in Appearance, and work in every theme.'; }],
+      () => { close(); openSetAt('themes'); return 'There are five themes: OG, Glass, Obsidian, Sakura and Blood Moon. Tell me “blood moon theme”, or pick one in Settings → Themes, which I’ve opened. Colours, font and background are in Appearance, and work in every theme.'; }],
     [/\b(background|wallpaper)\b.*\b(picture|image|photo|video|change|set|custom|own)\b|\b(change|set|custom|own)\b.*\b(background|wallpaper)\b/, () => { close(); openSetAt('background'); return 'Settings → Background lets you use your own picture or video behind Wave, and darken or blur it. I’ve opened it.'; }],
     [/\b(font|fonts|typeface|lettering)\b/, () => { close(); openSetAt('appearance'); return 'Fonts are in Settings → Appearance, which I’ve opened — there are a lot to pick from.'; }],
     [/\b(language|languages|translate|translation|spanish|french|german|portuguese|italian|japanese|korean|chinese|russian|hindi|espanol|english)\b/,
@@ -7037,7 +7317,7 @@ const Assist = (() => {
     [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\busage\b|\busage (page|tab)\b|\bmy (stats|statistics|numbers)\b/, () => { close(); openSetAt('usage'); return 'Usage shows how long you listen and use Wave, on which days, and your top songs, artists and playlists. Those numbers never leave your device. I’ve opened it — or ask me, like “how long did I listen this week?”'; }],
     [/\bmilestones?\b/, () => 'Milestones on Home count songs added, songs played, the days you opened Wave and your streak. They’re worked out and kept on this device only.'],
     [/\bwidget mode\b|\b(what is|whats|what s) (the |a )?widget\b|\bmini ?player\b|\bsmall (player|window)\b|\bpicture in picture\b|\balways on top\b|\bfloating (player|window)\b/, () => DESKTOP ? 'Widget mode shrinks Wave to a small player that can stay on top of other windows. Say “widget mode”, or press the button at the bottom of the side panel.' : 'Widget mode — a small player that stays on top of other windows — is part of the computer app.'],
-    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\b(resting|rest|relax) mode\b/, () => 'Resting mode turns Wave into a black screen or a calm scene — a moonlit ocean, a night forest or a meadow — while the music keeps playing. Say “resting mode ocean”.'],
+    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\b(resting|rest|relax) mode\b/, () => 'Resting mode turns Wave into a black screen that shows the time and how long you’ve been resting, while the music keeps playing. Wave stops drawing everything else, so your device has almost nothing to do. Say “resting mode”, or press Z.'],
     [/\b(what are|what is|whats|what s|how do|how does|how can|explain|tell me about)\b.*\bnotes?\b|\btime ?stamps?\b|\bcomment on (a|the|this) song\b/, () => 'Song notes are little messages you leave at a moment in a song, like on SoundCloud — they pop up when the song gets there. Press N, or tell me “add a note that says …” while the song plays.'],
     [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\b(a b|ab)\b|\bhow (do|can) i (repeat|loop|replay)\b.*\b(part|section|bit|piece|chorus|verse)\b|\b(repeat|loop) (just )?(a |one |the )?(part|section|chorus|verse)\b/, () => 'A-B repeat plays one part of a song over and over. Press A-B (or the B key) where the part starts and again where it ends — or tell me “set A”, then “set B”. “Stop A-B repeat” ends it.'],
     [/\b(what is|whats|what s|how does|how do i (use|set)|explain|tell me about)\b.*\bsleep timer\b|\bfall(ing)? asleep\b|\bstop (the music |playing )?(by itself|automatically|after a while)\b/, () => 'The sleep timer fades the music out and stops it after a while. Tell me “sleep timer 30 minutes”, or “stop the music in an hour”.'],
@@ -7113,7 +7393,7 @@ const Assist = (() => {
     ['Settings — any of them, by name', ['turn on mono audio', 'turn off notifications', 'set crossfade to 5', 'more bass', 'make the accent colour pink', 'is autoplay on?', 'turn on the community tab', 'open appearance', 'where do I change the font?']],
     ['Your listening', ['how long did I listen today?', 'what’s my most listened song?', 'who’s my top artist this week?', 'what’s my streak?', 'how many songs do I have?']],
     ['About Wave', ['how does the app work?', 'what are the terms and conditions?', 'how can I donate?', 'who made Wave?', 'does it work offline?', 'where is my music stored?', 'check for updates', 'how do I get help?']],
-    ['Wave', ['sleep timer 30 minutes', 'resting mode ocean / forest / meadow', 'make a playlist called …', 'sakura theme', 'make it rain', 'open settings', 'what time is it?', 'stop listening']]];
+    ['Wave', ['sleep timer 30 minutes', 'resting mode', 'make a playlist called …', 'sakura theme', 'make it rain', 'open settings', 'what time is it?', 'stop listening']]];
   const SR = () => !DESKTOP && (window.SpeechRecognition || window.webkitSpeechRecognition);
   const voiceKind = () => window.WaveAndroid && typeof WaveAndroid.listen === 'function' ? 'android' : DESKTOP && DESKTOP.voice ? 'desktop' : SR() ? 'browser' : '';
   function state(s, msg){ const p = $('#assist'); if (p) p.dataset.st = s; const e = $('#asState'); if (e && msg) e.textContent = msg; }
@@ -7138,7 +7418,7 @@ const Assist = (() => {
       <p class="as-state" id="asState">${k ? 'Tap the mic and say what you want — or type it.' : DESKTOP ? 'Voice needs the newest computer app — type here for now.' : 'Type what you want Wave to do.'}</p>
       <form class="as-type" id="asForm"><input class="field" id="asIn" placeholder="Try “play my most listened song”" autocomplete="off" spellcheck="false"><button class="btn primary sm" type="submit">${ic('arrow', 16)}</button></form>
       <div class="as-reply" id="asReply" hidden></div>
-      <div class="as-try">${['Play my most listened song', 'Next', 'Volume 50', 'What’s playing?', 'Resting mode ocean'].map(x => `<button data-as-try="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      <div class="as-try">${['Play my most listened song', 'Next', 'Volume 50', 'What’s playing?', 'Resting mode'].map(x => `<button data-as-try="${esc(x)}">${esc(x)}</button>`).join('')}</div>
       <details class="as-help" id="asHelp"><summary>Everything you can say</summary><div>${SAY.map(([h, l]) => `<b>${h}</b><p>${l.map(esc).join(' · ')}</p>`).join('')}</div></details>`;
     p.classList.add('on'); p.dataset.st = 'idle';
     $('#asForm').onsubmit = e => { e.preventDefault(); const v = $('#asIn').value; if (!v.trim()) return; $('#asIn').value = ''; state('idle', `“${v}”`); run(v); };
@@ -7164,10 +7444,10 @@ const Assist = (() => {
   if (V && V.onReady) V.onReady(() => { if (busy) { chime(); Player.duck(true); state('listening', 'Listening… say what you want'); } });
   if (V && V.onWake) V.onWake(() => { if (S.user && wakeOn) hearStart(); });
   if (V && V.onMiss) V.onMiss(() => { if (hearing) hearEnd(true); else pill(null); });
-  if (V && V.onHeard) V.onHeard(text => { if (!S.user || !wakeOn) return; hearEnd(); pill('heard', `“${text}”`, 4000); state('idle', `“${text}”`); run(text, true); });
+  if (V && V.onHeard) V.onHeard(text => { if (!S.user || !wakeOn) return; hearEnd(); if (S.settings.assistTalk !== false && canSpeak()) pill(null); else pill('heard', `“${text}”`, 4000); state('idle', `“${text}”`); run(text, true); });
   // (computer app 1.6.9) something was said after “Hey Wave” that isn't word for word one of the commands: Wave tries to make sense of it
-  if (V && V.onGuess) V.onGuess(text => { if (!S.user || !wakeOn) return; const was = hearing; hearEnd(); pill('heard', `“${text}”`, 4000);
-    if (!run(text, true, true)) { if (was) chime(true); pill('bad', 'Didn’t catch that — say “Hey Wave” again', 2800); } });
+  if (V && V.onGuess) V.onGuess(text => { if (!S.user || !wakeOn) return; const was = hearing, aloud = S.settings.assistTalk !== false && canSpeak(); hearEnd(); if (aloud) pill(null); else pill('heard', `“${text}”`, 4000);
+    if (!run(text, true, true)) { if (was) chime(true); if (aloud && was) speak('Sorry, I didn’t catch that.'); else pill('bad', 'Didn’t catch that — say “Hey Wave” again', 2800); } });
   if (V && V.onArmed) V.onArmed(() => { armed = true; paintBtn(); });
   if (V && V.onError) V.onError(why => { armed = false; hearEnd(); paintBtn(); if (!wakeOn || onError.told === why) return; onError.told = why;
     toast(why === 'no-mic' ? '“Hey Wave” can’t hear you: no microphone was found' : why === 'no-recognizer' || why === 'no-speech' ? '“Hey Wave” needs Windows’ English speech recognizer (Windows Settings → Time & language → Speech)' : '“Hey Wave” stopped listening — switch it off and on again in Settings', 5200); });
@@ -8287,7 +8567,7 @@ window.__waveBack = () => {
   } catch (e) {}
   return false;
 };
-window.WaveAPI = { DEMO, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Notes, Rest, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
+window.WaveAPI = { DEMO, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Blood, Notes, Rest, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
 })();
 </script>
 <script src="cinema.js" defer></script>
