@@ -16,6 +16,7 @@ import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.View;
 import android.view.WindowManager;
+import android.speech.RecognizerIntent;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
@@ -42,7 +43,7 @@ import java.util.List;
  * phone, saving backups into Downloads, the Back button, and keeping Wave up to date.
  */
 public class MainActivity extends Activity {
-    private static final int PICK_FILES = 41, STORAGE = 43;
+    private static final int PICK_FILES = 41, STORAGE = 43, VOICE = 44;
     private static MainActivity current;
     private static final Handler main = new Handler(Looper.getMainLooper());
 
@@ -136,6 +137,11 @@ public class MainActivity extends Activity {
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == VOICE) {   // Wave Assistant: what the phone heard goes to the page
+            ArrayList<String> said = res == RESULT_OK && data != null ? data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS) : null;
+            if (said != null && !said.isEmpty()) command("voice", said.get(0)); else command("voice-error", res == RESULT_OK ? "nothing" : "cancel");
+            return;
+        }
         if (req != PICK_FILES || fileCb == null) return;
         Uri[] out = null;
         if (res == RESULT_OK && data != null) {
@@ -167,6 +173,17 @@ public class MainActivity extends Activity {
     /** What Wave's page can ask of the phone (window.WaveAndroid). */
     private class Bridge {
         @JavascriptInterface public String version() { return version; }
+        // Wave Assistant: the phone's own speech prompt listens (it asks for the microphone itself, so Wave never needs it)
+        @JavascriptInterface public boolean listen(String prompt) {
+            main.post(() -> {
+                Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                i.putExtra(RecognizerIntent.EXTRA_PROMPT, prompt == null || prompt.isEmpty() ? "Hey Wave…" : prompt);
+                i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3);
+                try { startActivityForResult(i, VOICE); } catch (Exception e) { command("voice-error", "none"); }
+            });
+            return true;
+        }
         @JavascriptInterface public void state(String json) { PlaybackService.update(MainActivity.this, json); }
         @JavascriptInterface public void update() {   // Settings → About → Update now
             files.check((updated, build) -> main.post(() -> {

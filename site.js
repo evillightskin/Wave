@@ -466,8 +466,8 @@ function markup(){
     ['people', 'Your profile', 'A banner, two-colour or picture backgrounds, a bio and your favourite songs.'],
     ['orbit', 'A start-up of your own', 'The black hole, or your own video and sound every time Wave opens.'],
     ['download', 'Updates itself', 'New features arrive on their own. No reinstalling, ever.'],
-    ['key', 'Shortcuts and key sounds', 'Every action on a key you choose, with a little sound if you like.'],
-    ['chart', 'Usage', 'See how much you listen, and on which days.'],
+    ['moon', 'Resting mode', 'A black screen, a moonlit ocean, a night forest or a meadow at sunset — while your music keeps playing.'],
+    ['mic', 'Wave Assistant', 'Say “play my most listened song”, “next” or “volume 50” — or type it. Wave does it.'],
     ['upload', 'Back up everything', 'Your songs, playlists and settings in one file — move to a new PC in a minute.']
   ];
   return `<div id="siteHome">
@@ -478,7 +478,7 @@ function markup(){
   </header>
   <section class="n-hero" id="s-top">
     <h1>Your music. Your files.<br><em>One player.</em></h1>
-    <p>Wave plays the songs and videos on your computer or Android phone — no internet, no ads, no account needed. Playlists, a big player, Cinema, 8D and speed &amp; pitch, three themes, picture widgets and friends.</p>
+    <p>Wave plays the songs and videos on your computer or Android phone — no internet, no ads, no account needed. Playlists, a big player, Cinema, 8D and speed &amp; pitch, four themes, picture widgets, song notes and friends.</p>
     <div class="n-cta">${IPHONE ? `<span class="n-phone" id="sPhonePill">${ic('pc', 16)}Not on iPhone yet — Wave is for computers and Android</span>` : splitHTML(1)}
       <a class="n-chip" href="${GH}" target="_blank" rel="noopener noreferrer">${CODE_ICON}GitHub</a>
       <a class="n-chip" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}Discord</a></div>

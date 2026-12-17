@@ -8,6 +8,7 @@ const fs = require('fs');
 const { DiscordPresence, activityFor } = require('./discord');
 const { WebUpdater } = require('./updater');
 const { InstallerUpdate } = require('./installer-update');
+const { Voice } = require('./voice');
 const { Converter } = require('./convert');
 
 const DISCORD_APP_ID = '1579341388506734722';
@@ -39,7 +40,7 @@ if (startUnwanted || !app.requestSingleInstanceLock()) app.quit();
 else {
   // Windows: tie the open window to the "Wave" shortcut, so the taskbar shows that name (not an old, long description)
   if (process.platform === 'win32') app.setAppUserModelId('com.lightskinsuicide.wave');
-  let win = null, widget = null, widgetMode = false, widgetTall = false, tallShift = 0, hiddenBy = null, discord = null, updater = null, installer = null, conv = null, ROOT = WEB;
+  let win = null, widget = null, widgetMode = false, widgetTall = false, tallShift = 0, hiddenBy = null, discord = null, updater = null, installer = null, voice = null, conv = null, ROOT = WEB;
   const startAs = process.argv.includes('--widget') ? 'widget' : process.argv.includes('--minimized') ? 'min' : 'full';
   // Opened by Windows at start-up as a widget or minimized: the full window shows first so the start-up animation and sound play
   // like any other time, and it turns into the widget (or minimizes) when they finish.
@@ -207,6 +208,7 @@ else {
     // Use the newest copy of Wave that has been downloaded, or the one from the installer if there is none (or it is broken).
     try { updater = new WebUpdater({ bundled: WEB, store: path.join(app.getPath('userData'), 'wave-updates'), base: UPDATE_FROM, fetchImpl: (u, o) => net.fetch(u, o) }); ROOT = updater.root(); } catch (e) { updater = null; ROOT = WEB; }
     try { conv = new Converter({ tempDir: path.join(app.getPath('temp'), 'wave-convert') }); } catch (e) { conv = null; }
+    try { voice = new Voice({ dir: path.join(app.getPath('userData'), 'voice') }); } catch (e) { voice = null; }
     try { installer = new InstallerUpdate({ current: app.getVersion(), dir: path.join(app.getPath('userData'), 'app-updates'), platform: process.platform, arch: process.arch, appImage: process.env.APPIMAGE || '', fetchImpl: (u, o) => net.fetch(u, o) }); } catch (e) { installer = null; }
     protocol.handle('wave', request => {
       let p = decodeURIComponent(new URL(request.url).pathname);
@@ -252,6 +254,15 @@ else {
       if (!fromMain(e)) return { build: 0 };
       const [web, inst] = await Promise.all([updater ? updater.check().catch(() => null) : null, installer ? installer.check() : null]);
       return { updated: !!(web && web.updated), build: updater ? updater.build() : 0, app: inst || { newer: false }, version: app.getVersion() };
+    });
+    // Wave Assistant: Windows' own speech recognizer listens (one short listen, or always for "Hey Wave")
+    ipcMain.handle('wave:voice-listen', async (e, phrases) => {
+      if (!fromMain(e) || !voice) return { error: 'no-speech' };
+      return voice.listen(phrases, { onReady: () => { try { win.webContents.send('wave:voice-ready'); } catch (er) {} } });
+    });
+    ipcMain.handle('wave:voice-wake', (e, on, phrases) => {
+      if (!fromMain(e) || !voice) return false;
+      return voice.wake(!!on, phrases, text => { try { if (win) win.webContents.send('wave:voice-heard', text); } catch (er) {} });
     });
     ipcMain.handle('wave:app-install', e => {
       if (!fromMain(e) || !installer) return false;
@@ -310,6 +321,6 @@ else {
   });
 
   app.on('will-quit', () => { try { globalShortcut.unregisterAll(); } catch (e) {} });
-  app.on('before-quit', () => { if (discord) discord.destroy(); });
+  app.on('before-quit', () => { if (discord) discord.destroy(); try { voice && voice.stop(); } catch (e) {} });
   app.on('window-all-closed', () => { if (discord) discord.set(null); app.quit(); });
 }

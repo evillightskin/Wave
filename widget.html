@@ -68,21 +68,21 @@ body.tall .more{display:flex}
       <div class="t" id="title">Nothing playing</div>
       <div class="r" id="artist">Pick a song from the list</div>
       <div class="ctl">
-        <button id="shuf" class="sm" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4V8h-2.6l-2.2 2.6-1.3-1.6L13.5 6H17zM3 6h4.5l9 11H17v-3l4 4-4 4v-3h-1.5l-9-11H3zm0 12h4.5l2.2-2.6 1.3 1.6L8.5 20H3z"/></svg></button>
-        <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
-        <button id="play" class="main" aria-label="Play"><svg viewBox="0 0 24 24"><path id="playIc" d="M8 5v14l11-7z"/></svg></button>
-        <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
-        <button id="rep" class="sm" aria-label="Repeat"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg><span class="one" id="repOne" hidden>1</span></button>
+        <button id="shuf" class="sm" title="Shuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4V8h-2.6l-2.2 2.6-1.3-1.6L13.5 6H17zM3 6h4.5l9 11H17v-3l4 4-4 4v-3h-1.5l-9-11H3zm0 12h4.5l2.2-2.6 1.3 1.6L8.5 20H3z"/></svg></button>
+        <button id="prev" title="Previous" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+        <button id="play" class="main" title="Play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="playIc" d="M8 5v14l11-7z"/></svg></button>
+        <button id="next" title="Next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+        <button id="rep" class="sm" title="Repeat" aria-label="Repeat"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg><span class="one" id="repOne" hidden>1</span></button>
         <div class="vol">
-          <button id="mute" class="sm" aria-label="Mute"><svg viewBox="0 0 24 24"><path id="volIc" d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+          <button id="mute" class="sm" title="Mute" aria-label="Mute"><svg viewBox="0 0 24 24"><path id="volIc" d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
           <div class="sl" id="vol" aria-label="Volume"><i class="f"></i><i class="k"></i></div>
         </div>
       </div>
     </div>
   </div>
   <div class="corner">
-    <button id="listBtn" aria-label="Show the list"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></button>
-    <button id="fullBtn" aria-label="Open the full Wave"><svg viewBox="0 0 24 24"><path d="M5 5h6v2H8.4l3.3 3.3-1.4 1.4L7 8.4V11H5zm14 14h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V13h2z"/></svg></button>
+    <button id="listBtn" title="Show the list" aria-label="Show the list"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></button>
+    <button id="fullBtn" title="Open the full Wave" aria-label="Open the full Wave"><svg viewBox="0 0 24 24"><path d="M5 5h6v2H8.4l3.3 3.3-1.4 1.4L7 8.4V11H5zm14 14h-6v-2h2.6l-3.3-3.3 1.4-1.4 3.3 3.3V13h2z"/></svg></button>
   </div>
   <div class="seek"><span id="tCur">0:00</span><div class="sl" id="bar" aria-label="Song position"><i class="f"></i><i class="k"></i></div><span id="tDur">0:00</span></div>
   <div class="more">
@@ -134,19 +134,19 @@ body.tall .more{display:flex}
   function paintVol(){
     vol.show(S.vol / S.volMax);
     $('volIc').setAttribute('d', S.vol === 0 ? 'M4 9v6h4l5 4V5L8 9zm12.6 3l2.2 2.2-1.4 1.4-2.2-2.2-2.2 2.2-1.4-1.4 2.2-2.2-2.2-2.2 1.4-1.4 2.2 2.2 2.2-2.2 1.4 1.4z' : 'M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z');
-    $('mute').setAttribute('aria-label', S.vol === 0 ? 'Unmute' : 'Mute');
+    $('mute').setAttribute('aria-label', S.vol === 0 ? 'Unmute' : 'Mute'); $('mute').title = $('mute').getAttribute('aria-label');
   }
   function paint(){
     $('title').textContent = S.has ? S.title : 'Nothing playing';
     $('artist').textContent = S.has ? (S.artist ? 'by ' + S.artist : '') : 'Pick a song from the list';
     const artKey = S.has + '|' + S.art + '|' + S.initial;
     if (lastArt !== artKey) { lastArt = artKey; $('art').innerHTML = S.has && S.art ? `<img src="${esc(S.art)}" alt="">` : S.has && S.initial ? esc(S.initial) : NOTE; }
-    $('playIc').setAttribute('d', S.playing ? 'M7 5h3.5v14H7zm6.5 0H17v14h-3.5z' : 'M8 5v14l11-7z'); $('play').setAttribute('aria-label', S.playing ? 'Pause' : 'Play');
+    $('playIc').setAttribute('d', S.playing ? 'M7 5h3.5v14H7zm6.5 0H17v14h-3.5z' : 'M8 5v14l11-7z'); $('play').setAttribute('aria-label', S.playing ? 'Pause' : 'Play'); $('play').title = S.playing ? 'Pause' : 'Play';
     ['prev', 'next'].forEach(id => $(id).disabled = !S.has);
     $('play').disabled = !S.has && !S.playlists.some(p => p.c > 0);   // with nothing loaded, Play starts your first playlist
     $('shuf').classList.toggle('on', !!S.shuffle);
     $('rep').classList.toggle('on', S.repeat === 'all' || S.repeat === 'one'); $('repOne').hidden = S.repeat !== 'one';
-    $('rep').setAttribute('aria-label', S.repeat === 'one' ? 'Repeat one song' : S.repeat === 'all' ? 'Repeat all' : 'Repeat off');
+    $('rep').setAttribute('aria-label', S.repeat === 'one' ? 'Repeat one song' : S.repeat === 'all' ? 'Repeat all' : 'Repeat off'); $('rep').title = $('rep').getAttribute('aria-label');
     if (!vol.dragging) paintVol();
     if (!bar.dragging) paintTime();
     paintList();

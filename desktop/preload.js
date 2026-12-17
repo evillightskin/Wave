@@ -3,10 +3,12 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 const on = (ch, fn) => ipcRenderer.on(ch, (event, v) => { try { fn(v); } catch (e) {} });
 contextBridge.exposeInMainWorld('waveDesktop', {
   isDesktop: true,
-  api: 6,   // 2 = widget mode, auto start, panic keys and file converting; 3 = start-up animation also when Windows opens Wave; 4 = Discord buttons + song cover; 5 = Discord RPC settings, version, check for updates; 6 = the app updates itself (new installer)
+  api: 7,   // 2 = widget mode, auto start, panic keys and file converting; 3 = start-up animation also when Windows opens Wave; 4 = Discord buttons + song cover; 5 = Discord RPC settings, version, check for updates; 6 = the app updates itself (new installer); 7 = Wave Assistant voice (Windows)
   version: (() => { try { const a = process.argv.find(x => x.startsWith('--wave-version=')); return a ? a.slice(15) : ''; } catch (e) { return ''; } })(),
   app: { checkUpdate: () => ipcRenderer.invoke('wave:app-check'), restart: () => ipcRenderer.invoke('wave:app-restart'), install: () => ipcRenderer.invoke('wave:app-install'), onReady: fn => on('wave:app-update', fn) },
   presence: info => ipcRenderer.send('wave:presence', info),   // what is playing, for Discord
+  // Wave Assistant: Windows' own speech recognizer (only on Windows)
+  voice: process.platform === 'win32' ? { listen: phrases => ipcRenderer.invoke('wave:voice-listen', phrases), wake: (onOff, phrases) => ipcRenderer.invoke('wave:voice-wake', !!onOff, phrases), onHeard: fn => on('wave:voice-heard', fn), onReady: fn => on('wave:voice-ready', fn) } : null,
   onUpdate: fn => on('wave:update', fn),   // "a newer Wave was downloaded"
   bootState: playing => ipcRenderer.send('wave:boot-state', !!playing),   // the start-up animation began (or there is none)
   bootDone: () => ipcRenderer.send('wave:boot-done'),   // …and has finished

@@ -34,6 +34,16 @@ Other people see them on your profile; Discord never shows you your own buttons,
 Wave sends the buttons itself (`discord.js` just checks them), so later changes to them come with the normal
 automatic updates — no new installer. (Since build 35 there is no song cover in the small circle any more.)
 
+## Installer 1.6.7
+
+- **Wave Assistant can listen (Windows).** `voice.js` runs Windows' own speech recognizer (System.Speech, through a hidden
+  Windows PowerShell — offline, nothing leaves the computer). The page hands it the list of what can be said (Wave's commands
+  plus your song and playlist names), which makes it accurate. Pressing the mic does one short listen; "Listen for Hey Wave"
+  in Settings keeps one running so "Hey Wave, next song" works any time. It needs an English speech recognizer (Windows
+  Settings → Time & language → Speech) and "Let desktop apps access your microphone" turned on. On Linux the assistant works
+  by typing.
+- Installer 1.6.6 updates itself to 1.6.7 (Settings → About → Check for updates → Install now).
+
 ## Installer 1.6.6
 
 - **The app updates itself, installer and all.** Wave's own files still update quietly as before. On top of that, a minute
