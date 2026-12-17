@@ -1,0 +1,9 @@
+en_US-kristin-medium
+en_US-ljspeech-medium
+en_GB-cori-medium
+en_GB-alba-medium
+en_US-joe-medium
+en_US-john-medium
+en_US-bryce-medium
+en_US-norman-medium
+en_GB-northern_english_male-medium

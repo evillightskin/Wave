@@ -9,6 +9,7 @@ const { DiscordPresence, activityFor } = require('./discord');
 const { WebUpdater } = require('./updater');
 const { InstallerUpdate } = require('./installer-update');
 const { Voice } = require('./voice');
+const { Speech } = require('./speech');
 const { Converter } = require('./convert');
 
 const DISCORD_APP_ID = '1579341388506734722';
@@ -40,7 +41,7 @@ if (startUnwanted || !app.requestSingleInstanceLock()) app.quit();
 else {
   // Windows: tie the open window to the "Wave" shortcut, so the taskbar shows that name (not an old, long description)
   if (process.platform === 'win32') app.setAppUserModelId('com.lightskinsuicide.wave');
-  let win = null, widget = null, widgetMode = false, widgetTall = false, tallShift = 0, hiddenBy = null, discord = null, updater = null, installer = null, voice = null, conv = null, ROOT = WEB;
+  let win = null, widget = null, widgetMode = false, widgetTall = false, tallShift = 0, hiddenBy = null, discord = null, updater = null, installer = null, voice = null, speech = null, conv = null, ROOT = WEB;
   const startAs = process.argv.includes('--widget') ? 'widget' : process.argv.includes('--minimized') ? 'min' : 'full';
   // Opened by Windows at start-up as a widget or minimized: the full window shows first so the start-up animation and sound play
   // like any other time, and it turns into the widget (or minimizes) when they finish.
@@ -209,10 +210,15 @@ else {
     try { updater = new WebUpdater({ bundled: WEB, store: path.join(app.getPath('userData'), 'wave-updates'), base: UPDATE_FROM, fetchImpl: (u, o) => net.fetch(u, o) }); ROOT = updater.root(); } catch (e) { updater = null; ROOT = WEB; }
     try { conv = new Converter({ tempDir: path.join(app.getPath('temp'), 'wave-convert') }); } catch (e) { conv = null; }
     try { voice = new Voice({ dir: path.join(app.getPath('userData'), 'voice') }); } catch (e) { voice = null; }
+    try { speech = new Speech({ dir: path.join(app.getPath('userData'), 'voices'), fetchImpl: (u, o) => net.fetch(u, o) }); } catch (e) { speech = null; }
     try { installer = new InstallerUpdate({ current: app.getVersion(), dir: path.join(app.getPath('userData'), 'app-updates'), platform: process.platform, arch: process.arch, appImage: process.env.APPIMAGE || '', fetchImpl: (u, o) => net.fetch(u, o) }); } catch (e) { installer = null; }
     protocol.handle('wave', request => {
       let p = decodeURIComponent(new URL(request.url).pathname);
       if (p.startsWith('/__media/')) { const f = conv && conv.fileFor(p.slice(9)); return f ? net.fetch(pathToFileURL(f).toString()) : new Response('Not found', { status: 404 }); }   // a converted copy, on its way into Wave's storage
+      if (p.startsWith('/__voices/')) {   // Wave Assistant's own voices and their speech engine, from Wave's data folder
+        const f = speech && speech.file(p.slice(10)); if (!f) return new Response('Not found', { status: 404 });
+        return net.fetch(pathToFileURL(f.file).toString()).then(r => new Response(r.body, { status: 200, headers: { 'content-type': f.type, 'cache-control': 'no-store' } }));
+      }
       if (p === '/' || p === '') p = '/index.html';
       let file = path.normalize(path.join(ROOT, p));
       if (!file.startsWith(ROOT)) return new Response('Not allowed', { status: 403 });
@@ -263,8 +269,14 @@ else {
     ipcMain.handle('wave:voice-wake', (e, on, phrases, opts) => {
       if (!fromMain(e) || !voice) return false;
       const tell = (ch, v) => { try { if (win) win.webContents.send(ch, v); } catch (er) {} };
-      return voice.wake(!!on, phrases, { level: opts && opts.level, onHeard: text => tell('wave:voice-heard', text), onWake: () => tell('wave:voice-wake'), onMiss: () => tell('wave:voice-miss') });
+      return voice.wake(!!on, phrases, { level: opts && opts.level, onHeard: text => tell('wave:voice-heard', text), onWake: () => tell('wave:voice-wake'), onMiss: () => tell('wave:voice-miss'),
+        onGuess: text => tell('wave:voice-guess', text), onArmed: () => tell('wave:voice-armed'), onError: why => tell('wave:voice-error', why) });
     });
+    // Wave Assistant's own voices: which are here, fetch one (with the speech engine the first time), stop, remove
+    ipcMain.handle('wave:speech-status', e => (fromMain(e) && speech) ? speech.status() : { engine: false, voices: [], busy: null });
+    ipcMain.handle('wave:speech-get', (e, id) => (fromMain(e) && speech) ? speech.get(String(id || ''), p => { try { if (win) win.webContents.send('wave:speech-progress', p); } catch (er) {} }) : { ok: false, why: 'failed' });
+    ipcMain.handle('wave:speech-stop', e => (fromMain(e) && speech) ? speech.stop() : false);
+    ipcMain.handle('wave:speech-remove', (e, id) => (fromMain(e) && speech) ? speech.remove(String(id || '')) : false);
     ipcMain.handle('wave:app-install', e => {
       if (!fromMain(e) || !installer) return false;
       let ok = false; try { ok = installer.install(spawn); } catch (er) { ok = false; }
@@ -322,6 +334,6 @@ else {
   });
 
   app.on('will-quit', () => { try { globalShortcut.unregisterAll(); } catch (e) {} });
-  app.on('before-quit', () => { if (discord) discord.destroy(); try { voice && voice.stop(); } catch (e) {} });
+  app.on('before-quit', () => { if (discord) discord.destroy(); try { voice && voice.stop(); } catch (e) {} try { speech && speech.stop(); } catch (e) {} });
   app.on('window-all-closed', () => { if (discord) discord.set(null); app.quit(); });
 }

@@ -365,6 +365,15 @@ body.is-playing .pb-close{display:none}
 .pb-right .volpct{min-width:40px}
 .pb-opt.pb-8d{width:auto;min-width:34px;padding:0 7px;font-size:12px;font-weight:800;letter-spacing:.02em}
 .pb-opt.on{color:var(--accent)}
+.pb-opt.pb-ab.half,.pill.abp.half{color:var(--accent);animation:abBlink 1s ease-in-out infinite}
+@keyframes abBlink{50%{opacity:.45}}
+.pill.abp b{font-weight:800;letter-spacing:.02em}
+.abz{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+.abz .abr{position:absolute;top:50%;height:3px;margin-top:-10px;border-radius:2px;background:var(--accent)}
+.abz .abh{position:absolute;top:calc(50% + 9px);width:16px;height:14px;margin-left:-8px;border-radius:4px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-size:10px;font-weight:800;line-height:1;pointer-events:auto;cursor:ew-resize;touch-action:none;user-select:none}
+.abz .abh::after{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:19px;margin-left:-1px;background:var(--accent);border-radius:1px}
+.abz .abh.drag{transform:scale(1.15)}
+.abz [hidden]{display:none}
 /* picture widgets on Home */
 .wg-free{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px}
 .wg-tile{position:relative;flex:none;max-width:100%;border-radius:calc(16px*var(--rk));overflow:hidden;box-shadow:0 18px 40px -26px rgba(0,0,0,.9)}
@@ -612,6 +621,11 @@ html.hud-off #app,html.hud-off #big,html.hud-off #fps,html.hud-off #toast{opacit
 .head-btns{display:flex;gap:8px;flex-wrap:wrap}
 .pl-toolbar{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
 .pl-toolbar .seg button{min-width:44px}
+.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.tiles .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:74px;padding:10px 6px;border-radius:calc(12px*var(--rk));background:var(--field);border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:700;line-height:1.15;text-align:center;opacity:var(--btn-a);transition:background .15s,color .15s,border-color .15s}
+.tiles .tile:hover{color:var(--text)}
+.tiles .tile.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media (max-width:980px){.tiles.n7{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles.n7 .tile:last-child{grid-column:span 2}}
 .seg.wrap{flex-wrap:wrap}.seg.wrap button{flex:1 0 calc(25% - 3px)}   /* (many choices: 4 to a row) */
 @media (max-width:560px){.seg.wrap button{flex-basis:calc(50% - 3px)}}
 .pl-grid{display:grid;gap:16px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(var(--card),1fr))}
@@ -782,7 +796,8 @@ html.hud-off #app,html.hud-off #big,html.hud-off #fps,html.hud-off #toast{opacit
 .m-row .btn{flex:1}
 .edit-top{display:flex;align-items:center;gap:16px;margin:8px 0 18px}
 .edit-top .qicon,.edit-top .picon{width:88px;height:88px;font-size:32px;cursor:pointer;border-radius:calc(18px*var(--rk))}
-.edit-top .links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.edit-top .links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.edit-top .links .linkbtn{display:inline-block;margin:0;text-align:left}
 .filemeta{font-size:12px;color:var(--muted);margin:-4px 2px 16px;word-break:break-all}
 .pick-list{display:flex;flex-direction:column;gap:2px;max-height:min(46vh,380px);overflow-y:auto;margin:4px -6px 14px}
 .pick-row{display:flex;align-items:center;gap:12px;padding:8px;border-radius:calc(14px*var(--rk));text-align:left;width:100%;cursor:pointer}
@@ -1285,6 +1300,29 @@ body.resting #app{visibility:hidden}
 
 #asPill{position:absolute;left:50%;top:calc(var(--sat,0px) + 14px);z-index:96;transform:translate(-50%,-70px);display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100% - 28px));padding:8px 16px 8px 8px;border-radius:999px;background:var(--panel-solid,#111);border:1px solid var(--line);box-shadow:0 18px 44px -18px rgba(0,0,0,.9);color:var(--text);font-size:14px;font-weight:650;transition:transform .25s;pointer-events:none}
 #asPill.on{transform:translate(-50%,0)}
+body.as-pill #toast{top:calc(var(--sat) + var(--topx,0px) + 76px)}
+#asPill[data-k="listening"]{padding:10px 22px 10px 10px;gap:12px;font-size:15.5px;font-weight:750;border-color:var(--accent);box-shadow:0 18px 44px -18px rgba(0,0,0,.9),0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent);overflow:hidden}
+#asPill[data-k="listening"] .ap-ic{width:36px;height:36px;background:var(--accent);color:var(--on-accent)}
+.ap-bars{display:flex;align-items:center;gap:3px;height:22px}.ap-bars i{width:3.5px;height:8px;border-radius:2px;background:var(--accent);animation:apBar .9s ease-in-out infinite}
+.ap-bars i:nth-child(2){animation-delay:.12s}.ap-bars i:nth-child(3){animation-delay:.24s}.ap-bars i:nth-child(4){animation-delay:.36s}.ap-bars i:nth-child(5){animation-delay:.48s}
+@keyframes apBar{0%,100%{height:6px}50%{height:22px}}
+.ap-time{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform-origin:left center;animation:apTime linear forwards}
+@keyframes apTime{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.topbar .tmic.armed::before{content:"";position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.topbar .tmic.hearing{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent);animation:apPulse 1s ease-in-out infinite}
+@media (hover:hover){.topbar .tmic.armed::after{content:"Wave Assistant · “Hey Wave” is on"}.topbar .tmic.hearing::after{content:"Listening…";opacity:1;transform:translate(-50%,0)}}
+/* Wave's own voices (Settings → Wave Assistant) */
+.vnote{margin:2px 2px 0;font-size:12px;line-height:1.45;color:var(--muted)}
+.vlist{display:grid;gap:8px}.vlist.off .vcard [data-vget]{display:none}
+.vcard{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:calc(14px*var(--rk));background:var(--field);border:1px solid var(--line);min-height:58px}
+.vcard.on{border-color:var(--accent)}
+.vcard .vplay{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--hover);color:var(--text);opacity:var(--btn-a)}.vcard .vplay.on{background:var(--accent);color:var(--on-accent)}
+.vcard .vname{flex:1;min-width:0;display:grid}.vcard .vname b{font-size:15px}.vcard .vname small{font-size:12.5px;color:var(--muted)}
+.vcard .btn.sm{flex:none}.vcard .vuse.on{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:750;color:var(--accent);padding:0 6px}
+.vcard .vdel{width:34px;height:34px;color:var(--muted)}.vcard .vdel:hover{color:var(--text)}
+.vcard .vprog{flex:0 1 150px;height:6px;border-radius:3px;background:var(--hover);overflow:hidden}.vcard .vprog i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .2s}
+.vcard .vpc{width:38px;text-align:right;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.vcard{flex-wrap:wrap}.vcard .vprog{flex-basis:100%;order:5}}
 #asPill .ap-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--on-btn);flex:none}
 #asPill[data-k="listening"] .ap-ic{animation:apPulse 1s ease-in-out infinite}
 #asPill[data-k="bad"] .ap-ic{background:var(--field);color:var(--muted)}
@@ -1700,6 +1738,11 @@ const $$ = s => [...document.querySelectorAll(s)];
    Icons
    ===================================================================== */
 const I = {
+  none: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
+  snow: '<path d="M12 2.5v19"/><path d="M3.8 7.25l16.4 9.5"/><path d="M20.2 7.25l-16.4 9.5"/><path d="M9.6 4.3L12 6.6l2.4-2.3"/><path d="M9.6 19.7l2.4-2.3 2.4 2.3"/>',
+  drop: '<path d="M12 3.2s6 6.3 6 10.6a6 6 0 0 1-12 0C6 9.5 12 3.2 12 3.2z"/>',
+  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.6v.2"/>',
   game: '<path d="M6 11h4"/><path d="M8 9v4"/><path d="M15 12h.01"/><path d="M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.96 3.43l-.9 6.33A2.6 2.6 0 0 0 4.42 18a2.6 2.6 0 0 0 2.17-1.17L8 15h8l1.41 1.83A2.6 2.6 0 0 0 19.58 18a2.6 2.6 0 0 0 2.58-3.24l-.9-6.33A4 4 0 0 0 17.3 5z"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>',
@@ -1899,7 +1942,7 @@ const KEY_ACTIONS = [
   ['panic', 'Panic — pause and hide Wave', 'Ctrl+Alt+KeyP'], ['panicMute', 'Panic mute — silence everything', 'Ctrl+Alt+KeyM'],
   ['widget', 'Widget mode on / off', 'Ctrl+Alt+KeyW'], ['widgetHide', 'Hide / show the widget', 'Ctrl+Alt+KeyH'],
   ['hud', 'Hide / show everything (just the background)', 'KeyH'],
-  ['assist', 'Wave Assistant', 'KeyA'], ['note', 'Add a note to the song', 'KeyN'], ['rest', 'Resting mode', 'KeyZ']
+  ['assist', 'Wave Assistant', 'KeyA'], ['note', 'Add a note to the song', 'KeyN'], ['rest', 'Resting mode', 'KeyZ'], ['ab', 'A-B repeat: start, end, off', 'KeyB']
 ];
 const SPECIAL_KEYS = ['panic', 'panicMute', 'widget', 'widgetHide'];   // these work with no song on, during a video, and (desktop app) even when Wave is hidden
 const DEFAULT_KEYS = Object.fromEntries(KEY_ACTIONS.map(([k, , d]) => [k, d]));
@@ -1917,8 +1960,8 @@ const DEFAULTS = {
   playerBar: true, plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabUsage: true, tabCommunity: true, lockHold: true, font: 'system', bgOverNav: false,
   theme: 'og', lang: 'en',
   rpcOn: true, rpcArt: true, rpcPaused: true,
-  notesShow: true, restEnv: 'black', restClock: true, assistOn: true, assistTalk: true, assistWake: false, assistSure: 'normal', assistVoice: '', assistStyle: 'normal', assistRate: 100, navIcons: {},
-  notifyOff: {}, fallFx: 'theme', fallAmount: 100, fallSpeed: 100, fallSize: 100, fallColor: '', fallPic: null, notify: true, pb8d: true, pbFlow: true, pbSound: true, grayCovers: false, looks: {},
+  notesShow: true, restEnv: 'black', restClock: true, assistOn: true, assistTalk: true, assistWake: false, assistSure: 'normal', assistVoice: '', assistRate: 100, navIcons: {},
+  notifyOff: {}, fallFx: 'theme', fallAmount: 100, fallSpeed: 100, fallSize: 100, fallColor: '', fallPic: null, notify: true, pb8d: true, pbFlow: true, pbSound: true, pbAB: true, grayCovers: false, looks: {},
   bootOn: true, bootStyle: 'hole', bootVideo: null, bootSound: null, bootVol: 80, myFont: null, tabNames: {},
   cursor: null, cursorSize: 32, cursorPoint: 'tip', cursorFx: 'none', cursorFxColor: '#5ee7ff', cursorFxPic: null, cursorFxSize: 26,
   keySoundsOn: true, keySoundVol: 70, keySounds: {}, soundLib: [], globalKeys: true, panicResume: false,
@@ -2486,7 +2529,8 @@ const Player = (() => {
   function set8D(on){ if (!P.pan || P.is8d === on) return; try { P.master.disconnect(); P.master.connect(on ? P.pan : P.sleepGain); P.is8d = on; } catch (e) {} }
   function fxFor(){ const fx = plFx(), r = clamp(+(fx && fx.reverb) || 0, 0, 100); return { reverb: Math.max(r, on8d() ? 14 : 0), room: (fx && ['room', 'hall', 'cathedral'].includes(fx.room)) ? fx.room : 'hall' }; }   // (8D adds a little room by itself)
   const canFade = () => !!P.master || CAN_SET_VOLUME;
-  const vol01 = () => S.pmute ? 0 : PHONE_VOLUME ? 1 : st().volume / 100;
+  const vol01 = () => S.pmute ? 0 : (PHONE_VOLUME ? 1 : st().volume / 100) * (P.duckBy || 1);
+  function duck(on){ const v = on ? .22 : 1; if ((P.duckBy || 1) === v) return; P.duckBy = v; try { applyAudio(); } catch (e) {} }   // (while Wave Assistant listens, so it hears you and not the song)
   // up to 200% when the sound engine is on (it can make the sound louder than the file); otherwise 100%
   const volMax = () => PHONE_VOLUME ? 100 : (!isIOS && st().fxEngine && !P.failed && !!(window.AudioContext || window.webkitAudioContext)) ? 200 : 100;
   function boost(on){ if (!P.lim || P.boosted === on) return; try { P.sleepGain.disconnect(); P.sleepGain.connect(on ? P.lim : P.analyser); P.boosted = on; } catch (e) {} }
@@ -2672,7 +2716,9 @@ const Player = (() => {
       const delta = t - P.lastT;
       if (!e.paused && delta > 0 && delta < 3) Stats.listen(m, P.src, delta / (s.speed / 100));
       P.lastT = t; if (!e.paused && !e.seeking) P.pos = t;
-      if (canFade() && s.crossfade > 0 && s.autoplay && s.repeat !== 'one' && P.sleep?.end !== 'song' && !P.xfading && d && isFinite(d) && d > s.crossfade * 2 && d - t <= s.crossfade && (P.i < P.order.length - 1 || s.repeat === 'all')) next(true, true);
+      if (abStep(e, t)) return;
+      if (abOn()) { /* a part is repeating: the song never runs into the next one */ }
+      else if (canFade() && s.crossfade > 0 && s.autoplay && s.repeat !== 'one' && P.sleep?.end !== 'song' && !P.xfading && d && isFinite(d) && d > s.crossfade * 2 && d - t <= s.crossfade && (P.i < P.order.length - 1 || s.repeat === 'all')) next(true, true);
       else if (isIOS && !P.xfading && P.intent === 'play' && !e.paused && !e.seeking && P.sleep?.end !== 'song' && els[1 - k].__unlocked && isFinite(d) && d > 3 && (d - t) / (e.playbackRate || 1) <= LEAD) {
         // iPhone hand-off. An iPhone often refuses to START a song while the app is in the background and nothing is playing,
         // so the next song is started on the second player a moment before this one ends — while the music is still going.
@@ -2729,6 +2775,7 @@ const Player = (() => {
   });
   function onEnded(e){
     if (P.sleep?.end === 'song') return finishSleep();
+    if (abOn()) { const A = P.ab.a; try { e.currentTime = A; } catch (er) {} P.lastT = P.pos = A; P.want = null; if (SIMPLE) P.progT = -1; setIntent('play'); go(e); return; }
     const a = startAt(cur());
     if (st().repeat === 'one') { try { e.currentTime = a; } catch (er) {} P.lastT = P.pos = a; P.want = null; if (SIMPLE) P.progT = -1; setIntent('play'); go(e); return; }
     if (st().autoplay) next(true);
@@ -2738,6 +2785,58 @@ const Player = (() => {
       P.lastT = P.pos = e.ended ? 0 : a; saveResume(); refresh();
     }
   }
+  /* ----- A-B repeat: two marks on the song (A and B); the part between them plays over and over -----
+     The marks belong to the song that is on and are gone when another song starts. Nothing is saved or changed. */
+  const abD = () => { const e = el(), m = cur(); return m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0; };
+  const abOf = () => { const m = cur(); if (P.ab && (!m || P.ab.id !== m.id)) { P.ab = null; paintAB(); } return P.ab; };
+  const abOn = () => { const a = abOf(); return !!a && a.b != null; };
+  const abLabel = () => { const a = abOf(); return !a ? 'A-B repeat' : a.b == null ? `A ${fmtTime(a.a)} — press for B` : `${fmtTime(a.a)} – ${fmtTime(a.b)}`; };
+  const abPill = () => { const a = abOf(); return `<button class="pill abp${a ? (a.b != null ? ' on' : ' half') : ''}" data-pl-act="ab" title="A-B repeat: plays one part of the song over and over"><b>A-B</b><span data-ab-label>${a ? esc(abLabel()) : 'Repeat a part'}</span></button>`; };
+  function abStep(e, t){   // called as the song moves: at B it goes back to A
+    const a = abOf(); if (!a || a.b == null || e.paused || e.seeking) return false;
+    if (t >= a.b) { log('A-B repeat: back to A'); seekTo(a.a); return true; }
+    return false;
+  }
+  function abPress(){   // the button: 1st press = A (here), 2nd = B (here) and it starts repeating, 3rd = off
+    const m = cur(); if (!m) { toast('Play a song first'); return; }
+    const a = abOf(), t = curTime();
+    if (!a) { P.ab = { id: m.id, a: Math.max(0, t), b: null }; toast(`A is at ${fmtTime(t)} — press A-B again where the part should end`, 3400); }
+    else if (a.b == null) {
+      const lo = Math.min(a.a, t), hi = Math.max(a.a, t);
+      if (hi - lo < .5) { toast('That’s too short — let the song play a little further, then press again'); return; }
+      a.a = lo; a.b = hi; seekTo(lo); if (!playing()) play(); toast(`Repeating ${fmtTime(lo)} – ${fmtTime(hi)}. Press A-B again to stop`, 3400);
+    } else { P.ab = null; toast('A-B repeat off'); }
+    paintAB();
+  }
+  function abSet(which, t){   // dragging a mark
+    const a = abOf(), d = abD(); if (!a || !d) return;
+    if (which === 'a') a.a = clamp(t, 0, (a.b ?? d) - .5); else if (a.b != null) a.b = clamp(t, a.a + .5, d);
+    paintAB();
+  }
+  // the marks and the shaded part on every progress line, and what the A-B buttons say
+  function paintAB(){
+    const a = P.ab, d = a ? abD() : 0, k = a ? [a.id, a.a.toFixed(2), a.b == null ? '' : a.b.toFixed(2), Math.round(d)].join('|') : '';
+    $$('.seekwrap').forEach(w => {
+      let z = w.querySelector('.abz');
+      if (!a || !d) { if (z) z.remove(); return; }
+      if (!z) { z = document.createElement('div'); z.className = 'abz'; z.innerHTML = '<i class="abr"></i><b class="abh" data-abh="a">A</b><b class="abh" data-abh="b">B</b>'; w.appendChild(z); }
+      if (z.dataset.k === k) return; z.dataset.k = k;
+      const pa = clamp(a.a / d * 100, 0, 100), pb = a.b == null ? null : clamp(a.b / d * 100, 0, 100), [r, ha, hb] = z.children;
+      ha.style.left = pa + '%'; hb.hidden = pb == null; if (pb != null) hb.style.left = pb + '%';
+      r.hidden = pb == null; if (pb != null) { r.style.left = pa + '%'; r.style.width = (pb - pa) + '%'; }
+    });
+    $$('[data-pl-act="ab"]').forEach(b => { b.classList.toggle('on', !!a && a.b != null); b.classList.toggle('half', !!a && a.b == null); const l = b.querySelector('[data-ab-label]'); if (l) l.textContent = a ? abLabel() : 'Repeat a part'; const lab = 'A-B repeat' + (a ? ': ' + abLabel() : ''); if (b.dataset.tip != null) b.dataset.tip = lab; b.setAttribute('aria-label', lab); });
+    P.abShown = !!a;
+  }
+  document.addEventListener('pointerdown', e => {
+    const hnd = e.target.closest('.abh'); if (!hnd) return; const w = hnd.closest('.seekwrap'); if (!w) return;
+    e.preventDefault(); e.stopPropagation(); const which = hnd.dataset.abh; hnd.classList.add('drag');
+    const move = ev => { const r = w.getBoundingClientRect(), d = abD(); if (r.width && d) abSet(which, clamp((ev.clientX - r.left) / r.width, 0, 1) * d); };
+    const up = () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); hnd.classList.remove('drag');
+      const a = abOf(); if (a && a.b != null && which === 'a' && !el().paused) seekTo(a.a); };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+  }, true);
+
   /* ----- trimmed songs: start late, stop early, jump over a part (the file itself is never changed) ----- */
   const startAt = m => (m && m.trim && m.trim.a > 0 ? m.trim.a : 0);
   function trimStep(e, m, t){
@@ -2887,6 +2986,7 @@ const Player = (() => {
       sSeek(e);
       const now = Date.now(), t = e.currentTime || 0, prev = P.lastT, delta = t - prev;
       if (!e.paused && delta > 0 && delta < 3) Stats.listen(m, P.src, delta / (st().speed / 100));
+      if (P.want == null && abStep(e, t)) { P.lastT = t; return; }
       if (sEndCheck(e, t, prev)) return;
       P.lastT = t; if (!e.paused && !e.seeking && P.want == null) P.pos = t;
       progress();
@@ -3067,7 +3167,7 @@ const Player = (() => {
           ${repBtn(18)}
         </div>
         ${PHONE_VOLUME ? '' : `<div class="nc-vol"><button class="iconbtn" data-pl-act="mute" title="Mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}" data-volpct>${vol}%</span></div>`}
-        <div class="grp">${sleepPill()}${castPill()}</div>
+        <div class="grp">${sleepPill()}${abPill()}${castPill()}</div>
       </div>`;
   }
   // the bar at the bottom of every page, like other music apps
@@ -3076,7 +3176,7 @@ const Player = (() => {
     const on = !!m && !!S.settings.playerBar && !!S.user && !(P.barHidden && !playing());
     b.hidden = !on; document.body.classList.toggle('has-pbar', on);
     if (!on) { b.innerHTML = ''; b.dataset.id = ''; return; }
-    const so = S.settings, fxk = String(!!P.is8d) + (plFx() ? +plFx().speed || 1 : 1) + [so.pb8d, so.pbFlow, so.pbSound, so.autoplay].map(Number).join('');
+    const so = S.settings, fxk = String(!!P.is8d) + (plFx() ? +plFx().speed || 1 : 1) + [so.pb8d, so.pbFlow, so.pbSound, so.autoplay, so.pbAB !== false].map(Number).join('');
     if (!force && b.dataset.id === m.id && b.dataset.e8 === fxk && b.innerHTML) return;
     b.dataset.id = m.id; b.dataset.e8 = fxk; const s = st(), vol = s.volume;
     b.innerHTML = `<div class="pb-who" data-pl-act="big" title="Open big view">${songIcon(m)}<div class="meta"><div class="t">${esc(m.title)}${P.is8d ? '<span class="chip8d">8D</span>' : ''}${(() => { const fx = plFx(), sp = fx && +fx.speed > 0 ? +fx.speed : 1; return Math.abs(sp - 1) > .001 ? `<span class="chip8d">${sp.toFixed(2).replace(/0$/, '')}×</span>` : ''; })()}</div><div class="r">${esc(m.artist)}</div></div></div>
@@ -3093,6 +3193,7 @@ const Player = (() => {
     if (so.pbFlow) out.push(`<button class="iconbtn pb-x pb-opt${so.autoplay ? ' on' : ''}" data-pl-act="flow" aria-label="${so.autoplay ? 'Whole playlist' : 'One song'}">${ic(so.autoplay ? 'list' : 'note', 17)}</button>`);
     if (so.pbSound) out.push(`<button class="iconbtn pb-x pb-opt${pl && soundSet(pl) ? ' on' : ''}" data-pl-act="sound" aria-label="Speed and pitch">${ic('sliders', 17)}</button>`);
     if (so.pb8d) out.push(`<button class="iconbtn pb-x pb-opt pb-8d${P.is8d ? ' on' : ''}" data-pl-act="e8d" aria-label="8D audio">8D</button>`);
+    if (so.pbAB !== false) { const a = abOf(); out.push(`<button class="iconbtn pb-x pb-opt pb-8d pb-ab${a ? (a.b != null ? ' on' : ' half') : ''}" data-pl-act="ab" aria-label="A-B repeat${a ? ': ' + esc(abLabel()) : ''}">A-B</button>`); }
     return out.join('');
   }
   function bigHTML(m){
@@ -3112,7 +3213,7 @@ const Player = (() => {
             ${repBtn(22)}
           </div>
           ${PHONE_VOLUME ? '' : `<div class="nc-vol" style="max-width:none;width:100%;margin-top:12px"><button class="iconbtn" data-pl-act="mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}" data-volpct>${vol}%</span></div>`}
-          <div class="big-extra">${sleepPill()}${castPill()}${PHONE_VOLUME ? `<span class="phone-vol">${ic('vol', 14)}Use your phone’s volume buttons</span>` : ''}</div>
+          <div class="big-extra">${sleepPill()}${abPill()}${castPill()}${PHONE_VOLUME ? `<span class="phone-vol">${ic('vol', 14)}Use your phone’s volume buttons</span>` : ''}</div>
           ${PHONE_VOLUME ? `<p class="big-hint">Swipe up or down to change song</p>` : ''}
         </div>
         ${PHONE_VOLUME ? '' : `<div class="big-right"><div class="viz-card glass upnext"><div class="viz-top"><b>Up next</b><small>Scroll to change song</small></div><div id="bigList">${bigListHTML()}</div></div></div>`}
@@ -3189,6 +3290,7 @@ const Player = (() => {
     $$('[data-t="cur"]').forEach(x => x.textContent = fmtTime(t));
     $$('[data-t="dur"]').forEach(x => x.textContent = fmtDur(d));
     try { Notes.tick(t); } catch (er) {}
+    if (P.ab || P.abShown) { abOf(); paintAB(); }
     androidState();
     // the lock screen / Control Center gets the same numbers the app shows, straight from the file that's actually loaded
     try { if (d > 0 && !Bus.video && 'setPositionState' in navigator.mediaSession) navigator.mediaSession.setPositionState({ duration: d, position: clamp(t, 0, d), playbackRate: e.playbackRate || 1 }); } catch (er) {}
@@ -3221,7 +3323,7 @@ const Player = (() => {
        flow: () => { S.settings.autoplay = !S.settings.autoplay; saveSettings(); paintBar(cur(), true); toast(S.settings.autoplay ? 'Plays the whole playlist, one song after another' : 'One song at a time: the music stops when a song ends', 2800); },
        sound: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) openSound(p); else toast('Speed & pitch is for playlists — play a playlist first'); },
        e8d: () => { const p = P.src?.type === 'playlist' ? plById(P.src.id) : null; if (p) toggle8D(p).then?.(() => paintBar(cur(), true)); else toast('8D audio is for playlists — play a playlist first'); },
-       notes: () => Notes.open(cur()), rest: () => { closeBig(); Rest.open(); },
+       ab: abPress, notes: () => Notes.open(cur()), rest: () => { closeBig(); Rest.open(); },
        edit: () => { const m = cur(); if (m) openEditSong(m); } })[a]?.();
   });
   /* ----- play on another device: TV, speaker, headphones -----
@@ -3350,7 +3452,7 @@ const Player = (() => {
     // no seekforward/seekbackward handlers: on iPhone they replace the lock screen's next/previous buttons with ±10s
   } catch (e) {}
 
-  return { start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop, remote, androidState, setSleep,
+  return { start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop, remote, androidState, setSleep, duck, get ducked(){ return (P.duckBy || 1) < 1; }, abPress, abSet, get ab(){ return abOf() ? { ...P.ab } : null; },
     pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, is8D: () => !!P.is8d, soundState: () => ({ rate: els[P.active].playbackRate, keep: els[P.active].preservesPitch, shifting: !!P.shifting, ratio: P.shift ? P.shift.parameters.get('ratio').value : 1, reverb: P.wet ? Math.round(P.wet.gain.value / 1.1 * 100) : 0 }), audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, boosted: !!P.boosted }), toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
     get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
     syncSet(ids){   // the setlist was reordered or changed while it is playing
@@ -3544,7 +3646,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 44;
+const APP_VERSION = 1, BUILD = 45;
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
    loaded only when a language other than English is picked. Song names, playlists and what people type are never changed. ---------- */
@@ -4975,7 +5077,7 @@ const T = (k, l, s, extra) => ({ k, t: 'toggle', l, s, ...extra });
 const UI = [
   { id: 'account', g: 'Account', icon: 'user', items: [{ t: 'account' }] },
   { id: 'usage', g: 'Usage', icon: 'chart', items: [{ t: 'usage' }] },
-  { id: 'themes', g: 'Themes', icon: 'theme', items: [{ t: 'themes' }, { t: 'themereset' }] },
+  { id: 'themes', g: 'Themes', icon: 'theme', items: [{ t: 'themes' }] },
   { id: 'appearance', g: 'Appearance', icon: 'palette', items: [
     { t: 'sub', l: 'Language' },
     { k: 'lang', t: 'lang', l: 'Language', s: 'The language of Wave’s buttons, tabs and menus' },
@@ -5078,7 +5180,7 @@ const UI = [
     { ...T('autoStart', 'Open Wave when the computer starts', 'Wave opens by itself after you sign in to Windows', { rerender: true }), when: () => !!DESK2 },
     { k: 'autoStartAs', t: 'seg', l: 'Open as', opts: [['full', 'Full window'], ['widget', 'Widget'], ['min', 'Minimized']], when: st => !!DESK2 && st.autoStart }] },
   { id: 'fall', g: 'Falling effect', icon: 'spark', items: [
-    { k: 'fallFx', t: 'seg', l: 'What falls', s: 'Drifts down over the background, in every theme. “Theme’s own” is snow in Obsidian, blossom in Sakura and nothing in the others', opts: [['theme', 'Theme’s own'], ['none', 'Nothing'], ['snow', 'Snow'], ['rain', 'Rain'], ['stars', 'Stars'], ['hearts', 'Hearts'], ['mine', 'My own picture']], rerender: true },
+    { k: 'fallFx', t: 'tiles', l: 'What falls', s: 'Drifts down over the background, in every theme. “Theme’s own” is snow in Obsidian, blossom in Sakura and nothing in the others', opts: [['theme', 'Theme’s own', 'theme'], ['none', 'Nothing', 'none'], ['snow', 'Snow', 'snow'], ['rain', 'Rain', 'drop'], ['stars', 'Stars', 'star'], ['hearts', 'Hearts', 'heart'], ['mine', 'My picture', 'image']], rerender: true },
     { t: 'fallpic', when: st => st.fallFx === 'mine' },
     { ...R('fallAmount', 'Amount', 10, 250, '%'), when: st => Fall.which(st) !== 'none' },
     { ...R('fallSpeed', 'Speed', 20, 300, '%'), when: st => Fall.which(st) !== 'none' },
@@ -5109,18 +5211,18 @@ const UI = [
     { t: 'assistvoice', when: st => st.assistOn !== false },
     { t: 'sub', l: 'Hey Wave', when: st => st.assistOn !== false && !!(DESKTOP && DESKTOP.voice) },
     { t: 'wakeold', when: st => st.assistOn !== false && !!(DESKTOP && DESKTOP.voice) && !Assist.canWake() },
-    { ...T('assistWake', 'Listen for “Hey Wave”', 'Say “Hey Wave, next song” — or “Hey Wave”, wait for the sound, then the command. Wave only acts when it clearly hears “Hey Wave” first; ordinary talking, videos and the music are ignored. Uses Windows’ own speech recognizer — nothing leaves your computer', { rerender: true }), when: st => st.assistOn !== false && Assist.canWake() },
+    { ...T('assistWake', 'Listen for “Hey Wave”', 'Say “Hey Wave”: Wave plays a sound, turns the music down and shows that it’s listening — then say what you want. “Hey Wave, next song” in one go works too. Ordinary talking, videos and the music are ignored. Uses Windows’ own speech recognizer — nothing leaves your computer', { rerender: true }), when: st => st.assistOn !== false && Assist.canWake() },
     { k: 'assistSure', t: 'seg', l: 'How sure Wave has to be', s: 'Strict makes mistakes very unlikely, but you may have to speak more clearly. Relaxed hears you more easily', opts: [['relaxed', 'Relaxed'], ['normal', 'Normal'], ['strict', 'Strict']], when: st => st.assistOn !== false && Assist.canWake() },
     { t: 'sub', l: 'Wave’s voice', when: st => st.assistOn !== false && st.assistTalk !== false },
     { t: 'assistvoices', when: st => st.assistOn !== false && st.assistTalk !== false },
-    { k: 'assistStyle', t: 'seg', l: 'How it speaks', opts: [['normal', 'Normal'], ['deep', 'Deep'], ['bright', 'Bright'], ['calm', 'Calm'], ['quick', 'Quick'], ['soft', 'Soft']], when: st => st.assistOn !== false && st.assistTalk !== false },
     { ...R('assistRate', 'Speed', 60, 160, '%'), when: st => st.assistOn !== false && st.assistTalk !== false },
     { t: 'voicetry', when: st => st.assistOn !== false && st.assistTalk !== false }] },
   { id: 'pbar', g: 'Player bar', icon: 'list', items: [
     { t: 'info', l: 'Add buttons from the playlist page to the bar at the bottom. They work on the playlist that’s playing.' },
     T('pbFlow', 'Whole playlist or one song', 'Whether the music carries on to the next song by itself'),
     T('pbSound', 'Speed & pitch', 'Change the speed, pitch and reverb of the playlist that’s playing'),
-    T('pb8d', '8D audio', 'The music circles around your head — best with headphones')] },
+    T('pb8d', '8D audio', 'The music circles around your head — best with headphones'),
+    T('pbAB', 'A-B repeat', 'Pick two points in a song — Wave plays the part between them over and over. Press once where it should start, again where it should end, and once more to stop')] },
   { id: 'blackhole', g: 'Black hole', icon: 'orbit', items: [
     T('bhOn', 'Show black hole'),
     { k: 'bhColor', t: 'color', l: 'Black hole color', s: 'Pick any color you want' },
@@ -5174,9 +5276,13 @@ function ctrlHTML(o){
     case 'restgo': return `<div class="stack"><div class="btnrow"><button class="btn sm primary" data-act="restGo">${ic('moon', 16)}Start resting mode</button></div></div>`;
     case 'assistvoice': { const k = Assist.voiceKind(); return `<div class="stack"><div class="top"><span>Speaking to Wave<small>${k === 'android' ? 'Uses your phone’s own speech — it asks for the microphone itself.' : k === 'desktop' ? 'Uses Windows’ own speech recognizer, right on your computer. Windows may ask to let desktop apps use the microphone.' : k === 'browser' ? 'Uses your browser’s speech recognition.' : DESKTOP ? 'Voice needs the newest computer app (1.6.8, Windows): Settings → About → Check for updates. Typing works now.' : 'Voice isn’t available on this device — typing works.'}</small></span><button class="btn sm ghost" data-act="assist">${ic('mic', 15)}Try it</button></div></div>`; }
     case 'wakeold': return `<div class="stack"><div class="deskcard upd"><span class="dc-ic">${ic('download', 22)}</span><span style="flex:1"><b>“Hey Wave” needs the new computer app (1.6.8)</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">The older app reacted to ordinary talking, so listening is switched off until you update: Settings → About → Check for updates.</small></span></div></div>`;
-    case 'assistvoices': { const vs = Assist.voices(), cur = vs.find(v => v.voiceURI === S.settings.assistVoice || v.name === S.settings.assistVoice);
-      return `<div class="stack"><div class="top"><span>Voice<small>${vs.length ? `${plural(vs.length, 'voice')} on this device. Pick one to hear it` : 'This device has no voices to choose from'}${DESKTOP ? '. More can be added in Windows Settings → Time & language → Speech → Add voices' : ''}</small></span></div>
-        ${vs.length ? `<div class="fdrop" id="voiceDrop"><button class="fd-btn" data-act="fontDrop" aria-label="Voice"><span>${esc(cur ? cur.name : 'The device’s usual voice')}</span>${ic('down', 18)}</button><div class="fd-list" hidden><button data-voicepick="" class="${cur ? '' : 'on'}"><span>The device’s usual voice</span>${cur ? '' : ic('check', 16)}</button>${vs.map(v => `<button data-voicepick="${esc(v.voiceURI || v.name)}" class="${cur === v ? 'on' : ''}"><span>${esc(v.name)} <small class="vl">${esc(v.lang || '')}</small></span>${cur === v ? ic('check', 16) : ''}</button>`).join('')}</div></div>` : ''}</div>`; }
+    case 'assistvoices': { setTimeout(() => { try { Talk.refresh(); } catch (e) {} }, 0); const vs = Assist.voices(), wid = Talk.idOf(S.settings.assistVoice), cur = wid ? null : vs.find(v => v.voiceURI === S.settings.assistVoice || v.name === S.settings.assistVoice), ts = Talk.state(), pr = Talk.progress();
+      const card = ([id, name, about]) => { const have = Talk.ready(id), on = have && wid === id, busy = pr && pr.id === id, pc = busy && pr.total ? Math.min(100, Math.round(pr.got / pr.total * 100)) : 0;
+        return `<div class="vcard${on ? ' on' : ''}" data-vid="${id}"><button class="vplay" data-vplay="${id}" aria-label="Hear ${esc(name)}">${ic('play', 15)}</button><span class="vname"><b>${esc(name)}</b><small>${esc(about)}</small></span>${busy ? `<span class="vprog"><i data-vbar style="width:${pc}%"></i></span><small class="vpc" data-vpc>${pc}%</small><button class="btn sm ghost" data-vstop>Stop</button>` : have ? `${on ? `<span class="vuse on">${ic('check', 15)}In use</span>` : `<button class="btn sm primary" data-vuse="${id}">Use</button>`}<button class="iconbtn vdel" data-vdel="${id}" aria-label="Remove ${esc(name)}">${ic('trash', 16)}</button>` : `<button class="btn sm ghost" data-vget="${id}"${pr ? ' disabled' : ''}>${ic('download', 15)}Get · ${Talk.MB} MB</button>`}</div>`; };
+      return `<div class="stack"><div class="top"><span>Wave’s voices<small>${Talk.can() ? `Real, different voices — press ▶ to hear one, then get the ones you like. The first one also fetches Wave’s speech engine (about ${Talk.ENGINE_MB} MB). After that they work with no internet, and nothing you say or play leaves your computer` : DESKTOP ? 'New voices need the newest computer app (1.6.9): Settings → About → Check for updates' : 'Press ▶ to hear them. Using them needs the Wave computer app — here Wave speaks with this device’s own voice'}</small></span></div>
+        <div class="vlist${Talk.can() ? '' : ' off'}">${Talk.LIST.map(card).join('')}</div><p class="vnote">The voices come from the open-source Piper project. Alba: CSTR, University of Edinburgh (CC BY 4.0). Nathan: OpenSLR 83 (CC BY-SA 4.0). The others are public domain. Speech engine: ONNX Runtime and eSpeak NG.</p></div>
+        <div class="stack"><div class="top"><span>This device’s own voices<small>${vs.length ? `${plural(vs.length, 'voice')} that came with this device` : 'This device has no voices to choose from'}${wid && Talk.ready(wid) ? '. Pick one to use it instead of Wave’s voice' : ''}</small></span></div>
+        ${vs.length ? `<div class="fdrop" id="voiceDrop"><button class="fd-btn" data-act="fontDrop" aria-label="Voice"><span>${esc(wid && Talk.ready(wid) ? 'Not used — a Wave voice is on' : cur ? cur.name : 'The device’s usual voice')}</span>${ic('down', 18)}</button><div class="fd-list" hidden><button data-voicepick="" class="${cur || wid ? '' : 'on'}"><span>The device’s usual voice</span>${cur || wid ? '' : ic('check', 16)}</button>${vs.map(v => `<button data-voicepick="${esc(v.voiceURI || v.name)}" class="${cur === v ? 'on' : ''}"><span>${esc(v.name)} <small class="vl">${esc(v.lang || '')}</small></span>${cur === v ? ic('check', 16) : ''}</button>`).join('')}</div></div>` : ''}</div>`; }
     case 'voicetry': return `<div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="voiceTry">${ic('vol', 15)}Hear it</button></div></div>`;
     case 'ownicons': return `<div class="stack"><div class="top"><span>Side panel icons<small>Use any picture for each button: PNG, SVG, GIF or WEBP — a see-through background works best</small></span></div><div class="ownic-grid">${NAV_ICONS.filter(([id]) => id !== 'widget' || Widget.available).map(([id, l, icn]) => `<div class="ownic-it"><span class="oi">${navIconURLs[id] ? `<img src="${navIconURLs[id]}" alt="">` : ic(icn, 20)}</span><b>${esc(id === 'widget' ? l : tabName(id))}</b>${navIconURLs[id] ? `<button data-navicon-rm="${id}">Reset</button>` : ''}<button data-navicon-up="${id}">${navIconURLs[id] ? 'Change' : 'Upload'}</button></div>`).join('')}</div></div>`;
     case 'info': return `<div class="stack"><p class="note" style="font-size:13px">${esc(o.l)}</p></div>`;
@@ -5210,6 +5316,7 @@ function ctrlHTML(o){
     case 'btncolor': { const mine = /^#[0-9a-f]{6}$/i.test(v || ''), c = mine ? v : S.settings.accent;   // no colour of your own = it follows the accent
       return `<label class="item"><span class="lbl">${esc(o.l)}<small>${mine ? esc(o.s) : 'Same as the accent — pick a color to change it'}</small></span>${mine ? '<button class="btn sm ghost" data-act="btnColorReset">Use the accent</button>' : ''}<span class="colorpick"><span class="hex">${esc(c)}</span><input type="color" data-color="${o.k}" value="${esc(c)}"></span></label>`; }
     case 'range': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span><span class="val" data-val="${o.k}">${v}${o.u}</span></div><input type="range" data-range="${o.k}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${v}" style="--p:${rangeP(o, v)}" aria-label="${esc(o.l)}"></div>`;
+    case 'tiles': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="tiles n${o.opts.length}">${o.opts.map(([val, lab, icn]) => `<button data-seg="${o.k}" data-v="${val}" class="tile${String(v) === String(val) ? ' on' : ''}">${ic(icn, 20)}<span>${lab}</span></button>`).join('')}</div></div>`;
     case 'seg': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="seg${o.opts.length > 5 ? ' wrap' : ''}">${o.opts.map(([val, lab]) => `<button data-seg="${o.k}" data-v="${val}" class="${String(v) === String(val) ? 'on' : ''}">${lab}</button>`).join('')}</div></div>`;
     case 'keys': return KEY_ACTIONS.map(([k, l]) => `<div class="kb"><span class="kbl">${esc(l)}<small data-kbnote="${k}"></small></span><button class="ksnd" data-ksnd="${k}"></button><button class="kbd" data-kb="${k}"></button></div>`).join('') + `<div class="stack"><button class="btn sm ghost full" data-act="resetKeys">Reset shortcuts</button><p class="note" style="margin-top:8px">Press Backspace while setting a shortcut to clear it, or Esc to cancel.</p></div>`;
     case 'hud': return `<div class="stack"><div class="top"><span>Hide everything<small>Just your background and the black hole — no buttons, no boxes. Click anywhere or press Esc to bring Wave back. Shortcut: ${esc(prettyKey(S.settings.keys.hud))}</small></span><button class="btn sm primary" data-act="hudOff">Hide it</button></div></div>`;
@@ -5237,15 +5344,16 @@ function hasRows(){ return isObs() || isSak(); }   // (the themes with the pictu
    over the background. Obsidian has soft snow unless you pick something else. ----- */
 /* ----- Sakura: a night garden painted by Wave itself — a cherry tree in bloom, the moon, far mountains and a pagoda
    by a still lake — with blossom the wind carries off the tree. Nothing is a picture file: the sky follows your
-   background colour and the blossom your accent. The scene is painted once; each frame only moves the blossom
-   clusters a little (never the whole tree, which made it shimmer), the glints on the water and the falling petals. ----- */
+   background colour and the blossom your accent. The scene is painted once and the tree stands perfectly still (moving
+   it, or its blossom, made it look like it glitched); each frame only moves the glints on the water and the petals
+   the wind carries off — every petal a small painted shape with a notched tip, a vein and a light and a dark side. ----- */
 const Sak = (() => {
   const rnd = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const hx = h => { h = String(h || '#000').replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); const n = parseInt(h, 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
   const mx = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const css = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
   const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
-  let back = null, limbs = null, clusters = [], glints = [], key = '', petals = [], far = [], t = 0, wind = .6, gust = 0, pinks = null, softPetal = null, M = null, HZ = 0;
+  let back = null, limbs = null, clusters = [], glints = [], key = '', petals = [], far = [], t = 0, wind = .6, gust = 0, gustTo = 0, pinks = null, softPetal = null, M = null, HZ = 0, sprites = null, spriteKey = '';
   // a soft round (or flattened) puff of colour: clouds, glows, mist
   const puff = (g, x, y, rx, ry, c, a) => { g.save(); g.translate(x, y); g.scale(1, ry / rx); const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, css(c, a)); gr.addColorStop(.5, css(c, a * .5)); gr.addColorStop(1, css(c, 0)); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 6.2832); g.fill(); g.restore(); };
   function ridge(g, W, H, base, amp, col, seed, rough){
@@ -5393,23 +5501,54 @@ const Sak = (() => {
       g.strokeStyle = css(rim, b.depth >= 2 ? .5 : .62); g.lineWidth = Math.max(.9, b.w0 * .12); g.beginPath(); g.moveTo(up[0][0], up[0][1]); for (let i = 1; i < n; i++) g.lineTo(up[i][0], up[i][1]); g.stroke();
       if (b.w0 > 10) { g.strokeStyle = css(barkDark, .55); g.lineWidth = 1; for (let k = 0; k < 5; k++) { const f = .2 + k * .14; g.beginPath(); for (let i = 0; i < n; i += 2) { const x = L[i][0] + (Rr[i][0] - L[i][0]) * f + (R() - .5) * 2, y = L[i][1] + (Rr[i][1] - L[i][1]) * f + (R() - .5) * 2; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } }   // bark lines on the thick ones
     }
-    // blossom: each cluster is painted once on its own, so it can sway on its twig
+    // blossom: every cluster is painted straight onto the tree — it never moves
     const deep = mx(mx(P.acc, [120, 34, 76], .55), P.bg, .3), mids = [P.acc, mx(P.acc, [255, 255, 255], .22), mx(P.acc, [206, 90, 140], .3)], light = mx(P.acc, [255, 250, 252], .62), core = mx(P.acc, [196, 58, 108], .65), fs = Math.max(3.4, U * .0056);
     // where the greeting is written the blossom is thin and dim, so the words stay easy to read
     const wide = W >= 900, inText = s => wide ? ((s.x + s.r > W * .12 && s.x < W * .47 && s.y + s.r > H * .115 && s.y < H * .46) || (s.x + s.r * .6 > W * .125 && s.y >= H * .46)) : (s.y + s.r * .5 > H * .042 && s.x < W * .8) || s.y > H * .2;
     let vis = spots.filter(s => s.x > -s.r && s.y > -s.r * 1.5 && s.x < W + s.r && s.y < H + s.r).filter(s => !inText(s));
     if (vis.length > 330) { const keep = 330 / vis.length; vis = vis.filter(() => R() < keep); }
     clusters = vis.map(s => {
-      const r = s.r, S = Math.ceil(r * 3.3), c = mk(S * dpr, S * dpr), q = c.getContext('2d'); q.scale(dpr, dpr); const cx = S / 2, cy = S / 2;
-      puff(q, cx, cy, r * 1.6, r * 1.6, P.acc, .1);
-      const fl = (x, y, sz, col, a, rot) => { q.globalAlpha = a; q.fillStyle = css(col); for (let k = 0; k < 5; k++) { const pa = rot + k * 1.2566; q.beginPath(); q.ellipse(x + Math.cos(pa) * sz * .6, y + Math.sin(pa) * sz * .6, sz * .6, sz * .42, pa, 0, 6.2832); q.fill(); } };
+      const r = s.r, cx = s.x, cy = s.y, q = g; q.save(); q.globalAlpha = s.dim || 1; const A = s.dim || 1;
+      puff(q, cx, cy, r * 1.6, r * 1.6, P.acc, .1 * A);
+      const fl = (x, y, sz, col, a, rot) => { q.globalAlpha = a * A; q.fillStyle = css(col); for (let k = 0; k < 5; k++) { const pa = rot + k * 1.2566; q.beginPath(); q.ellipse(x + Math.cos(pa) * sz * .6, y + Math.sin(pa) * sz * .6, sz * .6, sz * .42, pa, 0, 6.2832); q.fill(); } };
       const at = spread => { const a = R() * 6.2832, d = Math.sqrt(R()) * r * spread; return [cx + Math.cos(a) * d * 1.15, cy + Math.sin(a) * d * .95]; };
       const n = Math.round(5 + r * .42);
       for (let i = 0; i < n; i++) { const [x, y] = at(1); fl(x, y, fs * (.9 + R() * .4), deep, .78, R() * 6.28); }
       for (let i = 0; i < n * 1.25; i++) { const [x, y] = at(.86); fl(x, y, fs * (.85 + R() * .35), mids[Math.floor(R() * 3)], .92, R() * 6.28); }
-      for (let i = 0; i < n * .7; i++) { const [x, y] = at(.66), X = x + r * .12, Y = y - r * .12, sz = fs * (.8 + R() * .3); fl(X, Y, sz, light, .96, R() * 6.28); q.globalAlpha = .9; q.fillStyle = css(core); q.beginPath(); q.arc(X, Y, sz * .24, 0, 6.2832); q.fill(); }
-      return { c, S, x: s.x, y: s.y, r, a: s.dim || 1, ph: s.x * .013 + s.y * .017 + R() * 1.2, amp: (.8 + s.tip * 2.4) * (s.depth >= 2 ? 1.25 : .8) };
+      for (let i = 0; i < n * .7; i++) { const [x, y] = at(.66), X = x + r * .12, Y = y - r * .12, sz = fs * (.8 + R() * .3); fl(X, Y, sz, light, .96, R() * 6.28); q.globalAlpha = .9 * A; q.fillStyle = css(core); q.beginPath(); q.arc(X, Y, sz * .24, 0, 6.2832); q.fill(); }
+      q.restore();
+      return { x: s.x, y: s.y, r };
     });
+  }
+
+  // one petal, painted once and then only moved: a notched tip, deeper pink at the stem, a pale edge, a vein and a soft shine
+  function petalSprite(col, kind){
+    const N = 72, c = mk(N, N), q = c.getContext('2d'), deep = mx(col, [206, 70, 124], .5), pale = mx(col, [255, 250, 252], .7), edge = mx(col, [150, 44, 92], .45);
+    const one = (w, h) => {
+      q.beginPath(); q.moveTo(0, h); q.bezierCurveTo(-w * 1.12, h * .5, -w * 1.2, -h * .5, -w * .3, -h); q.quadraticCurveTo(-w * .1, -h * .96, 0, -h * .7); q.quadraticCurveTo(w * .1, -h * .96, w * .3, -h); q.bezierCurveTo(w * 1.2, -h * .5, w * 1.12, h * .5, 0, h); q.closePath();
+      const gr = q.createLinearGradient(0, h, 0, -h); gr.addColorStop(0, css(deep)); gr.addColorStop(.38, css(col)); gr.addColorStop(1, css(pale)); q.fillStyle = gr; q.fill();
+      q.save(); q.clip();
+      const sh = q.createRadialGradient(-w * .45, -h * .25, 0, -w * .45, -h * .25, w * 1.1); sh.addColorStop(0, 'rgba(255,255,255,.42)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = sh; q.fillRect(-w * 1.3, -h, w * 2.6, h * 2);   // the lit side
+      const dk = q.createLinearGradient(-w, 0, w, 0); dk.addColorStop(.55, css(edge, 0)); dk.addColorStop(1, css(edge, .34)); q.fillStyle = dk; q.fillRect(-w * 1.3, -h, w * 2.6, h * 2);                                                   // the far side, a touch darker
+      q.restore();
+      q.lineCap = 'round'; q.strokeStyle = css(edge, .5); q.lineWidth = Math.max(.8, w * .05);
+      q.beginPath(); q.moveTo(0, h * .96); q.quadraticCurveTo(w * .04, h * .1, 0, -h * .6); q.stroke();                                                   // the vein down the middle
+      q.strokeStyle = css(edge, .22); q.lineWidth = Math.max(.6, w * .035);
+      for (const sgn of [-1, 1]) for (const f of [.45, .05]) { q.beginPath(); q.moveTo(0, h * f + h * .25); q.quadraticCurveTo(sgn * w * .3, h * f, sgn * w * .62, h * f - h * .42); q.stroke(); }   // side veins
+      q.strokeStyle = css(pale, .55); q.lineWidth = Math.max(.7, w * .04); q.beginPath(); q.moveTo(-w * .3, -h); q.bezierCurveTo(-w * 1.2, -h * .5, -w * 1.12, h * .5, 0, h); q.stroke();   // a thin light rim
+    };
+    q.translate(N / 2, N / 2);
+    if (kind === 'flower') {   // now and then a whole flower lets go
+      for (let k = 0; k < 5; k++) { q.save(); q.rotate(k * 1.2566); q.translate(0, -N * .215); one(N * .13, N * .2); q.restore(); }
+      q.fillStyle = css(mx(col, [196, 58, 108], .7)); q.beginPath(); q.arc(0, 0, N * .055, 0, 6.2832); q.fill();
+      q.strokeStyle = css(mx(col, [255, 226, 150], .7), .9); q.lineWidth = 1; for (let k = 0; k < 9; k++) { const a = k * .698 + .2; q.beginPath(); q.moveTo(0, 0); q.lineTo(Math.cos(a) * N * .1, Math.sin(a) * N * .1); q.stroke(); q.beginPath(); q.arc(Math.cos(a) * N * .1, Math.sin(a) * N * .1, 1.1, 0, 6.2832); q.fillStyle = css([255, 232, 170], .95); q.fill(); }
+    } else one(N * .3, N * .44);
+    return c;
+  }
+  function spritesFor(colHex){
+    const k = (colHex || '') + '|' + pinks.map(c => c.join()).join('|'); if (k === spriteKey && sprites) return sprites;
+    const cols = colHex ? [hx(colHex), mx(hx(colHex), [255, 255, 255], .3), mx(hx(colHex), [255, 255, 255], .55)] : pinks;
+    spriteKey = k; sprites = { petal: cols.map(c => petalSprite(c, 'petal')), flower: cols.map(c => petalSprite(c, 'flower')) }; return sprites;
   }
 
   function build(W, H, st){
@@ -5419,27 +5558,26 @@ const Sak = (() => {
     limbs = mk(W * dpr, H * dpr); const g2 = limbs.getContext('2d'); g2.scale(dpr, dpr); paintTree(g2, W, H, P, dpr);
     pinks = [mx(P.acc, [255, 255, 255], .4), P.acc, mx(P.acc, [255, 232, 242], .66)];
     softPetal = mk(64, 64); const sp = softPetal.getContext('2d'); puff(sp, 32, 32, 30, 17, mx(P.acc, [255, 240, 246], .4), .75);   // a big, out-of-focus petal close to you
-    petals = []; far = [];
+    petals = []; far = []; sprites = null; spriteKey = '';
   }
   function petal(W, H, any){
-    const b = clusters.length && Math.random() < .75 ? clusters[Math.floor(Math.random() * clusters.length)] : null, d = Math.random();
-    return { x: b ? b.x + (Math.random() - .5) * b.r : Math.random() * W * .9 - W * .1, y: any ? Math.random() * H : b ? b.y : -20, d,
-      s: 2.6 + d * d * 6.5, vy: .25 + d * .7, vx: .2 + Math.random() * .5, rot: Math.random() * 6.2832, vr: (Math.random() - .5) * .06, fl: Math.random() * 6.2832, vf: .03 + Math.random() * .05,
-      c: pinks[Math.floor(Math.random() * pinks.length)], a: .55 + d * .4 };
+    const b = clusters.length && Math.random() < .75 ? clusters[Math.floor(Math.random() * clusters.length)] : null, d = Math.random(), flower = Math.random() < .07;
+    return { x: b ? b.x + (Math.random() - .5) * b.r : Math.random() * W * .9 - W * .1, y: any ? Math.random() * H : b ? b.y : -20, d, flower,
+      s: (flower ? 7 : 4.2) + d * d * (flower ? 8 : 9), vy: .25 + d * .7, vx: .2 + Math.random() * .5, rot: Math.random() * 6.2832, vr: (Math.random() - .5) * .06, fl: Math.random() * 6.2832, vf: .025 + Math.random() * .045,
+      sw: Math.random() * 6.2832, vs: .012 + Math.random() * .02, k: Math.floor(Math.random() * 3), a: .6 + d * .4 };
   }
   function draw(ctx, W, H, dt, st, scene){
     const k = [Math.round(W), Math.round(H), st.bgColor, st.accent].join('|');
     if (k !== key || !back) { key = k; build(W, H, st); }
     const calm = st.reduceMotion ? .3 : 1; t += dt * calm;
     // the wind: a slow swell with the odd gust
-    if (Math.random() < .0022 * dt) gust = 1;
-    gust = Math.max(0, gust - .005 * dt);
+    if (Math.random() < .0022 * dt) gustTo = 1;                       // (a gust builds up and dies down — it never jumps)
+    gustTo = Math.max(0, gustTo - .005 * dt); gust += (gustTo - gust) * Math.min(1, .035 * dt);
     wind = .55 + .3 * Math.sin(t * .006) + .18 * Math.sin(t * .017 + 1.3) + gust * 1.3;
     if (scene) {
       ctx.drawImage(back, 0, 0, W, H);
       for (const q of glints) { const a = q.a * Math.max(0, Math.sin(t * .045 * q.sp + q.ph)); if (a > .03) { ctx.fillStyle = `rgba(255,246,250,${a.toFixed(3)})`; ctx.fillRect(q.x - q.w / 2, q.y, q.w, 1.4); } }
-      ctx.drawImage(limbs, 0, 0, W, H);
-      for (const c of clusters) { const s = Math.sin(t * .021 + c.ph), dx = (s * .55 + (wind - .55) * .9) * c.amp, dy = Math.cos(t * .017 + c.ph * 1.3) * c.amp * .3; ctx.globalAlpha = c.a; ctx.drawImage(c.c, c.x - c.S / 2 + dx, c.y - c.S / 2 + dy, c.S, c.S); }
+      ctx.drawImage(limbs, 0, 0, W, H);   // the tree and its blossom: still
       ctx.globalAlpha = 1;
     }
     if (!st.fallFx || st.fallFx === 'theme') {
@@ -5447,18 +5585,20 @@ const Sak = (() => {
       const want = Math.round(Math.min(200, W * H / 17000) * amt), col = st.fallColor ? hx(st.fallColor) : null;
       while (petals.length < want) petals.push(petal(W, H, true));
       if (petals.length > want) petals.length = want;
+      const SP = spritesFor(st.fallColor);
       for (const p of petals) {
-        p.x += (p.vx + wind * (1.1 + p.d)) * dt * sp; p.y += (p.vy + Math.sin(p.fl) * .25) * dt * sp; p.rot += p.vr * dt * sp * (1 + gust); p.fl += p.vf * dt * sp;
-        if (p.y > H + 20 || p.x > W + 30) Object.assign(p, petal(W, H, false));
-        const s = p.s * sz;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.max(.18, Math.abs(Math.cos(p.fl))));
-        ctx.globalAlpha = p.a; ctx.fillStyle = css(col || p.c);
-        ctx.beginPath(); ctx.moveTo(0, -s); ctx.bezierCurveTo(s * .95, -s * .55, s * .7, s * .75, s * .12, s); ctx.lineTo(0, s * .8); ctx.lineTo(-s * .12, s); ctx.bezierCurveTo(-s * .7, s * .75, -s * .95, -s * .55, 0, -s); ctx.fill();
+        p.sw += p.vs * dt * sp; p.fl += p.vf * dt * sp * (1 + gust * .8);
+        p.x += (p.vx + wind * (1.1 + p.d) + Math.sin(p.sw) * .45) * dt * sp; p.y += (p.vy + Math.sin(p.fl) * .22 - gust * .12 * p.d) * dt * sp; p.rot += (p.vr + Math.cos(p.sw) * .012) * dt * sp * (1 + gust);
+        if (p.y > H + 24 || p.x > W + 34) Object.assign(p, petal(W, H, false));
+        const s = p.s * sz, f = Math.cos(p.fl), fx = p.flower ? .55 + .45 * Math.abs(f) : (Math.abs(f) < .14 ? (f < 0 ? -.14 : .14) : f);   // it turns over as it falls
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(fx, 1);
+        ctx.globalAlpha = p.a * (fx < 0 ? .86 : 1);
+        ctx.drawImage((p.flower ? SP.flower : SP.petal)[p.k], -s * 1.1, -s * 1.1, s * 2.2, s * 2.2);
         ctx.restore();
       }
       // a few big, blurred petals drifting past close to you
       const wantFar = Math.round(7 * amt); while (far.length < wantFar) far.push({ x: Math.random() * W, y: Math.random() * H, s: 26 + Math.random() * 30, vy: 1 + Math.random(), vx: 1.4 + Math.random(), rot: Math.random() * 6.28, vr: (Math.random() - .5) * .02, a: .14 + Math.random() * .14 }); if (far.length > wantFar) far.length = wantFar;
-      if (!col) for (const p of far) { p.x += (p.vx + wind * 2) * dt * sp; p.y += p.vy * dt * sp; p.rot += p.vr * dt * sp; if (p.y > H + 60 || p.x > W + 60) { p.x = Math.random() * W * .8 - W * .2; p.y = -60; }
+      if (!st.fallColor) for (const p of far) { p.x += (p.vx + wind * 2) * dt * sp; p.y += p.vy * dt * sp; p.rot += p.vr * dt * sp; if (p.y > H + 60 || p.x > W + 60) { p.x = Math.random() * W * .8 - W * .2; p.y = -60; }
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = p.a; ctx.drawImage(softPetal, -p.s * sz, -p.s * sz, p.s * 2 * sz, p.s * 2 * sz); ctx.restore(); }
       ctx.globalAlpha = 1;
     } else { petals = []; far = []; }
@@ -5553,7 +5693,7 @@ function rowsHTML(){
   return `<div class="g-row s-row"><div class="g-row-h"><h2>Your playlists</h2></div><div class="s-scroll pls" data-drag>
       ${pls.map(plCard).join('')}<div class="s-pl s-new" data-gnew role="button" tabindex="0"><div class="s-img">${ic('plus', 34)}</div><div class="s-cap"><b>New playlist</b><small>Make one</small></div></div></div></div>
     <div class="g-row s-row"><div class="g-row-h"><h2>Jump back in</h2></div>${jb.length ? `<div class="s-scroll songs" data-drag>${jb.map(e => songCard(e.id, 'data-sjump')).join('')}</div>` : '<p class="s-empty">Songs you play show up here.</p>'}</div>
-    <div class="g-row s-row"><div class="g-row-h"><h2>Wave picks</h2><small class="s-note">New every day</small></div>${picks.length ? `<div class="s-scroll songs" data-drag>${picks.map(id => songCard(id, 'data-spick')).join('')}</div>` : '<p class="s-empty">Add a few songs and Wave picks 5 for you every day, from all your playlists.</p>'}</div>`;
+    <div class="g-row s-row"><div class="g-row-h"><h2>Wave picks</h2></div>${picks.length ? `<div class="s-scroll songs" data-drag>${picks.map(id => songCard(id, 'data-spick')).join('')}</div>` : '<p class="s-empty">Add a few songs and Wave picks 5 for you every day, from all your playlists.</p>'}</div>`;
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-sjump],[data-spick]'); if (!t || !hasRows()) return;
@@ -5716,7 +5856,7 @@ function setSetting(k, v){
   saveSettings(); applySettings(); updateUndo();
   if (k === 'volume') Player.setVolume(v);
   if (['songDensity', 'nowPlayingBanner'].includes(k)) renderPlaylistsPage();
-  if (k === 'playerBar' || /^pb(8d|Flow|Sound)$/.test(k)) Player.render(true);
+  if (k === 'playerBar' || /^pb(8d|Flow|Sound|AB)$/.test(k)) Player.render(true);
   if (k === 'theme') { renderGHome(); Player.render(true); }
   if (/^assist(On|Wake|Sure)$/.test(k)) { Assist.paintBtn(); Assist.syncWake(); }
   if (k === 'autoStart' || k === 'autoStartAs') syncAutoStart();
@@ -5755,6 +5895,14 @@ list.addEventListener('input', e => {
 list.addEventListener('change', e => { if (e.target.closest('[data-tabname]')) { renderPlaylistsPage(); if (window.WaveCinema && $('#page-cinema').classList.contains('on')) WaveCinema.render(); } });
 document.addEventListener('click', e => { $$('.fdrop.open').forEach(d => { if (!d.contains(e.target)) { d.classList.remove('open'); d.querySelector('.fd-list').hidden = true; } }); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-voicepick]'); if (!b) return; setSetting('assistVoice', b.dataset.voicepick); rerenderKeepScroll(); Assist.speak('This is how I sound.', true); });
+document.addEventListener('click', e => {   // Wave's own voices: hear, get, use, remove
+  const b = e.target.closest('[data-vplay],[data-vget],[data-vuse],[data-vdel],[data-vstop]'); if (!b) return; const d = b.dataset;
+  if (d.vplay) Talk.sample(d.vplay, b);
+  else if (d.vget) Talk.get(d.vget);
+  else if ('vstop' in d) Talk.stopGet();
+  else if (d.vuse) { setSetting('assistVoice', 'wave:' + d.vuse); rerenderKeepScroll(); Assist.speak('This is how I sound.', true); }
+  else if (d.vdel) Talk.remove(d.vdel);
+});
 document.addEventListener('click', e => { const b = e.target.closest('[data-nkind]'); if (!b) return; const off = { ...(S.settings.notifyOff || {}) }, k = b.dataset.nkind; if (off[k]) delete off[k]; else off[k] = true; setSetting('notifyOff', off); if (k === 'friends') paintInbox(); rerenderKeepScroll(); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-langpick]'); if (!b) return; const c = b.dataset.langpick; setSetting('lang', c); Lang.set(c); rerenderKeepScroll(); });
 list.addEventListener('click', e => {
@@ -6386,6 +6534,121 @@ const Rest = (() => {
    It only knows things Wave can really do. Voice uses the phone's own speech (Android app), Windows' own
    speech recognizer (computer app, works offline), or the browser's.
    ===================================================================== */
+/* ----- Wave's own voices (computer app 1.6.9 and newer) -----
+   Windows comes with two or three voices that sound alike. These are real, different voices: each is one file the
+   computer app fetches from Wave's GitHub page (with a small speech engine the first time) and keeps, so afterwards they
+   work with no internet. The speaking itself happens right here, in a background thread — nothing is sent anywhere.
+   (Voices: Piper, MIT licence. Speech engine: ONNX Runtime and eSpeak NG.) */
+function talkWorker(){
+  let B = '', bin = {}, sess = null, cfg = null, cur = '', ready = false;
+  const get = async f => bin[f] || (bin[f] = await (await fetch(B + f)).arrayBuffer());
+  async function engine(){
+    if (ready) return;
+    importScripts(B + 'ort.wasm.min.js', B + 'piper_phonemize.js');
+    ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = B;
+    await Promise.all([get('piper_phonemize.wasm'), get('piper_phonemize.data')]); ready = true;
+  }
+  async function voice(id){
+    if (cur === id && sess) return;
+    if (sess) { try { await sess.release(); } catch (e) {} sess = null; cur = ''; }
+    cfg = await (await fetch(B + id + '.onnx.json')).json();
+    sess = await ort.InferenceSession.create(B + id + '.onnx', { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }); cur = id;
+  }
+  async function phonemes(text){   // the sounds of the sentence, as the numbers the voice understands
+    let out = [];
+    const mod = await createPiperPhonemize({ print: l => { try { out = out.concat(JSON.parse(l).phoneme_ids || []); } catch (e) {} }, printErr: () => {},
+      wasmBinary: bin['piper_phonemize.wasm'], getPreloadedPackage: () => bin['piper_phonemize.data'].slice(0), locateFile: f => B + f });
+    mod.callMain(['-l', cfg.espeak.voice, '--input', JSON.stringify([{ text }]), '--espeak_data', '/espeak-ng-data']);
+    return out;
+  }
+  async function say(m){
+    await engine(); await voice(m.voice);
+    const ids = await phonemes(m.text); if (!ids.length) throw new Error('nothing to say');
+    const inf = cfg.inference || {}, feeds = {
+      input: new ort.Tensor('int64', BigInt64Array.from(ids, BigInt), [1, ids.length]),
+      input_lengths: new ort.Tensor('int64', BigInt64Array.from([BigInt(ids.length)]), [1]),
+      scales: new ort.Tensor('float32', Float32Array.from([inf.noise_scale ?? .667, (inf.length_scale ?? 1) * (m.slow || 1), inf.noise_w ?? .8]), [3]) };
+    if (cfg.num_speakers > 1) feeds.sid = new ort.Tensor('int64', BigInt64Array.from([0n]), [1]);
+    const res = await sess.run(feeds), pcm = new Float32Array(res.output.data);
+    return { pcm, rate: cfg.audio.sample_rate };
+  }
+  let chain = Promise.resolve();
+  self.onmessage = e => { const m = e.data;
+    if (m.t === 'base') { B = m.base; return; }
+    chain = chain.then(async () => {
+      try {
+        if (m.t === 'warm') { await engine(); await voice(m.voice); postMessage({ t: 'ok', n: m.n }); }
+        else if (m.t === 'say') { const r = await say(m); postMessage({ t: 'pcm', n: m.n, pcm: r.pcm, rate: r.rate }, [r.pcm.buffer]); }
+      } catch (er) { postMessage({ t: 'err', n: m.n, msg: String(er && er.message || er) }); }
+    });
+  };
+}
+const Talk = (() => {
+  const LIST = [['en_US-kristin-medium', 'Kristin', 'American woman'], ['en_US-ljspeech-medium', 'Linda', 'American woman'], ['en_GB-cori-medium', 'Cori', 'English woman'], ['en_GB-alba-medium', 'Alba', 'Scottish woman'],
+    ['en_US-joe-medium', 'Joe', 'American man · deep voice'], ['en_US-john-medium', 'John', 'American man'], ['en_US-bryce-medium', 'Bryce', 'American man'], ['en_US-norman-medium', 'Norman', 'American man · deep voice'], ['en_GB-northern_english_male-medium', 'Nathan', 'Northern English man']];
+  const SAMPLES = 'https://evillightskin.github.io/Wave/voices/samples/', MB = 63, ENGINE_MB = 30;
+  const can = () => !!(DESKTOP && DESKTOP.speech && DESKTOP.api >= 9);
+  let st = { engine: false, voices: [], busy: null }, prog = null, w = null, n = 0, wait = {}, au = null, auDone = null, turn = 0, idleT = 0, demo = null;
+  const idOf = v => String(v || '').startsWith('wave:') ? String(v).slice(5) : '';
+  const ready = id => !!id && st.engine && st.voices.includes(id);
+  const cur = () => { const id = idOf(S.settings.assistVoice); return can() && ready(id) ? id : ''; };
+  const inSettings = () => !!document.querySelector('.vlist');
+  async function refresh(){ if (!can()) return st; try { const r = await DESKTOP.speech.status(); if (r && Array.isArray(r.voices)) { const was = JSON.stringify(st); st = r; if (JSON.stringify(st) !== was && inSettings()) rerenderKeepScroll(); } } catch (e) {} return st; }
+  function quit(){ clearTimeout(idleT); if (w) { try { w.terminate(); } catch (e) {} w = null; } for (const k in wait) { const f = wait[k]; delete wait[k]; f({ t: 'err', msg: 'closed' }); } }
+  function worker(){
+    clearTimeout(idleT); idleT = setTimeout(quit, 6 * 60000);   // after a while without speaking it lets go of the voice (and its memory)
+    if (w) return w;
+    w = new Worker(URL.createObjectURL(new Blob(['(' + talkWorker + ')()'], { type: 'text/javascript' })));
+    w.onmessage = e => { const m = e.data, f = wait[m.n]; if (f) { delete wait[m.n]; f(m); } };
+    w.onerror = () => quit();
+    w.postMessage({ t: 'base', base: new URL('__voices/', location.href).href });
+    return w;
+  }
+  const ask = (m, ms = 45000) => new Promise(res => { m.n = ++n; const to = setTimeout(() => { delete wait[m.n]; res({ t: 'err', msg: 'timeout' }); }, ms); wait[m.n] = r => { clearTimeout(to); res(r); }; try { worker().postMessage(m); } catch (e) { clearTimeout(to); delete wait[m.n]; res({ t: 'err', msg: 'no worker' }); } });
+  const warm = id => { id = id || cur(); return id ? ask({ t: 'warm', voice: id }, 90000) : Promise.resolve(null); };   // (gets the voice ready, so the first answer isn't late)
+  function wav(pcm, rate){
+    const b = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(b), str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, 'RIFF'); v.setUint32(4, 36 + pcm.length * 2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, pcm.length * 2, true);
+    for (let i = 0; i < pcm.length; i++) { const s = Math.max(-1, Math.min(1, pcm[i])); v.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, true); }
+    return new Blob([b], { type: 'audio/wav' });
+  }
+  function hush(){ if (au) { try { au.pause(); URL.revokeObjectURL(au.src); } catch (e) {} au = null; } const f = auDone; auDone = null; if (f) { try { f(); } catch (e) {} } }
+  // says it with a Wave voice. Resolves false when that didn't work (then the device's own voice says it)
+  async function say(text, id, rate, done){   // (done: called once, when it has finished speaking or won't speak)
+    const my = ++turn; hush();
+    const fin = () => { const d = done; done = null; if (d) { try { d(); } catch (e) {} } };
+    const r = await ask({ t: 'say', voice: id, text, slow: 100 / Math.max(50, Math.min(200, rate || 100)) });
+    if (my !== turn) { fin(); return true; }   // (something newer is being said)
+    if (!r || r.t !== 'pcm') { fin(); return false; }
+    try { const a = new Audio(URL.createObjectURL(wav(r.pcm, r.rate))); au = a; auDone = fin; a.onended = () => { if (au === a) hush(); }; await a.play(); let pk = 0; for (let i = 0; i < r.pcm.length; i += 7) { const q = Math.abs(r.pcm[i]); if (q > pk) pk = q; } Talk.last = { id, text, secs: r.pcm.length / r.rate, peak: pk }; return true; } catch (e) { hush(); return false; }
+  }
+  function stop(){ turn++; hush(); }
+  // ▶ on a voice: a short recording of it, so you can hear it before getting it
+  function sample(id, btn){
+    const same = demo && demo.id === id; if (demo) { try { demo.a.pause(); } catch (e) {} demo.btn && demo.btn.classList.remove('on'); demo = null; } if (same) return;
+    stop(); try { speechSynthesis.cancel(); } catch (e) {}
+    if (ready(id)) { say('Hi, I’m Wave. Playing your most listened song.', id, S.settings.assistRate || 100); return; }
+    const a = new Audio(SAMPLES + id + '.mp3'); demo = { id, a, btn }; btn && btn.classList.add('on');
+    const end = () => { if (demo && demo.a === a) { btn && btn.classList.remove('on'); demo = null; } };
+    a.onended = end; a.onerror = () => { end(); toast('Couldn’t play that — check your internet'); }; a.play().catch(() => {});
+  }
+  async function get(id){
+    if (!can() || prog) return; prog = { id, got: 0, total: 0 }; if (inSettings()) rerenderKeepScroll();
+    let r = null; try { r = await DESKTOP.speech.get(id); } catch (e) {}
+    prog = null; await refresh();
+    if (r && r.ok && ready(id)) { setSetting('assistVoice', 'wave:' + id); const nm = (LIST.find(v => v[0] === id) || [])[1] || 'The voice'; toast(nm + ' is ready — Wave speaks with it now', 3200, 'assist'); warm(id).then(() => say('Hi, I’m ' + 'Wave. This is how I sound.', id, S.settings.assistRate || 100)); }
+    else if (!r || r.why !== 'stopped') toast(r && r.why === 'busy' ? 'Another voice is still being fetched' : 'Couldn’t get that voice — check your internet and try again', 3600);
+    if (inSettings()) rerenderKeepScroll();
+  }
+  function stopGet(){ try { DESKTOP.speech.stop(); } catch (e) {} }
+  async function remove(id){
+    if (!can()) return; if (idOf(S.settings.assistVoice) === id) { setSetting('assistVoice', ''); stop(); quit(); }
+    try { await DESKTOP.speech.remove(id); } catch (e) {} await refresh(); if (inSettings()) rerenderKeepScroll();
+  }
+  if (DESKTOP && DESKTOP.speech && DESKTOP.speech.onProgress) DESKTOP.speech.onProgress(p => { if (!prog || !p || p.id !== prog.id) return; prog = { id: p.id, got: +p.got || 0, total: +p.total || 0 };
+    const c = document.querySelector('.vcard[data-vid="' + p.id + '"]'); if (!c) return; const pc = prog.total ? Math.min(100, Math.round(prog.got / prog.total * 100)) : 0, bar = c.querySelector('[data-vbar]'), lab = c.querySelector('[data-vpc]'); if (bar) bar.style.width = pc + '%'; if (lab) lab.textContent = pc + '%'; });
+  return { LIST, MB, ENGINE_MB, can, idOf, ready, cur, refresh, warm, say, stop, sample, get, stopGet, remove, quit, state: () => st, progress: () => prog, get speaking(){ return !!au; }, last: null };
+})();
 const Assist = (() => {
   let busy = false, wakeOn = false;
   const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -6402,24 +6665,53 @@ const Assist = (() => {
   function byArtist(q){ const a = songs().filter(m => score(q, m.artist) >= .8); return a.length ? a : null; }
   const mostPlayed = () => jumpBack().sort((a, b) => b.plays - a.plays)[0]?.id || null;
   let lastReply = '', fromVoice = false, pillT = 0;
-  // the voices this device has (English ones first), and a few ways of speaking for each
-  const STYLES = { normal: ['Normal', 1, 1.02], deep: ['Deep', .55, .95], bright: ['Bright', 1.5, 1.05], calm: ['Calm', .9, .82], quick: ['Quick', 1.05, 1.3], soft: ['Soft', 1.2, .9] };
+  // the voices this device has (English ones first)
   const voices = () => { try { return speechSynthesis.getVoices().filter(v => v && v.name).sort((a, b) => (/^en/i.test(b.lang) - /^en/i.test(a.lang)) || a.name.localeCompare(b.name)); } catch (e) { return []; } };
-  const voiceOf = () => voices().find(v => v.voiceURI === S.settings.assistVoice || v.name === S.settings.assistVoice) || null;
+  const voiceOf = () => Talk.idOf(S.settings.assistVoice) ? null : voices().find(v => v.voiceURI === S.settings.assistVoice || v.name === S.settings.assistVoice) || null;
+  // while Wave is talking the music stays down, so you can hear the answer
+  let talkT = 0;
+  function talkEnd(){ clearTimeout(talkT); setTimeout(() => { let sys = false; try { sys = !!speechSynthesis.speaking; } catch (e) {} if (!hearing && !busy && !Talk.speaking && !sys) Player.duck(false); }, 80); }
+  function talkStart(){ Player.duck(true); clearTimeout(talkT); talkT = setTimeout(talkEnd, 12000); }
+  function ownVoice(text){
+    if (!('speechSynthesis' in window)) return;
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text), v = voiceOf();
+      if (v) { u.voice = v; u.lang = v.lang; } u.pitch = 1; u.rate = Math.max(.5, Math.min(2, 1.02 * (S.settings.assistRate || 100) / 100)); u.onend = u.onerror = talkEnd; talkStart(); speechSynthesis.speak(u); } catch (e) { talkEnd(); }
+  }
+  // Wave says it: with the Wave voice you picked, or else with the device's own voice
   function speak(text, force){
-    if (!('speechSynthesis' in window) || (!force && S.settings.assistTalk === false)) return;
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(text).replace(/[“”]/g, '')), v = voiceOf(), [, pitch, rate] = STYLES[S.settings.assistStyle] || STYLES.normal;
-      if (v) { u.voice = v; u.lang = v.lang; } u.pitch = pitch; u.rate = Math.max(.5, Math.min(2, rate * (S.settings.assistRate || 100) / 100)); speechSynthesis.speak(u); } catch (e) {}
+    if (!force && S.settings.assistTalk === false) return;
+    const say = String(text).replace(/[“”"]/g, '').replace(/\s*—\s*/g, ', ').replace(/\b8D\b/g, 'eight D'), id = Talk.cur();
+    if (!id) { Talk.stop(); return ownVoice(say); }
+    try { speechSynthesis.cancel(); } catch (e) {}
+    talkStart(); Talk.say(say, id, S.settings.assistRate || 100, talkEnd).then(ok => { if (!ok) ownVoice(say); });
   }
   try { if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', () => { if ($('#voiceDrop') && !$('#voiceDrop.open')) rerenderKeepScroll(); }); } catch (e) {}
-  // a small pill at the top while “Hey Wave” is listening, and for what it heard and did
+  // the pill at the top: big and moving while Wave is listening, then what it heard and what it did
+  const LISTEN_MS = 7000;
   function pill(kind, text, ms){
     let el = $('#asPill'); if (!el) { el = document.createElement('div'); el.id = 'asPill'; el.setAttribute('role', 'status'); $('#app').appendChild(el); }
-    clearTimeout(pillT); if (!kind) { el.classList.remove('on'); return; }
-    el.dataset.k = kind; el.innerHTML = `<span class="ap-ic">${ic('mic', 16)}</span><span>${esc(text)}</span>`; el.classList.add('on');
-    if (ms) pillT = setTimeout(() => el.classList.remove('on'), ms);
+    clearTimeout(pillT); if (!kind) { el.classList.remove('on'); document.body.classList.remove('as-pill'); return; }
+    el.dataset.k = kind; document.body.classList.add('as-pill');
+    el.innerHTML = kind === 'listening' ? `<span class="ap-ic">${ic('mic', 18)}</span><span class="ap-bars"><i></i><i></i><i></i><i></i><i></i></span><span>${esc(text)}</span><i class="ap-time" style="animation-duration:${ms || LISTEN_MS}ms"></i>` : `<span class="ap-ic">${ic('mic', 16)}</span><span>${esc(text)}</span>`;
+    el.classList.add('on');
+    if (ms) pillT = setTimeout(() => { el.classList.remove('on'); document.body.classList.remove('as-pill'); }, ms);
   }
-  function chime(){ try { const A = window.AudioContext || window.webkitAudioContext, c = chime.c || (chime.c = new A()), o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(880, t0); o.frequency.setValueAtTime(1320, t0 + .09); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.06, t0 + .02); g.gain.linearRampToValueAtTime(0, t0 + .2); o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + .22); } catch (e) {} }
+  // two rising notes = "go ahead", two falling = "never mind"
+  function chime(down){ try { const A = window.AudioContext || window.webkitAudioContext, c = chime.c || (chime.c = new A()), t0 = c.currentTime + .01; if (c.state === 'suspended') c.resume();
+    [[down ? 784 : 880, 0], [down ? 523 : 1320, .11]].forEach(([f, at]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(down ? .09 : .14, t0 + at + .015); g.gain.exponentialRampToValueAtTime(.001, t0 + at + .22); o.connect(g); g.connect(c.destination); o.start(t0 + at); o.stop(t0 + at + .25); });
+    chime.n = (chime.n || 0) + 1; } catch (e) {} }
+  // Wave is listening for a command right now: a sound, the music goes quiet, and it shows on the screen
+  let hearing = false, hearT = 0, armed = false;
+  function hearStart(ms){
+    hearing = true; clearTimeout(hearT); try { Talk.stop(); speechSynthesis.cancel(); } catch (e) {}
+    chime(); Player.duck(true); try { Talk.warm(); } catch (e) {}
+    pill('listening', 'Listening… say what you want', ms || LISTEN_MS); paintBtn();
+    hearT = setTimeout(() => hearEnd(true), (ms || LISTEN_MS) + 2500);
+  }
+  function hearEnd(miss){
+    const was = hearing; hearing = false; clearTimeout(hearT); Player.duck(false); paintBtn();
+    if (miss && was) { chime(true); pill('bad', 'Didn’t catch that — say “Hey Wave” again', 2800); }
+  }
   function reply(text, ok = true){
     lastReply = text; const r = $('#asReply'); if (r) { r.hidden = false; r.textContent = text; r.classList.toggle('bad', !ok); }
     if ($('#asPill.on')) pill(ok ? 'done' : 'bad', text, 3200);
@@ -6432,10 +6724,10 @@ const Assist = (() => {
   const shuffleAll = () => { const ids = songs().map(m => m.id); if (!ids.length) return reply('Add some music first', false); if (!S.settings.shuffle) Player.toggleShuffle(); Player.start(ids, { type: 'mix', id: 'assist', name: 'All your music' }); return reply('Shuffling all your music'); };
   const ENV_WORDS = [[/ocean|sea|beach|water|moon/, 'ocean'], [/forest|woods|trees|firefl/, 'forest'], [/meadow|outside|field|sunset|grass/, 'meadow'], [/black|dark|blank/, 'black']];
   const PAGES = { home: 'home', playlists: 'playlists', playlist: 'playlists', cinema: 'cinema', videos: 'cinema', community: 'community', friends: 'community', settings: 'settings', usage: 'usage', stats: 'usage' };
-  function run(raw, voice){
+  function run(raw, voice, quiet){
     fromVoice = !!voice;
     let q = norm(raw).replace(/^(hey|hi|ok|okay|yo) wave\b ?/, '').replace(/^wave\b ?/, '').replace(/\b(please|for me|can you|could you|would you|i want to|i wanna|lets|let s)\b/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!q) return reply('I’m listening — try “play my most listened song”.', false);
+    if (!q) return quiet ? false : reply('I’m listening — try “play my most listened song”.', false);
     const m = Player.cur();
     let done = false; const R2 = (re, f) => { if (!done && q.match(re)) { done = true; f(q.match(re)); } };
     R2(/^(help|what can you do|what do you do|commands|what can i say)$/, () => { open(); const h = $('#asHelp'); if (h) h.open = true; reply('Here’s what you can say'); });
@@ -6490,7 +6782,7 @@ const Assist = (() => {
       if (s) return playSong(s);
       const a = byArtist(name); if (a) { Player.start(a.map(x => x.id), { type: 'mix', id: 'assist', name: a[0].artist }); return reply(`Playing songs by ${a[0].artist}`); }
       reply(`I couldn’t find “${name}” in your music`, false); });
-    if (!done) reply('I can’t do that yet. Try “play my most listened song”, “next”, or “volume 50”.', false);
+    if (!done && !quiet) reply('I can’t do that yet. Try “play my most listened song”, “next”, or “volume 50”.', false);
     return done;
   }
   // the words Windows listens for (it's most accurate with a list of what can be said)
@@ -6511,12 +6803,12 @@ const Assist = (() => {
   const SR = () => !DESKTOP && (window.SpeechRecognition || window.webkitSpeechRecognition);
   const voiceKind = () => window.WaveAndroid && typeof WaveAndroid.listen === 'function' ? 'android' : DESKTOP && DESKTOP.voice ? 'desktop' : SR() ? 'browser' : '';
   function state(s, msg){ const p = $('#assist'); if (p) p.dataset.st = s; const e = $('#asState'); if (e && msg) e.textContent = msg; }
-  function heard(text){ busy = false; state('idle', `“${text}”`); run(text, true); }
-  function missed(why){ busy = false; state('idle', why === 'cancel' ? 'Tap the mic and say what you want — or type it.' : why === 'no-mic' ? 'No microphone found. Plug one in, or type your command.' : why === 'no-recognizer' || why === 'no-speech' ? 'This computer has no English speech recognizer (Windows Settings → Time & language → Speech). You can type instead.' : why === 'not-windows' ? 'Voice works in the Windows and Android apps. Type your command here instead.' : 'Didn’t catch that — try again, or type it.'); }
+  function heard(text){ busy = false; Player.duck(false); state('idle', `“${text}”`); run(text, true); }
+  function missed(why){ busy = false; Player.duck(false); state('idle', why === 'cancel' ? 'Tap the mic and say what you want — or type it.' : why === 'no-mic' ? 'No microphone found. Plug one in, or type your command.' : why === 'no-recognizer' || why === 'no-speech' ? 'This computer has no English speech recognizer (Windows Settings → Time & language → Speech). You can type instead.' : why === 'not-windows' ? 'Voice works in the Windows and Android apps. Type your command here instead.' : 'Didn’t catch that — try again, or type it.'); }
   async function listen(){
     if (busy) return; const k = voiceKind();
     if (!k) return state('idle', DESKTOP ? 'Voice needs the newest computer app (1.6.8) — Settings → About → Check for updates. You can type instead.' : 'Voice isn’t available here. Type your command instead.');
-    busy = true; state('listening', 'Listening…');
+    busy = true; state('listening', 'Listening…'); try { Talk.stop(); speechSynthesis.cancel(); Talk.warm(); } catch (e) {}
     if (k === 'android') { try { WaveAndroid.listen('Hey Wave…'); } catch (e) { missed(); } return; }   // (the answer comes back through __waveNative)
     if (k === 'desktop') { state('listening', 'Getting ready…'); try { const r = await DESKTOP.voice.listen(phrases(), { level: S.settings.assistSure || 'normal' }); if (r && r.text) heard(r.text); else missed(r && r.error); } catch (e) { missed(); } return; }
     try { const rec = new (SR())(); rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 3; let got = false;
@@ -6538,7 +6830,7 @@ const Assist = (() => {
     $('#asForm').onsubmit = e => { e.preventDefault(); const v = $('#asIn').value; if (!v.trim()) return; $('#asIn').value = ''; state('idle', `“${v}”`); run(v); };
     if (!matchMedia('(hover:none)').matches) setTimeout(() => $('#asIn')?.focus(), 50);
   }
-  function close(){ const p = $('#assist'); if (p) p.classList.remove('on'); busy = false; }
+  function close(){ const p = $('#assist'); if (p) p.classList.remove('on'); if (busy) Player.duck(false); busy = false; }
   document.addEventListener('click', e => {
     if (e.target.closest('[data-act="assist"]')) { $('#assist.on') ? close() : open(); return; }
     const b = e.target.closest('[data-as],[data-as-try]'); if (!b) { const p = $('#assist.on'); if (p && !p.contains(e.target) && !e.target.closest('#modal,#rest')) close(); return; }
@@ -6552,14 +6844,22 @@ const Assist = (() => {
   function syncWake(){
     if (!DESKTOP || !DESKTOP.voice) return;
     const want = !!S.settings.assistWake && S.settings.assistOn !== false && canWake() && !!S.user;
-    if (!syncWake.done || want !== wakeOn || want) { syncWake.done = true; wakeOn = want; try { DESKTOP.voice.wake(want, want ? phrases() : [], { level: S.settings.assistSure || 'normal' }); } catch (e) {} }
+    if (!syncWake.done || want !== wakeOn || want) { syncWake.done = true; wakeOn = want; armed = false; if (!want) hearEnd(); try { DESKTOP.voice.wake(want, want ? phrases() : [], { level: S.settings.assistSure || 'normal' }); } catch (e) {} paintBtn(); }
   }
-  if (DESKTOP && DESKTOP.voice && DESKTOP.voice.onReady) DESKTOP.voice.onReady(() => { if (busy) state('listening', 'Listening… say what you want'); });
-  if (DESKTOP && DESKTOP.voice && DESKTOP.voice.onWake) DESKTOP.voice.onWake(() => { if (S.user && wakeOn) { chime(); pill('listening', 'Listening…', 7000); } });
-  if (DESKTOP && DESKTOP.voice && DESKTOP.voice.onMiss) DESKTOP.voice.onMiss(() => pill(null));
-  if (DESKTOP && DESKTOP.voice && DESKTOP.voice.onHeard) DESKTOP.voice.onHeard(text => { if (!S.user || !wakeOn) return; pill('heard', `“${text}”`, 4000); state('idle', `“${text}”`); run(text, true); });
-  function paintBtn(){ $$('[data-act="assist"]').forEach(b => { b.hidden = S.settings.assistOn === false || DEMO; }); }
-  return { run, open, close, listen, heard, missed, phrases, syncWake, paintBtn, toggle(){ $('#assist.on') ? close() : open(); }, voiceKind, canWake, voices, speak, STYLES, get last(){ return lastReply; } };
+  const V = DESKTOP && DESKTOP.voice;
+  if (V && V.onReady) V.onReady(() => { if (busy) { chime(); Player.duck(true); state('listening', 'Listening… say what you want'); } });
+  if (V && V.onWake) V.onWake(() => { if (S.user && wakeOn) hearStart(); });
+  if (V && V.onMiss) V.onMiss(() => { if (hearing) hearEnd(true); else pill(null); });
+  if (V && V.onHeard) V.onHeard(text => { if (!S.user || !wakeOn) return; hearEnd(); pill('heard', `“${text}”`, 4000); state('idle', `“${text}”`); run(text, true); });
+  // (computer app 1.6.9) something was said after “Hey Wave” that isn't word for word one of the commands: Wave tries to make sense of it
+  if (V && V.onGuess) V.onGuess(text => { if (!S.user || !wakeOn) return; const was = hearing; hearEnd(); pill('heard', `“${text}”`, 4000);
+    if (!run(text, true, true)) { if (was) chime(true); pill('bad', 'Didn’t catch that — say “Hey Wave” again', 2800); } });
+  if (V && V.onArmed) V.onArmed(() => { armed = true; paintBtn(); });
+  if (V && V.onError) V.onError(why => { armed = false; hearEnd(); paintBtn(); if (!wakeOn || onError.told === why) return; onError.told = why;
+    toast(why === 'no-mic' ? '“Hey Wave” can’t hear you: no microphone was found' : why === 'no-recognizer' || why === 'no-speech' ? '“Hey Wave” needs Windows’ English speech recognizer (Windows Settings → Time & language → Speech)' : '“Hey Wave” stopped listening — switch it off and on again in Settings', 5200); });
+  function onError(){}
+  function paintBtn(){ const on = wakeOn && (armed || !(V && V.onArmed)); $$('[data-act="assist"]').forEach(b => { b.hidden = S.settings.assistOn === false || DEMO; b.classList.toggle('armed', on && !hearing); b.classList.toggle('hearing', hearing); }); }
+  return { run, open, close, listen, heard, missed, phrases, syncWake, paintBtn, toggle(){ $('#assist.on') ? close() : open(); }, voiceKind, canWake, voices, speak, hearStart, hearEnd, get hearing(){ return hearing; }, get chimes(){ return chime.n || 0; }, get last(){ return lastReply; } };
 })();
 function openSetAt(id){ S.setCur = id; setPage('settings'); if (!isGlass()) setTimeout(() => document.getElementById('set-' + id)?.scrollIntoView({ block: 'start' }), 60); }
 
@@ -6569,9 +6869,9 @@ function loudWarning(){
   if (S.settings.notify === false || (S.settings.notifyOff || {}).volume) return;
   let el = $('#loudWarn'); if (!el) { el = document.createElement('div'); el.id = 'loudWarn'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Volume warning'); $('#app').appendChild(el); }
   el.innerHTML = `<div class="lw-card"><span class="lw-ic">${ic('vol', 26)}</span><b>You’re past 100% volume</b><p>This boosts the sound beyond its normal level. It can crackle, and it can hurt your ears — be careful with headphones.</p><div class="lw-row"><button class="btn ghost" data-loud="back">Back to 100%</button><button class="btn primary" data-loud="ok">OK, keep it</button></div></div>`;
-  el.classList.add('on'); clearTimeout(loudT); loudT = setTimeout(() => el.classList.remove('on'), 9000);
+  el.classList.add('on'); clearTimeout(loudT);   // (stays until one of the two buttons is picked)
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-loud]'), el = $('#loudWarn'); if (!el || !el.classList.contains('on')) return; if (b) { if (b.dataset.loud === 'back') Player.setVolume(100); el.classList.remove('on'); clearTimeout(loudT); } else if (!e.target.closest('.lw-card') && !e.target.closest('.volr')) { el.classList.remove('on'); clearTimeout(loudT); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-loud]'), el = $('#loudWarn'); if (!el || !el.classList.contains('on')) return; if (b) { if (b.dataset.loud === 'back') Player.setVolume(100); el.classList.remove('on'); clearTimeout(loudT); } });
 
 /* ----- your own icons for the side panel (Settings → Appearance) ----- */
 const NAV_ICONS = [['home', 'Home', 'home'], ['playlists', 'Playlists', 'list'], ['cinema', 'Cinema', 'film'], ['community', 'Community', 'people'], ['settings', 'Settings', 'gear'], ['widget', 'Widget mode', 'mini']];
@@ -6606,7 +6906,7 @@ document.addEventListener('click', e => {
 const ACTIONS = {
   toggle: () => Player.toggle(), next: () => Player.next(), prev: () => Player.prev(), fwd: () => Player.seekBy(10), back: () => Player.seekBy(-10),
   volUp: () => { Player.setVolume(S.settings.volume + 5); toast(`Volume ${S.settings.volume}%`, 900); }, volDown: () => { Player.setVolume(S.settings.volume - 5); toast(`Volume ${S.settings.volume}%`, 900); },
-  mute: () => Player.toggleMute(), shuffle: () => Player.toggleShuffle(), repeat: () => Player.cycleRepeat(), big: () => $('#big').classList.contains('open') ? Player.closeBig() : Player.openBig(), sleep: () => Player.sleepMenu(),
+  mute: () => Player.toggleMute(), shuffle: () => Player.toggleShuffle(), repeat: () => Player.cycleRepeat(), ab: () => Player.abPress(), big: () => $('#big').classList.contains('open') ? Player.closeBig() : Player.openBig(), sleep: () => Player.sleepMenu(),
   hud: () => Hud.toggle(), assist: () => { if (S.settings.assistOn !== false) Assist.toggle(); }, note: () => Notes.open(), rest: () => Rest.toggle(), panic: doPanic, panicMute: () => setPanicMute(!S.pmute), widget: () => Widget.toggle(), widgetHide: () => Widget.hideShow()
 };
 const lastSeen = {};
@@ -7550,7 +7850,7 @@ function startAuth(){
   if (!DEMO) await openDB();
   const bg = await DB.get('kv', 'bg');
   if (bg instanceof Blob) { bgURL = URL.createObjectURL(bg); applySettings(); }
-  restoreMyFont(); startBootVideo(); playBootSound(false); paintWidgetBtns(); loadCursor(); loadFallPic(); loadNavIcons(); setTimeout(() => { try { Assist.syncWake(); } catch (e) {} }, 1500);
+  restoreMyFont(); startBootVideo(); playBootSound(false); paintWidgetBtns(); loadCursor(); loadFallPic(); loadNavIcons(); setTimeout(() => { try { Assist.syncWake(); } catch (e) {} }, 1500); setTimeout(() => { try { Talk.refresh(); } catch (e) {} }, 2500);
   if (!DEMO && S.settings.lang && S.settings.lang !== 'en') Lang.set(S.settings.lang);   // (Settings → Appearance → Language)
   if (DESK2 && DESK2.bootDone) WaveBoot.onEnd(() => DESK2.bootDone());   // Windows opened Wave as a widget / minimized: switch once the start-up is over
   if (DESK2) {
@@ -7672,7 +7972,7 @@ window.__waveBack = () => {
   } catch (e) {}
   return false;
 };
-window.WaveAPI = { DEMO, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Notes, Rest, Assist, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
+window.WaveAPI = { DEMO, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Notes, Rest, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
 })();
 </script>
 <script src="cinema.js" defer></script>

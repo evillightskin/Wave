@@ -1,0 +1,55 @@
+name: Wave Assistant voices
+
+# Puts Wave Assistant's own speaking voices (and the small speech engine they need) on the repository's Releases page,
+# under the tag "voices". The computer app fetches them from there when someone presses "Get" on a voice
+# (Settings → Wave Assistant). See voices/README.md for where the voices come from and their licences.
+# It runs by itself when the list of voices (voices/voices.txt) or this file changes. By hand: Actions tab → Run workflow.
+on:
+  push:
+    branches: [main]
+    paths: [voices/voices.txt, .github/workflows/voices.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Speech engine
+        run: |
+          mkdir -p out pk/ort pk/pp
+          npm pack onnxruntime-web@1.18.0 @diffusionstudio/piper-wasm@1.0.0 --pack-destination pk
+          tar -xzf pk/onnxruntime-web-1.18.0.tgz -C pk/ort
+          tar -xzf pk/diffusionstudio-piper-wasm-1.0.0.tgz -C pk/pp
+          cp pk/ort/package/dist/ort.wasm.min.js pk/ort/package/dist/ort-wasm-simd.wasm out/
+          cp pk/pp/package/build/piper_phonemize.js pk/pp/package/build/piper_phonemize.wasm pk/pp/package/build/piper_phonemize.data out/
+          ls -la out
+      - name: Voices
+        run: |
+          while read -r v; do
+            v=$(echo "$v" | tr -d '\r' | xargs); [ -z "$v" ] && continue
+            echo "== $v"
+            curl -fL --retry 4 --retry-delay 5 -o v.tar.bz2 "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-$v.tar.bz2"
+            tar -xjf v.tar.bz2 "vits-piper-$v/$v.onnx" "vits-piper-$v/$v.onnx.json" "vits-piper-$v/MODEL_CARD"
+            cp "vits-piper-$v/$v.onnx" "vits-piper-$v/$v.onnx.json" out/
+            cp "vits-piper-$v/MODEL_CARD" "out/$v.MODEL_CARD.txt"
+            rm -rf v.tar.bz2 "vits-piper-$v"
+          done < voices/voices.txt
+          cp voices/samples/*.mp3 out/ 2>/dev/null || true
+      - name: List of files (the app checks every download against it)
+        run: |
+          node -e "const fs=require('fs');const files={};for(const f of fs.readdirSync('out').sort())files[f]=fs.statSync('out/'+f).size;fs.writeFileSync('out/index.json',JSON.stringify({files}));console.log(files)"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view voices --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create voices --repo "$GITHUB_REPOSITORY" --latest=false --title "Wave Assistant voices" --notes "The speaking voices for Wave Assistant, and the speech engine they need. The Wave computer app fetches these by itself (Settings → Wave Assistant → Wave's voices) — there is nothing to download by hand. Where they come from and their licences: see voices/README.md in the repository."
+          # the list goes up last, so the app never sees a list that names a file which isn't there yet
+          find out -type f ! -name index.json -print0 | xargs -0 -n 4 gh release upload voices --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload voices out/index.json --clobber --repo "$GITHUB_REPOSITORY"

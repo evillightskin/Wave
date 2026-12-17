@@ -1,7 +1,7 @@
 {
   "name": "wave-desktop",
   "productName": "Wave",
-  "version": "1.6.8",
+  "version": "1.6.9",
   "description": "Wave",
   "author": {
     "name": "Nightmare"
@@ -27,7 +27,8 @@
       "installer-update.js",
       "convert.js",
       "web/**/*",
-      "voice.js"
+      "voice.js",
+      "speech.js"
     ],
     "directories": {
       "output": "dist"

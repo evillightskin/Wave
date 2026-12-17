@@ -34,6 +34,26 @@ Other people see them on your profile; Discord never shows you your own buttons,
 Wave sends the buttons itself (`discord.js` just checks them), so later changes to them come with the normal
 automatic updates — no new installer. (Since build 35 there is no song cover in the small circle any more.)
 
+## Installer 1.6.9
+
+- **Saying just "Hey Wave" starts the listening, reliably.** `voice.js`: Wave's own phrases now win over the catch-all
+  when both fit (before, a lone "hey wave" could land in the catch-all and be lost), and "hey wave" heard as plain speech
+  counts as the wake word too. After the wake word it keeps listening for the whole 7 seconds — a bit of music or noise no
+  longer ends it early. The same goes for a press of the mic.
+- **A command after the wake word may be worded freely.** What isn't word for word one of the commands is passed to the
+  page as a "guess"; the page works out which command was meant, or says it didn't catch that. Nothing is ever done
+  without the wake word (or a press of the mic) first.
+- **The page is told what the microphone is doing**: `wave:voice-armed` (it is open and waiting for "Hey Wave" — the mic
+  button gets a dot), `wave:voice-error` (no microphone, no English recognizer, or the listener stopped) and
+  `wave:voice-guess`. The page plays the sounds, turns the music down while listening and shows the Listening bar.
+- **Wave's own voices** (`speech.js`, `api: 9`): the nine voices in Settings → Wave Assistant are fetched from this
+  repository's `voices` release into Wave's data folder (`voices/`) — each voice once, plus a small speech engine the
+  first time — checked against the release's `index.json` so a cut-off file is never used, and served to the page at
+  `wave://app/__voices/`. The page turns text into sound with them in a background thread. Nothing is installed on the
+  computer and nothing is sent anywhere. See `voices/README.md` in the repository for where they come from.
+- The listening script's logic is now tested in real PowerShell (with a pretend recognizer); Windows' recognizer itself
+  can still only run on Windows.
+
 ## Installer 1.6.8
 
 - **"Install now" really installs.** In 1.6.6 and 1.6.7 it only closed Wave: the installer's first step closes Wave with
