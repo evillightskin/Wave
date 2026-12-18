@@ -50,7 +50,7 @@ Every page was gone through at two Android sizes (360 and 412 wide) in all four 
 
 The top box on Home (Glass, Obsidian, Sakura) only shows a song's card while that song is playing or sitting on the bottom player. Close the paused player with its X (or switch the player bar off) and the card — and its "Paused" — is gone; your playlists show there instead. The greeting can no longer run under that card, at any window width.
 
-The Community tab is **off until you switch it on** (Settings → Appearance), on phones and computers — so a phone shows Home, Playlists, Cinema and Settings.
+The Community tab is **off until you switch it on** (Settings → Appearance), on phones and computers — so a phone shows Home, Playlists, Studio and Settings (Studio took Cinema's place in build 50; Cinema can be switched back on in the same place).
 
 ## Themes
 
@@ -60,7 +60,7 @@ Settings → Themes has six looks. **OG** is the original Wave. **Glass** has an
 
 **Sakura's background, build 47.** The tree is now one tree: a trunk standing on the near bank (bottom left), flaring into the ground, with every bough started from a point on that trunk — nothing comes in from the edge of the screen any more, which is what made branches look as if they floated. Light and shade are laid on after all the wood is down, so they run across the joints. The clouds are grown from noise instead of stacked ovals, the mountains have natural skylines, the far shore is wooded, the pagoda is smaller, softer and not every window is lit, the lake mirrors what is above it line by line through its ripples (the hard streaks are gone), and a fine grain covers the picture so nothing looks airbrushed. The layout is unchanged.
 
-**Every colour works in every theme** (build 43): picking a theme just sets the colours in Settings → Appearance (accent, button, background, text, and black-and-white pictures for Obsidian). Change any of them and they're kept for that theme. (Build 45: the Themes page only shows the themes; the "Use the theme's colours again" button is gone.) Sakura's sky follows your background colour and its blossom your accent. A background picture of your own replaces the painted scene. To rename a theme, change its name in the `THEMES` line of `index.html`. (Build 38 tried a light Glass; build 39 puts the dark one back. An "Ambient" theme was tried in build 36 and taken out in build 37. Snowfall, from build 41, opens as Obsidian; a theme name Wave doesn't know opens as OG.)
+**Every colour works in every theme** (build 43): picking a theme just sets the colours in Settings → Appearance (accent, button, background, text, and black-and-white pictures for Obsidian — until build 50, where Obsidian shows covers in colour). Change any of them and they're kept for that theme. (Build 45: the Themes page only shows the themes; the "Use the theme's colours again" button is gone.) Sakura's sky follows your background colour and its blossom your accent. A background picture of your own replaces the painted scene. To rename a theme, change its name in the `THEMES` line of `index.html`. (Build 38 tried a light Glass; build 39 puts the dark one back. An "Ambient" theme was tried in build 36 and taken out in build 37. Snowfall, from build 41, opens as Obsidian; a theme name Wave doesn't know opens as OG.)
 
 ## Settings (build 48)
 
@@ -209,3 +209,57 @@ When the link is pasted into Discord, iMessage and so on, the preview shows **Wa
 **Android: a home-screen widget** — long-press the home screen → Widgets → Wave. It shows the song with previous, play/pause and next. While Wave is open (also in the background) the buttons work directly; when Wave is closed they open it.
 
 **Keeping Wave safe (the admin page)** — Settings → Admin, shown only to the account `nightmare`; Wave's server checks every action again. Per account: send a warning, sign out everywhere, suspend for a time, ban, block the devices it has used (no sign-ins and no new accounts from them), clear its profile, and lift any of these — each with a reason the person is shown — plus a history of everything done. A "device" is a random code Wave keeps on that device (not a serial number): it holds until someone wipes Wave's data, so it stops casual ban-dodging, not a determined person. A banned or suspended account is signed out and can't sign in; Wave still plays music without an account. **This needs one database step** (`moderation.sql`, run once in Supabase → SQL Editor). Until it is run nothing changes for anyone and the Admin page says "One step left".
+
+## Build 50
+
+**Studio** — a new tab that takes Cinema's place (Cinema is off until you switch it on in Settings → Appearance → Tabs; your videos are kept). Pick one of your songs, or open a file from the device, and edit it:
+- **On the wave:** drag to pick a part, then *Keep only this*, *Cut out*, *Silence*, *Reverse*, *Fade in*, *Fade out* or *Volume of this part*. Tap to move the play line. Zoom in for fine cuts. *Loop* plays the picked part round and round.
+- **Volume line:** switch to it and tap the wave to add points; drag them up or down to draw the volume over time (double-tap a point to remove it).
+- **Speed & pitch:** together like a record ("Pitch follows speed"), or apart — slower without getting lower, higher without getting faster.
+- **Effects:** volume, fade in/out, even out the loudness, a three-band equalizer, reverb (four rooms), echo, 8D, left/right, cut the lows/highs, warmth. *Quick sounds* sets several at once (Slowed + reverb, Sped up, Bass boost, 8D, Underwater, Lo-fi, Phone call, Concert hall, Echo, Deep voice, High voice).
+- **Undo / redo** for everything (Ctrl+Z / Ctrl+Y). Space plays and pauses, Delete cuts the picked part.
+- **Save as a new song:** the result is written as a WAV file and added to your queue with its own name; you can add it to a playlist straight from the "Saved" box. **The original is never changed.** What you hear while editing is exactly what is saved (the same chain of effects does both).
+- Everything happens on the device. Only edit and keep music you have the right to use.
+
+**Player bar**
+- The buttons are shared out on both sides of play: heart and (optional) extras by Shuffle on the left; sleep timer, car mode and (optional) extras by Repeat on the right. Volume and the big-view button stay on the far right. On narrower windows the optional ones step out first; on phones the heart sits next to the play buttons.
+- **Heart** on the bar. **Sleep timer** on the bar and on every playlist page; the fade at the end now eases out like a hand on a volume knob instead of a straight line.
+- **Speed & pitch and 8D work for anything that plays**, not only a playlist: the queue, smart playlists, Wave picks, a single song share one setting ("everything outside playlists"); each playlist still keeps its own.
+- Turning 8D on or off no longer throws the seek bar back to the start for a moment.
+
+**Car mode** — the song that is playing, huge: cover, name, a thick bar to tap through the song, three big buttons (previous, play/pause, next), and shuffle / favorite / quieter / louder. The screen stays awake. Open it from the player bar, a playlist page, the big player (phones), or say "car mode". Escape or *Exit* leaves it.
+
+**Background sound** (Settings → Appearance → Background): a quiet sound for when no music is playing — ocean waves, rain, wind, night, fireplace, deep space, or "Match my theme". Wave makes these as it goes, so they never end and never repeat. Or use your own file: it loops with a soft cross-fade. It steps aside the moment a song starts and comes back a few seconds after the music stops.
+
+**Tools** (a button in the queue and on every playlist page)
+- **Fix song names and artists:** takes out "(Official Video)", "[Lyrics]", "HD", track numbers, site names and video ids; splits "Artist - Title"; turns "ArtistVEVO" / "Artist - Topic" into the artist; and swaps artist and title when it can tell they are the wrong way round (you have other songs by "the title"). It works from the names alone, so it is not right every time: every change is shown first and you untick what looks wrong. *Check artist and title order online* asks LRCLIB — only when pressed, only names. *Undo* puts the old names back. The files themselves are never touched.
+- **Find duplicates** for just this playlist or just the queue (the whole-library one is still in Settings → Library).
+- **Auto-import from a folder:** choose a folder once; any song put in it later shows up in the queue by itself (Wave looks every few seconds while open, and when you come back to it). Wave only reads the folder. This needs the computer app, or Chrome / Edge on a computer — phones and other browsers don't let an app look in a folder again later, and there Wave says so.
+
+**Lyrics**
+- When nobody is singing — before the first line, in a break, in a long stretch between two lines — three dots show instead of the music note, and fill up one after another until the words start.
+- The look-up tries harder: if the song isn't found as named it also tries artist and title the other way round, and the title alone — and still only keeps an answer whose name and length match.
+- Not found: it says so, and offers *Change the name* and *Add lyrics*.
+- (Unchanged: words light up one by one only when the lyrics carry a time for every word. Wave doesn't guess word timing.)
+
+**Wave Recap** (still only on the account `nightmare`)
+- **Monthly and yearly:** the monthly Recap is for the month that just ended and a new one arrives on the 1st of every month; the yearly one arrives on New Year's Day. An "early look" at the month and year still being written is there too.
+- Every page has its own background. Songs can be tapped to hear 30 seconds (the story waits while one plays; a ring shows the time).
+- The last page is yours: profile picture, name, nine numbers (minutes, plays, songs, artists, days, longest run, minutes a day, your hour, favorites), a chart of when you listen, top songs and artists, and your favorites.
+- The close button is a round button level with the progress bars.
+
+**Wave Assistant**
+- Pausing can be said any way ("pause my music", "stop playing", "hold on"…), and words the microphone often gets wrong are understood ("paws", "necks", "shuffel"). A command one letter off still works — unless it is the name of one of your songs or playlists.
+- New: like / unlike this song, play my favorites, car mode, open studio, speed 1.25 / slow down / normal speed, go to the middle, what's next, stop after this song, clear the screen, find duplicates, fix song names, background sound on/off. 8D can be asked for outside a playlist.
+- When it has finished speaking the music glides back up (the jump used to be heard as a click), and its voice clips no longer end abruptly.
+
+**Themes**
+- **Ocean:** the sea has a surface now — thousands of wavelets, small and packed at the horizon, long up close; swells with a shaded back and a lit face; a real path of glitter under the sun or moon; shallows by the rocks; and soft, lacy foam along the shore instead of a hard white band. The bars on the Home card move with the music.
+- **Blood Moon:** the cord on the sword streams in the wind; the stand is a proper rack (bevelled base, two uprights with a horned cradle, a board with an opening); the rock top has earth, pebbles and clumps of grass; the grass at your feet grows in clumps with bare earth between.
+- **Obsidian:** covers are in colour. The background is black glass under snow: a cold light far above, faint sheens, and three ranges of broken glass along the bottom.
+- **Your own themes:** when one is on, only it says "in use". Deleting it takes its look off at once and it can't come back by switching themes. The maker shows all six layouts without sideways scrolling and scrolls on short windows. (A code you already shared keeps working for whoever has it — a code is the theme itself, so there is nothing on a server to switch off.)
+- Dragging a colour no longer stalls the painted themes: the scene repaints when your hand rests.
+
+**Smaller fixes:** no volume warning when Wave opens with the volume already past 100; the X in the Settings search has no box; coming back from the cleared screen (H) is instant instead of everything settling; the pin and heart on a playlist card sit together and are bigger; `@nightmare` shows "member since September 2026".
+
+**Not built, on purpose:** turning a YouTube link or a Spotify playlist into audio files (it needs a server, and it means copying from those services); songs following an account to another device (the files would have to be stored on a server); "AI" lyrics on the device.
