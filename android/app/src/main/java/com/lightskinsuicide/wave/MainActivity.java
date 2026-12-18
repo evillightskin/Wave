@@ -120,7 +120,10 @@ public class MainActivity extends Activity {
         main.postDelayed(() -> files.check((updated, build) -> { if (updated) command("updated", String.valueOf(build)); }), 8000);
     }
 
-    /** A button from the notification, the lock screen or headphones → Wave's page. */
+    /** Is Wave's page there to take a command? (the home-screen widget asks) */
+    static boolean alive() { MainActivity a = current; return a != null && a.web != null; }
+
+    /** A button from the notification, the lock screen, headphones or the home-screen widget → Wave's page. */
     static void command(String cmd, String arg) {
         main.post(() -> {
             MainActivity a = current;
@@ -167,6 +170,7 @@ public class MainActivity extends Activity {
         if (current == this) current = null;
         PlaybackService.stopAll();
         if (web != null) { web.destroy(); web = null; }
+        try { WaveWidget.idle(this); } catch (Throwable e) { /* no widget */ }
         super.onDestroy();
     }
 

@@ -29,3 +29,7 @@ background and control it from the lock screen, as long as it shows the player i
 Open the Wave website on the phone → **Download for Android** → open `Wave.apk`. Android asks to allow installing
 from your browser the first time (Settings → Install unknown apps → your browser → Allow). Updating: download the new
 APK and open it — it installs over the old one and keeps everything.
+
+## The home-screen widget (build 49)
+
+Long-press the home screen → Widgets → Wave. It shows the song that's playing with previous, play/pause and next (`WaveWidget.java`, `res/layout/widget_wave.xml`). The playback service tells it what's playing; its buttons go to Wave's page while Wave is open, and open Wave when it is closed.

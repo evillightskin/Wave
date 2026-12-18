@@ -35,6 +35,19 @@
             </intent-filter>
         </activity>
 
+        <!-- the home-screen widget: what's playing, with previous / play-pause / next -->
+        <receiver
+            android:name=".WaveWidget"
+            android:exported="false"
+            android:label="Wave">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_wave_info" />
+        </receiver>
+
         <service
             android:name=".PlaybackService"
             android:exported="false"

@@ -66,6 +66,7 @@ public class PlaybackService extends Service {
         main.post(() -> {
             if (newArt != null) art = newArt;
             last = st;
+            try { WaveWidget.push(app, st.optString("title", "Wave"), st.optString("artist", ""), st.optBoolean("playing"), st.optBoolean("has"), art); } catch (Throwable e) { /* no widget */ }
             if (!st.optBoolean("has")) { if (me != null) me.finish(); return; }
             if (me == null) {
                 if (!st.optBoolean("playing")) return;   // (only playing starts the service — Android allows that while Wave is open)
@@ -76,6 +77,9 @@ public class PlaybackService extends Service {
     }
 
     static void stopAll() { main.post(() -> { if (me != null) me.finish(); }); }
+
+    /** Is a song playing right now? (the home-screen widget asks) */
+    static boolean isPlaying() { JSONObject st = last; return st != null && st.optBoolean("has") && st.optBoolean("playing"); }
 
     @Override public void onCreate() {
         super.onCreate();
