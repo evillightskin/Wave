@@ -26,7 +26,7 @@ Get Wave from the [website](https://evillightskin.github.io/Wave/). The download
 | Device | File |
 | --- | --- |
 | Windows | Wave Setup.exe |
-| Linux | .AppImage, .deb, .rpm or .tar.gz |
+| Linux | .AppImage, .deb or .tar.gz |
 | Chromebook | the .deb, through ChromeOS's Linux setting |
 | Android | Wave.apk |
 
