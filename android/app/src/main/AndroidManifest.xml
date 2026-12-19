@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- the sound effects (8D, reverb) -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- the Studio's voice-over: asked for only when you press Record there -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- old phones (Android 9 and older) need this to save a backup into Downloads -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 

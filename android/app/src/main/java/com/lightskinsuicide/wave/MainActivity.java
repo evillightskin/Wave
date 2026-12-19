@@ -43,7 +43,8 @@ import java.util.List;
  * phone, saving backups into Downloads, the Back button, and keeping Wave up to date.
  */
 public class MainActivity extends Activity {
-    private static final int PICK_FILES = 41, STORAGE = 43, VOICE = 44;
+    private static final int PICK_FILES = 41, STORAGE = 43, VOICE = 44, MIC = 45;
+    private PermissionRequest micReq;   // the Studio's voice-over is waiting for the microphone permission
     private static MainActivity current;
     private static final Handler main = new Handler(Looper.getMainLooper());
 
@@ -111,7 +112,22 @@ public class MainActivity extends Activity {
                 try { startActivityForResult(Intent.createChooser(i, "Choose files"), PICK_FILES); } catch (Exception e) { fileCb = null; cb.onReceiveValue(null); return false; }
                 return true;
             }
-            @Override public void onPermissionRequest(PermissionRequest r) { r.deny(); }   // Wave never needs the camera or microphone
+            // Only the microphone, and only for Wave's own page (the Studio's voice-over). The camera is never given.
+            @Override public void onPermissionRequest(final PermissionRequest r) {
+                main.post(() -> {
+                    try {
+                        boolean mic = false;
+                        for (String res : r.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(res)) mic = true;
+                        Uri o = r.getOrigin();
+                        boolean own = o != null && "https".equals(o.getScheme()) && WebFiles.HOST.equals(o.getHost());
+                        if (!mic || !own) { r.deny(); return; }
+                        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) { r.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE }); return; }
+                        if (micReq != null) { try { micReq.deny(); } catch (Exception e) { } }
+                        micReq = r;
+                        requestPermissions(new String[] { Manifest.permission.RECORD_AUDIO }, MIC);
+                    } catch (Exception e) { try { r.deny(); } catch (Exception e2) { } }
+                });
+            }
         });
 
         if (state != null) web.restoreState(state);
@@ -160,6 +176,13 @@ public class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
         super.onRequestPermissionsResult(req, perms, res);
+        if (req == MIC && micReq != null) {
+            PermissionRequest r = micReq; micReq = null;
+            try {
+                if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) r.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE });
+                else r.deny();
+            } catch (Exception e) { }
+        }
     }
 
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); if (web != null) web.saveState(out); }

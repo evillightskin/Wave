@@ -3,7 +3,7 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 const on = (ch, fn) => ipcRenderer.on(ch, (event, v) => { try { fn(v); } catch (e) {} });
 contextBridge.exposeInMainWorld('waveDesktop', {
   isDesktop: true,
-  api: 9,   // 2 = widget mode, auto start, panic keys and file converting; 3 = start-up animation also when Windows opens Wave; 4 = Discord buttons + song cover; 5 = Discord RPC settings, version, check for updates; 6 = the app updates itself (new installer); 7 = Wave Assistant voice (Windows); 8 = careful listening (ignores ordinary talk), wake/miss signals
+  api: 10,   // 2 = widget mode, auto start, panic keys and file converting; 3 = start-up animation also when Windows opens Wave; 4 = Discord buttons + song cover; 5 = Discord RPC settings, version, check for updates; 6 = the app updates itself (new installer); 7 = Wave Assistant voice (Windows); 8 = careful listening (ignores ordinary talk), wake/miss signals
   version: (() => { try { const a = process.argv.find(x => x.startsWith('--wave-version=')); return a ? a.slice(15) : ''; } catch (e) { return ''; } })(),
   app: { checkUpdate: () => ipcRenderer.invoke('wave:app-check'), restart: () => ipcRenderer.invoke('wave:app-restart'), install: () => ipcRenderer.invoke('wave:app-install'), onReady: fn => on('wave:app-update', fn) },
   presence: info => ipcRenderer.send('wave:presence', info),   // what is playing, for Discord

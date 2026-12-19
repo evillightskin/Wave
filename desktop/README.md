@@ -34,6 +34,10 @@ Other people see them on your profile; Discord never shows you your own buttons,
 Wave sends the buttons itself (`discord.js` just checks them), so later changes to them come with the normal
 automatic updates — no new installer. (Since build 35 there is no song cover in the small circle any more.)
 
+## Installer 1.6.11
+
+- **Your own wake word.** Settings → Wave Assistant → *Your own wake word*: Wave listens for it as well as "Hey Wave". Plain words only (at most four); it is handed to Windows' speech recognizer next to "hey wave", and cut off the front of the command that follows it.
+
 ## Installer 1.6.10
 
 - **Ten seconds to answer.** After "Hey Wave" the listener now waits 10 seconds for the command (it was 7). The page

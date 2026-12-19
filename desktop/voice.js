@@ -45,6 +45,8 @@ foreach ($l in $lines) { [void]$choices.Add([string]$l) }
 $wakeWords = New-Object System.Speech.Recognition.Choices
 [void]$wakeWords.Add('hey wave')
 [void]$wakeWords.Add('okay wave')
+# your own wake word (Settings → Wave Assistant): plain lower-case words, at most four
+if ($env:WAVE_WAKE) { $own = ([string]$env:WAVE_WAKE).ToLower().Trim(); if ($own -ne '') { try { [void]$wakeWords.Add($own) } catch { } } }
 $b1 = NewGB; $b1.Append($wakeWords)
 $gWake = New-Object System.Speech.Recognition.Grammar($b1); $gWake.Name = 'wake'
 $b2 = NewGB; $b2.Append($wakeWords); $b2.Append($choices)
@@ -59,11 +61,27 @@ foreach ($g in @($gWake, $gWakeCmd, $gCmd)) { try { $g.Priority = 100 } catch {}
 $rec.LoadGrammar($gWake); $rec.LoadGrammar($gWakeCmd); $rec.LoadGrammar($gCmd)
 try { $rec.EndSilenceTimeoutAmbiguous = [TimeSpan]::FromMilliseconds(380) } catch {}
 if (-not $sink) { $T = [Math]::Max($T, 0.9); $TW = [Math]::Max($TW, 0.94) }
-function WakeOk($r) { if ($r.Words.Count -lt 3) { return $false }; return (($r.Words[0].Confidence -ge ($TW - 0.12)) -and ($r.Words[1].Confidence -ge ($TW - 0.12))) }
-function Rest($r) { return (($r.Words | Select-Object -Skip 2 | ForEach-Object { $_.Text }) -join ' ') }
+function WakeOk($r) { $n = WakeLen $r; if ($r.Words.Count -le $n) { return $false }; for ($i = 0; $i -lt $n; $i++) { if ($r.Words[$i].Confidence -lt ($TW - 0.12)) { return $false } }; return $true }
+# the words of your own wake word, and how many words the wake word took in what was heard (2 for "hey wave")
+$cw = @()
+if ($env:WAVE_WAKE) { $own2 = ([string]$env:WAVE_WAKE).ToLower().Trim(); if ($own2 -ne '') { $cw = @($own2 -split '\s+') } }
+function WakeLen($r) {
+  if ($cw.Count -gt 0 -and $r.Words.Count -ge $cw.Count) {
+    $same = $true
+    for ($i = 0; $i -lt $cw.Count; $i++) { if ($r.Words[$i].Text.ToLower().Trim(' ', ',', '.', '!', '?') -ne $cw[$i]) { $same = $false; break } }
+    if ($same) { return $cw.Count }
+  }
+  return 2
+}
+function Rest($r) { $n = WakeLen $r; return (($r.Words | Select-Object -Skip $n | ForEach-Object { $_.Text }) -join ' ') }
 # free speech (the catch-all) that begins with the wake word: what came after it, '' for just the wake word, $null otherwise
 function AfterWake($r) {
   $w = @($r.Words | ForEach-Object { $_.Text.ToLower().Trim(' ', ',', '.', '!', '?') })
+  if ($cw.Count -gt 0 -and $w.Count -ge $cw.Count) {
+    $same = $true
+    for ($i = 0; $i -lt $cw.Count; $i++) { if ($w[$i] -ne $cw[$i]) { $same = $false; break } }
+    if ($same) { return (($w | Select-Object -Skip $cw.Count) -join ' ') }
+  }
   if ($w.Count -lt 2) { return $null }
   if ((@('hey', 'hay', 'okay', 'ok') -contains $w[0]) -and (@('wave', 'waves', 'waive') -contains $w[1])) { return (($w | Select-Object -Skip 2) -join ' ') }
   return $null
@@ -119,6 +137,8 @@ while (Alive) {
 `;
 const encoded = () => Buffer.from(SCRIPT, 'utf16le').toString('base64');
 
+// your own wake word: plain lower-case words, at most four, never anything PowerShell could read as code
+function cleanWake(w){ const s = String(w || '').toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 4).join(' ').slice(0, 30); return s.replace(/ /g, '').length >= 3 && s !== 'hey wave' && s !== 'okay wave' ? s : ''; }
 // what can be said: plain words only, one per line, and not too many
 function cleanPhrases(list){
   const out = new Set();
@@ -133,9 +153,9 @@ class Voice {
   }
   available() { return this.platform === 'win32'; }
   file(name, list) { fs.mkdirSync(this.dir, { recursive: true }); const f = path.join(this.dir, name); fs.writeFileSync(f, cleanPhrases(list).join('\n'), 'utf8'); return f; }
-  run(mode, phrasesFile, { secs = 7, t, tw, wait } = {}) {
+  run(mode, phrasesFile, { secs = 7, t, tw, wait, wake } = {}) {
     return this.spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', encoded()],
-      { windowsHide: true, env: { ...process.env, WAVE_PHRASES: phrasesFile, WAVE_MODE: mode, WAVE_SECS: String(secs), WAVE_T: String(t), WAVE_TW: String(tw), WAVE_WAIT: String(wait || 10), WAVE_PID: String(this.pid) } });
+      { windowsHide: true, env: { ...process.env, WAVE_PHRASES: phrasesFile, WAVE_MODE: mode, WAVE_SECS: String(secs), WAVE_T: String(t), WAVE_TW: String(tw), WAVE_WAIT: String(wait || 10), WAVE_WAKE: cleanWake(wake), WAVE_PID: String(this.pid) } });
   }
   // lines of JSON from the script
   lines(proc, onMsg) {
@@ -161,14 +181,15 @@ class Voice {
   // "Hey Wave": keeps listening. onArmed = the microphone is open and it is listening for its name; onWake = it heard
   // "hey wave" and is waiting for the command; onHeard = a command, word for word; onGuess = something else was said
   // after the wake word; onMiss = nothing (clear enough) followed; onError = no microphone / no recognizer / it stopped.
-  wake(on, phrases, { level, wait, onHeard, onWake, onMiss, onGuess, onArmed, onError } = {}) {
+  wake(on, phrases, { level, wait, wakeWord, onHeard, onWake, onMiss, onGuess, onArmed, onError } = {}) {
     if (this.wakeProc) { try { this.wakeProc.kill(); } catch (e) {} this.wakeProc = null; }
     if (!on || !this.available()) return false;
     const L = levelOf(level); let proc;
-    try { proc = this.run('wake', this.file('voice-wake.txt', phrases), { t: L.t, tw: L.tw, wait: Math.max(4, Math.min(20, +wait || 10)) }); } catch (e) { return false; }
+    try { proc = this.run('wake', this.file('voice-wake.txt', phrases), { t: L.t, tw: L.tw, wait: Math.max(4, Math.min(20, +wait || 10)), wake: wakeWord }); } catch (e) { return false; }
+    const own = cleanWake(wakeWord);
     this.wakeProc = proc;
     this.lines(proc, m => {
-      if (m.text) { if (onHeard) onHeard(String(m.text).replace(/^(hey|okay) wave\s*/i, '')); }
+      if (m.text) { let t = String(m.text).replace(/^(hey|okay) wave\s*/i, ''); if (own && t.toLowerCase().startsWith(own + ' ')) t = t.slice(own.length + 1); if (onHeard) onHeard(t); }
       else if (m.guess) { if (onGuess) onGuess(String(m.guess).slice(0, 200)); }
       else if (m.wake) { if (onWake) onWake(); }
       else if (m.miss) { if (onMiss) onMiss(); }
@@ -183,4 +204,4 @@ class Voice {
   stop() { for (const p of [this.once, this.wakeProc]) { try { p && p.kill(); } catch (e) {} } this.once = this.wakeProc = null; }
 }
 
-module.exports = { Voice, cleanPhrases, SCRIPT, LEVELS };
+module.exports = { Voice, cleanPhrases, cleanWake, SCRIPT, LEVELS };

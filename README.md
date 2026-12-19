@@ -263,3 +263,37 @@ When the link is pasted into Discord, iMessage and so on, the preview shows **Wa
 **Smaller fixes:** no volume warning when Wave opens with the volume already past 100; the X in the Settings search has no box; coming back from the cleared screen (H) is instant instead of everything settling; the pin and heart on a playlist card sit together and are bigger; `@nightmare` shows "member since September 2026".
 
 **Not built, on purpose:** turning a YouTube link or a Spotify playlist into audio files (it needs a server, and it means copying from those services); songs following an account to another device (the files would have to be stored on a server); "AI" lyrics on the device.
+
+## Build 51
+
+**Studio, remade.** It now works like a video editor's timeline, kept as simple as it can be:
+- Your song lies on a track as a **clip**. Tap (or click) a clip to select it; tap anywhere on the timeline to move the **white line**.
+- **Split** cuts the clip at the white line. **Delete** removes the selected clip (the rest closes up). **Duplicate** copies it. Drag the white ends of a selected clip to shorten it.
+- **Volume**, **Fade** and **Speed** change the selected clip — and you see it on the clip itself: the wave gets taller or shorter, a fade is drawn as a slope with a shaded corner, and the clip gets shorter or longer with its speed.
+- **Add a song** lays a second song underneath — a mashup. Drag it to where it should start; *Match the song's tempo* (in Speed) brings it to the same beats a minute.
+- **Voice-over** records your voice over the song (the song plays while you talk; headphones keep it out of the recording). On Android this needs the newest app.
+- **Snap to beat** finds the song's beat; the white line, cuts and clips then jump onto the beats.
+- **Sound** has bass, treble and reverb for the whole song. The quick-sound presets are gone.
+- **Save as a new song** writes everything into one new song. Your originals are never changed.
+- Keys: Space play/pause · S split · Delete · Ctrl+Z / Ctrl+Y · ← → move the line · + − zoom.
+
+**Cosmic** — a new theme: space painted by Wave (violet and pink clouds, a ringed planet, a river of cream-coloured light) with a Home of its own — what is playing sits on a planet, your playlists are planets in a row, songs are capsules.
+
+**Playlists and the player**
+- On a phone the playlist page shows *Play, Shuffle, Add songs* and **More** — everything else is in More, so your songs start higher up.
+- **Shuffle** has three steps on one button: off → shuffle → **smart shuffle** (the same artist never comes twice in a row) → off.
+- **Playback options** (in a playlist): its own **crossfade**, and **Resume each playlist where I left off**.
+- **Speed & pitch** (playlist, or the sliders button on the bar) now also has **Mono audio** and **Skip silent parts**.
+- The queue has a small play button on every song: **30 seconds** of it, so you know what it is before you add it anywhere.
+- Car mode left the bar (it is in the playlist); the bar is a bit wider on a computer, and hovering a button says what it is.
+
+**Settings**
+- **App lock** (Settings → Account → App lock): a 4 to 8 digit PIN before Wave shows anything. Forgot it? Log out and sign in with your password.
+- **Your own wake word** (Wave Assistant, computer app 1.6.11): Wave listens for it as well as "Hey Wave".
+- The assistant no longer talks back: it does what you asked and shows a short line.
+- **Background sound** moved to Settings → Background and only plays a sound you choose yourself.
+- **Make a theme** can now carry its own background picture, and has many more options (colours for the black hole, what falls and lyrics; see-through buttons and text; the black hole and stars; what falls; song list spacing…).
+- OG now has the same organised settings as the other themes: categories on the left, one section at a time.
+- **Wave Recap** is for everyone. An early look only opens close to the date (the last week of a month; from 15 December for the year).
+- **Auto-import** only takes songs you put straight into the folder (not what is in folders inside it), and checks every few seconds.
+- Home shows the version on one line ("You are on release 1.0") instead of the long list.
