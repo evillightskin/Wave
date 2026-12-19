@@ -1844,7 +1844,7 @@ html.car-on #pbar,html.car-on .nav{visibility:hidden}
 /* ===== build 51 ===== */
 .pbar .pb-ctl .pb-side{overflow:visible}
 .pbar .pb-8d{white-space:nowrap}.pbar .pb-ab{width:auto;min-width:34px;padding:0 4px}
-@media (min-width:900px){html.th-glass:not(.th-rows) .pbar,html.th-glass:not(.th-rows) .selbar{width:min(1160px,calc(100% - 28px))}html.th-blood .pbar,html.th-ocean .pbar,html.th-blood .selbar,html.th-ocean .selbar,html.th-cosmic .selbar{width:min(1240px,calc(100% - 28px))}}
+@media (min-width:900px){html.th-glass:not(.th-rows) .pbar,html.th-glass:not(.th-rows) .selbar{width:min(1160px,calc(100% - 28px))}html.th-blood .pbar,html.th-ocean .pbar,html.th-blood .selbar,html.th-ocean .selbar{width:min(1240px,calc(100% - 28px))}}
 html.th-ocean .pl-actions .btn:not(.primary),html.th-ocean #plNow .pill{background:color-mix(in srgb,var(--bg) 82%,transparent)!important;border-color:color-mix(in srgb,var(--text) 18%,transparent)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 html.th-ocean .oc-list,html.th-ocean .oc-picks{background:color-mix(in srgb,var(--bg) 54%,transparent);border:1px solid color-mix(in srgb,var(--text) 8%,transparent);border-radius:18px;padding:4px 12px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .avatar,.pc-av,.cm-row-p .av,.cm-mebtn .av,.rc-me .rc-av,.acct .avatar,html[class] .topbar .avatar{border:0!important;box-shadow:none!important;outline:0!important}
@@ -1982,82 +1982,6 @@ html.set-og #setNav .gs-support .gs-item:hover{background:var(--accent);filter:b
 .st2-hint{margin:0;text-align:center;font-size:13px;color:var(--muted);min-height:18px}
 .st2-mq{margin:4px 0 10px}.st2-mlist{max-height:46vh;overflow-y:auto}
 @media (max-width:700px){.st2{padding:4px 0 12px;gap:10px}.st2-tool{min-width:62px!important;padding:0 6px}.st2-save span{display:none}.st2-trans{grid-template-columns:1fr auto;grid-template-areas:"time zoom" "pp pp"}.st2-time{grid-area:time;font-size:15px}.st2-zoom{grid-area:zoom}.st2-pp{grid-area:pp;justify-content:center}.st2-chip span{display:none}.st2-chip{padding:0 10px}.st2-tool{min-width:68px;height:56px}.st2-body{padding:10px}.st2-name{font-size:15px}}
-/* ============ Cosmic (build 51): the rows family over painted space, with a layout of its own ============ */
-html.th-cosmic{--co-font:"Chalkboard SE","Comic Neue","Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS",ui-rounded,system-ui,sans-serif;--co-cream:#ffe9c4}
-html.th-cosmic .glass{background:linear-gradient(160deg,color-mix(in srgb,var(--accent2) 22%,transparent),color-mix(in srgb,var(--bg) 62%,transparent) 55%);border-color:color-mix(in srgb,var(--text) 14%,transparent);box-shadow:0 18px 50px -28px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-html.th-cosmic .hb[data-hb="greet"] .greet{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-height:0;padding-top:clamp(6px,2vh,20px);padding-bottom:4px}
-html.th-cosmic .gh-np,html.th-cosmic .gh-stack{display:none}
-html.th-cosmic #dateLine{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--co-cream)}
-html.th-cosmic #greetH{margin-top:10px;font-family:var(--co-font);font-size:clamp(32px,4.2vw,58px);font-weight:800;letter-spacing:.02em;line-height:1.08;text-transform:uppercase;transform:rotate(-1.2deg);transform-origin:left center}
-html.th-cosmic #greetWord,html.th-cosmic #greetSep{-webkit-text-fill-color:var(--co-cream);color:var(--co-cream);background:none}
-html.th-cosmic #greetName{-webkit-text-fill-color:var(--accent);color:var(--accent);background:none}
-html.th-cosmic #greetH,html.th-cosmic #dateLine,html.th-cosmic .gh-sub,html.th-cosmic .co-h{text-shadow:0 3px 0 rgba(40,8,80,.55),0 6px 22px rgba(20,2,50,.7)}
-html.th-cosmic .gh-sub{margin-top:12px;font-size:14px;font-weight:600;letter-spacing:.04em;color:color-mix(in srgb,var(--text) 72%,transparent)}
-html.th-cosmic .g-hero{display:block;max-width:none;width:100%;margin-top:18px}.co-hero{width:100%}
-html.th-glass.th-cosmic:not(.th-sak) .hb[data-hb="greet"] .greet{padding-right:clamp(18px,2.4vw,32px)}
-html.th-cosmic .co-h,html.th-cosmic .g-row-h h2{font-family:var(--co-font);font-size:clamp(17px,1.5vw,21px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--co-cream);margin:0}
-html.th-cosmic .co-h::before,html.th-cosmic .g-row-h h2::before{content:"✦";margin-right:10px;color:var(--accent);font-family:system-ui,sans-serif}
-html.th-cosmic .btn.primary{color:#2a0b4d;background:linear-gradient(180deg,#fff6e6,var(--co-cream));border:0;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 70%,#40106a),0 10px 24px -10px rgba(0,0,0,.6);font-weight:800}
-html.th-cosmic .btn.primary:active{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 70%,#40106a)}
-html.th-cosmic .btn.ghost{border-color:color-mix(in srgb,var(--co-cream) 45%,transparent);background:color-mix(in srgb,var(--bg) 46%,transparent);color:var(--text)}
-html.th-cosmic .btn{border-radius:999px}
-.co-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:stretch}
-.co-now{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);padding:clamp(16px,2vw,26px);border-radius:calc(34px*var(--rk));min-width:0}
-.co-orb{position:relative;flex:none;width:clamp(120px,13vw,176px);aspect-ratio:1;display:grid;place-items:center}
-.co-orb[role=button]{cursor:pointer}
-.co-disc{position:relative;z-index:1;width:74%;height:74%;border-radius:50%!important;overflow:hidden;display:grid;place-items:center;font-size:44px;font-weight:800;color:#fff;border:3px solid var(--co-cream);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent),0 14px 40px -10px rgba(0,0,0,.7)}
-.co-disc img{width:100%;height:100%;object-fit:cover;display:block}
-.co-disc .eqm{display:none}
-.co-orb.none .co-disc{background:linear-gradient(140deg,var(--accent2),var(--accent));color:#fff}
-.co-ring{position:absolute;inset:-2% -14%;border-radius:50%;border:3px solid color-mix(in srgb,var(--co-cream) 85%,transparent);border-left-color:transparent;border-right-color:color-mix(in srgb,var(--accent) 80%,transparent);transform:rotate(-18deg) scaleY(.34);pointer-events:none}
-.co-ring.r2{inset:6% -6%;border-width:2px;opacity:.55;z-index:2;border-top-color:transparent;border-right-color:transparent}
-.co-moon{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--accent));box-shadow:0 0 12px var(--accent);transform:rotate(0deg) translateX(calc(clamp(120px,13vw,176px)*.56)) ;z-index:3}
-.co-orb.spin .co-moon{animation:coOrbit 7s linear infinite}
-@keyframes coOrbit{from{transform:rotate(0deg) translateX(calc(clamp(120px,13vw,176px)*.56))}to{transform:rotate(360deg) translateX(calc(clamp(120px,13vw,176px)*.56))}}
-html.reduce-motion .co-orb.spin .co-moon{animation:none}
-.co-info{display:grid;gap:4px;min-width:0;flex:1}
-.co-kick{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.co-t{font-size:clamp(20px,2.1vw,30px);font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.co-a{font-size:15px;color:color-mix(in srgb,var(--text) 72%,transparent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.co-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.co-go .btn{height:42px;padding:0 20px;max-width:100%}.co-go .gh-pl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:16ch}
-.co-side{display:grid;gap:12px;align-content:start;min-width:0}
-.co-caps,.co-list{display:grid;gap:10px}
-.co-cap{display:flex;align-items:center;gap:12px;min-height:60px;padding:7px 16px 7px 7px;border-radius:999px;cursor:pointer;min-width:0;background:color-mix(in srgb,var(--bg) 52%,transparent);border:1px solid color-mix(in srgb,var(--text) 13%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .15s,border-color .15s}
-.co-cap:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--accent) 70%,transparent)}
-.co-th{flex:none;width:46px;height:46px;border-radius:50%!important;overflow:hidden;display:grid;place-items:center;font-weight:800;color:#fff;border:2px solid color-mix(in srgb,var(--co-cream) 70%,transparent)}
-.co-th img{width:100%;height:100%;object-fit:cover;display:block}.co-th .eqm{display:none}
-.co-cap .meta{flex:1;min-width:0;display:grid}.co-cap .meta b{font-size:14.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.co-cap .meta small{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.co-cap .dur{flex:none;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.co-cap .co-pl{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--co-cream,#ffe9c4);color:#2a0b4d}
-.co-row{margin-top:26px}
-.co-scroll{display:flex;gap:clamp(14px,1.6vw,24px);overflow-x:auto;padding:14px 4px 10px;scrollbar-width:none}
-.co-scroll::-webkit-scrollbar{display:none}
-.co-pla{flex:none;width:clamp(104px,9.5vw,136px);display:grid;justify-items:center;gap:4px;text-align:center;cursor:pointer}
-.co-globe{width:100%;aspect-ratio:1;border-radius:50%!important;overflow:hidden;display:grid;place-items:center;color:#fff;border:3px solid color-mix(in srgb,var(--co-cream,#ffe9c4) 80%,transparent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent2) 30%,transparent),0 16px 36px -16px rgba(0,0,0,.8);transition:transform .2s,box-shadow .2s;margin-bottom:8px}
-.co-globe img,.co-globe video{width:100%;height:100%;object-fit:cover;display:block}
-.co-pla:hover .co-globe{transform:translateY(-5px) rotate(-3deg);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 60%,transparent),0 22px 40px -16px rgba(0,0,0,.8)}
-.co-pla b{font-size:14px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.co-pla small{font-size:12px;color:var(--muted)}
-.co-new .co-globe{background:color-mix(in srgb,var(--bg) 50%,transparent);border-style:dashed;color:var(--co-cream,#ffe9c4)}
-.co-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-html.th-cosmic #qPanel{border-radius:calc(30px*var(--rk))}
-html.th-cosmic .s-empty{color:color-mix(in srgb,var(--text) 70%,transparent)}
-@media (min-width:900px){
-  html.th-cosmic .nav{background:color-mix(in srgb,var(--bg) 30%,transparent);border-right-color:transparent}
-  html.th-cosmic .nav button{border-radius:50%}
-  html.th-cosmic .nav button.on{background:var(--co-cream);color:#2a0b4d;border-color:transparent;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 45%,transparent)}
-  html.th-cosmic .pbar{width:min(1240px,calc(100% - 28px));border-radius:999px;padding-left:22px;padding-right:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent2) 26%,transparent),color-mix(in srgb,var(--bg) 78%,transparent));border-color:color-mix(in srgb,var(--co-cream) 30%,transparent)}
-  html.th-cosmic .pb-who .qicon{border-radius:50%}
-}
-@media (max-width:899px){.co-hero{grid-template-columns:minmax(0,1fr)}.co-two{grid-template-columns:minmax(0,1fr);gap:0}html.th-cosmic .nav{background:color-mix(in srgb,var(--bg) 84%,transparent)}html.th-cosmic .pbar{background:color-mix(in srgb,var(--bg) 84%,transparent)}}
-@media (max-width:600px){html.th-cosmic #dateLine{font-size:11.5px;letter-spacing:.08em}html.th-cosmic #greetH{font-size:clamp(27px,8.2vw,38px)}.co-info{min-width:0}.co-go .btn.ghost{display:none}.co-now{flex-direction:row;gap:14px;padding:14px;border-radius:26px}.co-orb{width:98px}.co-moon{transform:rotate(0deg) translateX(55px)}@keyframes coOrbit{from{transform:rotate(0deg) translateX(55px)}to{transform:rotate(360deg) translateX(55px)}}.co-t{font-size:18px}.co-go .btn{height:38px;padding:0 14px}.co-pla{width:92px}.co-cap{min-height:56px}}
-.th-prev.cosmic{background:radial-gradient(circle at 30% 80%,rgba(255,155,214,.28),transparent 55%),linear-gradient(160deg,#170a33,#2c1157 60%,#3a1560)}
-.th-prev.cosmic i{background:rgba(255,255,255,.14)}
-.th-prev.cosmic .a{left:5%;top:30%;width:5%;height:9%;border-radius:50%;background:#ffe9c4}
-.th-prev.cosmic .g{left:13%;top:18%;width:22%;height:5%;background:#ffe9c4}
-.th-prev.cosmic .b{left:13%;top:30%;width:34%;height:22%;border-radius:10px;background:rgba(255,255,255,.16)}
-.th-prev.cosmic .c,.th-prev.cosmic .d,.th-prev.cosmic .e{top:62%;width:9%;height:16%;border-radius:50%;background:linear-gradient(140deg,#8a5cff,#ff9bd6)}
-.th-prev.cosmic .c{left:13%}.th-prev.cosmic .d{left:25%}.th-prev.cosmic .e{left:37%}
-.th-prev.cosmic .f{left:20%;right:20%;bottom:5%;height:8%;border-radius:8px;background:rgba(23,10,51,.8);border:1px solid rgba(255,233,196,.4)}
 </style>
 <script>
 /* Runs before the page is drawn: on iPhone/iPad home-screen apps, stretch the page to the real screen right away
@@ -2686,8 +2610,8 @@ const KEY_ACTIONS = [
 ];
 const SPECIAL_KEYS = ['panic', 'panicMute', 'widget', 'widgetHide'];   // these work with no song on, during a video, and (desktop app) even when Wave is hidden
 const DEFAULT_KEYS = Object.fromEntries(KEY_ACTIONS.map(([k, , d]) => [k, d]));
-// Build 53, for now: the Studio is switched off for everyone (the tab is gone and nothing opens it), and Cosmic has no painted background (its layout stays).
-const STUDIO_OFF = true, COSMIC_BG = false;
+// For now the Studio is switched off for everyone: the tab is gone and nothing opens it.
+const STUDIO_OFF = true;
 const DEFAULTS = {
   v: 9,
   accent: '#5ee7ff', accent2: '#7b5cff', btnColor: '', bgColor: '#01020a', autoText: true, textColor: '#eef2ff',
@@ -2736,7 +2660,13 @@ function loadSettings(){
   if (['trail', 'comet', 'glow'].includes(st.cursorFx)) st.cursorFx = 'sparkle';   // those effects were removed
   if (st.theme === 'amb') st.theme = 'glass'; delete st.ambBlur; delete st.ambDim;
   if (st.theme === 'snow') st.theme = 'obsidian';   // (Snowfall became Obsidian)
-  if (st.theme && !['og', 'glass', 'obsidian', 'sakura', 'blood', 'ocean', 'cosmic'].includes(st.theme)) st.theme = 'og';   // never a look that doesn't exist
+  if (st.theme === 'cosmic') {   // (build 54: Cosmic was taken out — back to OG and its colours; a theme you made on it keeps your colours on Glass)
+    st.theme = st.myTheme ? 'glass' : 'og';
+    if (!st.myTheme) Object.assign(st, { accent: '#5ee7ff', accent2: '#7b5cff', btnColor: '', bgColor: '#01020a', autoText: true, textColor: '#eef2ff', grayCovers: false }, (st.looks && st.looks.og) || {}); }
+  if (st.looks && st.looks.cosmic) delete st.looks.cosmic;
+  if (Array.isArray(st.myThemes)) st.myThemes.forEach(t => { if (t && t.look && t.look.theme === 'cosmic') t.look.theme = 'glass'; });
+  if (st.myPrev && st.myPrev.theme === 'cosmic') st.myPrev.theme = 'og';
+  if (st.theme && !['og', 'glass', 'obsidian', 'sakura', 'blood', 'ocean'].includes(st.theme)) st.theme = 'og';   // never a look that doesn't exist
   if (st.fallFx === 'petals') st.fallFx = 'theme';   // (petals were taken out)
   if (!st.lyr49) { st.lyrOnline = true; st.lyr49 = true; }   // build 49: looking lyrics up online is on unless you switch it off (it was off before)
   st.assistTalk = false;   // build 51: Wave does what you ask and shows a short line — it no longer speaks
@@ -2979,7 +2909,6 @@ const BH = (() => {
     if (isSak() && !site) { Sak.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }   // (Sakura: the night garden — or your own picture — with blossom on the wind)
     if (isBlood() && !site) { Blood.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }
     if (isOcean() && !site) { Ocean.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }
-    if (isCosmic() && !site) { if (COSMIC_BG) Cosmic.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }   // (Cosmic: a ringed planet and a river of cream-coloured light — or your own picture)   // (Ocean: the coast by day and by night — or your own picture)   // (Blood Moon: the red moon over the grass — or your own picture — with red leaves on the wind)
     if (bgOn || !st.bhOn || !pos.ready) { if (st.particles) particles(SP); if (!site) Fall.draw(ctx, W, H, dt, st); return; }
 
     if (!st.bhInteractive || clock - ptr.moved > 180) { ptr.tx = .5 + .18 * Math.sin(clock * .004); ptr.ty = .5 + .14 * Math.cos(clock * .003); }
@@ -4445,7 +4374,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 53;
+const APP_VERSION = 1, BUILD = 54;
 const PC_VERSION = '1.0';   // what Wave calls the computer app. It stays 1.0 until it is deliberately changed here (the number the updater compares is separate and never shown)
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
@@ -6373,8 +6302,7 @@ function isObs(){ return !!(typeof S !== 'undefined' && S.settings && S.settings
 function isSak(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'sakura' && !DEMO); }
 function isBlood(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'blood' && !DEMO); }
 function isOcean(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'ocean' && !DEMO); }
-function isCosmic(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'cosmic' && !DEMO); }
-function hasRows(){ return isObs() || isSak() || isBlood() || isOcean() || isCosmic(); }   // (the themes with the picture rows on Home)
+function hasRows(){ return isObs() || isSak() || isBlood() || isOcean(); }   // (the themes with the picture rows on Home)
 
 /* ----- The falling effect (Settings → Falling effect): snow, rain, stars, petals, hearts or your own picture, drifting down
    over the background. Obsidian has soft snow unless you pick something else. ----- */
@@ -6426,87 +6354,6 @@ const Obs = (() => {
   return { draw, reset(){ key = ''; }, check(){ chk = 1e9; } };
 })();
 
-/* ----- Cosmic: deep space painted by Wave itself — violet and pink clouds, a ringed planet, small moons, and a
-   cream-coloured river of light flowing past them. The still part is painted once per window size and colour;
-   only the sparkles, the drifting specks on the river and the odd shooting star move. ----- */
-const Cosmic = (() => {
-  let key = '', layer = null, tw = [], specks = [], path = null, shoot = null, nextShoot = 6, clock = 0, PL = null;
-  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
-  const hex = (h, d) => { const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '')); const v = m ? m[1] : d; return [parseInt(v.slice(0, 2), 16), parseInt(v.slice(2, 4), 16), parseInt(v.slice(4, 6), 16)]; };
-  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-  const css = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-  function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  // the river: one smooth curve from the lower left up to the right, passing behind the planet
-  function river(W, H){ const P = W >= H * 1.05 ? [[-.08 * W, .9 * H], [.2 * W, .72 * H], [.42 * W, .78 * H], [.62 * W, .52 * H], [.82 * W, .3 * H], [1.1 * W, .22 * H]] : [[-.12 * W, .8 * H], [.22 * W, .7 * H], [.52 * W, .6 * H], [.8 * W, .42 * H], [1.14 * W, .34 * H]], pts = [];
-    for (let i = 0; i < P.length - 1; i++) { const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)]; for (let k = 0; k < 24; k++) { const t = k / 24, t2 = t * t, t3 = t2 * t;
-        pts.push([.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3), .5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)]); } }
-    pts.push(P[P.length - 1]); return pts; }
-  const at = (pts, u) => { const f = Math.max(0, Math.min(.9999, u)) * (pts.length - 1), i = Math.floor(f), t = f - i, a = pts[i], b = pts[i + 1]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, Math.atan2(b[1] - a[1], b[0] - a[0])]; };
-  function star4(g, x, y, r, a){ g.globalAlpha = a; g.beginPath(); g.moveTo(x, y - r); g.quadraticCurveTo(x + r * .16, y - r * .16, x + r, y); g.quadraticCurveTo(x + r * .16, y + r * .16, x, y + r); g.quadraticCurveTo(x - r * .16, y + r * .16, x - r, y); g.quadraticCurveTo(x - r * .16, y - r * .16, x, y - r); g.fill(); }
-  function planet(g, cx, cy, R, tilt, cols, ringCols, seed){
-    const rnd = rng(seed), rx = R * 2.05, ry = R * .56;
-    const ring = front => { g.save(); g.translate(cx, cy); g.rotate(tilt); g.beginPath(); if (front) g.rect(-rx * 1.2, 0, rx * 2.4, ry * 1.4); else g.rect(-rx * 1.2, -ry * 1.4, rx * 2.4, ry * 1.4); g.clip();
-      for (let k = 0; k < 7; k++) { const f = 1 - k * .085, c = ringCols[k % ringCols.length]; g.beginPath(); g.ellipse(0, 0, rx * f, ry * f, 0, 0, 6.2832); g.strokeStyle = css(c, k === 3 ? .22 : .8 - k * .06); g.lineWidth = Math.max(1, R * (k === 3 ? .03 : .07)); g.stroke(); }
-      g.restore(); };
-    ring(false);
-    g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.clip();
-    const base = g.createLinearGradient(cx, cy - R, cx, cy + R); cols.forEach((c, i) => base.addColorStop(i / (cols.length - 1), css(c))); g.fillStyle = base; g.fillRect(cx - R, cy - R, R * 2, R * 2);
-    g.translate(cx, cy); g.rotate(tilt);   // soft bands that follow the tilt of the ring
-    for (let i = 0; i < 9; i++) { const y = -R + (i + .5) / 9 * 2 * R + (rnd() - .5) * R * .08, h = R * (.07 + rnd() * .1), c = cols[Math.floor(rnd() * cols.length)]; g.fillStyle = css(mix(c, [255, 255, 255], rnd() * .25), .32 + rnd() * .22); g.beginPath(); g.ellipse((rnd() - .5) * R * .3, y, R * 1.3, h, 0, 0, 6.2832); g.fill(); }
-    g.restore();
-    g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.clip();   // the side away from the light, and a bright rim
-    const sh = g.createRadialGradient(cx - R * .5, cy - R * .55, R * .15, cx, cy, R * 1.25); sh.addColorStop(0, 'rgba(255,255,255,.22)'); sh.addColorStop(.45, 'rgba(255,255,255,0)'); sh.addColorStop(.8, 'rgba(30,6,60,.42)'); sh.addColorStop(1, 'rgba(20,4,44,.78)'); g.fillStyle = sh; g.fillRect(cx - R, cy - R, R * 2, R * 2); g.restore();
-    const gl = g.createRadialGradient(cx, cy, R * .96, cx, cy, R * 1.5); gl.addColorStop(0, css(cols[0], .26)); gl.addColorStop(1, css(cols[0], 0)); g.globalCompositeOperation = 'lighter'; g.fillStyle = gl; g.beginPath(); g.arc(cx, cy, R * 1.5, 0, 6.2832); g.fill(); g.globalCompositeOperation = 'source-over';
-    ring(true);
-  }
-  function moon(g, cx, cy, R, c1, c2, seed){ const rnd = rng(seed); g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.clip(); const b = g.createRadialGradient(cx - R * .4, cy - R * .45, R * .1, cx, cy, R * 1.15); b.addColorStop(0, css(c1)); b.addColorStop(1, css(c2)); g.fillStyle = b; g.fillRect(cx - R, cy - R, R * 2, R * 2);
-    for (let i = 0; i < 6; i++) { const a = rnd() * 6.28, d = rnd() * R * .72, r = R * (.07 + rnd() * .13); g.fillStyle = css(c2, .5); g.beginPath(); g.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, r, 0, 6.2832); g.fill(); g.fillStyle = css(c1, .35); g.beginPath(); g.arc(cx + Math.cos(a) * d + r * .18, cy + Math.sin(a) * d + r * .2, r * .72, 0, 6.2832); g.fill(); }
-    const sh = g.createRadialGradient(cx - R * .45, cy - R * .5, R * .2, cx, cy, R * 1.2); sh.addColorStop(.5, 'rgba(20,4,44,0)'); sh.addColorStop(1, 'rgba(20,4,44,.7)'); g.fillStyle = sh; g.fillRect(cx - R, cy - R, R * 2, R * 2); g.restore(); }
-  function build(W, H, st){
-    const bg = hex(st.bgColor, '170a33'), ac = hex(st.accent, 'ff8fd0'), ac2 = hex(st.accent2, '8a5cff'), cream = [255, 241, 214], rnd = rng(0xC05), m = Math.min(W, H), wide = W >= H * 1.05;
-    const c = mk(W, H), g = c.getContext('2d');
-    const sky = g.createLinearGradient(0, 0, W * .25, H); sky.addColorStop(0, css(mix(bg, [0, 0, 0], .35))); sky.addColorStop(.5, css(mix(bg, ac2, .22))); sky.addColorStop(1, css(mix(mix(bg, ac, .3), [40, 6, 60], .3))); g.fillStyle = sky; g.fillRect(0, 0, W, H);
-    // clouds of light: big soft blobs, then wisps along two bands
-    g.globalCompositeOperation = 'lighter';
-    const blob = (x, y, r, col, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, css(col, a)); q.addColorStop(.5, css(col, a * .4)); q.addColorStop(1, css(col, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
-    blob(W * .78, H * .3, m * .75, mix(ac, ac2, .35), .3); blob(W * .16, H * .2, m * .6, ac2, .26); blob(W * .5, H * .95, m * .8, mix(ac, [255, 120, 90], .3), .2); blob(W * .96, H * .86, m * .55, mix(ac2, [70, 150, 255], .5), .2);
-    for (let i = 0; i < 150; i++) { const band = i % 2, u = rnd(), x = band ? W * (u * 1.1 - .05) : W * (.1 + u * .9), y = band ? H * (.86 - u * .52 + (rnd() - .5) * .3) : H * (.12 + u * .3 + (rnd() - .5) * .28); blob(x, y, m * (.05 + rnd() * .13), mix(band ? ac : ac2, [255, 255, 255], rnd() * .25), .05 + rnd() * .06); }
-    g.globalCompositeOperation = 'source-over';
-    // far stars
-    g.fillStyle = '#fff'; for (let i = 0; i < Math.round(W * H / 2600); i++) { const r = rnd() < .9 ? .5 + rnd() * .7 : 1 + rnd() * .9; g.globalAlpha = .25 + rnd() * .6; g.beginPath(); g.arc(rnd() * W, rnd() * H, r, 0, 6.2832); g.fill(); } g.globalAlpha = 1;
-    // the river of cream-coloured light
-    path = river(W, H); g.lineCap = 'round'; g.lineJoin = 'round';
-    const line = (w, col, a) => { g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); path.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); };
-    const soft = (w, col, a) => { const N = 28; for (let k = 0; k < N; k++) { const f = k / (N - 1); line(w * (.12 + f * .88), col, a / N * (1.7 - f * 1.4)); } g.globalAlpha = 1; };   // (a glow built from stacked strokes: no canvas filter needed)
-    g.globalCompositeOperation = 'lighter'; soft(m * .42, css(mix(ac, cream, .5)), .2); g.globalCompositeOperation = 'source-over';
-    soft(m * .2, css(mix(cream, ac, .18)), .5); soft(m * .11, css(cream), .75); soft(m * .045, css([255, 252, 244]), .9);
-    for (let i = 0; i < 260; i++) { const p = at(path, rnd()), off = (rnd() - .5) * m * .2, x = p[0] - Math.sin(p[2]) * off, y = p[1] + Math.cos(p[2]) * off; g.fillStyle = css(mix(cream, ac, rnd() * .5), .35 + rnd() * .5); g.beginPath(); g.arc(x, y, .6 + rnd() * 1.5, 0, 6.2832); g.fill(); }
-    // the planets: one big ringed one, a blue-green moon, a small pink world
-    PL = wide ? { x: W * .8, y: H * .34, R: m * .15 } : { x: W * .72, y: H * .2, R: m * .16 };
-    planet(g, PL.x, PL.y, PL.R, -.36, [[255, 214, 170], [255, 160, 150], [226, 110, 170], [150, 80, 190]], [cream, mix(cream, ac, .5), mix(ac, ac2, .4)], 0xA11);
-    moon(g, wide ? W * .945 : W * .86, wide ? H * .7 : H * .52, m * .046, [150, 232, 226], [48, 110, 160], 0xB22);
-    moon(g, wide ? W * .6 : W * .2, wide ? H * .085 : H * .46, m * .02, [255, 170, 210], [150, 60, 130], 0xC33);
-    // a few big sparkles, drawn once
-    g.fillStyle = '#fff'; for (let i = 0; i < 16; i++) star4(g, rnd() * W, rnd() * H * .9, 3 + rnd() * 6, .35 + rnd() * .4); g.globalAlpha = 1;
-    // the edges fall away into the dark, so words on top stay easy to read
-    const v = g.createRadialGradient(W / 2, H * .45, m * .35, W / 2, H * .5, Math.max(W, H) * .78); v.addColorStop(0, 'rgba(10,2,26,0)'); v.addColorStop(1, 'rgba(10,2,26,.6)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
-    layer = c;
-    const r2 = rng(0xD44); tw = Array.from({ length: Math.round(Math.min(90, W * H / 22000)) }, () => ({ x: r2() * W, y: r2() * H, r: 2 + r2() * 5, p: r2() * 6.28, s: .6 + r2() * 1.6 }));
-    specks = Array.from({ length: Math.round(Math.min(46, W / 30)) }, () => ({ u: r2(), o: (r2() - .5) * m * .13, v: .012 + r2() * .02, r: .8 + r2() * 1.6, a: .4 + r2() * .5 }));
-  }
-  function draw(ctx, W, H, dt, st, scene){
-    const k = [W, H, st.bgColor, st.accent, st.accent2].join('|'); if (k !== key || !layer) { key = k; build(W, H, st); }
-    clock += dt; const calm = !!st.reduceMotion, low = st.quality === 'low';
-    if (scene) ctx.drawImage(layer, 0, 0, W, H);
-    ctx.save(); ctx.fillStyle = '#fff';
-    const n = low ? Math.ceil(tw.length / 2) : tw.length; for (let i = 0; i < n; i++) { const s = tw[i], a = calm ? .5 : .5 + .5 * Math.sin(clock * s.s + s.p); star4(ctx, s.x, s.y, s.r * (.6 + .4 * a), (scene ? .15 : .1) + a * .6); }
-    if (scene && path && !low) { for (const s of specks) { if (!calm) { s.u += s.v * dt; if (s.u > 1) s.u -= 1; } const p = at(path, s.u); ctx.globalAlpha = s.a * (.5 + .5 * Math.sin(clock * 2 + s.u * 40)); ctx.fillStyle = '#fff6e2'; ctx.beginPath(); ctx.arc(p[0] - Math.sin(p[2]) * s.o, p[1] + Math.cos(p[2]) * s.o, s.r, 0, 6.2832); ctx.fill(); } }
-    if (scene && !calm && !low) { nextShoot -= dt; if (!shoot && nextShoot <= 0) { shoot = { x: W * (.2 + Math.random() * .6), y: H * (.04 + Math.random() * .25), t: 0, a: .5 + Math.random() * .4 }; nextShoot = 7 + Math.random() * 9; }
-      if (shoot) { shoot.t += dt; const L = Math.min(W, H) * .22, f = shoot.t / .9, x = shoot.x + Math.cos(shoot.a) * L * f * 1.6, y = shoot.y + Math.sin(shoot.a) * L * f * 1.6; if (f >= 1) shoot = null; else { const gr = ctx.createLinearGradient(x, y, x - Math.cos(shoot.a) * L, y - Math.sin(shoot.a) * L); gr.addColorStop(0, `rgba(255,255,255,${.9 * (1 - f)})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); ctx.globalAlpha = 1; ctx.strokeStyle = gr; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - Math.cos(shoot.a) * L, y - Math.sin(shoot.a) * L); ctx.stroke(); } } }
-    ctx.restore();
-  }
-  return { draw, reset(){ key = ''; }, get planet(){ return PL; }, get built(){ return !!layer; } };
-})();
 /* ----- Sakura: a night garden painted by Wave itself — a cherry tree in bloom, the moon, far mountains and a pagoda
    by a still lake — with blossom the wind carries off the tree. Nothing is a picture file: the sky follows your
    background colour and the blossom your accent. The tree is one tree: a trunk standing on the near bank, every bough
@@ -7514,7 +7361,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.ma
   addEventListener('resize', () => window.paintEdges());
 }
 /* ---------- Themes: OG (the original look), Glass, and Obsidian (Glass's layout in black and white) ---------- */
-const THEMES = [['og', 'OG'], ['glass', 'Glass'], ['obsidian', 'Obsidian'], ['sakura', 'Sakura'], ['blood', 'Blood Moon'], ['ocean', 'Ocean'], ['cosmic', 'Cosmic']];
+const THEMES = [['og', 'OG'], ['glass', 'Glass'], ['obsidian', 'Obsidian'], ['sakura', 'Sakura'], ['blood', 'Blood Moon'], ['ocean', 'Ocean']];
 // Picking a theme sets these colours (Settings → Appearance), and you can change any of them afterwards.
 // Your changes are kept for that theme: switch away and back, and they're still there.
 const LOOK_KEYS = ['accent', 'accent2', 'btnColor', 'bgColor', 'autoText', 'textColor', 'grayCovers'];
@@ -7523,8 +7370,7 @@ const THEME_LOOKS = { og: OG_LOOK, glass: OG_LOOK,
   obsidian: { accent: '#ececec', accent2: '#9a9a9a', btnColor: '#e6e6e6', bgColor: '#000000', autoText: false, textColor: '#f4f4f4', grayCovers: false },
   sakura: { accent: '#f4a9c4', accent2: '#b65a85', btnColor: '#f2a6c1', bgColor: '#0c0609', autoText: false, textColor: '#fbeff4', grayCovers: false },
   blood: { accent: '#d8333b', accent2: '#7a1218', btnColor: '#c4262e', bgColor: '#090304', autoText: false, textColor: '#f7ebe8', grayCovers: false },
-  ocean: { accent: '#35c8ff', accent2: '#1e6fff', btnColor: '#22b6f0', bgColor: '#03101f', autoText: false, textColor: '#eef7ff', grayCovers: false },
-  cosmic: { accent: '#ff9bd6', accent2: '#8a5cff', btnColor: '#ffe9c4', bgColor: '#170a33', autoText: false, textColor: '#fff6ff', grayCovers: false } };
+  ocean: { accent: '#35c8ff', accent2: '#1e6fff', btnColor: '#22b6f0', bgColor: '#03101f', autoText: false, textColor: '#eef7ff', grayCovers: false } };
 const lookOf = st => Object.fromEntries(LOOK_KEYS.map(k => [k, st[k]]));
 function pickTheme(t){
   const st = S.settings; if (!THEME_LOOKS[t]) return;
@@ -7535,7 +7381,7 @@ function pickTheme(t){
   saveSettings(); applySettings(); updateUndo(); renderGHome(); Player.render(true);
 }
 function resetThemeLook(){ const st = S.settings, t = st.theme || 'og'; Object.assign(st, THEME_LOOKS[t] || OG_LOOK); if (st.looks) delete st.looks[t]; saveSettings(); applySettings(); updateUndo(); renderGHome(); Player.render(true); }
-const isGlass = () => ['glass', 'obsidian', 'sakura', 'blood', 'ocean', 'cosmic'].includes(S.settings.theme) && !DEMO;
+const isGlass = () => ['glass', 'obsidian', 'sakura', 'blood', 'ocean'].includes(S.settings.theme) && !DEMO;
 const setPanes = () => (isGlass() || (S.settings.theme === 'og' && !window.__waveFlatSettings)) && !DEMO;   // (settings in categories; the flag is only for Wave's own older checks, which were written for OG's one long page)
 function applyTheme(){
   document.documentElement.classList.toggle('th-glass', isGlass());
@@ -7544,7 +7390,6 @@ function applyTheme(){
   document.documentElement.classList.toggle('th-sak', isSak());
   document.documentElement.classList.toggle('th-blood', isBlood());
   document.documentElement.classList.toggle('th-ocean', isOcean());
-  document.documentElement.classList.toggle('th-cosmic', isCosmic());
   document.documentElement.classList.toggle('th-rows', hasRows());
   document.documentElement.classList.toggle('gray-covers', !!S.settings.grayCovers);
   $$('.nav button[data-page]').forEach(b => { b.dataset.tip = b.querySelector('.tl')?.textContent || ''; });
@@ -7597,27 +7442,6 @@ document.addEventListener('click', e => {
 });
 { const pb = $('#pbar'), setH = () => document.documentElement.style.setProperty('--pbh', pb && !pb.hidden && pb.offsetHeight ? pb.offsetHeight + 10 + 'px' : '0px');
   if (pb && 'ResizeObserver' in window) new ResizeObserver(setH).observe(pb); }   // (the select bar sits just above the player bar)
-/* ----- Cosmic's Home: what is playing sits on a planet of its own; your playlists are planets in a row; songs are capsules ----- */
-function cosmicHero(){
-  const m0 = Player.cur(), on = !!m0 && Player.isPlaying(), jb = jumpBack(), m = m0 || (jb[0] && mediaById(jb[0].id)) || null, pls = sortedPls(), top = pls.find(p => p.songs.some(mediaById));
-  const most = Smart.songs('most'), kind = most.length >= 2 ? 'most' : 'recent', rot = (kind === 'most' ? most : Smart.songs('recent')).slice(0, 3);
-  const key = ['co', m && m.id, m && m.title, m && m.artist, m && m.icon ? m.icon.length : 0, on, !!m0, top && top.id, rot.map(x => x.id + x.title + (x.icon ? x.icon.length : 0)).join(), S.media.length, pls.length].join('|');
-  if (key === gHeroKey) return null;
-  const stat = [S.media.length ? plural(S.media.length, 'song') : 'No songs yet', pls.length ? plural(pls.length, 'playlist') : ''].filter(Boolean).join(' · ');
-  const orb = `<div class="co-orb${on ? ' spin' : ''}${m ? '' : ' none'}" ${m0 ? 'data-gh="big" role="button" tabindex="0" aria-label="Open big view"' : ''}><span class="co-ring"></span><span class="co-ring r2"></span>${m ? songIcon(m, 'co-disc') : `<span class="co-disc qicon">${ic('music', 44)}</span>`}<span class="co-moon"></span></div>`;
-  const info = m ? `<small class="co-kick">${m0 ? (on ? 'Now orbiting' : 'Paused in orbit') : 'Pick up where you left off'}</small><b class="co-t">${esc(m.title)}</b><span class="co-a">${esc(m.artist)}</span><div class="co-go">${m0 ? `<button class="btn primary" data-gh="toggle">${ic(on ? 'pause' : 'play', 17)}${on ? 'Pause' : 'Resume'}</button>` : `<button class="btn primary" data-sjump="${m.id}">${ic('play', 17)}Play</button>`}${top ? `<button class="btn ghost" data-gh="play" data-id="${top.id}">${ic('list', 16)}<span class="gh-pl">${esc(top.name)}</span></button>` : ''}</div>`
-    : `<small class="co-kick">Ready for lift-off</small><b class="co-t">Nothing playing yet</b><span class="co-a">${S.media.length ? 'Pick a song or a playlist below.' : 'Add some songs below to get started.'}</span>`;
-  const caps = rot.length ? `<div class="co-caps">${rot.map(x => `<div class="co-cap" data-smart-song="${x.id}" data-kind="${kind}" role="button" tabindex="0">${songIcon(x, 'co-th')}<span class="meta"><b>${esc(x.title)}</b><small>${esc(x.artist)}</small></span><span class="co-pl">${ic('play', 13)}</span></div>`).join('')}</div>` : '';
-  return { key, html: `<p class="gh-sub">${stat}</p><div class="co-hero"><div class="co-now glass">${orb}<div class="co-info">${info}</div></div>${caps ? `<div class="co-side"><h2 class="co-h">${kind === 'most' ? 'Most played' : 'Fresh in orbit'}</h2>${caps}</div>` : ''}</div>` };
-}
-function cosmicRows(){
-  const pls = sortedPls(), picks = wavePicks(), loved = Smart.songs('fav').slice(0, 8);
-  const pl = p => { const n = p.songs.filter(mediaById).length; return `<div class="co-pla" data-gopen="${p.id}" role="button" tabindex="0">${plIcon(p, 'co-globe')}<b>${esc(p.name)}</b><small>${plural(n, 'song')}</small></div>`; };
-  const cap = (m, attr) => `<div class="co-cap" ${attr} role="button" tabindex="0">${songIcon(m, 'co-th')}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist)}</small></span><span class="dur">${fmtDur(effLen(m))}</span></div>`;
-  return `<div class="g-row co-row"><div class="g-row-h"><h2 class="co-h">Your planets</h2></div><div class="co-scroll" data-drag>${pls.map(pl).join('')}<div class="co-pla co-new" data-gnew role="button" tabindex="0"><span class="co-globe">${ic('plus', 30)}</span><b>New playlist</b><small>Make one</small></div></div></div>
-    <div class="co-two"><div class="g-row co-row"><div class="g-row-h"><h2 class="co-h">Recently loved</h2></div>${loved.length ? `<div class="co-list">${loved.slice(0, 5).map(m => cap(m, `data-smart-song="${m.id}" data-kind="fav"`)).join('')}</div>` : '<p class="s-empty">Tap the heart on a song and it shows up here.</p>'}</div>
-    <div class="g-row co-row"><div class="g-row-h"><h2 class="co-h">Wave picks</h2></div>${picks.length ? `<div class="co-list">${picks.map(id => mediaById(id)).filter(Boolean).map(m => cap(m, `data-spick="${m.id}"`)).join('')}</div>` : '<p class="s-empty">Add a few songs and Wave picks 5 for you every day, from all your playlists.</p>'}</div></div>`;
-}
 /* ----- Ocean's Home: Continue listening and Your rotation up top; playlists, Recently loved and Wave picks below ----- */
 function oceanHero(){
   const m0 = Player.cur(), on = !!m0 && Player.isPlaying(), jb = jumpBack(), m = m0 || (jb[0] && mediaById(jb[0].id)) || null;
@@ -7643,7 +7467,6 @@ function oceanRows(){
 function renderGHero(){
   const box = $('#gHero'); if (!box || !isGlass() || !S.user) { gHeroKey = ''; return; }
   if (isOcean()) { const o = oceanHero(); if (o) { gHeroKey = o.key; box.innerHTML = o.html; } return; }
-  if (isCosmic()) { const o = cosmicHero(); if (o) { gHeroKey = o.key; box.innerHTML = o.html; } return; }
   const m0 = Player.cur(), pls = sortedPls(), songs = S.media.length, on = !!m0 && Player.isPlaying(), m = m0 && (on || Player.barOn()) ? m0 : null;   // (a paused song that isn't on the bottom player any more is not shown here either)
   const key = [m?.id, m?.title, m?.artist, m?.icon ? m.icon.length + m.icon.slice(-32) : '', on, songs, pls.length, pls.slice(0, 3).map(p => p.id + p.updated + (p.icon ? p.icon.size : '')).join()].join('|'); if (key === gHeroKey) return; gHeroKey = key;
   const top = pls.find(p => p.songs.some(mediaById));
@@ -7656,7 +7479,7 @@ function renderGHero(){
 function renderGHome(){
   if (!isGlass() || !S.user) { const r = $('#gRows'); if (r && r.innerHTML) r.innerHTML = ''; gHeroKey = ''; const h = $('#gHero'); if (h) h.innerHTML = ''; return; }
   renderGHero();
-  if (hasRows()) { $('#gRows').innerHTML = isOcean() ? oceanRows() : isCosmic() ? cosmicRows() : rowsHTML(); requestAnimationFrame(() => window.paintEdges && window.paintEdges()); return; }
+  if (hasRows()) { $('#gRows').innerHTML = isOcean() ? oceanRows() : rowsHTML(); requestAnimationFrame(() => window.paintEdges && window.paintEdges()); return; }
   const pls = sortedPls();
   $('#gRows').innerHTML = `<div class="g-row"><div class="g-row-h"><h2>Your playlists</h2></div><div class="g-scroll" data-drag>
     ${pls.map(p => { const n = p.songs.filter(mediaById).length; return `<div class="g-card glass" data-gopen="${p.id}" role="button" tabindex="0"><div class="gpw">${plIcon(p, 'gpc')}</div><b>${esc(p.name)}</b><small>${p.pinned ? 'Pinned · ' : ''}${plural(n, 'song')}</small></div>`; }).join('')}
@@ -8572,7 +8395,7 @@ const Assist = (() => {
     R2(/^rewind$/, () => { if (!m) return reply('Nothing is playing', false); Player.seekBy(-10); reply('Back 10 seconds'); });
     R2(/^add (this|it|this song|the song) to (my |the )?(playlist )?(.+?)( playlist)?$/, async x => { if (!m) return reply('Nothing is playing', false); const p = findPl(x[4]); if (!p) return reply(`I couldn’t find a playlist called “${x[4]}”`, false); if (p.songs.includes(m.id)) return reply(`“${m.title}” is already in ${p.name}`); await addToPlaylist(p, [m.id], false); reply(`Added “${m.title}” to ${p.name}`); });
     R2(/^(make|create|new|start) (a |me a )?(new )?playlist (called |named )?(.+)$/, async x => { const name = raw.replace(/^.*?playlist (called |named )?/i, '').trim().slice(0, 60) || x[5]; if (S.playlists.some(p => norm(p.name) === norm(name))) return reply(`You already have a playlist called ${name}`, false); const now = Date.now(), p = { id: uid(), user: S.user, name, icon: null, iconType: '', songs: [], fx: { reverb: 0, room: 'hall' }, pinned: 0, created: now, updated: now }; S.playlists.push(p); await DB.put('playlists', p); try { renderGHome(); if ($('#page-playlists.on')) renderPlaylistsPage(); } catch (e) {} reply(`Made a playlist called ${name}`); });
-    R2(/^(switch to|change to|use|turn on)( the)? (og|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|cosmic|space)( theme)?$|^(og|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|cosmic|space) theme$/, x => { const t0 = x[3] || x[5], t = /blood|red/.test(t0) ? 'blood' : /ocean|sea/.test(t0) ? 'ocean' : /cosmic|space/.test(t0) ? 'cosmic' : t0; pickTheme(t); if ($('#page-settings.on')) rerenderKeepScroll(); reply(`${t === 'og' ? 'OG' : t[0].toUpperCase() + t.slice(1)} theme`); });
+    R2(/^(switch to|change to|use|turn on)( the)? (og|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea)( theme)?$|^(og|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea) theme$/, x => { const t0 = x[3] || x[5], t = /blood|red/.test(t0) ? 'blood' : /ocean|sea/.test(t0) ? 'ocean' : t0; pickTheme(t); if ($('#page-settings.on')) rerenderKeepScroll(); reply(`${t === 'og' ? 'OG' : t[0].toUpperCase() + t.slice(1)} theme`); });
     R2(/^(make it |let it |start the |turn on (the )?)(snow|rain|stars|hearts)( falling| effect)?$/, x => { const k = x[3]; setSetting('fallFx', k); reply({ snow: 'Let it snow', rain: 'Here comes the rain', stars: 'Stars falling', hearts: 'Hearts falling' }[k]); });
     R2(/^(stop|turn off|no more) (the )?(snow|rain|stars|hearts|falling|falling effect)$/, () => { setSetting('fallFx', hasRows() ? 'none' : 'theme'); reply('Stopped'); });
     R2(/^(what time is it|whats the time|what is the time|tell me the time)$/, () => reply('It’s ' + new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })));
@@ -9786,7 +9609,7 @@ const Smart = (() => {
     else if ((b = t.closest('[data-smart-play]'))) play(b.dataset.smartPlay);
     else if ((b = t.closest('[data-smart-shuffle]'))) play(b.dataset.smartShuffle, null, true);
     else if ((b = t.closest('[data-smart-song]'))) play(b.dataset.kind, b.dataset.smartSong); });
-  function refresh(){ const r = $('#smartRow'); if (r) r.outerHTML = rowHTML(); try { if (isOcean() || isCosmic()) { gHeroKey = ''; renderGHome(); } } catch (e) {} }
+  function refresh(){ const r = $('#smartRow'); if (r) r.outerHTML = rowHTML(); try { if (isOcean()) { gHeroKey = ''; renderGHome(); } } catch (e) {} }
   return { KINDS, songs, plays, rowHTML, open, play, refresh };
 })();
 
@@ -11451,7 +11274,7 @@ window.__waveBack = () => {
   } catch (e) {}
   return false;
 };
-window.WaveAPI = { DEMO, Cosmic, Lock, Preview, Quiet, PlPos, plMore, openPlOpts, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Blood, Ocean, Obs, Notes, Rest, Lyr, Lyrics, Fav, Smart, Cover, Dupes, MyThemes, Recap, Mod, OcViz, Car, Tools, FixNames, AutoImport, Ambient, Studio, parseName, queue, addFiles, mediaById, coverSweep, logout, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
+window.WaveAPI = { DEMO, Lock, Preview, Quiet, PlPos, plMore, openPlOpts, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Blood, Ocean, Obs, Notes, Rest, Lyr, Lyrics, Fav, Smart, Cover, Dupes, MyThemes, Recap, Mod, OcViz, Car, Tools, FixNames, AutoImport, Ambient, Studio, parseName, queue, addFiles, mediaById, coverSweep, logout, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
 })();
 </script>
 <script src="cinema.js" defer></script>
