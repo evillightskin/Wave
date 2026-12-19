@@ -11,34 +11,9 @@ const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + '
 const DISCORD = 'https://discord.gg/nFFr3zE9Dg';
 const root = document.getElementById('install');
 
-/* songs for the previews (just names — nothing plays and nothing is uploaded) */
-const SONGS = [
-  { t: 'Last Resort', a: 'Papa Roach', d: 200, c: ['#ff5f6d', '#ffc371'] },
-  { t: 'Blinding Lights', a: 'The Weeknd', d: 200, c: ['#ff416c', '#ff4b2b'] },
-  { t: 'Mr. Brightside', a: 'The Killers', d: 222, c: ['#4776e6', '#8e54e9'] },
-  { t: 'Numb', a: 'Linkin Park', d: 187, c: ['#3a7bd5', '#00d2ff'] },
-  { t: 'HUMBLE.', a: 'Kendrick Lamar', d: 177, c: ['#f7971e', '#ffd200'] },
-  { t: 'Lose Yourself', a: 'Eminem', d: 326, c: ['#636fa4', '#e8cbc0'] },
-  { t: 'SICKO MODE', a: 'Travis Scott', d: 312, c: ['#8e2de2', '#4a00e0'] },
-  { t: 'Smells Like Teen Spirit', a: 'Nirvana', d: 301, c: ['#11998e', '#38ef7d'] },
-  { t: 'Bohemian Rhapsody', a: 'Queen', d: 355, c: ['#c94b4b', '#4b134f'] },
-  { t: 'In the End', a: 'Linkin Park', d: 216, c: ['#00b4db', '#0083b0'] }
-];
-const PLS = [
-  { n: 'Late Night Drive', s: [1, 2, 6, 3, 9], c: ['#5ee7ff', '#3a56ff'] },
-  { n: 'Gym', s: [5, 0, 4, 9, 6], c: ['#ff5f6d', '#ff9a44'] },
-  { n: 'Classics', s: [8, 7, 2, 3], c: ['#a18cd1', '#5b3cc4'] }
-];
-const FILES = ['Last Resort.mp3', 'Blinding Lights.m4a', 'Mr. Brightside.flac', 'Numb.wav', 'HUMBLE..mp3', 'Lose Yourself.wma'];
-const art = (s, sz = 34) => `<span class="wm-art" data-si="${SONGS.indexOf(s)}" style="width:${sz}px;height:${sz}px;background:linear-gradient(135deg,${s.c[0]},${s.c[1]})">${esc(s.t[0])}</span>`;
-/* the real cover art, looked up from Apple once the page is open (if it can't be reached, the coloured squares stay) */
-function covers(){
-  if (!A.lookup) return;
-  Promise.all(SONGS.map(s => A.lookup(s.t, s.a).catch(() => null))).then(found => {
-    const css = found.map((f, i) => f && f.art ? `.wm-art[data-si="${i}"]{background:#111 url("${f.art}") center/cover no-repeat!important;color:transparent!important;text-shadow:none!important}` : '').join('');
-    if (!css) return; const st = document.createElement('style'); st.id = 'siteCovers'; st.textContent = css; document.head.appendChild(st);
-  });
-}
+/* the widget card's stand-in (a placeholder: no real song, no real cover — and nothing is looked up online) */
+const SONGS = [{ t: 'Your song', a: 'Your artist', d: 200, c: ['#5ee7ff', '#7b5cff'] }];
+const art = (s, sz = 34) => `<span class="wm-art" style="width:${sz}px;height:${sz}px;background:linear-gradient(135deg,${s.c[0]},${s.c[1]})">${ic('music', Math.round(sz * .46))}</span>`;
 const eq = '<span class="wm-eq"><i></i><i></i><i></i></span>';
 
 /* =========================== look =========================== */
@@ -193,7 +168,7 @@ html.siteon #big{display:none}
 .ft-themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:560px}
 .ft-th{position:relative;aspect-ratio:16/11;border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,.1);display:grid;align-content:end;padding:8px 10px;font-size:12.5px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .ft-th i{position:absolute;left:10px;top:9px;display:flex;gap:4px}.ft-th i b{width:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.75)}.ft-th i b+b{width:9px;opacity:.5}
-.ft-th.own{border-style:dashed;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.03);color:var(--nt);text-shadow:none;place-content:center;justify-items:center;gap:4px;text-align:center}
+.ft-th.own{grid-column:span 2;aspect-ratio:auto;border-style:dashed;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.03);color:var(--nt);text-shadow:none;place-content:center;justify-items:center;gap:4px;text-align:center}
 .ft-th.own svg{width:18px;height:18px;color:var(--sa)}
 @media (max-width:520px){.ft-themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* the small Cinema that the panic key hides */
@@ -460,7 +435,7 @@ const REVIEWS = [
 ];
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
 const revHTML = r => `<figure class="n-rev"><div class="n-stars" role="img" aria-label="${r.stars} out of 5 stars">${STAR.repeat(r.stars)}</div><blockquote>“${esc(r.text)}”</blockquote><figcaption><span class="av">${esc(r.name[0])}</span><span>${esc(r.name)}</span><em>${esc(r.role)}</em></figcaption></figure>`;
-const THEME_TILES = [['OG', 'radial-gradient(120% 120% at 50% 0%,#1b2a6b,#01020a 70%)'], ['Glass', 'linear-gradient(135deg,#2a3a8f,#7b5cff 60%,#5ee7ff)'], ['Obsidian', 'linear-gradient(160deg,#2b2b2e,#060607)'], ['Sakura', 'linear-gradient(160deg,#2a1030,#b0486f 70%,#ffb7cf)'], ['Blood Moon', 'radial-gradient(90% 90% at 70% 25%,#ff4a3d,#5a0b12 45%,#0a0204)'], ['Ocean', 'linear-gradient(180deg,#ffb37a,#2f6f9f 45%,#062338)'], ['Cosmic', 'radial-gradient(100% 100% at 30% 30%,#7a2a8a,#2a0f3a 55%,#120616)']];
+const THEME_TILES = [['OG', 'radial-gradient(120% 120% at 50% 0%,#1b2a6b,#01020a 70%)'], ['Glass', 'linear-gradient(135deg,#2a3a8f,#7b5cff 60%,#5ee7ff)'], ['Obsidian', 'linear-gradient(160deg,#2b2b2e,#060607)'], ['Sakura', 'linear-gradient(160deg,#2a1030,#b0486f 70%,#ffb7cf)'], ['Blood Moon', 'radial-gradient(90% 90% at 70% 25%,#ff4a3d,#5a0b12 45%,#0a0204)'], ['Ocean', 'linear-gradient(180deg,#ffb37a,#2f6f9f 45%,#062338)']];
 const THEMES_VIS = `<div class="ft-themes">${THEME_TILES.map(([n, bg]) => `<span class="ft-th" style="background:${bg}"><i><b></b><b></b></i>${n}</span>`).join('')}<span class="ft-th own">${ic('plus', 18)}Your own</span></div>`;
 const KEYS_VIS = `<div style="display:grid;justify-items:center"><div class="ft-keys" id="ftKeys"><kbd>Ctrl</kbd><b>+</b><kbd>Alt</kbd><b>+</b><kbd>P</kbd></div>
           <div class="ft-screen" id="ftScreen"><div class="mc"><span class="mc-top"><span>Summer trip.mp4</span><em>CINEMA</em></span><span class="mc-bar"><i></i></span></div><span class="msg">Hidden. Press it again to come back.</span></div></div>`;
@@ -526,14 +501,14 @@ function markup(){
   <section class="n-shot" id="s-shot">
     <div class="n-glow" aria-hidden="true"></div><div id="sHoleSlot"></div>
     <div class="n-win rv"><div class="n-bar"><span class="n-dots"><i></i><i></i><i></i></span><span class="ctl">${ic('x', 14)}</span></div>
-      <img class="n-shotimg sh-pc" src="site-og.jpg" alt="Wave in its OG theme with a playlist open: the playlist’s songs, and one of them playing in the bar at the bottom" width="1600" height="1000" decoding="async">
-      <img class="n-shotimg sh-ph" src="site-og-phone.jpg" alt="Wave on an Android phone, in the OG theme, with a playlist open and a song playing" width="824" height="1784" decoding="async"></div>
+      <img class="n-shotimg sh-pc" src="site-og.jpg" alt="Wave’s Home page in its OG theme: the greeting, the queue where you add your songs, and your milestones" width="1600" height="1000" decoding="async">
+      <img class="n-shotimg sh-ph" src="site-og-phone.jpg" alt="Wave’s Home page on an Android phone, in the OG theme" width="824" height="1784" decoding="async"></div>
   </section>
 
   <section class="n-sec" id="s-features">
     <div class="n-head rv"><span class="n-kick">Only in Wave</span><h2>What most players can’t do</h2><p>Everything plays from your own files. These are the things a normal MP3 player doesn’t have.</p></div>
     <div class="n-bento">
-      <div class="n-card w4 rv"><span class="tg">Fully customisable</span><h3>Make it look the way you want</h3><p>Seven themes, each with its own layout. Or build your own in the theme maker: colours, shapes, your own background, the font, the order of the tabs, even the start-up animation.</p><div class="vis">${THEMES_VIS}</div></div>
+      <div class="n-card w4 rv"><span class="tg">Fully customisable</span><h3>Make it look the way you want</h3><p>Six themes, each with its own layout. Or build your own in the theme maker: colours, shapes, your own background, the font, the order of the tabs, even the start-up animation.</p><div class="vis">${THEMES_VIS}</div></div>
       <div class="n-card w2 rv"><span class="tg">Any file</span><h3>Plays the files other players won’t</h3><p>MP3 and MP4 are only the start. FLAC, WAV, M4A and OGG play straight away, and WMA, AIFF, AVI, MKV and more are converted for you.</p><div class="vis">${FILES_VIS}</div></div>
       <div class="n-card w2 rv"><span class="tg">Panic keys</span><h3>Someone walks in? One key.</h3><p>You’re watching something in Cinema and someone walks in: Ctrl + Alt + P pauses it and hides Wave at once, even from inside a game. Press it again and it’s back. You can change the keys to any you want.</p>${ph ? '' : '<p style="margin-top:2px">Try it: press Ctrl + Alt + P.</p>'}<div class="vis">${KEYS_VIS}</div></div>
       <div class="n-card w4 rv"><span class="tg">200% volume</span><h3>Turn it up past 100%</h3><p>Quiet song or quiet movie? Wave goes all the way to 200%, in your playlists and in Cinema, where you watch your own videos.</p><div class="vis">${CINE_VIS}</div></div>
@@ -574,7 +549,7 @@ function build(){
   const hole = document.getElementById('holeSpotI'); if (hole) hole.remove();
   root.classList.add('site'); root.innerHTML = markup();
   const slot = $('#sHoleSlot'); const h = hole || document.createElement('div'); h.id = 'holeSpotI'; h.className = 'hole s-hole'; slot.replaceWith(h);
-  reveal(); toys(); cinema(); covers(); edges(); reviews(); paintDL();
+  reveal(); toys(); cinema(); edges(); reviews(); paintDL();
   archCheck.then(() => { try { paintDL(); } catch (e) {} });
   if (A.desktop() === null) A.findDesktop(paintDL);
   root.addEventListener('scroll', onScroll, { passive: true });
