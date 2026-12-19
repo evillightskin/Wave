@@ -301,3 +301,11 @@ When the link is pasted into Discord, iMessage and so on, the preview shows **Wa
 ## Build 52
 
 - On the player bar, the A-B button's label stays on one line.
+
+## Build 53
+
+Two things are switched off for now (both are still in the file, each behind one switch at the top of the settings code: `STUDIO_OFF` and `COSMIC_BG`):
+- **Studio is off for everyone.** The tab is gone, nothing opens it, and its switch is gone from Settings → Appearance. Songs made in the Studio before are ordinary songs and stay.
+- **Cosmic has no painted background.** The theme and its Home layout stay; behind them is the theme's plain background colour (or your own picture, Settings → Background).
+
+Also: on a phone, Cosmic's now-playing card uses the full width.

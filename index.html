@@ -1994,6 +1994,7 @@ html.th-cosmic #greetName{-webkit-text-fill-color:var(--accent);color:var(--acce
 html.th-cosmic #greetH,html.th-cosmic #dateLine,html.th-cosmic .gh-sub,html.th-cosmic .co-h{text-shadow:0 3px 0 rgba(40,8,80,.55),0 6px 22px rgba(20,2,50,.7)}
 html.th-cosmic .gh-sub{margin-top:12px;font-size:14px;font-weight:600;letter-spacing:.04em;color:color-mix(in srgb,var(--text) 72%,transparent)}
 html.th-cosmic .g-hero{display:block;max-width:none;width:100%;margin-top:18px}.co-hero{width:100%}
+html.th-glass.th-cosmic:not(.th-sak) .hb[data-hb="greet"] .greet{padding-right:clamp(18px,2.4vw,32px)}
 html.th-cosmic .co-h,html.th-cosmic .g-row-h h2{font-family:var(--co-font);font-size:clamp(17px,1.5vw,21px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--co-cream);margin:0}
 html.th-cosmic .co-h::before,html.th-cosmic .g-row-h h2::before{content:"✦";margin-right:10px;color:var(--accent);font-family:system-ui,sans-serif}
 html.th-cosmic .btn.primary{color:#2a0b4d;background:linear-gradient(180deg,#fff6e6,var(--co-cream));border:0;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 70%,#40106a),0 10px 24px -10px rgba(0,0,0,.6);font-weight:800}
@@ -2049,7 +2050,7 @@ html.th-cosmic .s-empty{color:color-mix(in srgb,var(--text) 70%,transparent)}
 }
 @media (max-width:899px){.co-hero{grid-template-columns:minmax(0,1fr)}.co-two{grid-template-columns:minmax(0,1fr);gap:0}html.th-cosmic .nav{background:color-mix(in srgb,var(--bg) 84%,transparent)}html.th-cosmic .pbar{background:color-mix(in srgb,var(--bg) 84%,transparent)}}
 @media (max-width:600px){html.th-cosmic #dateLine{font-size:11.5px;letter-spacing:.08em}html.th-cosmic #greetH{font-size:clamp(27px,8.2vw,38px)}.co-info{min-width:0}.co-go .btn.ghost{display:none}.co-now{flex-direction:row;gap:14px;padding:14px;border-radius:26px}.co-orb{width:98px}.co-moon{transform:rotate(0deg) translateX(55px)}@keyframes coOrbit{from{transform:rotate(0deg) translateX(55px)}to{transform:rotate(360deg) translateX(55px)}}.co-t{font-size:18px}.co-go .btn{height:38px;padding:0 14px}.co-pla{width:92px}.co-cap{min-height:56px}}
-.th-prev.cosmic{background:radial-gradient(circle at 74% 34%,#ffd6aa 0 9%,transparent 9.5%),radial-gradient(ellipse 22% 6% at 74% 34%,transparent 60%,#ffe9c4 62% 78%,transparent 80%),radial-gradient(circle at 30% 80%,rgba(255,155,214,.5),transparent 50%),linear-gradient(160deg,#170a33,#4a1670 60%,#7a1f6e)}
+.th-prev.cosmic{background:radial-gradient(circle at 30% 80%,rgba(255,155,214,.28),transparent 55%),linear-gradient(160deg,#170a33,#2c1157 60%,#3a1560)}
 .th-prev.cosmic i{background:rgba(255,255,255,.14)}
 .th-prev.cosmic .a{left:5%;top:30%;width:5%;height:9%;border-radius:50%;background:#ffe9c4}
 .th-prev.cosmic .g{left:13%;top:18%;width:22%;height:5%;background:#ffe9c4}
@@ -2685,6 +2686,8 @@ const KEY_ACTIONS = [
 ];
 const SPECIAL_KEYS = ['panic', 'panicMute', 'widget', 'widgetHide'];   // these work with no song on, during a video, and (desktop app) even when Wave is hidden
 const DEFAULT_KEYS = Object.fromEntries(KEY_ACTIONS.map(([k, , d]) => [k, d]));
+// Build 53, for now: the Studio is switched off for everyone (the tab is gone and nothing opens it), and Cosmic has no painted background (its layout stays).
+const STUDIO_OFF = true, COSMIC_BG = false;
 const DEFAULTS = {
   v: 9,
   accent: '#5ee7ff', accent2: '#7b5cff', btnColor: '', bgColor: '#01020a', autoText: true, textColor: '#eef2ff',
@@ -2815,7 +2818,7 @@ function applySettings(){
   try { applyLayout(); } catch (e) {}
   applyTheme();
   try { Lyr.apply(); } catch (e) {}
-  [['cinema', 'tabCinema'], ['studio', 'tabStudio'], ['community', 'tabCommunity']].forEach(([pg, k]) => { const b = document.querySelector(`.nav button[data-page="${pg}"]`); if (b) b.hidden = st[k] === false || (pg === 'community' && DEMO); });   // (the website's live preview has no accounts)
+  [['cinema', 'tabCinema'], ['studio', 'tabStudio'], ['community', 'tabCommunity']].forEach(([pg, k]) => { const b = document.querySelector(`.nav button[data-page="${pg}"]`); if (b) b.hidden = st[k] === false || (pg === 'studio' && STUDIO_OFF) || (pg === 'community' && DEMO); });   // (the website's live preview has no accounts)
   const bgHex = st.oled ? '#000000' : st.bgColor, bg = hexRgb(bgHex), light = !st.oled && lum(bg) > .5, ac = hexRgb(st.accent);
   const pa = 1 - st.boxTransp / 100, ta = 1 - st.textTransp / 100, ba = 1 - st.btnTransp / 100;
   const tc = st.autoText ? (light ? hexRgb('#0b0f1a') : hexRgb('#eef2ff')) : hexRgb(st.textColor);
@@ -2976,7 +2979,7 @@ const BH = (() => {
     if (isSak() && !site) { Sak.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }   // (Sakura: the night garden — or your own picture — with blossom on the wind)
     if (isBlood() && !site) { Blood.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }
     if (isOcean() && !site) { Ocean.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }
-    if (isCosmic() && !site) { Cosmic.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }   // (Cosmic: a ringed planet and a river of cream-coloured light — or your own picture)   // (Ocean: the coast by day and by night — or your own picture)   // (Blood Moon: the red moon over the grass — or your own picture — with red leaves on the wind)
+    if (isCosmic() && !site) { if (COSMIC_BG) Cosmic.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }   // (Cosmic: a ringed planet and a river of cream-coloured light — or your own picture)   // (Ocean: the coast by day and by night — or your own picture)   // (Blood Moon: the red moon over the grass — or your own picture — with red leaves on the wind)
     if (bgOn || !st.bhOn || !pos.ready) { if (st.particles) particles(SP); if (!site) Fall.draw(ctx, W, H, dt, st); return; }
 
     if (!st.bhInteractive || clock - ptr.moved > 180) { ptr.tx = .5 + .18 * Math.sin(clock * .004); ptr.ty = .5 + .14 * Math.cos(clock * .003); }
@@ -4442,7 +4445,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version. It stays "Version 1" until the owner says otherwise; BUILD is only for the playback log, so a screenshot tells which upload a device is running. */
-const APP_VERSION = 1, BUILD = 52;
+const APP_VERSION = 1, BUILD = 53;
 const PC_VERSION = '1.0';   // what Wave calls the computer app. It stays 1.0 until it is deliberately changed here (the number the updater compares is separate and never shown)
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
@@ -4714,6 +4717,7 @@ function updateClock(){
   $('#dateLine').hidden = !(st.showDate || st.showTime);
 }
 function setPage(p, sure){
+  if (p === 'studio' && STUDIO_OFF) p = 'home';   // (switched off for now)
   if (p === 'wrapped' || p === 'usage') { openSetAt('usage'); return; }   // (Usage lives in Settings now)
   const was = ($('.page.on')?.id || '').slice(5);
   Sel.stop();
@@ -6129,7 +6133,7 @@ const UI = [
     { t: 'layout' },
     { t: 'sub', l: 'Tabs' },
     T('tabCinema', 'Show the Cinema tab', 'Turn off to take it out of the tab bar. Your videos are kept'),
-    T('tabStudio', 'Show the Studio tab', 'Edit a song — trim, speed, pitch, reverb, volume — and save it as a new one'),
+    { ...T('tabStudio', 'Show the Studio tab', 'Edit a song — cut, fade, speed, volume, a second song, your voice — and save it as a new one'), when: () => !STUDIO_OFF },
     T('tabCommunity', 'Show the Community tab', 'Your profile and friends. Off until you switch it on'),
     { t: 'sub', l: 'Home screen' },
     T('greetCaps', 'Greeting in capitals'), T('showDate', 'Show date'), T('showTime', 'Show time'), T('clock24', '24-hour clock'), T('showSeconds', 'Show seconds')]},
@@ -6269,7 +6273,7 @@ const isTouchOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(any
 const TAB_IDS = ['home', 'playlists', 'studio', 'cinema', 'community', 'settings'], TAB_NAMES = { home: 'Home', playlists: 'Playlists', studio: 'Studio', cinema: 'Cinema', wrapped: 'Usage', community: 'Community', settings: 'Settings' };
 const HB_IDS = ['greet', 'queue', 'widgets', 'miles', 'ver'], HB_NAMES = { greet: 'Greeting and clock', queue: 'Queue', widgets: 'Your pictures', miles: 'Milestones', ver: 'Version' };
 const ordered = (saved, all) => { const a = (Array.isArray(saved) ? saved : []).filter((x, i, arr) => all.includes(x) && arr.indexOf(x) === i); return [...a, ...all.filter(x => !a.includes(x))]; };
-const tabOrder = () => { const o = ordered(S.settings.tabOrder, TAB_IDS); if (!(S.settings.tabOrder || []).includes('community')) { o.splice(o.indexOf('community'), 1); o.splice(o.indexOf('cinema') + 1, 0, 'community'); } if (!(S.settings.tabOrder || []).includes('studio')) { o.splice(o.indexOf('studio'), 1); o.splice(o.indexOf('cinema'), 0, 'studio'); } return o; }, homeOrder = () => ordered(S.settings.homeOrder, HB_IDS);
+const tabOrder = () => { const o = ordered(S.settings.tabOrder, TAB_IDS); if (!(S.settings.tabOrder || []).includes('community')) { o.splice(o.indexOf('community'), 1); o.splice(o.indexOf('cinema') + 1, 0, 'community'); } if (!(S.settings.tabOrder || []).includes('studio')) { o.splice(o.indexOf('studio'), 1); o.splice(o.indexOf('cinema'), 0, 'studio'); } return STUDIO_OFF ? o.filter(x => x !== 'studio') : o; }, homeOrder = () => ordered(S.settings.homeOrder, HB_IDS);
 function tabName(id){ const n = String((S.settings.tabNames || {})[id] || '').trim(); return n || TAB_NAMES[id] || id; }
 function applyLayout(){
   const st = S.settings;
@@ -6311,7 +6315,7 @@ function ctrlHTML(o){
         <div class="stack"><div class="top"><span>This device’s own voices<small>${vs.length ? `${plural(vs.length, 'voice')} that came with this device` : 'This device has no voices to choose from'}${wid && Talk.ready(wid) ? '. Pick one to use it instead of Wave’s voice' : ''}</small></span></div>
         ${vs.length ? `<div class="fdrop" id="voiceDrop"><button class="fd-btn" data-act="fontDrop" aria-label="Voice"><span>${esc(wid && Talk.ready(wid) ? 'Not used — a Wave voice is on' : cur ? cur.name : 'The device’s usual voice')}</span>${ic('down', 18)}</button><div class="fd-list" hidden><button data-voicepick="" class="${cur || wid ? '' : 'on'}"><span>The device’s usual voice</span>${cur || wid ? '' : ic('check', 16)}</button>${vs.map(v => `<button data-voicepick="${esc(v.voiceURI || v.name)}" class="${cur === v ? 'on' : ''}"><span>${esc(v.name)} <small class="vl">${esc(v.lang || '')}</small></span>${cur === v ? ic('check', 16) : ''}</button>`).join('')}</div></div>` : ''}</div>`; }
     case 'voicetry': return `<div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="voiceTry">${ic('vol', 15)}Hear it</button></div></div>`;
-    case 'ownicons': return `<div class="stack"><div class="top"><span>Side panel icons<small>Use any picture for each button: PNG, SVG, GIF or WEBP — a see-through background works best</small></span></div><div class="ownic-grid">${NAV_ICONS.filter(([id]) => id !== 'widget' || Widget.available).map(([id, l, icn]) => `<div class="ownic-it"><span class="oi">${navIconURLs[id] ? `<img src="${navIconURLs[id]}" alt="">` : ic(icn, 20)}</span><b>${esc(id === 'widget' ? l : tabName(id))}</b>${navIconURLs[id] ? `<button data-navicon-rm="${id}">Reset</button>` : ''}<button data-navicon-up="${id}">${navIconURLs[id] ? 'Change' : 'Upload'}</button></div>`).join('')}</div></div>`;
+    case 'ownicons': return `<div class="stack"><div class="top"><span>Side panel icons<small>Use any picture for each button: PNG, SVG, GIF or WEBP — a see-through background works best</small></span></div><div class="ownic-grid">${NAV_ICONS.filter(([id]) => (id !== 'widget' || Widget.available) && !(id === 'studio' && STUDIO_OFF)).map(([id, l, icn]) => `<div class="ownic-it"><span class="oi">${navIconURLs[id] ? `<img src="${navIconURLs[id]}" alt="">` : ic(icn, 20)}</span><b>${esc(id === 'widget' ? l : tabName(id))}</b>${navIconURLs[id] ? `<button data-navicon-rm="${id}">Reset</button>` : ''}<button data-navicon-up="${id}">${navIconURLs[id] ? 'Change' : 'Upload'}</button></div>`).join('')}</div></div>`;
     case 'info': return `<div class="stack"><p class="note" style="font-size:13px">${esc(o.l)}</p></div>`;
     case 'font': { const fonts = [...(S.settings.myFont ? [['mine', [S.settings.myFont.name, fontStack('mine')]]] : []), ...Object.entries(FONTS).filter(([, f]) => !f[2] || fontHere(f[2]))];
       const cur = fonts.find(([id]) => id === (S.settings.font || 'system')) || fonts.find(([id]) => id === 'system'), fam = st => st.replace(/"/g, "'");
@@ -6336,7 +6340,7 @@ function ctrlHTML(o){
       return `<div class="stack"><div class="top"><span>Home screen<small>The boxes on Home, top to bottom. Use the arrows to move one, make it half as wide (two halves sit side by side on a computer), or hide it</small></span></div>
         <div class="tabsort">${hb.map((id, i) => { const off = !!(st.homeHide || {})[id], half = !!(st.homeHalf || {})[id]; return `<div class="${off ? 'off' : ''}"><span>${HB_NAMES[id]}</span>${arrow('data-hbmove', id, i, hb.length, HB_NAMES)}<button class="txt" data-hbset="size:${id}">${half ? 'Half' : 'Full'}</button><button class="txt" data-hbset="hide:${id}">${off ? 'Hidden' : 'Shown'}</button></div>`; }).join('')}</div></div>
       <div class="stack"><div class="top"><span>Order of the tabs<small>Use the arrows to change which tab comes first</small></span></div><div class="tabsort">${ord.map((id, i) => `<div><span>${esc(tabName(id))}</span>${arrow('data-tabmove', id, i, ord.length, TAB_NAMES)}</div>`).join('')}</div>
-      </div><div class="stack"><div class="top"><span>Tab names<small>Give any tab your own name. Leave a box empty to use the normal name</small></span></div><div class="tabnames">${TAB_IDS.map(id => `<label>${TAB_NAMES[id]}<input data-tabname="${id}" maxlength="16" placeholder="${TAB_NAMES[id]}" value="${esc((st.tabNames || {})[id] || '')}" aria-label="Name for the ${TAB_NAMES[id]} tab"></label>`).join('')}</div>
+      </div><div class="stack"><div class="top"><span>Tab names<small>Give any tab your own name. Leave a box empty to use the normal name</small></span></div><div class="tabnames">${TAB_IDS.filter(id => !(id === 'studio' && STUDIO_OFF)).map(id => `<label>${TAB_NAMES[id]}<input data-tabname="${id}" maxlength="16" placeholder="${TAB_NAMES[id]}" value="${esc((st.tabNames || {})[id] || '')}" aria-label="Name for the ${TAB_NAMES[id]} tab"></label>`).join('')}</div>
       <button class="btn sm ghost full" data-act="resetLayout" style="margin-top:10px">Put the layout back to normal</button><p class="note" style="margin-top:8px">The size of everything is the “Interface size” slider.</p></div>`; }
     case 'toggle': return `<button class="item" data-tog="${o.k}"><span class="lbl">${esc(o.l)}${sub}</span><span class="tog${v ? ' on' : ''}"></span></button>`;
     case 'color': return `<label class="item"><span class="lbl">${esc(o.l)}${sub}</span><span class="colorpick"><span class="hex">${esc(v)}</span><input type="color" data-color="${o.k}" value="${esc(v)}"></span></label>`;
@@ -8542,7 +8546,7 @@ const Assist = (() => {
     R2(/^(play|shuffle|put on|start) (my |the )?(favou?rites|liked songs|likes|hearted songs|favou?rite songs)$/, x => { const ids = S.media.filter(s => s.fav && s.kind !== 'video').sort((a, b) => b.fav - a.fav).map(s => s.id); if (!ids.length) return reply('You haven’t given any song a heart yet', false); if (x[1] === 'shuffle' && !S.settings.shuffle) Player.toggleShuffle(); Player.start(ids, { type: 'mix', id: 'favs', name: 'Favorites' }); reply(`Playing your ${plural(ids.length, 'favorite')}`); });
     R2(/^(open |start |turn on |go to |enter |switch to )?(the )?(car|driving|drive) mode( on)?$/, () => { close(); if (Car.open()) reply('Car mode'); else reply('Add some songs first', false); });
     R2(/^(close|exit|leave|stop|turn off|end|quit) (the )?(car|driving|drive) mode$|^(car|driving) mode off$/, () => { Car.close(); reply('Car mode off'); });
-    R2(/^(open|go to|show|show me|take me to) (the |my )?(studio|editor|song editor|music editor)( page| tab)?$|^(studio|the studio)$/, () => { close(); if (S.settings.tabStudio === false) setSetting('tabStudio', true); setPage('studio'); reply('Opening the Studio'); });
+    R2(/^(open|go to|show|show me|take me to) (the |my )?(studio|editor|song editor|music editor)( page| tab)?$|^(studio|the studio)$/, () => { if (STUDIO_OFF) return reply('The Studio is switched off for now', false); close(); if (S.settings.tabStudio === false) setSetting('tabStudio', true); setPage('studio'); reply('Opening the Studio'); });
     R2(/^(normal|regular|original|reset( the)?) speed$|^speed (normal|back to normal|reset|off)$|^(reset|normal) (the )?(speed and pitch|pitch and speed)$/, () => { const p = fxOwner(); if (!p) return reply('Play something first', false); p.fx = { ...(p.fx || { reverb: 0, room: 'hall' }), speed: 1, pitch: 0 }; saveFx(p); if (fxLive(p)) { Player.applyAudio(); Player.render(true); } reply('Normal speed'); });
     R2(/^(speed( it)? up|faster|go faster|make it faster|play (it )?faster|slow( it)? down|slower|go slower|make it slower|play (it )?slower)$/, () => { const p = fxOwner(); if (!p) return reply('Play something first', false); const up = /fast|up/.test(q), cur0 = (p.fx && +p.fx.speed) || 1, v = Math.max(.5, Math.min(2, Math.round((cur0 + (up ? .1 : -.1)) * 100) / 100)); p.fx = { ...(p.fx || { reverb: 0, room: 'hall' }), speed: v }; saveFx(p); if (fxLive(p)) { Player.applyAudio(); Player.render(true); } reply(`Speed ${v.toFixed(2).replace(/0$/, '')}×`); });
     R2(/^(set )?(the )?(playback )?speed (to |at )?(.+?)( percent| times| x)?$/, x => { const p = fxOwner(); if (!p) return reply('Play something first', false); let n = spokenNum(x[5]); if (!isFinite(n)) return reply('Say a speed, like “speed 1.25” or “speed 80 percent”', false); if (n > 4) n /= 100; n = Math.max(.5, Math.min(2, Math.round(n * 100) / 100)); p.fx = { ...(p.fx || { reverb: 0, room: 'hall' }), speed: n }; saveFx(p); if (fxLive(p)) { Player.applyAudio(); Player.render(true); } reply(`Speed ${n.toFixed(2).replace(/0$/, '')}×`); });
