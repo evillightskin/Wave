@@ -74,6 +74,20 @@ else {
     win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('wave://app/')) { e.preventDefault(); if (/^https:\/\//.test(url)) shell.openExternal(url); } });
     win.webContents.on('did-finish-load', () => { if (widgetMode) toPage('wave:widget-mode', true); });   // after an update reload the page must know the widget is still up
     win.on('closed', () => { win = null; if (widget) { try { widget.destroy(); } catch (e) {} } });
+    // full screen (Settings → Appearance, or F11): the page is told when the window goes in or out of it, so its switch stays right
+    win.on('enter-full-screen', () => toPage('wave:fullscreen', true));
+    win.on('leave-full-screen', () => { if (!widgetMode && !hiddenBy) { fullWanted = false; toPage('wave:fullscreen', false); } });
+    const again = () => setTimeout(() => { try { if (win && fullWanted && canFull() && !win.isFullScreen()) win.setFullScreen(true); } catch (e) {} }, 80);   // (it was asked for while the window was hidden or minimized)
+    win.on('show', again); win.on('restore', again);
+  }
+
+  /* ---------- full screen: the window fills the whole screen and its own bar at the top is hidden ---------- */
+  let fullWanted = false;
+  const canFull = () => !!win && !widgetMode && !hiddenBy && win.isVisible() && !win.isMinimized();
+  function setFull(want) {
+    fullWanted = !!want; if (!win) return false;
+    try { if (!fullWanted) { if (win.isFullScreen()) win.setFullScreen(false); } else if (canFull() && !win.isFullScreen()) win.setFullScreen(true); } catch (e) {}
+    return fullWanted;
   }
 
   /* ---------- widget mode: a small player that floats on the desktop; the full window is hidden but keeps playing ---------- */
@@ -287,6 +301,7 @@ else {
     ipcMain.handle('wave:autostart-get', () => autoStartGet());
     ipcMain.handle('wave:autostart-set', (e, on, as) => fromMain(e) ? autoStartSet(on, as) : autoStartGet());
     ipcMain.handle('wave:panic', (e, want) => fromMain(e) ? panic(want) : !!hiddenBy);
+    ipcMain.handle('wave:fullscreen', (e, want) => fromMain(e) ? setFull(!!want) : false);
     ipcMain.handle('wave:keys-set', (e, list) => {
       if (!fromMain(e)) return {};
       globalShortcut.unregisterAll(); const res = {};
