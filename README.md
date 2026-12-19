@@ -297,3 +297,7 @@ When the link is pasted into Discord, iMessage and so on, the preview shows **Wa
 - **Wave Recap** is for everyone. An early look only opens close to the date (the last week of a month; from 15 December for the year).
 - **Auto-import** only takes songs you put straight into the folder (not what is in folders inside it), and checks every few seconds.
 - Home shows the version on one line ("You are on release 1.0") instead of the long list.
+
+## Build 52
+
+- On the player bar, the A-B button's label stays on one line.
