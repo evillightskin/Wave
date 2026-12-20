@@ -636,7 +636,7 @@ html.hud-off #app,html.hud-off #big,html.hud-off #fps,html.hud-off #toast{opacit
 .tiles .tile:hover{color:var(--text)}
 .tiles .tile.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 @media (max-width:980px){.tiles.n7{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles.n7 .tile:last-child{grid-column:span 2}}
-.seg.wrap{flex-wrap:wrap;border-radius:calc(18px*var(--rk))}.seg.wrap button{flex:1 0 calc(25% - 2px);border-radius:calc(14px*var(--rk))}.seg.wrap .seg-th{border-radius:calc(14px*var(--rk))}   /* (many choices: 4 to a row) */
+.seg.wrap{flex-wrap:wrap;border-radius:calc(18px*var(--rk))}.seg.wrap button{flex:1 0 calc(25% - 2px);border-radius:calc(14px*var(--rk))}.seg.wrap .seg-th{border-radius:calc(14px*var(--rk))}.seg.many button{min-width:0;padding:0 6px}   /* (many choices: 4 to a row) */
 @media (max-width:560px){.seg.wrap button{flex-basis:calc(50% - 2px)}}
 .pl-grid{display:grid;gap:16px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(var(--card),1fr))}
 .pl-grid.s{--card:115px}.pl-grid.m{--card:155px}.pl-grid.l{--card:215px}
@@ -4750,7 +4750,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version ("Release 1.0") until the owner says otherwise. BUILD is never shown anywhere: it only tells Wave whether a newer upload is out. */
-const APP_VERSION = 1, BUILD = 58;
+const APP_VERSION = 1, BUILD = 59;
 const PC_VERSION = '1.0';   // what Wave calls the computer app. It stays 1.0 until it is deliberately changed here (the number the updater compares is separate and never shown)
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
@@ -6746,7 +6746,7 @@ function ctrlHTML(o){
       return `<label class="item"><span class="lbl">${esc(o.l)}<small>${mine ? esc(o.s) : 'Same as the accent — pick a color to change it'}</small></span>${mine ? '<button class="btn sm ghost" data-act="btnColorReset">Use the accent</button>' : ''}<span class="colorpick"><span class="hex">${esc(c)}</span><input type="color" data-color="${o.k}" value="${esc(c)}"></span></label>`; }
     case 'range': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span><span class="val" data-val="${o.k}">${v}${o.u}</span></div><input type="range" data-range="${o.k}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${v}" style="--p:${rangeP(o, v)}" aria-label="${esc(o.l)}"></div>`;
     case 'tiles': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="tiles n${o.opts.length}">${o.opts.map(([val, lab, icn]) => `<button data-seg="${o.k}" data-v="${val}" class="tile${String(v) === String(val) ? ' on' : ''}">${ic(icn, 20)}<span>${lab}</span></button>`).join('')}</div></div>`;
-    case 'seg': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="seg${o.opts.length > 5 ? ' wrap' : ''}">${o.opts.map(([val, lab]) => `<button data-seg="${o.k}" data-v="${val}" class="${String(v) === String(val) ? 'on' : ''}">${lab}</button>`).join('')}</div></div>`;
+    case 'seg': return `<div class="stack"><div class="top"><span>${esc(o.l)}${sub}</span></div><div class="seg${o.opts.length > 5 ? (o.opts.every(([, lab]) => String(lab).length <= 4) ? ' many' : ' wrap') : ''}">${o.opts.map(([val, lab]) => `<button data-seg="${o.k}" data-v="${val}" class="${String(v) === String(val) ? 'on' : ''}">${lab}</button>`).join('')}</div></div>`;
     case 'keys': return KEY_ACTIONS.map(([k, l]) => `<div class="kb"><span class="kbl">${esc(l)}<small data-kbnote="${k}"></small></span><button class="ksnd" data-ksnd="${k}"></button><button class="kbd" data-kb="${k}"></button></div>`).join('') + `<div class="stack"><button class="btn sm ghost full" data-act="resetKeys">Reset shortcuts</button><p class="note" style="margin-top:8px">Press Backspace while setting a shortcut to clear it, or Esc to cancel.</p></div>`;
     case 'hud': return `<div class="stack"><div class="top mid"><span>Hide everything<small>Just your background${hasHole() ? ' and the black hole' : ''}: no buttons, no boxes. Click anywhere or press Esc to bring Wave back. Shortcut: ${esc(prettyKey(S.settings.keys.hud))}</small></span><button class="btn sm primary" data-act="hudOff">Hide it</button></div></div>`;
     case 'bg': return `<div class="stack"><div class="bgprev" id="bgPrev"></div><div class="btnrow"><button class="btn sm primary" data-act="bgUpload">${ic('upload', 16)}Upload background</button><button class="btn sm ghost" data-act="bgRemove" id="bgRemoveBtn">Remove</button></div><p class="note" style="margin-top:10px">JPG, PNG, GIF or WEBP. It stays on this device. The black hole is hidden while a custom background is on.</p></div>`;
