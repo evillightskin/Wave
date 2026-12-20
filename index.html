@@ -4750,7 +4750,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version ("Release 1.0") until the owner says otherwise. BUILD is never shown anywhere: it only tells Wave whether a newer upload is out. */
-const APP_VERSION = 1, BUILD = 59;
+const APP_VERSION = 1, BUILD = 60;
 const PC_VERSION = '1.0';   // what Wave calls the computer app. It stays 1.0 until it is deliberately changed here (the number the updater compares is separate and never shown)
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
@@ -8129,7 +8129,7 @@ const Cosmic = (() => {
     const P = wide ? { x: W * .852, y: H * .205, R: U * 104 } : { x: W * .8, y: H * .3, R: U * 180 };
     const pts = wide ? [[.4, -.07], [.455, .07], [.555, .03], [.64, .12], [.705, .255], [.82, .348], [.95, .325], [1.07, .22]] : [[-.12, .6], [.1, .665], [.3, .625], [.5, .7], [.7, .66], [.88, .74], [1.12, .71]];
     const wid = wide ? [17, 26, 30, 33, 37, 35, 31, 28] : [34, 44, 50, 54, 58, 58, 52];
-    const smalls = (wide ? [[.535, .115, 27, 1], [.615, .285, 24, 1], [.968, .2, 18, 2], [.742, .04, 13, 0], [.5, .235, 11, 0]] : [[.16, .5, 46, 1], [.88, .55, 38, 2], [.3, .2, 28, 0]]).map(([x, y, s, k], i) => ({ x: W * x, y: H * y, k, s: U * s, ph: r() * 6.28, sp: .25 + r() * .3, rot: (r() - .5) * .5 }));
+    const smalls = (wide ? [[.535, .115, 27, 1], [.615, .285, 24, 1], [.968, .2, 18, 2], [.742, .04, 13, 0], [.5, .235, 11, 0]] : [[.16, .5, 46, 1], [.88, .55, 38, 2]]).map(([x, y, s, k], i) => ({ x: W * x, y: H * y, k, s: U * s, ph: r() * 6.28, sp: .25 + r() * .3, rot: (r() - .5) * .5 }));
     const tw = Array.from({ length: wide ? 26 : 16 }, (_, i) => ({ x: W * (wide ? .3 + r() * .7 : r()), y: H * r() * (wide ? .46 : .34), s: U * (4 + r() * 9), ph: r() * 6.28, sp: .7 + r() * 1.6, c: i % 3 === 0 ? gold : i % 3 === 1 ? [255, 255, 255] : mix(pink, [255, 255, 255], .5) })).concat(Array.from({ length: 12 }, () => ({ x: W * r(), y: H * (.46 + r() * .54), s: U * (3 + r() * 5), ph: r() * 6.28, sp: .6 + r() * 1.2, c: [255, 255, 255], dim: .5 })));
     const drops = Array.from({ length: wide ? 15 : 9 }, (_, i) => ({ s: .08 + r() * .86, side: r() < .5 ? -1 : 1, off: 1.25 + r() * 1.3, size: U * (4 + r() * 8), ph: r() * 6.28, sp: .5 + r() * .7 }));
     G = { W, H, U, wide, P, pts: pts.map(([x, y]) => [W * x, H * y]), wid: wid.map(v => v * U), smalls, tw, drops, pink, gold, base };
