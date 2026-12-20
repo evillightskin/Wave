@@ -84,18 +84,27 @@ html.siteon #big{display:none}
 .n-alt{margin:10px 0 0;font-size:13px;color:var(--nm)}
 .n-alt a{color:var(--nt);font-weight:700}
 .n-phone{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--nb);border:1px solid var(--nl);color:var(--nt);font-size:14px;font-weight:600}
-/* the app, in a window, in front of the black hole */
+/* how it works, in a panel, in front of the black hole */
 .n-shot{position:relative;padding:170px clamp(14px,4vw,48px) 10px;display:grid;justify-items:center}
 .n-shot .s-hole{position:absolute;left:50%;top:170px;width:min(62vw,800px);aspect-ratio:2/1;transform:translate(-50%,-50%);pointer-events:none}
 .n-shot.ph{padding:0;height:min(84vw,440px)}
 .n-shot.ph .s-hole{top:50%;width:min(92vw,560px)}
 .n-glow{position:absolute;left:50%;top:50%;width:min(110vw,1400px);height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--sa2) 30%,transparent),transparent 70%),radial-gradient(closest-side at 30% 60%,color-mix(in srgb,var(--sa) 20%,transparent),transparent 70%);pointer-events:none;opacity:.8}
-.n-win{position:relative;width:min(1200px,100%);border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(6,8,15,.9);box-shadow:0 50px 140px -40px rgba(0,0,0,.95);overflow:hidden}
-.n-bar{height:40px;display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.07);color:var(--nm);font-size:12.5px;font-weight:600}
-.n-dots{display:flex;gap:7px}.n-dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.14)}
-.n-bar .ctl{justify-self:end;display:flex;gap:16px;opacity:.6}.n-bar .ctl svg{width:14px;height:14px}
-.n-win .dm-wrap{max-width:none;border:0;border-radius:0;box-shadow:none}
-.n-shotimg{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#070b1c}
+.n-howbox{position:relative;width:min(1100px,100%);border-radius:26px;border:1px solid rgba(255,255,255,.12);background:rgba(6,8,15,.93);box-shadow:0 50px 140px -40px rgba(0,0,0,.95);padding:clamp(24px,3.6vw,44px) clamp(18px,3vw,36px);display:grid;gap:clamp(22px,3vw,34px)}
+.n-howhead{display:grid;justify-items:center;gap:12px;text-align:center}.n-howhead h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1;font-weight:800}
+.n-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.n-steps li{display:grid;gap:8px;align-content:start;padding:4px clamp(14px,2.4vw,30px)}.n-steps li+li{border-left:1px solid var(--nl)}
+.n-steps .num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;color:#031018;background:linear-gradient(135deg,var(--sa),var(--sa2));margin-bottom:4px}
+.n-steps h3{font-size:19px;letter-spacing:-.02em;font-weight:750}.n-steps p{color:var(--nm);font-size:15px;line-height:1.55}
+@media (max-width:760px){.n-steps{grid-template-columns:minmax(0,1fr);gap:18px}.n-steps li{padding:0;grid-template-columns:auto minmax(0,1fr);column-gap:14px}.n-steps li+li{border-left:0;border-top:1px solid var(--nl);padding-top:18px}.n-steps .num{grid-row:span 2;margin:0}}
+/* questions: one line each, the answer opens under it */
+.n-faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+.n-q{border:1px solid var(--nl);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));overflow:hidden}
+.n-q summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.n-q summary::-webkit-details-marker{display:none}
+.n-q summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid var(--nm);border-bottom:2px solid var(--nm);transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.n-q[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.n-q p{margin:0;padding:0 20px 18px;color:var(--nm);font-size:15px;line-height:1.6}
 /* sections */
 .n-sec{position:relative;max-width:1160px;margin:0 auto;padding:clamp(80px,13vh,140px) clamp(16px,4vw,40px) 0}
 .n-head{text-align:center;display:grid;justify-items:center;gap:14px;margin-bottom:40px}
@@ -152,12 +161,8 @@ html.siteon #big{display:none}
 @media (max-width:760px){.n-nav.solid{background:rgba(5,7,14,.95);-webkit-backdrop-filter:none;backdrop-filter:none}.n-pill{-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* Donate */
 .n-chip.n-donate svg{color:#ff6b8e}
-/* the preview on a phone: the phone app, in a phone */
-.n-shotimg.sh-ph{display:none}
 @media (max-width:640px){
   .n-shot{padding-top:150px}.n-shot .s-hole{top:150px;width:min(92vw,560px)}
-  .n-win{width:min(300px,78vw);border-radius:34px;border-width:6px;border-color:#141826;box-shadow:0 40px 90px -30px rgba(0,0,0,.95)}
-  .n-win .n-bar{display:none}.n-shotimg.sh-pc{display:none}.n-shotimg.sh-ph{display:block;aspect-ratio:412/892}
   .n-cta .n-chip{height:40px;padding:0 12px;font-size:13.5px;gap:6px}
 }
 /* the wide card: words on the left, the picture on the right */
@@ -189,7 +194,6 @@ html.siteon #big{display:none}
 .n-stars{display:flex;gap:3px;color:#ffd34d}.n-stars svg{width:18px;height:18px;fill:currentColor;stroke:none}
 .n-rev blockquote{margin:0;font-size:17px;line-height:1.5;font-weight:600;letter-spacing:-.01em}
 .n-rev figcaption{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
-.n-rev figcaption .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--sa),var(--sa2));color:#031018;font-weight:800;font-size:15px;flex:none}
 .n-rev figcaption em{font-style:normal;margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sa);padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--sa) 12%,transparent)}
 
 /* ---------- the Wave look-alike used by the story and the demo ---------- */
@@ -430,11 +434,25 @@ const splitHTML = n => {
 };
 const DONATE = 'https://cash.app/$pcxclipz';   // (the same place as the Donate button in the player)
 /* reviews: only real ones, word for word, from people who use Wave */
+/* how it works, and the questions people ask first (kept short on purpose) */
+const HOW_STEPS = [
+  ['Download Wave', 'For Windows, Linux, Chromebook and Android. It’s free and you don’t need an account.'],
+  ['Add your own files', 'Drop in the songs, edits and videos you already have. Almost any file type plays.'],
+  ['Press play, anywhere', 'Everything stays on your device and plays with no internet.']
+];
+const SITE_FAQ = [
+  ['Is Wave really free?', 'Yes. There is no subscription, no paid version and no ads. Donating is optional.'],
+  ['Where does the music come from?', 'From you. Wave plays the files you already have. It doesn’t come with songs and it doesn’t download them from anywhere.'],
+  ['Do I need an account or the internet?', 'No. Continue as a guest and everything in the player works. The internet is only needed to download Wave, to get updates and to look up lyrics.'],
+  ['What can I use it on?', 'Windows, Linux, Chromebook and Android. There is no iPhone or Mac version right now.'],
+  ['Windows or Android warns me when I install it. Is that normal?', 'Yes. Wave isn’t in a store and isn’t signed with a paid certificate, so the system asks first. Download it only from this page. The code is public on GitHub for anyone who wants to look.'],
+  ['Can I move my music to another device?', 'Yes. In Wave, Settings → Backup &amp; sharing saves your library to one file that you open in Wave on the other device.']
+];
 const REVIEWS = [
   { name: 'Siah Wonger', role: 'Tester', stars: 5, text: 'Woah it’s so loud it made my headphones shake with the 200% volume' }
 ];
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
-const revHTML = r => `<figure class="n-rev"><div class="n-stars" role="img" aria-label="${r.stars} out of 5 stars">${STAR.repeat(r.stars)}</div><blockquote>“${esc(r.text)}”</blockquote><figcaption><span class="av">${esc(r.name[0])}</span><span>${esc(r.name)}</span><em>${esc(r.role)}</em></figcaption></figure>`;
+const revHTML = r => `<figure class="n-rev"><div class="n-stars" role="img" aria-label="${r.stars} out of 5 stars">${STAR.repeat(r.stars)}</div><blockquote>“${esc(r.text)}”</blockquote><figcaption><span>${esc(r.name)}</span><em>${esc(r.role)}</em></figcaption></figure>`;
 const THEME_TILES = [['OG', 'radial-gradient(120% 120% at 50% 0%,#1b2a6b,#01020a 70%)'], ['Glass', 'linear-gradient(135deg,#2a3a8f,#7b5cff 60%,#5ee7ff)'], ['Obsidian', 'linear-gradient(160deg,#2b2b2e,#060607)'], ['Sakura', 'linear-gradient(160deg,#2a1030,#b0486f 70%,#ffb7cf)'], ['Blood Moon', 'radial-gradient(90% 90% at 70% 25%,#ff4a3d,#5a0b12 45%,#0a0204)'], ['Ocean', 'linear-gradient(180deg,#ffb37a,#2f6f9f 45%,#062338)']];
 const THEMES_VIS = `<div class="ft-themes">${THEME_TILES.map(([n, bg]) => `<span class="ft-th" style="background:${bg}"><i><b></b><b></b></i>${n}</span>`).join('')}<span class="ft-th own">${ic('plus', 18)}Your own</span></div>`;
 const KEYS_VIS = `<div style="display:grid;justify-items:center"><div class="ft-keys" id="ftKeys"><kbd>Ctrl</kbd><b>+</b><kbd>Alt</kbd><b>+</b><kbd>P</kbd></div>
@@ -485,7 +503,7 @@ function markup(){
   return `<div id="siteHome">
   <header class="n-nav" id="sNav">
     <button class="n-logo" data-sgo="top"><img src="icon-192.png" alt=""><span class="brand">Wave<i>.mp4</i></span></button>
-    <nav class="n-pill s-links"><button data-sgo="s-shot">Preview</button><button data-sgo="s-features">Features</button><button data-sgo="s-private">Private</button><button data-sgo="s-reviews">Reviews</button></nav>
+    <nav class="n-pill s-links"><button data-sgo="s-how">How it works</button><button data-sgo="s-features">Features</button><button data-sgo="s-private">Private</button><button data-sgo="s-faq">Questions</button><button data-sgo="s-reviews">Reviews</button></nav>
     <div class="n-right"><a class="n-chip sm n-gh" href="${GH}" target="_blank" rel="noopener noreferrer">${CODE_ICON}GitHub</a><a class="n-chip sm s-dc" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}<span class="t">Discord</span></a></div>
   </header>
   <section class="n-hero" id="s-top">
@@ -498,11 +516,12 @@ function markup(){
     <div class="n-hint" id="nHint" aria-live="polite"></div>
     <p class="n-small">Free · Release ${esc(A.RELEASE)} · Windows, Linux, ChromeOS and Android</p>
   </section>
-  <section class="n-shot" id="s-shot">
+  <section class="n-shot" id="s-how">
     <div class="n-glow" aria-hidden="true"></div><div id="sHoleSlot"></div>
-    <div class="n-win rv"><div class="n-bar"><span class="n-dots"><i></i><i></i><i></i></span><span class="ctl">${ic('x', 14)}</span></div>
-      <img class="n-shotimg sh-pc" src="site-og.jpg" alt="Wave’s Home page in its OG theme: the greeting, the queue where you add your songs, and your milestones" width="1600" height="1000" decoding="async">
-      <img class="n-shotimg sh-ph" src="site-og-phone.jpg" alt="Wave’s Home page on an Android phone, in the OG theme" width="824" height="1784" decoding="async"></div>
+    <div class="n-howbox rv">
+      <div class="n-howhead"><span class="n-kick">How it works</span><h2>Three steps and you’re listening</h2></div>
+      <ol class="n-steps">${HOW_STEPS.map(([t, d], i) => `<li><span class="num" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+    </div>
   </section>
 
   <section class="n-sec" id="s-features">
@@ -525,6 +544,11 @@ function markup(){
     </div>
   </section>
 
+  <section class="n-sec" id="s-faq">
+    <div class="n-head rv"><span class="n-kick">Questions</span><h2>Good to know</h2></div>
+    <div class="n-faq rv">${SITE_FAQ.map(([q, a]) => `<details class="n-q"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+  </section>
+
   <section class="n-sec" id="s-reviews">
     <div class="n-head rv"><span class="n-kick">Reviews</span><h2>What people say</h2></div>
     <div class="n-revs rv" id="sRevs"><div class="n-rtrack">${REVIEWS.map(revHTML).join('')}</div></div>
@@ -532,7 +556,7 @@ function markup(){
 
   <footer class="n-foot s-foot">
     <div class="about"><span class="brand">Wave<i>.mp4</i></span><p>Your music and videos, offline, in one player. Made by lightskinsuicide.</p></div>
-    <div class="col"><h4>Wave</h4><button data-sgo="s-shot">Preview</button><button data-sgo="s-features">Features</button><button data-sgo="s-reviews">Reviews</button><button data-sgo="s-top">Download</button></div>
+    <div class="col"><h4>Wave</h4><button data-sgo="s-how">How it works</button><button data-sgo="s-features">Features</button><button data-sgo="s-faq">Questions</button><button data-sgo="s-reviews">Reviews</button><button data-sgo="s-top">Download</button></div>
     <div class="col"><h4>Community</h4><a href="${DISCORD}" target="_blank" rel="noopener noreferrer">Discord</a><a href="${GH}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${DONATE}" target="_blank" rel="noopener noreferrer">Donate</a></div>
     <div class="col"><h4>Get it for</h4><button data-get="win">Windows</button><button data-get="appimage">Linux</button><button data-get="chromeos">ChromeOS</button><button data-get="android">Android</button></div>
     <p class="n-copy"><span>© 2026 lightskinsuicide</span><span>Release ${esc(A.RELEASE)}</span></p>

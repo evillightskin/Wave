@@ -76,17 +76,19 @@ else {
     win.on('closed', () => { win = null; if (widget) { try { widget.destroy(); } catch (e) {} } });
     // full screen (Settings → Appearance, or F11): the page is told when the window goes in or out of it, so its switch stays right
     win.on('enter-full-screen', () => toPage('wave:fullscreen', true));
-    win.on('leave-full-screen', () => { if (!widgetMode && !hiddenBy) { fullWanted = false; toPage('wave:fullscreen', false); } });
-    const again = () => setTimeout(() => { try { if (win && fullWanted && canFull() && !win.isFullScreen()) win.setFullScreen(true); } catch (e) {} }, 80);   // (it was asked for while the window was hidden or minimized)
-    win.on('show', again); win.on('restore', again);
+    win.on('leave-full-screen', () => { try { if (!widgetMode && !hiddenBy && win && win.isVisible() && !win.isMinimized()) { fullWanted = false; toPage('wave:fullscreen', false); } } catch (e) {} });   // (only a real "leave": a window that is being minimized or hidden keeps its full-screen wish)
+    // Full screen is put on again after the window comes back ONLY when it was asked for while the window could not do it (hidden, minimized, widget mode).
+    // An ordinary minimize-and-restore is left completely alone, so coming back to Wave never toggles anything.
+    const again = shown => { if (!fullPending && !shown) return; setTimeout(() => { try { if (win && fullWanted && canFull()) { fullPending = false; if (!win.isFullScreen()) win.setFullScreen(true); } } catch (e) {} }, 150); };
+    win.on('show', () => again(true)); win.on('restore', () => again(false));   // (shown again after widget mode or the panic key: checked once; restored from the taskbar: only if it was still owed)
   }
 
   /* ---------- full screen: the window fills the whole screen and its own bar at the top is hidden ---------- */
-  let fullWanted = false;
+  let fullWanted = false, fullPending = false;
   const canFull = () => !!win && !widgetMode && !hiddenBy && win.isVisible() && !win.isMinimized();
   function setFull(want) {
-    fullWanted = !!want; if (!win) return false;
-    try { if (!fullWanted) { if (win.isFullScreen()) win.setFullScreen(false); } else if (canFull() && !win.isFullScreen()) win.setFullScreen(true); } catch (e) {}
+    fullWanted = !!want; fullPending = false; if (!win) return false;
+    try { if (!fullWanted) { if (win.isFullScreen()) win.setFullScreen(false); } else if (canFull()) { if (!win.isFullScreen()) win.setFullScreen(true); } else fullPending = true; } catch (e) {}
     return fullWanted;
   }
 
