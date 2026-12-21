@@ -855,7 +855,7 @@ html.demo #setList{opacity:.6;filter:saturate(.7)}
   #app{flex-direction:row}
   .nav{position:static;flex-direction:column;width:calc(232px + var(--sal));flex:none;padding:calc(28px + var(--sat)) 16px 28px calc(16px + var(--sal));gap:6px;border-right:1px solid var(--line)}
   .nav .side-brand{display:block;font-size:24px;padding:4px 12px 26px}
-  body.navclear .nav{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-right-color:transparent}
+  body.navclear .nav{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-right-color:transparent!important}   /* (!important: the themes' own side panels set that line again further down) */
   .nav button{justify-content:flex-start;gap:14px;height:48px;padding:0 14px;border-radius:calc(14px*var(--rk));font-size:15px}
   .nav button:hover{background:var(--hover)}
   .nav button.on{background:var(--line)}
@@ -1504,8 +1504,7 @@ html.th-cosmic .g-row-h h2{font-size:clamp(22px,2vw,29px);letter-spacing:.15em;t
 html.th-cosmic .cz-new{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);padding:7px 16px 7px 12px;border-radius:999px;background:rgba(34,10,48,.78);border:1px solid rgba(255,255,255,.12)}   /* (a dark pill: on wide screens this button stands on the planet and the milk) */
 html.th-cosmic .cz-new:hover{filter:brightness(1.15)}
 .cz-pls{grid-auto-columns:clamp(150px,calc((100% - 150px)/6),206px);gap:30px;padding-left:22px;padding-right:22px}
-.cz-pl,.cz-song{display:grid;justify-items:center;text-align:center;gap:1px;min-width:0;cursor:pointer;color:var(--text);transition:transform .2s}
-.cz-pl:hover{transform:translateY(-4px) rotate(-1deg)}
+.cz-pl,.cz-song{display:grid;justify-items:center;text-align:center;gap:1px;min-width:0;cursor:pointer;color:var(--text)}   /* (nothing moves when the pointer is over a playlist or a song) */
 .cz-pl .cz-img,.cz-song .t-cov{position:relative;width:100%;overflow:hidden;display:grid;place-items:center;color:#fff;border-radius:calc(15px*var(--rk));border:2px solid rgba(38,9,46,.95);box-shadow:0 8px 0 -3px rgba(38,9,46,.55);margin-bottom:8px;font-size:40px;font-weight:700}
 .cz-pl .cz-img{aspect-ratio:1.17}.cz-song .t-cov{aspect-ratio:1.32}
 .cz-pl .cz-img img,.cz-pl .cz-img video,.cz-song .t-cov img{width:100%;height:100%;object-fit:cover}
@@ -2965,7 +2964,7 @@ const DEFAULTS = {
   fxEngine: !isIOS, sleepFade: 30, keepReady: -1, autoResume: true, vizStyle: 'bars',
   playerBar: true, plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabStudio: true, tabUsage: true, tabCommunity: true, anyFx: null, myTheme: '', ambOn: false, ambKind: 'theme', ambVol: 40, lockHold: true, font: 'system', bgOverNav: false,
   theme: 'og', lang: 'en',
-  rpcOn: true, rpcArt: true, rpcPaused: true,
+  rpcOn: true, rpcArt: true, rpcPaused: true, rpcBtnDiscord: true, rpcBtnDownload: true,
   notesShow: true, lyrOn: true, lyrHud: true, lyrOnline: true, autoCover: true, myThemes: [], lyrColor: '', lyrSize: 100, bigLyr: false, restClock: true, assistOn: true, assistTalk: false, assistWake: false, assistSure: 'normal', assistVoice: '', assistRate: 100, mono: false, navIcons: {},
   notifyOff: {}, fallFx: 'theme', fallAmount: 100, fallSpeed: 100, fallSize: 100, fallColor: '', fallPic: null, notify: true, pb8d: true, pbFlow: true, pbSound: true, pbAB: true, grayCovers: false, looks: {},
   bootOn: true, bootStyle: 'hole', bootVideo: null, bootSound: null, bootVol: 80, myFont: null, tabNames: {},
@@ -3032,7 +3031,7 @@ let bgURL = null;
 /* ----- a playlist's own background picture: shown behind Wave while that playlist is open ----- */
 const PlBg = (() => {
   let url = '', forId = '', tok = 0;
-  const want = () => { try { const pg = document.querySelector('.page.on'); return pg && pg.id === 'page-playlists' && S.openPl && !S.setView ? plById(S.openPl) : null; } catch (e) { return null; } };
+  const want = () => { try { if (Hud.off) return null; const pg = document.querySelector('.page.on'); return pg && pg.id === 'page-playlists' && S.openPl && !S.setView ? plById(S.openPl) : null; } catch (e) { return null; } };
   async function sync(){
     const p = want(), id = p && p.bg ? p.id + ':' + p.bg : ''; if (id === forId) return; forId = id; const my = ++tok; let b = null;
     if (id) { try { b = await DB.get('kv', 'plbg.' + p.id); } catch (e) {} } if (my !== tok) return;
@@ -4529,8 +4528,8 @@ const Player = (() => {
     // Settings → Discord RPC: the song's own cover (or the Wave picture), and the Discord and Download buttons under your status
     info.line = 'name'; info.timeline = true;
     if (m && (on || paused) && so.rpcArt !== false) { const a = PresArt.get(m); if (a) info.art = a; }
-    info.buttons = PRESENCE_BUTTONS;
-    const key = info.off ? 'off' : (on || paused) ? [on ? 'on' : 'paused', info.title, info.artist, info.playlist, on ? Math.round((Date.now() / 1000 - info.position / info.rate) / 3) : 0, Math.round(info.duration), info.rate, info.line, info.timeline, info.art || '', info.buttons.length].join('|') : (info.idle ? (info.status || 'idle') + (info.title || '') + info.since + info.buttons.length : 'off');
+    info.buttons = PRESENCE_BUTTONS.filter(b => b.label === 'Discord' ? so.rpcBtnDiscord !== false : so.rpcBtnDownload !== false);
+    const key = info.off ? 'off' : (on || paused) ? [on ? 'on' : 'paused', info.title, info.artist, info.playlist, on ? Math.round((Date.now() / 1000 - info.position / info.rate) / 3) : 0, Math.round(info.duration), info.rate, info.line, info.timeline, info.art || '', info.buttons.map(b => b.label).join('+')].join('|') : (info.idle ? (info.status || 'idle') + (info.title || '') + info.since + info.buttons.map(b => b.label).join('+') : 'off');
     if (key === lastPresence) return; lastPresence = key;
     try { d.presence(info); } catch (er) {}
   }
@@ -4653,6 +4652,7 @@ const NAME_RE = /^[a-zA-Z0-9_.]{3,20}$/;
 const VIEWS = { login: 'loginForm', signup: 'signupForm', recover: 'recoverForm', forgot: 'forgotForm', avatar: 'avatarCard' };
 function go(v){
   if (!VIEWS[v]) v = 'login';
+  try { if (!S.user) launchLook(); } catch (e) {}
   Object.entries(VIEWS).forEach(([k, id]) => $('#' + id).hidden = k !== v);
   const card = $('#' + VIEWS[v]);
   card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter');
@@ -4774,7 +4774,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version ("Release 1.0") until the owner says otherwise. BUILD is never shown anywhere: it only tells Wave whether a newer upload is out. */
-const APP_VERSION = 1, BUILD = 61;
+const APP_VERSION = 1, BUILD = 62;
 const PC_VERSION = '1.0';   // what Wave calls the computer app. It stays 1.0 until it is deliberately changed here (the number the updater compares is separate and never shown)
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
@@ -4862,6 +4862,23 @@ function aboutHTML(){
     </div></div>
     <div class="stack"><div class="top"><span>More about Wave<small>How Wave works, what you agreed to, and who made it</small></span></div><div class="btnrow"><button class="btn sm ghost" data-act="how">How it works</button><button class="btn sm ghost" data-act="terms">Terms</button><button class="btn sm ghost" data-act="credits">Credits</button></div></div>`;
 }
+/* The Android app (not just Wave's pages inside it): the app asks the website which Wave.apk is the newest, downloads it and hands it to Android's own installer.
+   Android asks you before anything is installed; it goes over the app you have, so songs and settings stay. Older Android apps don't have this and say nothing here. */
+const ApkUp = (() => {
+  let wait = null;
+  const can = () => { try { return !!(window.WaveAndroid && window.WaveAndroid.apkCheck && window.WaveAndroid.apkInstall); } catch (e) { return false; } };
+  const out = (html, cls) => { const o = $('#updOut'); if (o) { o.innerHTML = html; o.className = 'ab-out' + (cls ? ' ' + cls : ''); } };
+  function check(){ return new Promise(res => { if (!can()) return res(null); const t = setTimeout(() => { wait = null; res(null); }, 15000); wait = v => { clearTimeout(t); wait = null; res(v); }; try { window.WaveAndroid.apkCheck(); } catch (e) { clearTimeout(t); wait = null; res(null); } }); }
+  function native(cmd, arg){
+    if (cmd === 'apk') { let v = null; try { v = JSON.parse(arg); } catch (e) {} if (wait) wait(v); return true; }
+    if (cmd === 'apk-progress') { out('Downloading the new app… ' + esc(String(arg || '0')) + '%'); return true; }
+    if (cmd === 'apk-ready') { out('Downloaded. Android is asking whether to install it — tap <b>Update</b> there.', 'ok'); return true; }
+    if (cmd === 'apk-error') { out(arg === 'offline' ? 'Couldn’t download it — are you online?' : arg === 'same' ? 'You already have the newest app' : `Couldn’t install it from here. <a class="ab-mini" href="${SITE_URL}" target="_blank" rel="noopener noreferrer">Get it from the website</a>`, arg === 'same' ? 'ok' : 'bad'); return true; }
+    return false;
+  }
+  function install(){ try { window.WaveAndroid.apkInstall(); return true; } catch (e) { return false; } }
+  return { can, check, native, install };
+})();
 const buildIn = html => { const m = /const APP_VERSION = \d+, BUILD = (\d+);/.exec(String(html || '')); return m ? +m[1] : 0; };
 async function checkUpdates(){
   const out = $('#updOut'), btn = document.querySelector('[data-act="checkUpd"]'); if (!out) return;
@@ -4879,7 +4896,9 @@ async function checkUpdates(){
       const here = location.origin === new URL(SITE_URL).origin;   // (the website, the installed web app and the Android app load Wave from there)
       const res = await fetch((here ? 'index.html' : SITE_URL + 'index.html') + '?fresh=' + Date.now(), { cache: 'no-store' });
       const b = res.ok ? buildIn(await res.text()) : 0; if (!b) throw new Error('no build');
-      if (b > BUILD) say(DESKTOP ? 'A new version is out — close Wave and open it again to get it.' : `A new version is out. <button class="ab-mini" data-act="applyUpd">Update now</button>`, 'new');
+      const apk = await ApkUp.check();   // (the Android app: is there a newer app, not only newer pages?)
+      if (apk && apk.latest > apk.have) say(`A new Wave app is out${apk.name ? ' (' + esc(String(apk.name)) + ')' : ''}. <button class="ab-mini" data-act="apkInstall">Download and install</button> <span class="upd-note">Android asks you first. It installs over this one — your songs and settings stay.</span>`, 'new');
+      else if (b > BUILD) say(DESKTOP ? 'A new version is out — close Wave and open it again to get it.' : `A new version is out. <button class="ab-mini" data-act="applyUpd">Update now</button>`, 'new');
       else say('You’re up to date', 'ok');
     }
   } catch (e) { say('Couldn’t check — are you online?', 'bad'); }
@@ -4895,9 +4914,10 @@ async function oldAppBehind(){
   return false;
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-act="checkUpd"],[data-act="applyUpd"],[data-act="restartApp"],[data-act="installApp"]'); if (!t) return;
+  const t = e.target.closest('[data-act="checkUpd"],[data-act="applyUpd"],[data-act="restartApp"],[data-act="installApp"],[data-act="apkInstall"]'); if (!t) return;
   const a = t.dataset.act;
   if (a === 'checkUpd') checkUpdates();
+  if (a === 'apkInstall') { t.disabled = true; t.textContent = 'Downloading…'; if (!ApkUp.install()) { t.disabled = false; t.textContent = 'Download and install'; toast('Couldn’t start the download — get the app from the website'); } }
   if (a === 'restartApp' && DESKTOP && DESKTOP.app) DESKTOP.app.restart();
   if (a === 'installApp' && DESKTOP && DESKTOP.app && DESKTOP.app.install) { t.disabled = true; t.textContent = 'Installing…'; const out = $('#updOut'); if (out) out.insertAdjacentHTML('beforeend', ' <span class="upd-note">Wave closes, installs the new version and opens again by itself.</span>'); DESKTOP.app.install().then(ok => { if (!ok) { toast('Couldn’t start the installer — get it from the website'); t.disabled = false; t.textContent = 'Install now'; } }); }
   if (a === 'applyUpd') { if (window.WaveAndroid) { try { window.WaveAndroid.update(); toast('Updating Wave…'); } catch (er) { location.reload(); } } else location.reload(); }
@@ -5017,7 +5037,7 @@ let clockT;
 const curAcc = () => accounts()[S.user];
 async function enterApp(id){
   S.user = id; S.openPl = null;
-  try { if (guardTheme()) applySettings(); } catch (e) {}   // (Cosmic is only for the account it was made for: anyone else who opens Wave on it gets OG)
+  try { const b1 = launchBack(), b2 = guardTheme(); if (b1 || b2) applySettings(); } catch (e) {}   // (Cosmic is only for the account it was made for: anyone else who opens Wave on it gets OG)
   const acc = curAcc();
   $('#greetName').textContent = acc.name;
   setTimeout(() => { try { Assist.syncWake(); } catch (e) {} }, 800);
@@ -5027,7 +5047,8 @@ async function enterApp(id){
   try { navigator.storage?.persist?.(); } catch (e) {}
   if (!db && !DEMO) setTimeout(() => toast("This browser isn't letting Wave save — your music won't stay after closing", 5000), 800);
   await loadLibrary();
-  Player.restore(); renderMilestones(); Wg.render();
+  try { const r0 = store.get('resume.' + S.user), id0 = r0 && r0.order && r0.order[r0.i]; if (id0 && S.settings.resume !== false) await Promise.race([Mp3Fix.one(mediaById(id0), true), new Promise(z => setTimeout(z, 1500))]); } catch (e) {}   // (the song you left off in is put right before it is loaded)
+  Player.restore(); renderMilestones(); Wg.render(); setTimeout(() => { try { Mp3Fix.sweep(); } catch (e) {} }, 6000);
   { const qp = $('#qPanel'); if (qp) { const open = !!store.get('qOpen'); qp.classList.toggle('q-open', open); $('#qMore')?.setAttribute('aria-expanded', open); } }
   if (Online.on && !DEMO) { const a = curAcc(); if (a.sendPic) { setAcc({ sendPic: undefined }); pushPic('avatar'); pushProfile(true); } checkInbox(); Mod.start(); }
   try { AutoImport.boot(); Ambient.boot(); PlPos.boot(); } catch (e) {}
@@ -5170,7 +5191,7 @@ function parseName(n){
 }
 function getDuration(blob){ return new Promise(r => {
   const a = document.createElement('audio'), u = URL.createObjectURL(blob); let done = false;
-  const fin = d => { if (done) return; done = true; URL.revokeObjectURL(u); a.removeAttribute('src'); r(isFinite(d) ? d : 0); };
+  const fin = d => { if (done) return; done = true; a.removeAttribute('src'); try { a.load(); } catch (e) {} URL.revokeObjectURL(u); r(isFinite(d) ? d : 0); };
   a.preload = 'metadata'; a.onloadedmetadata = () => fin(a.duration); a.onerror = () => fin(0); setTimeout(() => fin(0), 8000); a.src = u;
 }); }
 async function loadLibrary(){
@@ -5436,13 +5457,13 @@ const Preview = (() => {
   const LEN = 30;
   function mark(p){ document.querySelectorAll('.song .pv').forEach(b => { const on = !!a && b.closest('.song')?.dataset.mid === id; b.classList.toggle('on', on); b.innerHTML = ic(on ? 'pause' : 'play', 15); b.title = on ? 'Stop the preview' : 'Hear 30 seconds'; if (on && p != null) b.style.setProperty('--pp', p.toFixed(1)); else b.style.removeProperty('--pp'); }); }
   function stop(resume){ clearInterval(t); t = 0; const x = a; a = null; id = ''; mark(); if (!x) return;
-    let v = x.volume; const f = setInterval(() => { v -= .1; if (v <= 0) { clearInterval(f); try { x.pause(); x.removeAttribute('src'); URL.revokeObjectURL(url); } catch (e) {} } else x.volume = v; }, 35);
+    let v = x.volume; const f = setInterval(() => { v -= .1; if (v <= 0) { clearInterval(f); try { x.pause(); x.removeAttribute('src'); try { x.load(); } catch (e) {} URL.revokeObjectURL(x._u); } catch (e) {} } else x.volume = v; }, 35);   /* (its own address: "url" already belongs to the next preview) */
     if (resume !== false && was) { was = false; setTimeout(() => { try { if (!Player.isPlaying() && !a) Player.play(); } catch (e) {} }, 380); } else was = false; }
   function toggle(mid){
     if (a && id === mid) return stop(true);
     const keep = was; if (a) { was = false; stop(false); } const m = mediaById(mid); if (!m || !m.blob) return;
     try { was = keep || Player.isPlaying(); if (Player.isPlaying()) Player.pause(); } catch (e) {}
-    try { url = URL.createObjectURL(m.blob); const x = new Audio(url); x.volume = 0; a = x; id = mid; const vol = Math.min(1, (S.settings.volume || 100) / 100) * .9, t0 = Date.now(); let v = 0;
+    try { url = URL.createObjectURL(m.blob); const x = new Audio(url); x._u = url; x.volume = 0; a = x; id = mid; const vol = Math.min(1, (S.settings.volume || 100) / 100) * .9, t0 = Date.now(); let v = 0;
       x.addEventListener('loadedmetadata', () => { try { const d = x.duration || m.duration || 0; x.currentTime = d > 75 ? Math.min(d * .3, d - LEN - 2) : 0; } catch (e) {} });
       x.play().catch(() => { if (a === x) stop(true); });
       t = setInterval(() => { if (a !== x) return; const p = (Date.now() - t0) / 1000 / LEN; v = Math.min(vol, v + vol / 8); x.volume = p > .95 ? Math.max(0, vol * (1 - p) / .05) : v; mark(Math.min(100, p * 100));
@@ -5452,6 +5473,85 @@ const Preview = (() => {
     } catch (e) { stop(false); }
   }
   return { toggle, stop, get on(){ return !!a; }, get id(){ return id; } };
+})();
+
+/* ----- MP3 files with a changing bitrate and no seek table -----
+   The browser can only guess where a time is in such a file. After a jump (resuming where you left off, the seek bar) the sound can be
+   many seconds away from the clock — and the lyrics, which follow the clock, show another part of the song. The length it reports is a guess too.
+   Wave adds the missing table: one standard, silent "Xing" header frame in front of the music. The music itself is not touched. */
+const Mp3Fix = (() => {
+  const K1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0], K2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0];
+  const RATE = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };   // by the version bits: 3 MPEG-1, 2 MPEG-2, 0 MPEG-2.5
+  // the frame that starts at i (Layer III only), or null
+  function head(u, i){
+    if (i + 4 > u.length || u[i] !== 0xFF || (u[i + 1] & 0xE0) !== 0xE0) return null;
+    const ver = (u[i + 1] >> 3) & 3, layer = (u[i + 1] >> 1) & 3; if (ver === 1 || layer !== 1) return null;
+    const bi = u[i + 2] >> 4, si = (u[i + 2] >> 2) & 3; if (bi === 0 || bi === 15 || si === 3) return null;
+    const kb = (ver === 3 ? K1 : K2)[bi], sr = RATE[ver][si], len = Math.floor((ver === 3 ? 144000 : 72000) * kb / sr) + ((u[i + 2] >> 1) & 1);
+    return len < 24 ? null : { len, kb, sr, ver, si, mono: (u[i + 3] >> 6) === 3, spf: ver === 3 ? 1152 : 576 };
+  }
+  // walks the whole file: where every frame starts, whether the bitrate changes, whether a table is there already
+  function scan(u){
+    let i = 0; if (u.length > 10 && u[0] === 0x49 && u[1] === 0x44 && u[2] === 0x33) { i = 10 + (((u[6] & 127) << 21) | ((u[7] & 127) << 14) | ((u[8] & 127) << 7) | (u[9] & 127)); if (u[5] & 0x10) i += 10; }
+    let first = -1; for (let k = i, end = Math.min(u.length - 4, i + 131072); k < end; k++) { if (u[k] !== 0xFF) continue; const h = head(u, k); if (!h) continue; const h2 = head(u, k + h.len); if (h2 && h2.sr === h.sr && h2.ver === h.ver) { first = k; break; } }
+    if (first < 0) return null;
+    const h0 = head(u, first), side = h0.ver === 3 ? (h0.mono ? 17 : 32) : (h0.mono ? 9 : 17), x = first + 4 + side, tag = String.fromCharCode(u[x], u[x + 1], u[x + 2], u[x + 3]), vb = String.fromCharCode(u[first + 36], u[first + 37], u[first + 38], u[first + 39]);
+    const pos = []; let p = first, lo = 999, hi = 0;
+    for (;;) { const h = head(u, p); if (!h || h.sr !== h0.sr || h.ver !== h0.ver || p + h.len > u.length + 1) break; pos.push(p); if (h.kb < lo) lo = h.kb; if (h.kb > hi) hi = h.kb; p += h.len; }
+    return { first, pos, end: Math.min(p, u.length), tail: u.length - Math.min(p, u.length), h0, side, table: tag === 'Xing' || tag === 'Info' || vb === 'VBRI', vbr: hi > lo, dur: pos.length * h0.spf / h0.sr };
+  }
+  // does this file need the table, and can it safely get one? (every byte after the first frame must be music, except a small tag at the very end)
+  const needs = (u, s) => !!s && !s.table && s.vbr && s.pos.length >= 200 && s.tail <= Math.max(4096, u.length * .02);
+  // the same bytes with the table frame put in front of the first music frame
+  function withTable(u, s){
+    const h0 = s.h0, n = s.pos.length, bi = h0.ver === 3 ? 5 : 8 /* 64 kbps in either table */, len = Math.floor((h0.ver === 3 ? 144000 : 72000) * 64 / h0.sr);
+    if (len < 4 + s.side + 120) return null;
+    const f = new Uint8Array(len); f[0] = 0xFF; f[1] = u[s.first + 1] | 1 /* no CRC */; f[2] = (bi << 4) | (h0.si << 2); f[3] = u[s.first + 3];
+    let o = 4 + s.side; const w4 = v => { f[o++] = (v >>> 24) & 255; f[o++] = (v >>> 16) & 255; f[o++] = (v >>> 8) & 255; f[o++] = v & 255; };
+    f[o++] = 0x58; f[o++] = 0x69; f[o++] = 0x6E; f[o++] = 0x67;   // "Xing"
+    const bytes = len + (s.end - s.first); w4(7); w4(n); w4(bytes);   // frames · bytes · table
+    for (let k = 0; k < 100; k++) { const at = len + (s.pos[Math.min(n - 1, Math.floor(n * k / 100))] - s.first); f[o++] = Math.min(255, Math.round(at * 256 / bytes)); }
+    const out = new Uint8Array(u.length + len); out.set(u.subarray(0, s.first), 0); out.set(f, s.first); out.set(u.subarray(s.first), s.first + len); return out;
+  }
+  // bytes in → null (nothing to do) or { bytes, dur } (the file with its table, and how long the music really is)
+  function fixBytes(u){ try { const s = scan(u); if (!needs(u, s)) return null; const out = withTable(u, s); if (!out) return null; const s2 = scan(out); return s2 && s2.table && s2.pos.length === s.pos.length + 1 ? { bytes: out, dur: s.dur } : null; } catch (e) { return null; } }
+  // a quick look at the start of a file: does its first frame carry a table already? 'yes' | 'no' | null (not an MP3 Wave can read)
+  async function hasTable(blob){
+    try {
+      const t = new Uint8Array(await blob.slice(0, 10).arrayBuffer()); let off = 0;
+      if (t.length === 10 && t[0] === 0x49 && t[1] === 0x44 && t[2] === 0x33) { off = 10 + (((t[6] & 127) << 21) | ((t[7] & 127) << 14) | ((t[8] & 127) << 7) | (t[9] & 127)); if (t[5] & 0x10) off += 10; }
+      const u = new Uint8Array(await blob.slice(off, off + 140000).arrayBuffer());
+      for (let k = 0; k < u.length - 4; k++) { if (u[k] !== 0xFF) continue; const h = head(u, k); if (!h) continue; const h2 = head(u, k + h.len); if (!(h2 && h2.sr === h.sr && h2.ver === h.ver)) continue;
+        const x = k + 4 + (h.ver === 3 ? (h.mono ? 17 : 32) : (h.mono ? 9 : 17)), tag = String.fromCharCode(u[x], u[x + 1], u[x + 2], u[x + 3]), vb = String.fromCharCode(u[k + 36], u[k + 37], u[k + 38], u[k + 39]);
+        return tag === 'Xing' || tag === 'Info' || vb === 'VBRI' ? 'yes' : 'no'; }
+    } catch (e) {}
+    return null;
+  }
+  // one song, looked at once (m.sk: 1 = fine as it is, 2 = it got its table). Never the song that is loaded in the player right now.
+  async function one(m, force){
+    try {
+      if (!m || !m.blob || m.sk || DEMO || m.kind === 'video') return false;
+      if (!(m.ext === 'mp3' || /mpeg|mp3/i.test(m.type || m.blob.type || ''))) return false;
+      if (!force) { const c = Player.cur(); if (c && c.id === m.id) return false; }
+      if (await hasTable(m.blob) !== 'no') { m.sk = 1; await DB.put('media', m); return false; }   // (most files: two small reads and done — the whole file is read only when the table really is missing)
+      const u = new Uint8Array(await m.blob.arrayBuffer()), r = fixBytes(u);
+      if (!S.media.includes(m)) return false;   // (deleted meanwhile, or another account by now)
+      if (r) { const old = m.duration || 0; m.blob = new Blob([r.bytes], { type: m.blob.type || m.type || 'audio/mpeg' }); m.size = m.blob.size; if (r.dur > 1) m.duration = r.dur;
+        if (Math.abs(old - r.dur) > 2 && m.lyrMiss) { delete m.lyrMiss; delete m.lyrMissV; }   // (its length was a guess: with the real one the words may be found)
+        m.sk = 2; if (urls.has(m.id)) urls.delete(m.id); }   // (the next time it is loaded it gets the new file; an address still in use is left alone)
+      else m.sk = 1;
+      await DB.put('media', m); return !!r;
+    } catch (e) { return false; }
+  }
+  // the whole library, quietly, one song at a time
+  let sweeping = false, fixed = 0;
+  async function sweep(){
+    if (sweeping || DEMO || !S.user) return 0; sweeping = true; let n = 0;
+    try { const user = S.user; for (const m of S.media.slice()) { if (S.user !== user) break; if (m.sk || !m.blob || m.kind === 'video') continue; if (await one(m)) n++; await new Promise(r => setTimeout(r, 90)); } } catch (e) {}
+    sweeping = false; fixed += n; return n;
+  }
+  setInterval(() => { try { if (S.user && !document.hidden) sweep(); } catch (e) {} }, 600000);
+  return { head, scan, needs, withTable, fixBytes, hasTable, one, sweep, get fixed(){ return fixed; } };
 })();
 
 /* ---------- queue ---------- */
@@ -5472,7 +5572,7 @@ async function addFiles(fileList){
   toast(`Added ${plural(files.length, 'file')} to your queue${skipped ? ` (skipped ${skipped} non-media)` : ''}`);
   await DB.putMany('media', added); scanVideo();
   let i = 0;
-  const worker = async () => { while (i < added.length) { const it = added[i++]; it.duration = await getDuration(it.blob); DB.put('media', it); $$(`.song[data-mid="${it.id}"] .dur`).forEach(d => d.textContent = fmtDur(it.duration)); updateQueueTotals(); } };
+  const worker = async () => { while (i < added.length) { const it = added[i++]; try { await Mp3Fix.one(it, true); } catch (e) {} it.duration = await getDuration(it.blob); DB.put('media', it); $$(`.song[data-mid="${it.id}"] .dur`).forEach(d => d.textContent = fmtDur(it.duration)); updateQueueTotals(); } };
   await Promise.all([worker(), worker(), worker()]);
   if (S.settings.autoCover !== false) { try { const n = await Cover.fill(added.filter(m => mediaById(m.id))); if (n) { renderQueue(); try { Player.render(true); } catch (e) {} } } catch (e) {} }   // (the picture that came inside the file)
 }
@@ -5489,6 +5589,7 @@ function renderQueue(){
   updateQueueTotals(); renderMilestones(); Sel.refresh('#qList'); renderGHome();
 }
 async function removeFromQueue(ids, silent){
+  try { if (Preview.on && ids.includes(Preview.id)) Preview.stop(true); } catch (e) {}   // (the song you are hearing a preview of leaves the queue: it stops)
   for (const id of ids) { const m = mediaById(id); if (!m) continue; m.inQueue = false; await DB.put('media', m); }
   await cleanup(ids, { queue: true }); renderQueue(); Player.markPlaying();
   if (!silent) toast(ids.length === 1 ? 'Removed from queue' : `Removed ${plural(ids.length, 'song')} from queue`);
@@ -5556,8 +5657,8 @@ function bulkArtist(ids){
 // hide everything but the background (the black hole or your picture); any click or Esc brings it all back
 const Hud = {
   off: false,
-  hide(){ if (this.off) return; this.off = true; Sel.stop(); closeModal(); Player.closeBig(); document.documentElement.classList.add('hud-off'); try { Lyr.paint(); } catch (e) {} const h = $('#hudHint'); h.classList.remove('go'); void h.offsetWidth; h.classList.add('go'); },
-  show(){ if (!this.off) return; this.off = false; const de = document.documentElement; de.classList.add('hud-in'); de.classList.remove('hud-off'); requestAnimationFrame(() => requestAnimationFrame(() => de.classList.remove('hud-in'))); $('#hudHint').classList.remove('go'); try { Lyr.paint(); } catch (e) {} },
+  hide(){ if (this.off) return; this.off = true; Sel.stop(); closeModal(); Player.closeBig(); document.documentElement.classList.add('hud-off'); try { PlBg.sync(); } catch (e) {} try { Lyr.paint(); } catch (e) {} const h = $('#hudHint'); h.classList.remove('go'); void h.offsetWidth; h.classList.add('go'); },
+  show(){ if (!this.off) return; this.off = false; const de = document.documentElement; de.classList.add('hud-in'); de.classList.remove('hud-off'); requestAnimationFrame(() => requestAnimationFrame(() => de.classList.remove('hud-in'))); $('#hudHint').classList.remove('go'); try { PlBg.sync(); } catch (e) {} try { Lyr.paint(); } catch (e) {} },
   toggle(){ this.off ? this.show() : this.hide(); }
 };
 addEventListener('pointerdown', e => { if (Hud.off) { e.preventDefault(); e.stopPropagation(); Hud.show(); Hud.justShown = true; setTimeout(() => { Hud.justShown = false; }, 600); } }, true);
@@ -6605,7 +6706,10 @@ const UI = [
     { t: 'deskold', when: () => !!DESK2 && !(DESKTOP.api >= 5) },
     T('rpcOn', 'Discord RPC', 'Show what you’re listening to on Discord', { rerender: true }),
     { ...T('rpcPaused', 'Show when paused', 'Keeps your status up while the music is paused: “Song name – Paused”'), when: st => st.rpcOn },
-    { ...T('rpcArt', 'Track artwork', 'The cover you gave the song in Wave. Songs without one show the Wave picture. Discord can only show a picture that’s online, so with a Wave account the cover is put on Wave’s server (only the picture, nothing else); as a guest you always get the Wave picture'), when: st => st.rpcOn }] },
+    { ...T('rpcArt', 'Track artwork', 'The cover you gave the song in Wave. Songs without one show the Wave picture. Discord can only show a picture that’s online, so with a Wave account the cover is put on Wave’s server (only the picture, nothing else); as a guest you always get the Wave picture'), when: st => st.rpcOn },
+    { t: 'sub', l: 'Profile buttons', when: st => st.rpcOn },
+    { ...T('rpcBtnDiscord', '“Discord” button', 'A button under your status that invites people to the Wave Discord server'), when: st => st.rpcOn },
+    { ...T('rpcBtnDownload', '“Download” button', 'A button under your status that takes people to the Wave website'), when: st => st.rpcOn }] },
   { id: 'desktop', g: 'Widget & PC', icon: 'pc', items: [
     { t: 'desk' },
     { t: 'sub', l: 'Widget', when: () => !!DESK2 },
@@ -6803,8 +6907,8 @@ function isOpal(){ return !!(typeof S !== 'undefined' && S.settings && S.setting
 function oledOn(st){ st = st || S.settings; return !!(st && st.oled && !(st.theme === 'opal' && !DEMO)); }
 function isPhantom(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'phantom' && !DEMO); }
 function isCosmic(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'cosmic' && !DEMO); }
-// Cosmic is not out for everyone yet: only Wave's owner (@nightmare) sees it and can switch to it
-function canCosmic(){ try { const a = curAcc(); return !!(a && a.online && a.online.username === 'nightmare') && !DEMO; } catch (e) { return false; } }
+// Cosmic is out for everyone (build 62; until then only Wave's owner could pick it)
+function canCosmic(){ return !DEMO; }
 function hasRows(){ return isObs() || isSak() || isBlood() || isOcean() || isOpal() || isPhantom() || isCosmic(); }   // (the themes with the picture rows on Home)
 const hasHole = () => !hasRows();   // (the black hole lives in OG and Glass; the other themes paint their own background)
 const HOLE_KEYS = ['bhOn', 'stars', 'starDensity', 'lensing', 'quality'];   // (the settings that only the black hole uses: left alone while another theme is on)
@@ -7889,6 +7993,9 @@ function themeSwap(run){   // (the look changes inside one cross-fade; where the
   let ran = false; const once = () => { if (ran) return; ran = true; run(); }, de = document.documentElement, done = () => de.classList.remove('th-vt');
   try { de.classList.add('th-vt'); const vt = document.startViewTransition(once); vt.finished.then(done, done); if (vt.ready && vt.ready.catch) vt.ready.catch(() => {}); } catch (e) { done(); once(); }
 }
+/* The launch page was drawn for a dark screen. After Opal (the light theme) it came up white, so Opal is put away while nobody is signed in — and is back the moment you are in. */
+function launchLook(){ const st = S.settings; if (S.user || DEMO || st.theme !== 'opal' || st.myTheme) return false; st.looks = { ...(st.looks || {}), opal: lookOf(st) }; Object.assign(st, THEME_LOOKS.og, (st.looks || {}).og || {}); st.theme = 'og'; st.themeBack = 'opal'; saveSettings(); applySettings(); return true; }
+function launchBack(){ const st = S.settings, t = st.themeBack; if (!t) return false; delete st.themeBack; if (st.theme === 'og' && THEME_LOOKS[t] && !st.myTheme) { st.looks = { ...(st.looks || {}), og: lookOf(st) }; Object.assign(st, THEME_LOOKS[t], (st.looks || {})[t] || {}); st.theme = t; } saveSettings(); return true; }
 function guardTheme(){ const st = S.settings; if (!S.user || st.theme !== 'cosmic' || canCosmic()) return false; if (st.myTheme) { try { MyThemes.leave(); } catch (e) {} } st.looks = st.looks || {}; Object.assign(st, THEME_LOOKS.og, st.looks.og || {}); st.theme = 'og'; saveSettings(); return true; }
 /* Opal over your own picture: a wash in Opal's background colour (its own pale one if you made that colour dark), from 58% at “0” to 92% at the top of the slider */
 function opalWash(st){ const m = /^#?([0-9a-f]{6})$/i.exec(st.bgColor || ''); let n = m ? parseInt(m[1], 16) : 0xf1ecf7; if ((.3 * (n >> 16) + .59 * ((n >> 8) & 255) + .11 * (n & 255)) < 150) n = 0xf1ecf7; return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${(.58 + .34 * Math.min(90, Math.max(0, +st.bgDim || 0)) / 90).toFixed(3)})`; }
@@ -7945,7 +8052,7 @@ function showSetGroup(id, quiet){
 /* Settings search: every option that matches is listed with the tab it lives in. Picking one — or, on a wide screen, just typing — opens that tab
    right at the option and marks it, so there is nothing to scroll through. */
 const SetFind = (() => {
-  let hits = [], cur = null, curKey = '', q = '';
+  let hits = [], cur = null, curKey = '', q = '', typeT = 0;
   const wide = () => innerWidth >= 900;   // (side by side: the tab can open next to the search while you type; on a phone it opens when you tap a result)
   const labelOf = row => { const el = row.matches('.subhead') ? row : row.querySelector('.lbl, .top span, summary, h5, b'); if (!el) return ''; let t = ''; for (const n of el.childNodes) if (n.nodeType === 3) t += n.textContent; return (t.trim() || el.textContent.trim()).replace(/\s+/g, ' ').slice(0, 64); };
   function find(){
@@ -7957,9 +8064,11 @@ const SetFind = (() => {
     const tabs = $$('#setNav .gs-item[data-jump]').filter(b => b.textContent.toLowerCase().includes(q) && !out.some(h => h.id === b.dataset.jump && h.rank < 2)).map(b => ({ id: b.dataset.jump, name: 'Settings', label: b.textContent.trim(), row: null, rank: 1 }));   // (the name of a tab itself)
     return out.concat(tabs).sort((x, y) => x.rank - y.rank).slice(0, 12);
   }
-  function mark(row, h, still){ if (cur) cur.classList.remove('gs-found'); cur = row && row.isConnected ? row : null; curKey = cur && h ? h.id + '|' + h.label : ''; if (cur) { void cur.offsetWidth; cur.classList.add('gs-found'); if (still) cur.style.animation = 'none'; } }   // (still: the page was only drawn again, so no second flash)
+  function mark(row, h, still){ if (cur) cur.classList.remove('gs-found'); cur = row && row.isConnected ? row : null; curKey = cur && h ? h.id + '|' + h.label : ''; if (cur) { cur.style.animation = still ? 'none' : ''; void cur.offsetWidth; cur.classList.add('gs-found'); } }   // (still: the page was only drawn again, so no second flash)
   function go(i, tap){
-    const h = hits[i]; if (!h) return; showSetGroup(h.id, true); if (tap) { S.setOpen = true; $('#page-settings').classList.add('sec-open'); }
+    const h = hits[i]; if (!h) return;
+    if (!tap && h.row && h.row === cur && h.row.isConnected && S.setCur === h.id) { $$('#gsHits .gs-hit').forEach((b, n) => b.classList.toggle('on', n === i)); return; }   // (still the same option: no second jump, no second flash)
+    showSetGroup(h.id, true); if (tap) { S.setOpen = true; $('#page-settings').classList.add('sec-open'); }
     $$('#gsHits .gs-hit').forEach((b, n) => b.classList.toggle('on', n === i));
     mark(h.row, h); const list = $('#setList'); if (!h.row) { if (list) list.scrollTop = 0; return; }
     requestAnimationFrame(() => { try { h.row.scrollIntoView({ block: 'center' }); } catch (e) {} });
@@ -7969,10 +8078,10 @@ const SetFind = (() => {
     $$('#setNav .gs-sec').forEach(x => { x.hidden = on; }); hits = on ? find() : [];
     box.hidden = !on; box.innerHTML = hits.map((h, i) => `<button type="button" class="gs-hit" data-hit="${i}"><b>${esc(h.label)}</b></button>`).join('');
     if (none) none.hidden = !on || !!hits.length;
-    if (!on) { mark(null); return; }
-    if (open && hits.length && wide()) go(0);
+    if (!on || !hits.length) { mark(null); return; }   // (nothing found: nothing stays marked)
+    if (open && wide()) go(0);
   }
-  document.addEventListener('input', e => { if (e.target.id !== 'gsSearch') return; q = e.target.value.trim().toLowerCase(); const cl = $('#gsClear'); if (cl) cl.hidden = !e.target.value; paint(true); });
+  document.addEventListener('input', e => { if (e.target.id !== 'gsSearch') return; q = e.target.value.trim().toLowerCase(); const cl = $('#gsClear'); if (cl) cl.hidden = !e.target.value; clearTimeout(typeT); paint(false); if (q && wide()) typeT = setTimeout(() => { if (q && hits.length && wide()) go(0); }, 240); });   // (the list updates as you type; the tab opens once you pause, not on every letter)
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#gsHits [data-hit]'); if (b) go(+b.dataset.hit, true); });
   document.addEventListener('keydown', e => { if (e.target.id === 'gsSearch' && e.key === 'Enter' && hits.length) { e.preventDefault(); go(0, true); } });
   // Settings was drawn again (a switch was flipped, a theme picked…): the search you typed stays, with its results
@@ -8216,7 +8325,7 @@ const Cosmic = (() => {
     const v = TH58.veil(.5); if (v) { g.globalAlpha = 1; g.fillStyle = css(G.base, v); g.fillRect(0, 0, W, H); }
     g.restore();
   }
-  // ---- now and then a stick figure flies across the sky (not with Reduce motion on) ----
+  // ---- now and then a stick figure flies across the sky (not with Reduce motion on). Just the figure: nothing trails behind it ----
   const fly = { on: false, next: 16 + Math.random() * 14 };
   function flyer(g, U, W, H, st){
     if (!fly.on) {
@@ -8227,7 +8336,6 @@ const Cosmic = (() => {
     const k = (t - fly.t0) / fly.dur; if (k >= 1 || k < 0) { fly.on = false; fly.next = t + 40 + Math.random() * 50; return; }
     const at = q => [fly.x0 + (fly.x1 - fly.x0) * q, fly.y0 + (fly.y1 - fly.y0) * q + Math.sin(q * Math.PI) * fly.arc + Math.sin(q * 24) * U * 4];
     const [x, y] = at(k), [xb, yb] = at(k - .012), ang = Math.atan2(y - yb, x - xb), s = U * 1.55, kick = Math.sin(t * 9) * 3.2;
-    for (let i = 1; i <= 5; i++) { const [sx, sy] = at(k - i * .016 - .022); twinkle(g, sx + Math.sin(i * 7.3 + t * 3) * U * 6, sy + Math.cos(i * 5.1 + t * 2) * U * 6, U * (8 - i * .9), i % 2 ? [255, 214, 120] : [255, 255, 255], .95 - i * .13); }   // a little trail of sparks
     g.save(); g.translate(x, y); g.rotate(ang); g.lineCap = 'round'; g.lineJoin = 'round';
     const limbs = () => { g.beginPath();
       g.moveTo(11 * s, 0); g.lineTo(-11 * s, 0);                                   // body
@@ -12324,6 +12432,7 @@ if (DEMO) {
 /* The Android app talks to Wave through these two: its media buttons (notification, lock screen, headphones), "a newer Wave
    was downloaded", and the phone's Back button (closes what's open, then goes Home; on Home the app goes to the background). */
 window.__waveNative = (cmd, arg) => {
+  try { if (ApkUp.native(cmd, arg)) return; } catch (e) {}
   if (cmd === 'updated') { toast('A newer Wave is ready — it’s used the next time you open Wave', 5200, 'update'); return; }
   if (cmd === 'noisy') { if (Player.isPlaying()) Player.pause(); return; }   // (headphones unplugged)
   if (cmd === 'voice') { Assist.heard(String(arg || '')); return; }   // (Wave Assistant: the phone's speech prompt)
@@ -12379,7 +12488,7 @@ const Seg = (() => {
   scan();
   return { scan, sync };
 })();
-window.WaveAPI = { Snd, Opal, Phantom, Cosmic, isOpal, isPhantom, isCosmic, canCosmic, themesNow, guardTheme, SetFind, ProfPop, themeSwap, hasHole, Seg, Sched, Alarm, Clockwork, FullScreen, AutoTune, hmOf, pickTheme, Trash, PlBg, PlExport, loadLibrary, savePl, removeFromQueue, removeFromPlaylist, deletePlaylist, curAcc, plById, BH, DEMO, Lock, Preview, Quiet, PlPos, plMore, openPlOpts, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Blood, Ocean, Obs, Notes, Rest, Lyr, Lyrics, Fav, Smart, Cover, Dupes, MyThemes, Recap, Mod, OcViz, Car, Tools, FixNames, AutoImport, Ambient, Studio, parseName, queue, addFiles, mediaById, coverSweep, logout, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
+window.WaveAPI = { Mp3Fix, ApkUp, Preview, launchLook, launchBack, Snd, Opal, Phantom, Cosmic, isOpal, isPhantom, isCosmic, canCosmic, themesNow, guardTheme, SetFind, ProfPop, themeSwap, hasHole, Seg, Sched, Alarm, Clockwork, FullScreen, AutoTune, hmOf, pickTheme, Trash, PlBg, PlExport, loadLibrary, savePl, removeFromQueue, removeFromPlaylist, deletePlaylist, curAcc, plById, BH, DEMO, Lock, Preview, Quiet, PlPos, plMore, openPlOpts, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Blood, Ocean, Obs, Notes, Rest, Lyr, Lyrics, Fav, Smart, Cover, Dupes, MyThemes, Recap, Mod, OcViz, Car, Tools, FixNames, AutoImport, Ambient, Studio, parseName, queue, addFiles, mediaById, coverSweep, logout, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
 })();
 </script>
 <script src="cinema.js" defer></script>

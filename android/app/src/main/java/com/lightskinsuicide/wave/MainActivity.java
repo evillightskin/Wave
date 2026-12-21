@@ -4,6 +4,7 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
@@ -34,6 +35,8 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -57,6 +60,19 @@ public class MainActivity extends Activity {
     private File saving;
     private OutputStream savingOut;
     private String savingName, savingMime;
+
+    // the app itself: the newest Wave.apk and a small note saying which version it is, both on the Releases page (see the workflow)
+    private static final String APK_URL = "https://github.com/evillightskin/Wave/releases/download/android/Wave.apk";
+    private static final String APK_INFO = "https://github.com/evillightskin/Wave/releases/download/android/android.json";
+    private volatile boolean apkBusy;
+
+    private int codeOf(PackageInfo p) {
+        if (p == null) return 0;
+        return Build.VERSION.SDK_INT >= 28 ? (int) p.getLongVersionCode() : p.versionCode;
+    }
+    private int versionCode() {
+        try { return codeOf(getPackageManager().getPackageInfo(getPackageName(), 0)); } catch (Exception e) { return 0; }
+    }
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -217,6 +233,86 @@ public class MainActivity extends Activity {
                 files.refresh();
                 if (web != null) web.reload();
             }));
+        }
+        // Settings → About → Check for updates: is there a newer Wave app (not just newer pages inside it)? The answer goes to the page.
+        @JavascriptInterface public void apkCheck() {
+            new Thread(() -> {
+                JSONObject o = new JSONObject();
+                try {
+                    o.put("have", versionCode());
+                    o.put("latest", 0);
+                    HttpURLConnection c = (HttpURLConnection) new URL(APK_INFO).openConnection();
+                    c.setUseCaches(false);
+                    c.setConnectTimeout(12000);
+                    c.setReadTimeout(12000);
+                    try {
+                        if (c.getResponseCode() == 200) {
+                            java.io.ByteArrayOutputStream buf = new java.io.ByteArrayOutputStream();
+                            try (InputStream in = c.getInputStream()) {
+                                byte[] b = new byte[4096];
+                                int n;
+                                while ((n = in.read(b)) > 0 && buf.size() < 65536) buf.write(b, 0, n);
+                            }
+                            JSONObject info = new JSONObject(buf.toString("UTF-8"));
+                            o.put("latest", info.optInt("versionCode", 0));
+                            o.put("name", info.optString("versionName", ""));
+                        }
+                    } finally { c.disconnect(); }
+                } catch (Exception e) { /* offline, or nothing published yet: "latest" stays 0 */ }
+                command("apk", o.toString());
+            }).start();
+        }
+        // …and getting it: the APK is downloaded into Wave's own cache, checked (it must be Wave, and newer), and handed to Android's
+        // installer. Android asks before it installs, and installs over this app — songs and settings stay.
+        @JavascriptInterface public void apkInstall() {
+            if (apkBusy) return;
+            apkBusy = true;
+            new Thread(() -> {
+                File dir = new File(getCacheDir(), "updates");
+                final File apk = new File(dir, "Wave.apk");
+                try {
+                    dir.mkdirs();
+                    if (apk.exists()) apk.delete();
+                    HttpURLConnection c = (HttpURLConnection) new URL(APK_URL).openConnection();
+                    c.setUseCaches(false);
+                    c.setConnectTimeout(20000);
+                    c.setReadTimeout(30000);
+                    try {
+                        if (c.getResponseCode() != 200) throw new java.io.IOException("http " + c.getResponseCode());
+                        long total = c.getContentLength(), got = 0;
+                        int last = -1;
+                        try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(apk)) {
+                            byte[] b = new byte[1 << 16];
+                            int n;
+                            while ((n = in.read(b)) > 0) {
+                                out.write(b, 0, n);
+                                got += n;
+                                if (total > 0) {
+                                    int pct = (int) (got * 100 / total);
+                                    if (pct != last) { last = pct; command("apk-progress", String.valueOf(pct)); }
+                                }
+                            }
+                        }
+                    } finally { c.disconnect(); }
+                    PackageInfo p = getPackageManager().getPackageArchiveInfo(apk.getAbsolutePath(), 0);
+                    if (p == null || !getPackageName().equals(p.packageName)) { apk.delete(); command("apk-error", "broken"); return; }
+                    if (codeOf(p) <= versionCode()) { apk.delete(); command("apk-error", "same"); return; }
+                    final Uri u = androidx.core.content.FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", apk);
+                    main.post(() -> {
+                        try {
+                            Intent i = new Intent(Intent.ACTION_VIEW);
+                            i.setDataAndType(u, "application/vnd.android.package-archive");
+                            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                            startActivity(i);
+                            command("apk-ready", "");
+                        } catch (Exception e) { command("apk-error", "install"); }
+                    });
+                } catch (java.io.IOException e) {
+                    command("apk-error", "offline");
+                } catch (Exception e) {
+                    command("apk-error", "install");
+                } finally { apkBusy = false; }
+            }).start();
         }
         @JavascriptInterface public boolean saveBegin(String name, String mime) {
             try {

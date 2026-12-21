@@ -75,7 +75,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view android --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create android --repo "$GITHUB_REPOSITORY" --title "Wave for Android" --notes "Wave for Android phones and tablets. Download Wave.apk on your phone and open it to install. The website's Download for Android button points here." --latest=false
-          gh release upload android Wave.apk --clobber --repo "$GITHUB_REPOSITORY"
+          # (which version this APK is: the app's own "Check for updates" reads this small file)
+          echo "{\"versionCode\": ${GITHUB_RUN_NUMBER}, \"versionName\": \"1.0.${GITHUB_RUN_NUMBER}\"}" > android.json
+          cat android.json
+          gh release upload android Wave.apk android.json --clobber --repo "$GITHUB_REPOSITORY"
       - name: Not published (no signing key)
         if: steps.key.outputs.signed != 'yes'
         run: |
