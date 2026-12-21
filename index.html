@@ -724,6 +724,7 @@ html.hud-off #app,html.hud-off #big,html.hud-off #fps,html.hud-off #toast{opacit
 .viz-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .viz-top b{font-size:15px}
 @media (max-width:860px){.big-body{grid-template-columns:minmax(0,1fr)}.big-art{width:min(62vw,280px,32vh)}.big-info{margin-top:16px}.big-t{font-size:20px}}
+@media (max-width:640px){.big-art{width:max(min(62vw,280px,32vh),min(86vw,400px,100vh - 548px - var(--sat) - var(--sab)))}}
 @media (max-width:380px){.big-ctrl .iconbtn{width:42px;height:42px}.big-ctrl .playbtn{width:62px;height:62px}}
 
 /* wrapped */
@@ -961,6 +962,7 @@ body.boot-reveal .screen.on{animation:bootReveal 1s cubic-bezier(.2,.8,.2,1) bot
 .g-logo,.g-hero,.g-rows,.gs-close{display:none}
 /* the theme picker (both themes) */
 .th-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,210px));gap:12px;padding:4px 18px 18px}
+@media (max-width:640px){.th-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .th-card{display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:left;padding:8px 8px 10px;border-radius:calc(18px*var(--rk));background:var(--field);border:2px solid var(--line);color:var(--text);transition:border-color .2s,transform .15s}
 .th-card:hover{transform:translateY(-2px)}
 .th-card.on{border-color:var(--accent)}
@@ -1205,7 +1207,7 @@ html.th-rows #qPanel.q-open #qList{margin-top:14px}
 html.th-rows #qPanel:not(.q-open) #addAllPl,html.th-rows #qPanel:not(.q-open) #selBtn{display:none}
 @media (max-width:1100px){html.th-rows .q-drop{display:none}}
 @media (min-width:1101px){html.th-rows #qPanel.q-empty #qList,html.th-rows #qPanel.q-empty .q-more{display:none}}   /* (an empty queue on a wide screen: the drop strip in its bar is the one place to drop — not a second box under it) */
-@media (max-width:640px){html.th-rows .q-ico{display:none}html.th-rows #qPanel .q-head{flex-wrap:wrap;row-gap:10px}html.th-rows #qPanel .q-head>div:not(.q-actions){border-right:0;padding-right:0;flex:1 1 100%;min-width:0}html.th-rows #qPanel .q-head .sub{max-width:none}html.th-rows #qPanel .q-actions{width:100%;flex-wrap:wrap}html.th-rows #qPanel .q-actions .btn{padding:0 14px;height:40px}html.th-rows #qPanel .q-more{margin-left:auto}}
+@media (max-width:640px){html.th-rows .q-ico{display:none}html.th-rows #qPanel .q-head{flex-wrap:wrap;row-gap:10px}html.th-rows #qPanel .q-head>div:not(.q-actions){border-right:0;padding-right:0;flex:1 1 100%;min-width:0}html.th-rows #qPanel .q-head .sub{max-width:none}html.th-rows #qPanel .q-actions{width:100%;flex-wrap:wrap}html.th-rows #qPanel .q-actions .btn{padding:0 14px;height:40px}html.th-rows #qPanel .q-head{position:relative}html.th-rows #qPanel .q-head>div:not(.q-actions){padding-right:46px}html.th-rows #qPanel .q-more{position:absolute;right:-6px;top:-6px;margin:0}}
 html.th-rows #page-home.page{max-width:1600px}
 /* songs and playlists without a picture: a plain tile in the theme's colours (no made-up pictures) */
 html.th-rows .plain{background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 26%,var(--bg)),color-mix(in srgb,var(--accent2) 14%,var(--bg)) 60%,color-mix(in srgb,var(--bg) 85%,#000))!important;color:color-mix(in srgb,var(--text) 88%,transparent)!important}
@@ -1226,7 +1228,7 @@ html.th-rows .g-row-h button{display:inline-flex;align-items:center;gap:6px;font
 .s-scroll.pls{grid-auto-columns:minmax(230px,262px)}
 .s-scroll.songs{grid-auto-columns:150px}
 .s-pl{position:relative;height:150px;border-radius:16px;overflow:hidden;border:1px solid var(--o-line2,rgba(255,255,255,.14));box-shadow:0 18px 40px -24px rgba(0,0,0,.9);transition:transform .2s;cursor:pointer;color:#fff;background:var(--o-tile,#0c0c0c)}
-.s-pl:hover,.s-song:hover{transform:translateY(-4px)}
+.s-pl:hover{transform:translateY(-4px)}   /* (song tiles stay still under the pointer; playlists lift) */
 .s-pl .s-img{position:absolute;inset:0;background-size:cover;background-position:center;display:grid;place-items:center;color:#fff;border-radius:0}
 .s-pl .s-img img,.s-pl .s-img video{width:100%;height:100%;object-fit:cover}
 .s-pl .s-img svg{opacity:.7}
@@ -1333,7 +1335,7 @@ html.th-opal .op-new{display:inline-flex;align-items:center;gap:7px;font-size:17
 html.th-opal .op-new:hover{color:var(--btn)}
 .op-pls{grid-auto-columns:clamp(146px,calc((100% - 120px)/6),224px);gap:24px}
 .op-pl{display:grid;gap:2px;min-width:0;cursor:pointer;color:var(--text);transition:transform .2s}
-.op-pl:hover,.op-card:hover{transform:translateY(-4px)}
+.op-pl:hover{transform:translateY(-4px)}
 .op-pl .op-img{width:100%;aspect-ratio:1;border-radius:calc(15px*var(--rk));overflow:hidden;display:grid;place-items:center;margin-bottom:9px;box-shadow:var(--op-sh);color:#fff}
 .op-pl .op-img img,.op-pl .op-img video{width:100%;height:100%;object-fit:cover}
 .op-pl b{font-size:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1390,7 +1392,7 @@ html.th-phantom .topbar{margin-bottom:10px}
 html.th-phantom .topbar .me .links .donate,html.th-phantom .topbar .tlink,html.th-phantom .topbar .logout{height:38px;padding:0 16px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--bg) 70%,transparent);border-color:var(--ph-line)}
 html.th-phantom .topbar .me .links .donate{background:var(--btn);color:var(--on-btn);border-color:transparent}
 /* the greeting: on the smoke itself */
-html.th-phantom .hb[data-hb="greet"] .greet{min-height:0;margin:0;padding:6px 4px 2px;background:none;border:0;box-shadow:none;border-radius:0;align-self:center;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.th-phantom .hb[data-hb="greet"] .greet{min-height:0;margin:0;padding:6px 4px 2px;background:none;border:0;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.th-phantom #greetH{margin-top:6px;font-size:clamp(34px,3.8vw,54px);line-height:1.08;font-weight:700;letter-spacing:-.025em}
 html.th-phantom #greetWord,html.th-phantom #greetSep{color:var(--text);-webkit-text-fill-color:var(--text);background:none}
 html.th-phantom #greetName{display:inline}
@@ -1402,7 +1404,7 @@ html.th-phantom #qPanel .q-head h2{font-size:19px;font-weight:700}
 @media (min-width:1100px){
   html.th-phantom #homeBoxes{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,372px);gap:20px 28px;align-items:start}
   html.th-phantom #homeBoxes>.hb,html.th-phantom #gRows{grid-column:1/-1}
-  html.th-phantom .hb[data-hb="greet"] .greet{grid-column:1;grid-row:1}
+  html.th-phantom .hb[data-hb="greet"] .greet{grid-column:1;grid-row:1;align-self:center}
   html.th-phantom #homeBoxes>.hb[data-hb="queue"]{grid-column:2;grid-row:1}
   html.th-phantom #gRows{grid-row:2}
   html.th-phantom #homeBoxes>.hb[data-hb="queue"]:has(#qPanel.q-open){grid-column:1/-1;grid-row:2}
@@ -1439,7 +1441,7 @@ html.th-phantom .g-row-h h2{font-size:clamp(24px,2.2vw,32px);font-weight:700}
 .ph-covers{grid-auto-columns:minmax(150px,calc((100% - 44px)/3));gap:22px}
 .ph-wide{grid-auto-columns:minmax(210px,calc((100% - 96px)/5));gap:24px}
 .ph-song,.ph-card{display:grid;gap:2px;min-width:0;cursor:pointer;color:var(--text);transition:transform .2s}
-.ph-song:hover,.ph-card:hover{transform:translateY(-4px)}
+
 .ph-song .t-cov,.ph-card .t-cov{position:relative;width:100%;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:700;font-size:44px;margin-bottom:9px;border-radius:calc(6px*var(--rk));border:1px solid var(--ph-line)}
 .ph-song .t-cov{aspect-ratio:1}.ph-card .t-cov{aspect-ratio:1.92}
 .ph-song .t-cov img,.ph-card .t-cov img{width:100%;height:100%;object-fit:cover}
@@ -1503,7 +1505,7 @@ html.th-cosmic .cz-new{display:inline-flex;align-items:center;gap:8px;font-size:
 html.th-cosmic .cz-new:hover{filter:brightness(1.15)}
 .cz-pls{grid-auto-columns:clamp(150px,calc((100% - 150px)/6),206px);gap:30px;padding-left:22px;padding-right:22px}
 .cz-pl,.cz-song{display:grid;justify-items:center;text-align:center;gap:1px;min-width:0;cursor:pointer;color:var(--text);transition:transform .2s}
-.cz-pl:hover,.cz-song:hover{transform:translateY(-4px) rotate(-1deg)}
+.cz-pl:hover{transform:translateY(-4px) rotate(-1deg)}
 .cz-pl .cz-img,.cz-song .t-cov{position:relative;width:100%;overflow:hidden;display:grid;place-items:center;color:#fff;border-radius:calc(15px*var(--rk));border:2px solid rgba(38,9,46,.95);box-shadow:0 8px 0 -3px rgba(38,9,46,.55);margin-bottom:8px;font-size:40px;font-weight:700}
 .cz-pl .cz-img{aspect-ratio:1.17}.cz-song .t-cov{aspect-ratio:1.32}
 .cz-pl .cz-img img,.cz-pl .cz-img video,.cz-song .t-cov img{width:100%;height:100%;object-fit:cover}
@@ -1515,6 +1517,13 @@ html.th-cosmic .cz-new:hover{filter:brightness(1.15)}
 .cz-songs{grid-auto-columns:minmax(140px,calc((100% - 72px)/3));gap:28px;padding-left:22px;padding-right:22px}
 @media (max-width:1050px){.cz-two{grid-template-columns:1fr;gap:22px}}
 @media (max-width:899px){html.th-cosmic #greetH{font-size:27px;letter-spacing:.1em}html.th-cosmic .gh-sub{font-size:15.5px}.cz-pls{grid-auto-columns:132px;gap:16px;padding-left:4px;padding-right:4px}.cz-songs{grid-auto-columns:150px;gap:16px;padding-left:4px;padding-right:4px}.cz-pl b{font-size:14px;letter-spacing:.08em}.cz-song b{font-size:17px}.cz-pl small,.cz-song small{font-size:15px}html.th-cosmic .g-row-h h2{letter-spacing:.07em;font-size:19px;white-space:nowrap}html.th-cosmic .cz-new{font-size:15px;white-space:nowrap;gap:5px;flex:none}html.th-cosmic #qPanel .q-head h2{font-size:20px;letter-spacing:.1em}html.th-cosmic #dateLine,html.th-cosmic .topbar .brand{text-shadow:0 2px 0 rgba(38,9,46,.9)}}
+/* build 61: nothing dims the picture any more (not on other pages, not when Home is scrolled), so lettering that sits straight on the sky carries its own dark comic outline and see-through buttons get a dark plate */
+html.th-cosmic{--cz-ink:#1d0a2e;--cz-out:0 3px 0 var(--cz-ink),2px 0 0 var(--cz-ink),-2px 0 0 var(--cz-ink),0 -2px 0 var(--cz-ink),2px 2px 0 var(--cz-ink),-2px 2px 0 var(--cz-ink),2px -2px 0 var(--cz-ink),-2px -2px 0 var(--cz-ink),0 0 18px rgba(29,10,46,.85);--cz-out2:0 1px 0 var(--cz-ink),1px 0 0 var(--cz-ink),-1px 0 0 var(--cz-ink),0 -1px 0 var(--cz-ink),0 0 5px var(--cz-ink),0 0 12px rgba(29,10,46,.95)}
+html.th-cosmic .page-title,html.th-cosmic .page>h1,html.th-cosmic .pl-hero .info h1,html.th-cosmic #greetH,html.th-cosmic .g-row-h h2{text-shadow:var(--cz-out)}
+html.th-cosmic #dateLine,html.th-cosmic .gh-sub,html.th-cosmic .wr-period,html.th-cosmic .empty,html.th-cosmic .s-empty,html.th-cosmic .back,html.th-cosmic .pl-hero .info>small,html.th-cosmic .pl-hero .info>.sub,html.th-cosmic .smart-h,html.th-cosmic .brand,html.th-cosmic .cz-pl b,html.th-cosmic .cz-song b,html.th-cosmic .cz-pl small,html.th-cosmic .cz-song small{text-shadow:var(--cz-out2)}
+html.th-cosmic #dateLine,html.th-cosmic .wr-period,html.th-cosmic .empty,html.th-cosmic .s-empty,html.th-cosmic .back,html.th-cosmic .pl-hero .info>.sub,html.th-cosmic .smart-h small{color:color-mix(in srgb,var(--text) 90%,transparent)}
+html.th-cosmic .btn.ghost,html.th-cosmic .wg-add,html.th-cosmic .pl-actions .btn:not(.primary){background:rgba(34,10,48,.84);border-color:rgba(255,255,255,.16);box-shadow:none;color:var(--text)}
+html.th-cosmic .btn.ghost:hover,html.th-cosmic .wg-add:hover,html.th-cosmic .pl-actions .btn:not(.primary):hover{background:rgba(58,22,76,.92)}
 .th-prev.cosmic{background:radial-gradient(34% 44% at 86% 26%,#f0a23c 0 34%,#26092e 35% 39%,transparent 40%),radial-gradient(30% 40% at 4% 96%,rgba(214,45,128,.75),transparent 72%),radial-gradient(40% 50% at 100% 100%,rgba(214,45,128,.6),transparent 72%),#15062a}
 .th-prev.cosmic i{background:rgba(255,255,255,.16)}
 .th-prev.cosmic .a{left:30%;top:-12%;width:46%;height:34%;border-radius:50%;background:none;border:5px solid #fff3e6;border-color:transparent transparent #fff3e6 #fff3e6;transform:rotate(-24deg)}
@@ -2150,6 +2159,8 @@ html.car-on #pbar,html.car-on .nav{visibility:hidden}
 .pbar .pb-ctl .pb-side{overflow:visible}
 .pbar .pb-8d{white-space:nowrap}.pbar .pb-ab{width:auto;min-width:34px;padding:0 4px}
 @media (min-width:900px){html.th-glass:not(.th-rows) .pbar,html.th-glass:not(.th-rows) .selbar{width:min(1160px,calc(100% - 28px))}html.th-blood .pbar,html.th-ocean .pbar,html.th-blood .selbar,html.th-ocean .selbar{width:min(1240px,calc(100% - 28px))}}
+html.th-sak .pl-actions .btn:not(.primary),html.th-sak #plNow .pill{background:color-mix(in srgb,var(--bg) 80%,transparent)!important;border-color:color-mix(in srgb,var(--text) 20%,transparent)!important}
+html.th-sak .pl-hero .info h1,html.th-sak .pl-hero .info .sub,html.th-sak .pl-hero .info>small{text-shadow:0 1px 2px rgba(12,6,9,.9),0 0 14px rgba(12,6,9,.8)}
 html.th-ocean .pl-actions .btn:not(.primary),html.th-ocean #plNow .pill{background:color-mix(in srgb,var(--bg) 82%,transparent)!important;border-color:color-mix(in srgb,var(--text) 18%,transparent)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 html.th-ocean .oc-list,html.th-ocean .oc-picks{background:color-mix(in srgb,var(--bg) 54%,transparent);border:1px solid color-mix(in srgb,var(--text) 8%,transparent);border-radius:18px;padding:4px 12px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .avatar,.pc-av,.cm-row-p .av,.cm-mebtn .av,.rc-me .rc-av,.acct .avatar,html[class] .topbar .avatar{border:0!important;box-shadow:none!important;outline:0!important}
@@ -2329,7 +2340,7 @@ window.WaveBoot = (() => {
   /* the black hole, drawn on a canvas. Times are in seconds from the start; `end` can be pushed back while it plays */
   function hole(cv, C1, C2){
     const g = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
-    let W = 0, H = 0, disk = null, diskR = 0, diskQ = 1;
+    let W = 0, H = 0, disk = null, cap = null, diskR = 0, diskQ = 1;
     const stars = Array.from({ length: 480 }, () => ({ r: Math.random(), a: Math.random() * Math.PI * 2, s: .5 + Math.random() * 1.6, tw: Math.random() * 6, c: Math.random() }));
     const white = [255, 255, 255], hot = [255, 236, 210];
     function makeDisk(R){   // the glowing ring, worked out pixel by pixel once, then spun
@@ -2347,7 +2358,21 @@ window.WaveBoot = (() => {
       }
       d.putImageData(img, 0, 0); return c;
     }
-    function fit(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); const R = Math.min(W, H) * .095; if (R >= 4 && (!disk || Math.abs(R - diskR) > 4)) { diskR = R; disk = makeDisk(R); } }   // (R is 0 while the screen has no size yet)
+    function makeCap(R){   // the far side of the disk, bent up over the top of the hole by gravity: thin clean lanes that fade out towards the sides (it used to be one soft glow, which looked out of focus)
+      const q = diskQ, S = Math.ceil(R * 1.56 * q) * 2, c = document.createElement('canvas'); c.width = c.height = S;
+      const d = c.getContext('2d'), img = d.createImageData(S, S), px = img.data, m = S / 2;
+      const LN = [[1.072, 1, .0115], [1.118, .62, .0115], [1.168, .42, .0125], [1.224, .27, .0135], [1.287, .17, .015], [1.36, .1, .018]];   // [how far out (in hole radii), how bright, how thick]
+      for (let y = 0; y < m; y++) for (let x = 0; x < S; x++) {
+        const dx = (x - m) / q, dy = (y - m) / q, r = Math.sqrt(dx * dx + dy * dy), pr = r / R; if (pr < 1.03 || pr > 1.52) continue;
+        const up = -dy / r, tp = up <= .05 ? 0 : Math.min(1, (up - .05) / .5), tk = tp * tp * (3 - 2 * tp);   // full over the top, gone before it reaches the sides
+        let v = .085 * Math.exp(-(pr - 1.04) / .15);   // a faint glow under the lanes
+        for (const [c0, a, w] of LN) { const z = (pr - c0) / w; v += a * Math.exp(-z * z); }
+        const col = mix(hot, C1, Math.min(1, Math.max(0, (pr - 1.06) / .22))), i = (y * S + x) * 4;
+        px[i] = col[0]; px[i + 1] = col[1]; px[i + 2] = col[2]; px[i + 3] = Math.min(255, v * tk * 235);
+      }
+      d.putImageData(img, 0, 0); return c;
+    }
+    function fit(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); const R = Math.min(W, H) * .095; if (R >= 4 && (!disk || Math.abs(R - diskR) > 4)) { diskR = R; disk = makeDisk(R); cap = makeCap(R); } }   // (R is 0 while the screen has no size yet)
     fit(); addEventListener('resize', fit);
     let last = now();
     const frame = () => {
@@ -2374,16 +2399,13 @@ window.WaveBoot = (() => {
         const sc = R / diskR, Sz = disk.width;
         const drawDisk = top => { g.save(); g.beginPath(); top ? g.rect(0, 0, W, cy) : g.rect(0, cy, W, H - cy); g.clip(); g.translate(cx, cy); g.scale(sc / diskQ, sc * .27 / diskQ); g.rotate(spin); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(disk, -Sz / 2, -Sz / 2); g.restore(); };
         drawDisk(true);   // the far side of the disk, behind the hole
-        // the far side bent over the top by gravity (the arc above the hole)
-        g.save(); g.beginPath(); g.rect(0, 0, W, cy); g.clip();
-        gr = g.createRadialGradient(cx, cy, R * 1.08, cx, cy, R * 2.15); gr.addColorStop(0, css(hot, .55)); gr.addColorStop(.25, css(C1, .32)); gr.addColorStop(1, css(C1, 0));
-        g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * 2.15, 0, Math.PI * 2); g.moveTo(cx + R * 1.08, cy); g.arc(cx, cy, R * 1.08, 0, Math.PI * 2, true); g.fill();
-        g.restore();
+        // the far side bent over the top by gravity: thin lanes above the hole
+        if (cap) { const cs = cap.width * sc / diskQ; g.globalAlpha = Math.min(1, inK); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(cap, cx - cs / 2, cy - cs / 2, cs, cs); g.globalAlpha = 1; }
         // the event horizon and its thin photon ring
         g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
         g.globalCompositeOperation = 'lighter';
-        gr = g.createRadialGradient(cx, cy, R * .98, cx, cy, R * 1.22); gr.addColorStop(0, css(hot, 0)); gr.addColorStop(.12, css(hot, .9)); gr.addColorStop(.3, css(C1, .45)); gr.addColorStop(1, css(C1, 0));
-        g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * 1.22, 0, Math.PI * 2); g.moveTo(cx + R * .98, cy); g.arc(cx, cy, R * .98, 0, Math.PI * 2, true); g.fill();
+        gr = g.createRadialGradient(cx, cy, R * .985, cx, cy, R * 1.11); gr.addColorStop(0, css(hot, 0)); gr.addColorStop(.17, css(hot, .95)); gr.addColorStop(.42, css(C1, .4)); gr.addColorStop(1, css(C1, 0));   // (a fine bright line with only a little glow, so the rim is sharp)
+        g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * 1.11, 0, Math.PI * 2); g.moveTo(cx + R * .985, cy); g.arc(cx, cy, R * .985, 0, Math.PI * 2, true); g.fill();
         drawDisk(false);   // the near side, in front of the hole
       }
       // the flash as everything falls in
@@ -2405,7 +2427,9 @@ window.WaveBoot = (() => {
     b = b || document.getElementById('boot'); if (!b) return false;
     cancelAnimationFrame(raf); clearTimeout(waitT); if (vid) { try { vid.pause(); } catch (e) {} vid = null; }
     st = st || {};
-    const bg = st.oled ? '#000000' : hex(st.bgColor, '#01020a');
+    let bg = st.oled && st.theme !== 'opal' ? '#000000' : hex(st.bgColor, '#01020a');
+    { const c = rgb(bg), L = (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255;   // a light look: the start-up plays on a deep shade of the theme's own colour instead, so the black hole and the logo show
+      if (L > .5) bg = '#' + mix(rgb(hex(st.accent, '#5ee7ff')), [0, 0, 0], .84).map(v => v.toString(16).padStart(2, '0')).join(''); }
     b.style.cssText = `--bt-bg:${bg};--a1:${hex(st.accent, '#5ee7ff')}`;
     b.classList.remove('out'); b.hidden = false; playing = true; t0 = now(); onEnd = [];
     b.onclick = skipper; return true;
@@ -3102,7 +3126,7 @@ function applySettings(){
   applyTheme();
   try { Lyr.apply(); } catch (e) {}
   [['cinema', 'tabCinema'], ['studio', 'tabStudio'], ['community', 'tabCommunity']].forEach(([pg, k]) => { const b = document.querySelector(`.nav button[data-page="${pg}"]`); if (b) b.hidden = st[k] === false || (pg === 'studio' && STUDIO_OFF) || (pg === 'community' && DEMO); });   // (the website's live preview has no accounts)
-  const bgHex = st.oled ? '#000000' : st.bgColor, bg = hexRgb(bgHex), light = !st.oled && lum(bg) > .5, ac = hexRgb(st.accent);
+  const OL = oledOn(st), bgHex = OL ? '#000000' : st.bgColor, bg = hexRgb(bgHex), light = !OL && lum(bg) > .5, ac = hexRgb(st.accent);
   const pa = 1 - st.boxTransp / 100, ta = 1 - st.textTransp / 100, ba = 1 - st.btnTransp / 100;
   const tc = st.autoText ? (light ? hexRgb('#0b0f1a') : hexRgb('#eef2ff')) : hexRgb(st.textColor);
   const ink = lum(tc) > .5 ? WHITE : BLACK;
@@ -3115,13 +3139,13 @@ function applySettings(){
   root.setProperty('--text', rgba(tc, ta));
   root.setProperty('--muted', rgba(tc, ta * .62));
   root.setProperty('--bg', bgHex);
-  root.setProperty('--panel', st.oled ? rgba(BLACK, pa) : rgba(light ? mix(bg, WHITE, .5) : mix(bg, WHITE, .07), pa));
-  root.setProperty('--panel-solid', st.oled ? '#0a0a0a' : rgbToHex(light ? mix(bg, WHITE, .7) : mix(bg, WHITE, .06)));
-  root.setProperty('--tipbg', st.oled ? '#0a0a0a' : rgbToHex(light ? mix(bg, WHITE, .8) : mix(bg, WHITE, .09)));
+  root.setProperty('--panel', OL ? rgba(BLACK, pa) : rgba(light ? mix(bg, WHITE, .5) : mix(bg, WHITE, .07), pa));
+  root.setProperty('--panel-solid', OL ? '#0a0a0a' : rgbToHex(light ? mix(bg, WHITE, .7) : mix(bg, WHITE, .06)));
+  root.setProperty('--tipbg', OL ? '#0a0a0a' : rgbToHex(light ? mix(bg, WHITE, .8) : mix(bg, WHITE, .09)));
   document.documentElement.style.colorScheme = light ? 'light' : 'dark';
-  root.setProperty('--panel2', st.oled ? rgba(mix(BLACK, WHITE, .08), Math.min(1, pa + .2)) : rgba(light ? mix(bg, BLACK, .06) : mix(bg, WHITE, .13), Math.min(1, pa + .15)));
-  root.setProperty('--field', light ? rgba(WHITE, .35 + pa * .4) : rgba(st.oled ? mix(BLACK, WHITE, .05) : BLACK, .15 + pa * .5));
-  root.setProperty('--line', rgba(ink, st.oled ? .15 : .12));
+  root.setProperty('--panel2', OL ? rgba(mix(BLACK, WHITE, .08), Math.min(1, pa + .2)) : rgba(light ? mix(bg, BLACK, .06) : mix(bg, WHITE, .13), Math.min(1, pa + .15)));
+  root.setProperty('--field', light ? rgba(WHITE, .35 + pa * .4) : rgba(OL ? mix(BLACK, WHITE, .05) : BLACK, .15 + pa * .5));
+  root.setProperty('--line', rgba(ink, OL ? .15 : .12));
   root.setProperty('--hover', rgba(ink, .06));
   root.setProperty('--btn-a', ba);
   root.setProperty('--rk', st.radius / 100);
@@ -3131,7 +3155,7 @@ function applySettings(){
   $('#dyn').textContent =
     `.glass,.nav,.set-nav button{backdrop-filter:${bf};-webkit-backdrop-filter:${bf}}` +
     `#big{backdrop-filter:${b ? `blur(${b + 14}px)` : 'none'};-webkit-backdrop-filter:${b ? `blur(${b + 14}px)` : 'none'}}` +
-    (st.oled ? '.glass{background:var(--panel);box-shadow:none}html.th-glass .glass,html.th-glass #page-settings.on{background:var(--panel);box-shadow:none}' : '') +
+    (OL ? '.glass{background:var(--panel);box-shadow:none}html.th-glass .glass,html.th-glass #page-settings.on{background:var(--panel);box-shadow:none}' : '') +
     (b ? '' : '#modal .m-card{background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 45%),color-mix(in srgb,var(--bg) 95%,var(--text) 5%)}') +   // (see-through blur off: a window over the page is solid, so nothing behind it shows through its words)
     (b ? `html.th-glass .glass,html.th-glass #page-settings.on,html.th-glass .hb[data-hb="greet"] .greet{backdrop-filter:blur(${b + 8}px) saturate(170%);-webkit-backdrop-filter:blur(${b + 8}px) saturate(170%)}` : '') +
     (z !== 1 ? `.page,.nav,.auth-wrap,.tos-card,.m-card,.big-in{zoom:${z}}` : '');
@@ -3272,7 +3296,7 @@ const BH = (() => {
     const SP = st.bhSpeed / 100 * (st.reduceMotion ? .3 : 1) * dt, bright = st.bhBright / 100;
     clock += dt;
     const bgOn = !!(PlBg.url || (st.bgImage && bgURL));
-    if (bgOn) { ctx.fillStyle = `rgba(0,0,0,${st.bgDim / 100})`; ctx.fillRect(0, 0, W, H); }
+    if (bgOn) { ctx.fillStyle = isOpal() ? opalWash(st) : `rgba(0,0,0,${st.bgDim / 100})`; ctx.fillRect(0, 0, W, H); }   /* (Opal is a light theme: its dark lettering needs the picture washed light, not darkened) */
     const site = document.documentElement.classList.contains('siteon');
     if (PlBg.url && !site) return;   // (a playlist's own picture: just the picture — nothing falling, no painted scene, no stars)
     if (isObs() && !site) { Obs.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }   // (Obsidian: your background colour, with soft snow — or your own falling effect)
@@ -4750,7 +4774,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version ("Release 1.0") until the owner says otherwise. BUILD is never shown anywhere: it only tells Wave whether a newer upload is out. */
-const APP_VERSION = 1, BUILD = 60;
+const APP_VERSION = 1, BUILD = 61;
 const PC_VERSION = '1.0';   // what Wave calls the computer app. It stays 1.0 until it is deliberately changed here (the number the updater compares is separate and never shown)
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
@@ -6496,7 +6520,7 @@ const UI = [
     { k: 'accent', t: 'color', l: 'Accent color', s: 'Buttons, highlights and links' },
     { k: 'accent2', t: 'color', l: 'Second accent', s: 'Used in gradients like the greeting' },
     { k: 'btnColor', t: 'btncolor', l: 'Button color', s: 'Play buttons and main buttons' },
-    { k: 'bgColor', t: 'color', l: 'Background color', when: st => !st.oled },
+    { k: 'bgColor', t: 'color', l: 'Background color', when: st => !oledOn(st) },
     T('autoText', 'Automatic text color', 'Picks light or dark text to match the background', { rerender: true }),
     { k: 'textColor', t: 'color', l: 'Text color', when: st => !st.autoText },
     T('grayCovers', 'Black-and-white pictures', 'Song and playlist pictures in black and white (Obsidian starts with this on)'),
@@ -6508,8 +6532,8 @@ const UI = [
     R('btnTransp', 'Button transparency', 0, 70, '%'),
     T('blur', 'Blur behind boxes', 'Frosted-glass look. Turn off on slower devices', { rerender: true }),
     { ...R('panelBlur', 'Blur strength', 0, 40, 'px'), when: st => st.blur },
-    { t: 'sub', l: 'OLED' },
-    T('oled', 'OLED mode', 'True black everywhere — saves battery on OLED screens', { rerender: true }),
+    { t: 'sub', l: 'OLED', when: () => !isOpal() },
+    { ...T('oled', 'OLED mode', 'True black everywhere — saves battery on OLED screens', { rerender: true }), when: () => !isOpal() },
     { ...T('noGlow', 'Turn off the space glow', 'Removes the colored haze around the black hole'), when: () => !hasRows() },
     { t: 'sub', l: 'Size & shape' },
     R('fontScale', 'Interface size', 80, 130, '%'),
@@ -6644,7 +6668,7 @@ const UI = [
     T('stars', 'Stars'), R('starDensity', 'Star / particle amount', 10, 250, '%'),
     T('lensing', 'Light bending', 'Stars warp around the hole'),
     T('particles', 'Keep particles on screen', 'Floating particles stay when the black hole is off or a custom background is on')]},
-  { id: 'background', g: 'Background', icon: 'image', items: [{ t: 'hud' }, { t: 'bg' }, { t: 'plbg' }, R('bgDim', 'Darken background', 0, 90, '%'), R('bgBlur', 'Blur background', 0, 30, 'px'),
+  { id: 'background', g: 'Background', icon: 'image', items: [{ t: 'hud' }, { t: 'bg' }, { t: 'plbg' }, { ...R('bgDim', 'Darken background', 0, 90, '%'), get l(){ return isOpal() ? 'Lighten background' : 'Darken background'; } }, R('bgBlur', 'Blur background', 0, 30, 'px'),
     { t: 'sub', l: 'Background sound' },
     T('ambOn', 'Play a sound while no music is playing', 'Your own sound or piece of music, looped with a soft cross-fade. It steps aside the moment a song starts and comes back a few seconds after the music stops', { rerender: true }),
     { t: 'ambfile', when: st => st.ambOn },
@@ -6775,6 +6799,8 @@ function isSak(){ return !!(typeof S !== 'undefined' && S.settings && S.settings
 function isBlood(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'blood' && !DEMO); }
 function isOcean(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'ocean' && !DEMO); }
 function isOpal(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'opal' && !DEMO); }
+// OLED mode paints every box true black. Opal is a light theme with dark lettering, so there it is left out (the switch is put away in Opal, too)
+function oledOn(st){ st = st || S.settings; return !!(st && st.oled && !(st.theme === 'opal' && !DEMO)); }
 function isPhantom(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'phantom' && !DEMO); }
 function isCosmic(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'cosmic' && !DEMO); }
 // Cosmic is not out for everyone yet: only Wave's owner (@nightmare) sees it and can switch to it
@@ -7864,6 +7890,8 @@ function themeSwap(run){   // (the look changes inside one cross-fade; where the
   try { de.classList.add('th-vt'); const vt = document.startViewTransition(once); vt.finished.then(done, done); if (vt.ready && vt.ready.catch) vt.ready.catch(() => {}); } catch (e) { done(); once(); }
 }
 function guardTheme(){ const st = S.settings; if (!S.user || st.theme !== 'cosmic' || canCosmic()) return false; if (st.myTheme) { try { MyThemes.leave(); } catch (e) {} } st.looks = st.looks || {}; Object.assign(st, THEME_LOOKS.og, st.looks.og || {}); st.theme = 'og'; saveSettings(); return true; }
+/* Opal over your own picture: a wash in Opal's background colour (its own pale one if you made that colour dark), from 58% at “0” to 92% at the top of the slider */
+function opalWash(st){ const m = /^#?([0-9a-f]{6})$/i.exec(st.bgColor || ''); let n = m ? parseInt(m[1], 16) : 0xf1ecf7; if ((.3 * (n >> 16) + .59 * ((n >> 8) & 255) + .11 * (n & 255)) < 150) n = 0xf1ecf7; return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${(.58 + .34 * Math.min(90, Math.max(0, +st.bgDim || 0)) / 90).toFixed(3)})`; }
 function pickTheme(t){
   const st = S.settings; if (!THEME_LOOKS[t] || (t === 'cosmic' && !canCosmic())) return;
   if (st.myTheme) { MyThemes.leave(); if (st.theme === t) { saveSettings(); applySettings(); updateUndo(); renderGHome(); Player.render(true); return; } }   // (leaving a theme you made: everything it changed goes back first)
@@ -7983,9 +8011,10 @@ const TH58 = (() => {
   // the Home rows these themes share the pieces of
   const count = p => p.songs.filter(mediaById).length;
   const songTile = (id, attr, cls) => { const m = mediaById(id); return m ? `<div class="${cls}" ${attr}="${id}" role="button" tabindex="0">${songIcon(m, 't-cov')}<b>${esc(m.title)}</b><small>${esc(m.artist)}</small></div>` : ''; };
-  // how much a painted scene steps back (0…1): not at all on the cleared screen or at the top of Home; more once Home is scrolled, and on the other pages, where words sit right on it
+  // how much a painted scene steps back (0…1) on a narrow screen, where words sit right on it. It is the same on every page and however far the page is scrolled:
+  // the background never changes brightness as you move about (until build 60 it went darker when Home was scrolled and on the other pages). Not at all on the cleared screen.
   let veilNow = 0;
-  const veil = (scrolled, elsewhere, narrow) => { let want = 0; try { const de = document.documentElement; if (!de.classList.contains('hud-off')) { const pg = document.querySelector('.page.on'), home = !pg || pg.id === 'page-home'; if (home) { const sc = (document.getElementById('content') || {}).scrollTop || 0; want = Math.min(scrolled, sc / 380 * scrolled); } else want = elsewhere; if (innerWidth < 900) want = Math.max(want, narrow); } } catch (e) {} veilNow += (want - veilNow) * .14; return veilNow < .004 ? 0 : veilNow; };
+  const veil = narrow => { let want = 0; try { if (!document.documentElement.classList.contains('hud-off') && innerWidth < 900) want = narrow; } catch (e) {} veilNow += (want - veilNow) * .14; return veilNow < .004 ? 0 : veilNow; };
   return { hex, mix, css, can, rng, noise, fbm, secs, count, songTile, veil };
 })();
 /* ----- Opal: mother-of-pearl. Soft bands of lilac, rose and sky that slide slowly over each other like light on silk.
@@ -8066,7 +8095,7 @@ const Phantom = (() => {
     t += secs(dt, st); acc += dt;
     if (acc >= 4) { acc = 0; paint(); }   // (about 15 times a second)
     ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(low, 0, 0, W, H);
-    const v = TH58.veil(.3, .42, .3); if (v) { ctx.fillStyle = `rgba(${base[0]},${base[1]},${base[2]},${v})`; ctx.fillRect(0, 0, W, H); }
+    const v = TH58.veil(.3); if (v) { ctx.fillStyle = `rgba(${base[0]},${base[1]},${base[2]},${v})`; ctx.fillRect(0, 0, W, H); }
     ctx.restore();
   }
   return { draw, reset(){ key = ''; } };
@@ -8183,10 +8212,34 @@ const Cosmic = (() => {
     // ---- small loops, drifting and turning ----
     for (const s of G.smalls) { const q = s.k === 1 ? sp.s1 : s.k === 2 ? sp.s2 : sp.s0, sc = s.s / (U * 34), y = s.y + Math.sin(t * s.sp + s.ph) * U * 7;
       g.save(); g.translate(s.x + Math.cos(t * s.sp * .6 + s.ph) * U * 4, y); g.rotate(s.rot + t * .12 * (s.k === 1 ? 1 : -1)); g.scale(sc, sc); g.drawImage(q.c, -q.half, -q.half); g.restore(); }
-    const v = TH58.veil(.62, .6, .5); if (v) { g.globalAlpha = 1; g.fillStyle = css(G.base, v); g.fillRect(0, 0, W, H); }
+    flyer(g, U, W, H, st);
+    const v = TH58.veil(.5); if (v) { g.globalAlpha = 1; g.fillStyle = css(G.base, v); g.fillRect(0, 0, W, H); }
     g.restore();
   }
-  return { draw, reset(){ key = ''; } };
+  // ---- now and then a stick figure flies across the sky (not with Reduce motion on) ----
+  const fly = { on: false, next: 16 + Math.random() * 14 };
+  function flyer(g, U, W, H, st){
+    if (!fly.on) {
+      if (t < fly.next || (st && st.reduceMotion)) return;
+      const dir = Math.random() < .5 ? 1 : -1, m = U * 90;
+      Object.assign(fly, { on: true, t0: t, dur: 7.5 + Math.random() * 3, x0: dir > 0 ? -m : W + m, x1: dir > 0 ? W + m : -m, y0: H * (.16 + Math.random() * .5), y1: H * (.14 + Math.random() * .5), arc: H * (.07 + Math.random() * .12) * (Math.random() < .5 ? -1 : 1) });
+    }
+    const k = (t - fly.t0) / fly.dur; if (k >= 1 || k < 0) { fly.on = false; fly.next = t + 40 + Math.random() * 50; return; }
+    const at = q => [fly.x0 + (fly.x1 - fly.x0) * q, fly.y0 + (fly.y1 - fly.y0) * q + Math.sin(q * Math.PI) * fly.arc + Math.sin(q * 24) * U * 4];
+    const [x, y] = at(k), [xb, yb] = at(k - .012), ang = Math.atan2(y - yb, x - xb), s = U * 1.55, kick = Math.sin(t * 9) * 3.2;
+    for (let i = 1; i <= 5; i++) { const [sx, sy] = at(k - i * .016 - .022); twinkle(g, sx + Math.sin(i * 7.3 + t * 3) * U * 6, sy + Math.cos(i * 5.1 + t * 2) * U * 6, U * (8 - i * .9), i % 2 ? [255, 214, 120] : [255, 255, 255], .95 - i * .13); }   // a little trail of sparks
+    g.save(); g.translate(x, y); g.rotate(ang); g.lineCap = 'round'; g.lineJoin = 'round';
+    const limbs = () => { g.beginPath();
+      g.moveTo(11 * s, 0); g.lineTo(-11 * s, 0);                                   // body
+      g.moveTo(8 * s, 0); g.lineTo(29 * s, -9 * s);                                // one arm stretched out ahead
+      g.moveTo(8 * s, 0); g.lineTo(2 * s, 8 * s); g.lineTo(-3 * s, 5 * s);         // the other tucked back
+      g.moveTo(-11 * s, 0); g.lineTo(-27 * s, (-4 + kick) * s);                    // legs trailing, kicking a little
+      g.moveTo(-11 * s, 0); g.lineTo(-27 * s, (4 - kick) * s); g.stroke(); };
+    g.strokeStyle = css(INK); g.lineWidth = 7.4 * s; limbs(); g.beginPath(); g.arc(18 * s, -1.5 * s, 8.2 * s, 0, 6.2832); g.fillStyle = css(INK); g.fill();
+    g.strokeStyle = css(CREAM); g.lineWidth = 3.4 * s; limbs(); g.beginPath(); g.arc(18 * s, -1.5 * s, 5.6 * s, 0, 6.2832); g.fillStyle = css(CREAM); g.fill();
+    g.restore();
+  }
+  return { draw, reset(){ key = ''; }, flyNow(){ fly.on = false; fly.next = 0; }, get flying(){ return fly.on; } };
 })();
 /* Cosmic's Home: the greeting in marker capitals under the picture, the queue as one long pill, your playlists, then Jump back in and Wave picks side by side */
 function cosmicRows(){
@@ -8739,7 +8792,7 @@ const Widget = (() => {
   const W = DESK2 && DESK2.widget; let on = false, iv = 0, lastKey = '';
   const off = { available: false, get on(){ return false; }, toggle(){ toast(DESKTOP ? 'Widget mode needs the newest Wave computer app — download it from the Wave website' : 'Widget mode is in the Wave computer app'); }, hideShow(){}, sync(){} };
   if (!W) return off;
-  const theme = () => { const st = S.settings, cs = getComputedStyle(document.documentElement); return { accent: st.accent, accent2: st.accent2, on: cs.getPropertyValue('--on-accent').trim(), btn: /^#[0-9a-f]{6}$/i.test(st.btnColor || '') ? st.btnColor : '', onBtn: cs.getPropertyValue('--on-btn').trim(), text: cs.getPropertyValue('--text').trim(), font: cs.getPropertyValue('--font').trim(), bg: st.oled ? '#000000' : st.bgColor, alpha: (st.widgetAlpha ?? 92) / 100, cursor: curCss }; };
+  const theme = () => { const st = S.settings, cs = getComputedStyle(document.documentElement); return { accent: st.accent, accent2: st.accent2, on: cs.getPropertyValue('--on-accent').trim(), btn: /^#[0-9a-f]{6}$/i.test(st.btnColor || '') ? st.btnColor : '', onBtn: cs.getPropertyValue('--on-btn').trim(), text: cs.getPropertyValue('--text').trim(), font: cs.getPropertyValue('--font').trim(), bg: oledOn(st) ? '#000000' : st.bgColor, alpha: (st.widgetAlpha ?? 92) / 100, cursor: curCss }; };
   const order = () => (Player.order || []).slice(0, 400);
   function full(){
     const m = Player.cur(), p = Player.pos();
@@ -9161,7 +9214,7 @@ const Assist = (() => {
     R2(/^rewind$/, () => { if (!m) return reply('Nothing is playing', false); Player.seekBy(-10); reply('Back 10 seconds'); });
     R2(/^add (this|it|this song|the song) to (my |the )?(playlist )?(.+?)( playlist)?$/, async x => { if (!m) return reply('Nothing is playing', false); const p = findPl(x[4]); if (!p) return reply(`I couldn’t find a playlist called “${x[4]}”`, false); if (p.songs.includes(m.id)) return reply(`“${m.title}” is already in ${p.name}`); await addToPlaylist(p, [m.id], false); reply(`Added “${m.title}” to ${p.name}`); });
     R2(/^(make|create|new|start) (a |me a )?(new )?playlist (called |named )?(.+)$/, async x => { const name = raw.replace(/^.*?playlist (called |named )?/i, '').trim().slice(0, 60) || x[5]; if (S.playlists.some(p => norm(p.name) === norm(name))) return reply(`You already have a playlist called ${name}`, false); const now = Date.now(), p = { id: uid(), user: S.user, name, icon: null, iconType: '', songs: [], fx: { reverb: 0, room: 'hall' }, pinned: 0, created: now, updated: now }; S.playlists.push(p); await DB.put('playlists', p); try { renderGHome(); if ($('#page-playlists.on')) renderPlaylistsPage(); } catch (e) {} reply(`Made a playlist called ${name}`); });
-    R2(/^(switch to|change to|use|turn on)( the)? (og|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|opal|pearl|phantom|cosmic)( theme)?$|^(og|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|opal|pearl|phantom|cosmic) theme$|^(?:switch|change|set|put)(?: the| my)? (?:theme|look) to(?: the)? (og|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|opal|pearl|phantom|cosmic)(?: theme)?$/, x => { const t0 = x[3] || x[5] || x[6], t = /blood|red/.test(t0) ? 'blood' : /ocean|sea/.test(t0) ? 'ocean' : /opal|pearl/.test(t0) ? 'opal' : t0, th = themesNow().find(y => y[0] === t); if (!th) return reply('There is no theme called that here', false); pickTheme(t); if ($('#page-settings.on')) rerenderKeepScroll(); reply(`${th[1]} theme`); });
+    R2(/^(switch to|change to|go to|use|turn on|give me|i want)( the)? (o ?g|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|opal|pearl|phantom|cosmic)( (?:theme|look|background|backdrop|bg|wallpaper|style|skin))?$|^(o ?g|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|opal|pearl|phantom|cosmic) (?:theme|look|background|backdrop|bg|wallpaper|style|skin)$|^(?:switch|change|set|put|make|turn)(?: the| my)? (?:theme|look|background|backdrop|bg|wallpaper|style|skin)(?: to| into| as)?(?: the)? (o ?g|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|opal|pearl|phantom|cosmic)(?: (?:theme|look|background|backdrop|bg|wallpaper|style|skin|one))?$/, x => { const t0 = x[3] || x[5] || x[6], t = /blood|red/.test(t0) ? 'blood' : /ocean|sea/.test(t0) ? 'ocean' : /opal|pearl/.test(t0) ? 'opal' : /^o ?g$/.test(t0) ? 'og' : t0, th = themesNow().find(y => y[0] === t); if (!th) return reply('There is no theme called that here', false); pickTheme(t); if ($('#page-settings.on')) rerenderKeepScroll(); reply(`${th[1]} theme`); });
     R2(/^(make it |let it |start the |turn on (the )?)(snow|rain|stars|hearts)( falling| effect)?$/, x => { const k = x[3]; setSetting('fallFx', k); reply({ snow: 'Let it snow', rain: 'Here comes the rain', stars: 'Stars falling', hearts: 'Hearts falling' }[k]); });
     R2(/^(stop|turn off|no more) (the )?(snow|rain|stars|hearts|falling|falling effect)$/, () => { setSetting('fallFx', hasRows() ? 'none' : 'theme'); reply('Stopped'); });
     R2(/^(what time is it|whats the time|what is the time|tell me the time)$/, () => reply('It’s ' + new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })));
@@ -9548,7 +9601,7 @@ function openSetAt(id){ S.setCur = id; S.setOpen = true; setPage('settings'); $(
    or one of your own.
    ===================================================================== */
 const Lyr = (() => {
-  const cache = new Map(), tried = new Set(), asked = new Set(), again = new Map();   // (again: song → the moment a look-up may be made again)
+  const cache = new Map(), tried = new Set(), asked = new Set(), again = new Map(), MISS_V = 2;   // (again: song → the moment a look-up may be made again)
   let lastI = -2, lastId = '', lastShow = null, userScroll = 0, tap = null, raf = 0, live = [];
   const st = () => S.settings, isOn = () => st().lyrOn !== false && !DEMO, tabOn = () => isOn() && !!st().bigLyr;
   const stamp = t => { const m = Math.floor(t / 60), s = t - m * 60; return '[' + String(m).padStart(2, '0') + ':' + s.toFixed(2).padStart(5, '0') + ']'; };
@@ -9674,17 +9727,17 @@ const Lyr = (() => {
   // a song with no words: look once, quietly, and only keep an answer that is surely this song (same name, same length); a miss is remembered for two days
   function wantOnline(m){
     if (!m || !st().lyrOnline || !isOn() || asked.has(m.id) || cache.get(m.id) || (m.lyr && (m.lyr.off || m.lyr.text)) || m.kind === 'video') return;
-    if (m.lyrMiss && Date.now() - m.lyrMiss < 2 * 864e5) { again.set(m.id, m.lyrMiss + 2 * 864e5); return; }
+    if (m.lyrMiss && m.lyrMissV === MISS_V && Date.now() - m.lyrMiss < 2 * 864e5) { again.set(m.id, m.lyrMiss + 2 * 864e5); return; }   // (a miss made by an older, stricter look-up does not count)
     const c = Player.cur(); if (!c || c.id !== m.id) { again.set(m.id, Date.now() + 1500); return; }
     if (DEMO) return;
     if (navigator.onLine === false) { again.set(m.id, Date.now() + 60000); return; }   // (offline: nothing is asked — it is tried again while the song plays, once there is a connection)
     asked.add(m.id);
     online(m, true).then(async r => {
-      if (r === false) { m.lyrMiss = Date.now(); asked.delete(m.id); again.set(m.id, m.lyrMiss + 2 * 864e5); try { await DB.put('media', m); } catch (e) {} }   // (nothing found: asked again in two days, also if Wave stays open that long)
+      if (r === false) { m.lyrMiss = Date.now(); m.lyrMissV = MISS_V; asked.delete(m.id); again.set(m.id, m.lyrMiss + 2 * 864e5); try { await DB.put('media', m); } catch (e) {} }   // (nothing found: asked again in two days, also if Wave stays open that long)
       else if (r === null) { asked.delete(m.id); again.set(m.id, Date.now() + 60000); }   // (couldn't reach it: tried again in a minute, while the song is on)
       else if (r && !cache.get(m.id) && !(m.lyr && m.lyr.text)) await keep(m, r); });
   }
-  function renamed(m){ if (!m) return; asked.delete(m.id); if (m.lyrMiss) delete m.lyrMiss; if (!cache.get(m.id)) again.set(m.id, 0); }   // (a new name or artist: worth asking again)
+  function renamed(m){ if (!m) return; asked.delete(m.id); if (m.lyrMiss) { delete m.lyrMiss; delete m.lyrMissV; } if (!cache.get(m.id)) again.set(m.id, 0); }   // (a new name or artist: worth asking again)
 
   // ---- drawing the lines ----
   const wordsHTML = l => l.words.map(w => `<span class="w">${esc(w.w)}</span>`).join(' ');
@@ -12061,8 +12114,7 @@ async function cmLoad(what){
   try {
     if (!(await Net.session())) throw new Error('signin');
     if (CM.friends === null && what !== 'friends') CM.friends = await Net.friends() || [];
-    if ((what === 'people' || what === 'more') && !String(CM.q || '').trim()) { CM.page = 0; CM.list = []; CM.more = false; }   // (nothing typed: only the people you added show, and nobody else is fetched)
-    else if (what === 'people' || what === 'more') { const rows = (await Net.people(CM.q, what === 'more' ? CM.page + 1 : 0)).filter(x => x.id !== Online.acc?.uid); if (what === 'more') { CM.page++; CM.list = (CM.list || []).concat(rows); } else { CM.page = 0; CM.list = rows; } CM.more = rows.length === Net.PAGE; }
+    if (what === 'people' || what === 'more') { /* (everyone on Wave, a page at a time — never yourself) */ const rows = (await Net.people(CM.q, what === 'more' ? CM.page + 1 : 0)).filter(x => x.id !== Online.acc?.uid); if (what === 'more') { CM.page++; CM.list = (CM.list || []).concat(rows); } else { CM.page = 0; CM.list = rows; } CM.more = rows.length === Net.PAGE; }
     if (what === 'friends') CM.friends = await Net.friends() || [];
     { const me = (CM.list || []).find(x => x.id === Online.acc?.uid); if (me) setMyBadges(me.badges); else if (!CM.meChecked) { CM.meChecked = true; Net.me().then(p => p && setMyBadges(p.badges)).catch(() => {}); } }   // (your badges, as the server has them)
     Online.inbox.requests = (CM.friends || []).filter(f => f.status === 'pending' && f.direction === 'in').length; paintInbox();
@@ -12088,10 +12140,9 @@ function cmNotOnline(){
 }
 function cmPeopleHTML(){
   if (CM.list === null && !CM.loading && !CM.err) { setTimeout(() => cmLoad('people')); }
-  const typed = !!String(CM.q || '').trim(), mine = (CM.friends || []).filter(f => f.user_id !== Online.acc?.uid && (f.status === 'accepted' || (f.status === 'pending' && f.direction === 'out')));
-  const rows = typed ? (CM.list || []).filter(p => p.id !== Online.acc?.uid) : mine;
-  return `<div class="cm-ptop"><span><b>People on Wave</b><small>${typed ? 'Tap anyone to see their profile' : 'The people you added. Search a username to find someone new'}</small></span><form class="cm-search" id="cmSearch">${ic('search', 16)}<input id="cmQ" placeholder="Search usernames" value="${esc(CM.q)}" autocapitalize="off" spellcheck="false" aria-label="Search people"></form></div>
-    <div class="cm-list">${rows.map(p => personRow(p)).join('') || (CM.loading ? '' : `<p class="cm-empty">${typed ? 'Nobody with that username.' : 'You haven’t added anyone yet. Search a username above to find someone.'}</p>`)}
+  const rows = (CM.list || []).filter(p => p.id !== Online.acc?.uid);   // (everyone on Wave except you)
+  return `<div class="cm-ptop"><span><b>People on Wave</b><small>Tap anyone to see their profile</small></span><form class="cm-search" id="cmSearch">${ic('search', 16)}<input id="cmQ" placeholder="Search usernames" value="${esc(CM.q)}" autocapitalize="off" spellcheck="false" aria-label="Search people"></form></div>
+    <div class="cm-list">${rows.map(p => personRow(p)).join('') || (CM.loading ? '' : `<p class="cm-empty">${CM.q ? 'Nobody with that username.' : 'Nobody else here yet.'}</p>`)}
     ${CM.more ? `<button class="btn ghost full" data-cm="more">Show more</button>` : ''}</div>`;
 }
 function cmFriendsHTML(){
@@ -12101,7 +12152,7 @@ function cmFriendsHTML(){
   return `<div class="cm-list">${sec('Friend requests', inc, p => `<button class="btn sm primary" data-cm="accept" data-id="${p.user_id}">Accept</button><button class="btn sm ghost" data-cm="decline" data-id="${p.user_id}">Decline</button>`)}
     ${sec('Friends', acc, p => '')}
     ${sec('Requests you sent', out, p => `<button class="btn sm ghost" data-cm="cancel" data-id="${p.user_id}">Cancel</button>`)}
-    ${!f.length && !CM.loading ? `<p class="cm-empty">No friends yet. Search a username on the People tab to add someone.</p>` : ''}</div>`;
+    ${!f.length && !CM.loading ? `<p class="cm-empty">No friends yet. Find people on the Everyone tab and add them.</p>` : ''}</div>`;
 }
 function cmPersonHTML(){
   const p = CM.person; if (!p) return `<p class="cm-empty">Loading…</p>`;
@@ -12127,7 +12178,7 @@ function renderCommunityOnline(pg){
   pg.innerHTML = `<div class="cm-bar"><h1 class="page-title">${esc(tabName('community'))}</h1>
       <button class="cm-mebtn glass" data-act="myProfile"><span class="av">${acc.avatar ? `<img src="${esc(acc.avatar)}" alt="">` : esc(initial(acc.name || '?'))}</span><span><b>${esc(acc.name || '')}</b><small>@${esc(Online.acc.username)} · your profile</small></span>${ic('fwd', 18)}</button></div>
     <div class="cm-people glass">
-      <div class="cm-tabs" role="tablist">${[['people', 'People'], ['friends', 'Friends', n.requests]].map(([k, l, c]) => `<button class="${t === k ? 'on' : ''}" data-cm="tab" data-tab="${k}" role="tab" aria-selected="${t === k}">${l}${c ? `<i class="cnt">${c}</i>` : ''}</button>`).join('')}</div>
+      <div class="cm-tabs" role="tablist">${[['people', 'Everyone'], ['friends', 'Friends', n.requests]].map(([k, l, c]) => `<button class="${t === k ? 'on' : ''}" data-cm="tab" data-tab="${k}" role="tab" aria-selected="${t === k}">${l}${c ? `<i class="cnt">${c}</i>` : ''}</button>`).join('')}</div>
       <div id="cmBody">${CM.err === 'signin' ? `<div class="cm-err">Your sign-in ran out on this device. <button class="btn sm primary" data-ol="claimIn">Sign in again</button></div>` : CM.err ? `<div class="cm-err">${esc(CM.err)} <button class="btn sm ghost" data-cm="retry">Try again</button></div>` : ''}${t === 'friends' ? cmFriendsHTML() : cmPeopleHTML()}${CM.loading ? '<div class="cm-load"><i></i><i></i><i></i></div>' : ''}</div>
     </div>`;
 }
