@@ -3,7 +3,7 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 const on = (ch, fn) => ipcRenderer.on(ch, (event, v) => { try { fn(v); } catch (e) {} });
 contextBridge.exposeInMainWorld('waveDesktop', {
   isDesktop: true,
-  api: 12,   // 2 = widget mode, auto start, panic keys and file converting; 3 = start-up animation also when Windows opens Wave; 4 = Discord buttons + song cover; 5 = Discord RPC settings, version, check for updates; 6 = the app updates itself (new installer); 7 = Wave Assistant voice (Windows); 8 = careful listening (ignores ordinary talk), wake/miss signals; 12 = widget place (top middle)
+  api: 13,   // 13 = your own app icon; 2 = widget mode, auto start, panic keys and file converting; 3 = start-up animation also when Windows opens Wave; 4 = Discord buttons + song cover; 5 = Discord RPC settings, version, check for updates; 6 = the app updates itself (new installer); 7 = Wave Assistant voice (Windows); 8 = careful listening (ignores ordinary talk), wake/miss signals; 12 = widget place (top middle)
   version: (() => { try { const a = process.argv.find(x => x.startsWith('--wave-version=')); return a ? a.slice(15) : ''; } catch (e) { return ''; } })(),
   app: { checkUpdate: () => ipcRenderer.invoke('wave:app-check'), restart: () => ipcRenderer.invoke('wave:app-restart'), install: () => ipcRenderer.invoke('wave:app-install'), onReady: fn => on('wave:app-update', fn) },
   presence: info => ipcRenderer.send('wave:presence', info),   // what is playing, for Discord
@@ -26,6 +26,8 @@ contextBridge.exposeInMainWorld('waveDesktop', {
     onCmd: fn => on('wave:widget-cmd', fn),
     onMode: fn => on('wave:widget-mode', fn)
   },
+  // api 13 — your own app icon: a picture (a data address) for the window, the taskbar and Wave's shortcuts; nothing = Wave's own icon again
+  icon: { get: () => ipcRenderer.invoke('wave:icon-get'), set: dataUrl => ipcRenderer.invoke('wave:icon-set', dataUrl || null) },
   autoStart: { get: () => ipcRenderer.invoke('wave:autostart-get'), set: (onOff, as) => ipcRenderer.invoke('wave:autostart-set', onOff, as) },
   keys: { set: list => ipcRenderer.invoke('wave:keys-set', list), onKey: fn => on('wave:key', fn) },
   panic: want => ipcRenderer.invoke('wave:panic', want),

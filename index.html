@@ -1534,6 +1534,118 @@ html.th-cosmic .btn.ghost:hover,html.th-cosmic .wg-add:hover,html.th-cosmic .pl-
 .th-prev.cosmic .d,.th-prev.cosmic .e,.th-prev.cosmic .f{top:54%;width:16%;height:22%;border-radius:5px;border:1.5px solid #26092e}
 .th-prev.cosmic .d{left:8%;background:#ff7db8}.th-prev.cosmic .e{left:29%;background:#6fb6ff}.th-prev.cosmic .f{left:50%;background:#ffb24a}
 .th-prev.cosmic .g{left:24%;right:24%;bottom:5%;height:11%;border-radius:999px;background:rgba(60,24,74,.95);border:1px solid rgba(255,120,190,.4)}
+/* ---------- I.N.K: brush and paper, in two versions — black ink on white paper by day, white ink on black paper at night (html.th-light is on for the white one).
+   Serif lettering, bare icons down the side, nothing boxed: the rows sit straight on the paper.
+   Home: your playlists across the top; under them Recently played down the left, a hairline, and on the right the queue with Wave picks below it. ---------- */
+html.th-ink{--ik-line:color-mix(in srgb,var(--text) 15%,transparent);--ik-line2:color-mix(in srgb,var(--text) 34%,transparent);--ik-hover:color-mix(in srgb,var(--text) 7%,transparent);--ik-card:rgba(255,255,255,.05);--ik-card2:rgba(255,255,255,.09);--ik-sh:0 12px 26px -16px rgba(0,0,0,.9);--ik-pill:color-mix(in srgb,var(--bg) 82%,transparent)}
+html.th-ink.th-light{--ik-card:rgba(255,255,255,.5);--ik-card2:rgba(255,255,255,.78);--ik-sh:0 12px 24px -16px rgba(30,26,20,.5);--ik-pill:rgba(255,255,255,.62)}
+html.th-ink body{background:var(--bg)}
+html.th-ink .glass{background:var(--ik-card);border-color:var(--ik-line);box-shadow:none}
+html.th-ink h1,html.th-ink h2,html.th-ink h3,html.th-ink .page-title{font-weight:600;letter-spacing:-.012em}
+html.th-ink b,html.th-ink strong{font-weight:600}
+html.th-ink .btn{font-weight:600}
+html.th-ink .btn.ghost{background:var(--ik-card2);border-color:var(--ik-line2);color:var(--text)}
+html.th-ink .btn.ghost:hover{background:var(--ik-hover)}
+html.th-ink .playbtn{box-shadow:none}
+/* the little ink person's own small canvas: only a picture, never in the way of a click */
+#inkPal{position:fixed;left:0;top:0;z-index:35;pointer-events:none;will-change:transform}
+/* the side: bare icons, the open page marked by a short brush mark */
+@media (min-width:900px){
+  html.th-ink .nav{background:none;border-right:0}
+  html.th-ink .nav button{background:none;border:0;box-shadow:none;border-radius:14px;color:color-mix(in srgb,var(--text) 58%,transparent)}
+  html.th-ink .nav button:hover{background:var(--ik-hover);color:var(--text)}
+  html.th-ink .nav button.on{background:none;border:0;box-shadow:none;color:var(--text)}
+  html.th-ink .nav button.on::before{content:"";position:absolute;left:-13px;top:50%;width:5px;height:26px;margin-top:-13px;border-radius:3px 6px 5px 2px;background:var(--text);transform:rotate(-5deg)}
+  html.th-ink .nav button svg{width:27px;height:27px}
+}
+@media (max-width:899px){html.th-ink .nav{background:color-mix(in srgb,var(--bg) 94%,transparent);border:1px solid var(--ik-line)}html.th-ink .nav button.on{color:var(--text)}}
+/* the top buttons: plain words, one outlined */
+html.th-ink .topbar{margin-bottom:4px}
+html.th-ink .topbar .me .links .donate,html.th-ink .topbar .tlink,html.th-ink .topbar .logout{height:36px;padding:0 13px;font-size:14.5px;font-weight:500;background:none;border:1px solid transparent;color:var(--text)}
+html.th-ink .topbar .tlink:hover,html.th-ink .topbar .logout:hover{background:none;border-color:var(--ik-line2)}
+html.th-ink .topbar .me .links .donate{background:var(--ik-pill);border-color:var(--ik-line2);color:var(--text);font-weight:600}
+html.th-ink .topbar .avatar{width:42px;height:42px;border:1.5px solid var(--text)}
+html.th-ink .topbar .tmic{background:var(--ik-pill);border:1px solid var(--ik-line2)}
+/* no greeting here: Home starts with your playlists, as on a page of a notebook */
+html.th-ink .hb[data-hb="greet"] .greet{display:none}
+/* rows: straight on the paper */
+html.th-ink #homeBoxes{gap:28px}
+html.th-ink #gRows{display:contents}
+html.th-ink #gRows .g-row{min-width:0;margin-top:0}
+html.th-ink .ik-top{order:1}html.th-ink .ik-recent{order:3}html.th-ink .ik-picks{order:4}
+html.th-ink .g-row-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 24px}
+html.th-ink .g-row-h h2{font-size:clamp(26px,2.5vw,37px);font-weight:700;letter-spacing:-.018em;line-height:1.1}
+.ik-pls{grid-auto-columns:clamp(150px,calc((100% - 156px)/7),214px);gap:26px;padding-bottom:10px}
+.ik-pl{display:grid;gap:1px;min-width:0;cursor:pointer;color:var(--text);text-align:center}
+.ik-pl .ik-img{width:100%;aspect-ratio:7/5;border-radius:calc(14px*var(--rk));overflow:hidden;display:grid;place-items:center;margin-bottom:10px;box-shadow:var(--ik-sh);color:#fff;border:1px solid var(--ik-line)}
+.ik-pl .ik-img img,.ik-pl .ik-img video{width:100%;height:100%;object-fit:cover}
+.ik-pl b{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ik-pl small{font-size:16.5px;color:color-mix(in srgb,var(--text) 72%,transparent)}
+.ik-list{display:grid;gap:4px}
+.ik-line{display:flex;align-items:center;gap:22px;padding:7px 10px 7px 0;border-radius:calc(12px*var(--rk));cursor:pointer;color:var(--text)}
+.ik-line:hover,.ik-pl:hover b,.ik-card:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.ik-line:hover{text-decoration:none;background:var(--ik-hover)}
+.ik-line .t-cov,.ik-card .t-cov{position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:700;border:1px solid var(--ik-line)}
+.ik-line .t-cov{flex:none;width:98px;height:63px;border-radius:calc(10px*var(--rk));font-size:24px;box-shadow:var(--ik-sh)}
+.ik-line .t-cov img,.ik-card .t-cov img{width:100%;height:100%;object-fit:cover}
+.ik-line .meta{display:grid;flex:1;min-width:0;gap:2px}
+.ik-line b{font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ik-line small{font-size:17px;color:color-mix(in srgb,var(--text) 72%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ik-cards{grid-auto-columns:clamp(160px,calc((100% - 102px)/4),236px);gap:34px;padding-bottom:10px}
+.ik-card{display:grid;gap:2px;min-width:0;cursor:pointer;color:var(--text);text-align:center}
+.ik-card .t-cov{width:100%;aspect-ratio:20/9;border-radius:calc(14px*var(--rk));font-size:38px;margin-bottom:10px;box-shadow:var(--ik-sh)}
+.ik-card b{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the queue: a heading, two pills, and a dashed box to drop into — nothing around it */
+html.th-ink #qPanel{padding:0;background:none;border:0;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.th-ink .q-ico{display:none}
+html.th-ink #qPanel .q-head>div:not(.q-actions){border-right:0;padding-right:0;min-width:0}
+html.th-ink #qPanel .q-head h2{font-size:clamp(26px,2.5vw,37px);font-weight:700;letter-spacing:-.018em;line-height:1.1}
+html.th-ink #qPanel .q-head .sub{font-size:15px;color:color-mix(in srgb,var(--text) 70%,transparent);max-width:none;white-space:normal;margin-top:4px}
+html.th-ink .q-drop{height:68px;border-radius:calc(13px*var(--rk));border:1.5px dashed color-mix(in srgb,var(--text) 72%,transparent);background:none}
+html.th-ink .q-drop:hover{background:var(--ik-hover);border-color:var(--text)}
+html.th-ink .q-drop b{font-weight:500;font-size:20px}
+html.th-ink .q-drop small{display:none}
+html.th-ink #qPanel .q-actions .btn{height:36px;padding:0 17px;border-radius:999px;background:var(--ik-pill);border:1px solid var(--ik-line2);color:var(--text);font-weight:500;font-size:16.5px}
+html.th-ink #qPanel .q-actions .btn.primary{background:var(--ik-pill);color:var(--text)}
+html.th-ink #qPanel .q-actions .btn:hover{background:var(--ik-hover);border-color:var(--text)}
+html.th-ink #qPanel .q-actions .q-more{border:1px solid var(--ik-line2);background:var(--ik-pill)}
+@media (min-width:1101px){
+  html.th-ink #qPanel .q-head{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t a" "s s" "d d";align-items:end;gap:6px 16px}
+  html.th-ink #qPanel .q-head>div:not(.q-actions){display:contents}
+  html.th-ink #qPanel .q-head h2{grid-area:t}
+  html.th-ink #qPanel .q-head .sub{grid-area:s;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.th-ink #qPanel .q-head .q-actions{grid-area:a;flex-wrap:wrap;justify-content:flex-end;row-gap:8px}
+  html.th-ink #qPanel .q-head .q-drop{grid-area:d;width:100%;min-width:0;margin-top:10px}
+  /* the page of the notebook: one column on the left, a hairline, two things on the right */
+  html.th-ink #homeBoxes{display:grid;grid-template-columns:minmax(260px,.6fr) minmax(0,1.62fr);gap:30px 0;align-items:start}
+  html.th-ink #homeBoxes>.hb{grid-column:1/-1}
+  html.th-ink .ik-top{grid-column:1/-1;grid-row:1;padding-top:18px}
+  html.th-ink .ik-recent{grid-column:1;grid-row:2/span 2;align-self:stretch;padding-right:40px;border-right:1px solid var(--ik-line2)}
+  html.th-ink #homeBoxes>.hb[data-hb="queue"]{grid-column:2;grid-row:2;padding-left:50px}
+  html.th-ink .ik-picks{grid-column:2;grid-row:3;padding-left:50px}
+  html.th-ink .topbar{margin-bottom:-38px;position:relative;z-index:2;pointer-events:none}html.th-ink .topbar .me{pointer-events:auto}   /* (the top buttons share a line with the first heading: the page starts with “Your playlists”) */
+}
+@media (max-width:1100px){html.th-ink #qPanel .q-head{flex-wrap:wrap;row-gap:12px}html.th-ink #qPanel .q-head .q-actions{flex-wrap:wrap}}
+@media (max-width:899px){.ik-pls{grid-auto-columns:138px;gap:16px}.ik-cards{grid-auto-columns:172px;gap:18px}.ik-line .t-cov{width:78px;height:50px}.ik-line{gap:16px}.ik-line b,.ik-pl b,.ik-card b{font-size:17px}.ik-line small,.ik-pl small{font-size:15px}html.th-ink .g-row-h h2,html.th-ink #qPanel .q-head h2{font-size:25px}html.th-ink .q-drop b{font-size:17px}html.th-ink #qPanel .q-actions .btn{font-size:15px;padding:0 13px}}
+@media (max-width:899px){html.th-ink .topbar .me .links .donate,html.th-ink .topbar .tlink,html.th-ink .topbar .logout{padding:0 10px;font-size:13.5px;height:34px}}
+/* the player bar: a dark bar on the white paper; an outlined one on the black */
+html.th-ink .pbar{border-radius:calc(18px*var(--rk));-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html.th-ink:not(.th-light) .pbar{background:color-mix(in srgb,var(--bg) 92%,transparent);border:1.5px solid color-mix(in srgb,var(--text) 62%,transparent)}
+html.th-ink.th-light .pbar{--text:#f5f4f1;--muted:rgba(245,244,241,.68);--accent:#ffffff;--accent2:#bdbdbd;--btn:#f5f4f1;--on-btn:#141414;--line:rgba(255,255,255,.16);--o-line:rgba(255,255,255,.14);--o-line2:rgba(255,255,255,.26);background:#161616;border:1px solid #161616;color:#f5f4f1;box-shadow:0 18px 36px -22px rgba(20,16,10,.7)}
+html.th-ink .pbar .pb-art,html.th-ink .pbar .qicon{border-radius:calc(9px*var(--rk))}
+html.th-ink.th-light .pbar .plain{background:linear-gradient(155deg,#3b3b3b,#262626)!important;color:#f5f4f1!important}
+/* the white version is a light look: the same care as Opal where a place was written for light words on a dark screen (html.th-light covers the lyrics and the big player) */
+html.th-ink.th-light .btn.ghost:hover{background:#fff}
+/* its small picture on the Themes page: half paper, half night, a sweep of the brush on each */
+.th-prev.ink{background:linear-gradient(112deg,#f3f2ef 0 50%,#0c0c0c 50% 100%)}
+.th-prev.ink i{box-shadow:none}
+.th-prev.ink .a{left:-12%;top:-30%;width:58%;height:52%;border-radius:50%;background:none;border:6px solid transparent;border-bottom-color:#141414;transform:rotate(-16deg)}
+.th-prev.ink .b{right:-12%;bottom:-30%;left:auto;top:auto;width:58%;height:52%;border-radius:50%;background:none;border:6px solid transparent;border-top-color:#f4f4f2;transform:rotate(-16deg)}
+.th-prev.ink .c{left:10%;top:40%;width:13%;height:20%;border-radius:3px;background:#1b1b1b}
+.th-prev.ink .d{left:27%;top:40%;width:13%;height:20%;border-radius:3px;background:#4a4a4a}
+.th-prev.ink .e{left:58%;top:26%;width:13%;height:20%;border-radius:3px;background:#ededed}
+.th-prev.ink .f{left:75%;top:26%;width:13%;height:20%;border-radius:3px;background:#a9a9a9}
+.th-prev.ink .g{left:8%;right:8%;bottom:9%;height:11%;border-radius:5px;background:#161616;border:1px solid rgba(255,255,255,.55)}
 /*END-THEMES58-CSS*/
 /* ============ Lyrics ============ */
 .lyr-card{height:calc(100vh - var(--sat) - var(--sab) - 150px);max-height:780px;min-height:260px}
@@ -2431,7 +2543,7 @@ window.WaveBoot = (() => {
     b = b || document.getElementById('boot'); if (!b) return false;
     cancelAnimationFrame(raf); clearTimeout(waitT); if (vid) { try { vid.pause(); } catch (e) {} vid = null; }
     st = st || {};
-    let bg = st.oled && st.theme !== 'opal' ? '#000000' : hex(st.bgColor, '#01020a');
+    let bg = st.oled && st.theme !== 'opal' && !(st.theme === 'ink' && !st.inkNight) ? '#000000' : hex(st.bgColor, '#01020a');
     { const c = rgb(bg), L = (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255;   // a light look: the start-up plays on a deep shade of the theme's own colour instead, so the black hole and the logo show
       if (L > .5) bg = '#' + mix(rgb(hex(st.accent, '#5ee7ff')), [0, 0, 0], .84).map(v => v.toString(16).padStart(2, '0')).join(''); }
     b.style.cssText = `--bt-bg:${bg};--a1:${hex(st.accent, '#5ee7ff')}`;
@@ -2976,7 +3088,7 @@ const DEFAULTS = {
   theme: 'og', lang: 'en',
   rpcOn: true, rpcArt: true, rpcPaused: true, rpcBtnDiscord: true, rpcBtnDownload: true,
   notesShow: true, lyrOn: true, lyrHud: true, lyrOnline: true, autoCover: true, myThemes: [], lyrColor: '', lyrSize: 100, bigLyr: false, restClock: true, widgetPlace: 'free', assistOn: true, assistTalk: false, assistWake: false, assistSure: 'normal', assistVoice: '', assistRate: 100, mono: false, navIcons: {},
-  notifyOff: {}, fallFx: 'theme', fallAmount: 100, fallSpeed: 100, fallSize: 100, fallColor: '', fallPic: null, notify: true, pb8d: true, pbFlow: true, pbSound: true, pbAB: true, grayCovers: false, looks: {},
+  notifyOff: {}, fallFx: 'theme', fallAmount: 100, fallSpeed: 100, fallSize: 100, fallColor: '', fallPic: null, notify: true, pb8d: true, pbFlow: true, pbSound: true, pbAB: true, grayCovers: false, looks: {}, inkNight: false,
   bootOn: true, bootStyle: 'hole', bootVideo: null, bootSound: null, bootVol: 80, myFont: null, tabNames: {},
   cursor: null, cursorSize: 32, cursorPoint: 'tip', cursorFx: 'none', cursorFxColor: '#5ee7ff', cursorFxPic: null, cursorFxSize: 26,
   keySoundsOn: true, keySoundVol: 70, keySounds: {}, soundLib: [], globalKeys: true, panicResume: false,
@@ -3019,7 +3131,7 @@ function loadSettings(){
     if (Array.isArray(st.schedRows)) st.schedRows = st.schedRows.filter(r => r && r.th !== 'cosmic');   // (a schedule time that switched to it goes too)
     delete st.cz55;
     st.cz58 = 1; }
-  if (st.theme && !['og', 'glass', 'obsidian', 'sakura', 'blood', 'ocean', 'opal', 'phantom', 'cosmic'].includes(st.theme)) st.theme = 'og';   // never a look that doesn't exist
+  if (st.theme && !['og', 'glass', 'obsidian', 'sakura', 'blood', 'ocean', 'opal', 'phantom', 'cosmic', 'ink'].includes(st.theme)) st.theme = 'og';   // never a look that doesn't exist
   if (st.fallFx === 'petals') st.fallFx = 'theme';   // (petals were taken out)
   if (!st.lyr49) { st.lyrOnline = true; st.lyr49 = true; }   // build 49: looking lyrics up online is on unless you switch it off (it was off before)
   st.assistTalk = false;   // build 51: Wave does what you ask and shows a short line — it no longer speaks
@@ -3128,8 +3240,9 @@ if (isIOS) document.documentElement.style.setProperty('--topx', '24px');
 document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
 if (window.waveDesktop && window.waveDesktop.onUpdate) window.waveDesktop.onUpdate(() => setTimeout(() => toast('A newer Wave was downloaded. Close Wave and open it again to use it.', 7000, 'update'), 1500));   // newer iPhones blur a strip just under the clock; keep headers and messages below it
 function applySettings(){
+  try { inkFlip(); } catch (e) {}   /* (I.N.K: the white version by day, the black one at night — settled before anything is painted) */
   const st = S.settings, root = document.documentElement.style;
-  { const tf = !DEMO && (!st.font || st.font === 'system') ? ({ opal: '"Wave Opal",Georgia,"Times New Roman",serif', phantom: '"Wave Phantom",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif', cosmic: '"Wave Cosmic Text","Comic Sans MS",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif' })[st.theme] : '';
+  { const tf = !DEMO && (!st.font || st.font === 'system') ? ({ opal: '"Wave Opal",Georgia,"Times New Roman",serif', ink: '"Wave Opal",Georgia,"Times New Roman",serif', phantom: '"Wave Phantom",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif', cosmic: '"Wave Cosmic Text","Comic Sans MS",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif' })[st.theme] : '';
     root.setProperty('--font', tf || fontStack(st.font)); }   // (Opal, Phantom and Cosmic bring their own lettering; a font you choose in Appearance wins)
   document.body.classList.toggle('navclear', !!st.bgOverNav);
   try { applyLayout(); } catch (e) {}
@@ -3188,7 +3301,7 @@ function applySettings(){
    Black hole (background on every page)
    ===================================================================== */
 const BH = (() => {
-  const cv = $('#bh'), ctx = cv.getContext('2d');
+  let cv = $('#bh'), ctx = cv.getContext('2d');
   const QUALITY = { low: { disk: 450, star: .4, dpr: 1 }, medium: { disk: 1000, star: .7, dpr: 1.5 }, high: { disk: 1800, star: 1, dpr: 3 }, ultra: { disk: 3200, star: 1.4, dpr: 3 } };
   let W = 0, H = 0, stars = [], near = [], disk = [], last = 0, due = 0, frames = 0, drawn = 0, fpsT = 0, idleAt = performance.now(), built = '', clock = 0;
   const ptr = { x: .5, y: .5, tx: .5, ty: .5, moved: -1e9 }, pos = { cx: 0, cy: 0, R: 0, ready: false };
@@ -3210,9 +3323,16 @@ const BH = (() => {
   function refresh(){ const st = S.settings; if (built !== st.quality + '|' + st.starDensity + '|' + (hasRows() ? 0 : 1) + '|' + (cv.clientWidth || innerWidth) + 'x' + (cv.clientHeight || innerHeight)) build(); }
   let dirty = true;   // (something emptied the picture — a resize, the window coming back — so draw once even while paused for idling)
   addEventListener('resize', () => { build(); dirty = true; });
-  const again = () => { dirty = true; try { Sak.check(); Blood.check(); Ocean.check(); } catch (e) {} };
+  const again = () => { dirty = true; try { Sak.check(); Blood.check(); Ocean.check(); } catch (e) {} try { heal(); } catch (e) {} };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); }); addEventListener('focus', again); addEventListener('pageshow', again);
-  cv.addEventListener('contextlost', e => e.preventDefault()); cv.addEventListener('contextrestored', () => { build(); try { Sak.reset(); Blood.reset(); Ocean.reset(); Opal.reset(); Phantom.reset(); Cosmic.reset(); } catch (e) {} dirty = true; });
+  /* The memory behind this picture can be taken away while Wave just sits there (the graphics part of the device restarts, the screen sleeps, a phone tidies up). The browser hands a new one back by itself — unless that event is cancelled. It WAS cancelled here, so the background stayed empty (white in Opal, black everywhere else) until Wave was restarted. Now it is left alone; everything that is painted once is painted again when the picture is back; and if it is not back after a few seconds, a brand-new canvas takes its place. */
+  let lostAt = 0, heals = 0;
+  const fresh = () => { try { build(); } catch (e) {} for (const f of [() => Obs.reset(), () => Sak.reset(), () => Blood.reset(), () => Ocean.reset(), () => Opal.reset(), () => Phantom.reset(), () => Cosmic.reset(), () => Ink.reset(), () => Fall.reset()]) { try { f(); } catch (e) {} } dirty = true; };
+  const hook = c => { c.addEventListener('contextlost', () => { if (!lostAt) lostAt = performance.now(); }); c.addEventListener('contextrestored', () => { lostAt = 0; heals++; fresh(); setTimeout(fresh, 1500); }); };
+  hook(cv);
+  function heal(){ try { if (document.hidden) return; if (!ctx.isContextLost || !ctx.isContextLost()) { lostAt = 0; return; } const now = performance.now(); if (!lostAt) lostAt = now; if (now - lostAt < 4000) return;
+    const nu = cv.cloneNode(false); cv.replaceWith(nu); cv = nu; ctx = cv.getContext('2d'); hook(cv); lostAt = 0; heals++; fresh(); setTimeout(fresh, 1500); } catch (e) {} }
+  setInterval(heal, 2000);
   const wake = () => { idleAt = performance.now(); };
   addEventListener('pointermove', e => { ptr.tx = e.clientX / W; ptr.ty = e.clientY / H; ptr.moved = clock; wake(); }, { passive: true });
   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, wake, { passive: true }));
@@ -3306,7 +3426,7 @@ const BH = (() => {
     const SP = st.bhSpeed / 100 * (st.reduceMotion ? .3 : 1) * dt, bright = st.bhBright / 100;
     clock += dt;
     const bgOn = !!(PlBg.url || (st.bgImage && bgURL));
-    if (bgOn) { ctx.fillStyle = isOpal() ? opalWash(st) : `rgba(0,0,0,${st.bgDim / 100})`; ctx.fillRect(0, 0, W, H); }   /* (Opal is a light theme: its dark lettering needs the picture washed light, not darkened) */
+    if (bgOn) { ctx.fillStyle = isLight() ? opalWash(st) : `rgba(0,0,0,${st.bgDim / 100})`; ctx.fillRect(0, 0, W, H); }   /* (Opal is a light theme: its dark lettering needs the picture washed light, not darkened) */
     const site = document.documentElement.classList.contains('siteon');
     if (PlBg.url && !site) return;   // (a playlist's own picture: just the picture — nothing falling, no painted scene, no stars)
     if (isObs() && !site) { Obs.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }   // (Obsidian: your background colour, with soft snow — or your own falling effect)
@@ -3316,6 +3436,7 @@ const BH = (() => {
     if (isOpal() && !site) { Opal.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }
     if (isPhantom() && !site) { Phantom.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }
     if (isCosmic() && !site) { Cosmic.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }
+    if (isInk() && !site) { Ink.draw(ctx, W, H, dt, calmLook(st), !bgOn); Fall.draw(ctx, W, H, dt, st); return; }
     if (bgOn || !st.bhOn || !pos.ready) { if (st.particles) particles(SP); if (!site) Fall.draw(ctx, W, H, dt, st); return; }
 
     if (!st.bhInteractive || clock - ptr.moved > 180) { ptr.tx = .5 + .18 * Math.sin(clock * .004); ptr.ty = .5 + .14 * Math.cos(clock * .003); }
@@ -3379,7 +3500,7 @@ const BH = (() => {
     if (!document.documentElement.classList.contains('siteon')) Fall.draw(ctx, W, H, dt, st);
   }
   build(); requestAnimationFrame(frame);
-  return { refresh, repaint(){ build(); dirty = true; idleAt = performance.now(); }, get sky(){ return { stars: stars.length, x: stars[0] ? stars[0].x : null, z: stars[0] ? stars[0].z : null, disk: disk.length, j: disk[0] ? disk[0].j : null, a: disk[0] ? disk[0].a : null, w: W, h: H, cx: pos.cx, cy: pos.cy, R: pos.R, frames, drawn, tx: ptr.tx }; } };   // (sky: for Wave's own checks)
+  return { refresh, repaint(){ build(); dirty = true; idleAt = performance.now(); }, get sky(){ return { heals, lost: !!(ctx.isContextLost && ctx.isContextLost()), stars: stars.length, x: stars[0] ? stars[0].x : null, z: stars[0] ? stars[0].z : null, disk: disk.length, j: disk[0] ? disk[0].j : null, a: disk[0] ? disk[0].a : null, w: W, h: H, cx: pos.cx, cy: pos.cy, R: pos.R, frames, drawn, tx: ptr.tx }; } };   // (sky: for Wave's own checks)
 })();
 
 /* =====================================================================
@@ -4797,7 +4918,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version ("Release 1.0") until the owner says otherwise. BUILD is never shown anywhere: it only tells Wave whether a newer upload is out. */
-const APP_VERSION = 1, BUILD = 63;
+const APP_VERSION = 1, BUILD = 64;
 const PC_VERSION = '1.0';   // what Wave calls the computer app. It stays 1.0 until it is deliberately changed here (the number the updater compares is separate and never shown)
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
@@ -4948,6 +5069,7 @@ document.addEventListener('click', e => {
 const FEATURES = [
   'A black hole start-up animation — or your own video, trimmed in Wave — and your own start-up sound',
   'Widget mode: a small player that floats on your desktop (computer app)',
+  'Your own picture as Wave’s icon on your computer (computer app: Settings → Widget & PC → App icon)',
   'Panic keys: hide Wave or mute everything in one press, from anywhere',
   'Your own sounds for keyboard shortcuts — one for each key or the same for all',
   'More fonts, or use your own font file',
@@ -4971,7 +5093,7 @@ const FEATURES = [
   'Speed, pitch and reverb for any playlist (with Slowed + reverb and Nightcore presets)',
   'Discord RPC (Settings → Discord RPC): turn it on or off, keep it up while paused (“Song name – Paused”), and show the cover you gave the song',
   'The computer app updates itself: Settings → About → Check for updates downloads a new version and installs it',
-  'Themes (Settings → Themes): OG, Glass, Obsidian (black and white with soft snow), Sakura — a night garden with a cherry tree, the moon and blossom on the wind — Blood Moon: a red moon over tall grass, red leaves on the wind and a quiet layout — Ocean, Opal (a light theme: mother-of-pearl, with its own lettering) and Phantom (black and white over slow smoke). Every colour can be changed in any theme',
+  'Themes (Settings → Themes): OG, Glass, Obsidian (black and white with soft snow), Sakura — a night garden with a cherry tree, the moon and blossom on the wind — Blood Moon: a red moon over tall grass, red leaves on the wind and a quiet layout — Ocean, Opal (a light theme: mother-of-pearl, with its own lettering), Phantom (black and white over slow smoke), Cosmic and I.N.K — brush and paper: white by day, black at night, with a little ink person who walks along the tops of your playlists. Every colour can be changed in any theme',
   'Use Wave as a guest, without an account — make one any time for friends and profiles',
   'Wave for Android phones and tablets (download the APK on the website)',
   'Wave in 20 languages (Settings → Appearance → Language)',
@@ -5124,7 +5246,7 @@ function logout(){
   try { Mod.stop(); Recap.close(); Car.close(); Studio.close(); } catch (e) {}
   if (window.WaveCinema) WaveCinema.leave(true);
   if (Online.on && !DEMO) Net.signOut();
-  Object.assign(CM, { tab: 'people', q: '', list: null, page: 0, more: false, friends: null, invites: null, person: null, err: '' }); Online.inbox = { invites: 0, requests: 0 }; paintInbox(); S.cmView = null;
+  Object.assign(CM, { tab: 'people', q: '', list: null, page: 0, more: false, friends: null, invites: null, person: null, err: '', hide: null, stale: false }); Online.inbox = { invites: 0, requests: 0 }; paintInbox(); S.cmView = null;
   Player.stop(); Stats.save(); Stats.data = null;
   store.del('session'); ss.del(); clearInterval(clockT); S.user = null; S.media = []; S.playlists = []; try { Assist.syncWake(); Assist.close(); } catch (e) {}
   $('#lUser').value = ''; $('#lPass').value = '';
@@ -6751,8 +6873,8 @@ const UI = [
     R('btnTransp', 'Button transparency', 0, 70, '%'),
     T('blur', 'Blur behind boxes', 'Frosted-glass look. Turn off on slower devices', { rerender: true }),
     { ...R('panelBlur', 'Blur strength', 0, 40, 'px'), when: st => st.blur },
-    { t: 'sub', l: 'OLED', when: () => !isOpal() },
-    { ...T('oled', 'OLED mode', 'True black everywhere — saves battery on OLED screens', { rerender: true }), when: () => !isOpal() },
+    { t: 'sub', l: 'OLED', when: () => !isLight() },
+    { ...T('oled', 'OLED mode', 'True black everywhere — saves battery on OLED screens', { rerender: true }), when: () => !isLight() },
     { ...T('noGlow', 'Turn off the space glow', 'Removes the colored haze around the black hole'), when: () => !hasRows() },
     { t: 'sub', l: 'Size & shape' },
     R('fontScale', 'Interface size', 80, 130, '%'),
@@ -6837,7 +6959,10 @@ const UI = [
     { t: 'info', l: 'A new place for the widget — the top middle of your screen — comes with the newest computer app: Settings → About → Check for updates.', when: () => !!DESK2 && !(DESK2.api >= 12) },
     { t: 'sub', l: 'Start with your PC', when: () => !!DESK2 },
     { ...T('autoStart', 'Open Wave when the computer starts', 'Wave opens by itself after you sign in to Windows', { rerender: true }), when: () => !!DESK2 },
-    { k: 'autoStartAs', t: 'seg', l: 'Open as', opts: [['full', 'Full window'], ['widget', 'Widget'], ['min', 'Minimized']], when: st => !!DESK2 && st.autoStart }] },
+    { k: 'autoStartAs', t: 'seg', l: 'Open as', opts: [['full', 'Full window'], ['widget', 'Widget'], ['min', 'Minimized']], when: st => !!DESK2 && st.autoStart },
+    { t: 'sub', l: 'App icon', when: () => !!DESK2 },
+    { t: 'appicon', when: () => DeskIcon.can() },
+    { t: 'info', l: 'Choosing your own picture as Wave’s icon comes with the newest computer app: Settings → About → Check for updates.', when: () => !!DESK2 && !DeskIcon.can() }] },
   { id: 'fall', g: 'Falling effect', icon: 'spark', items: [
     { k: 'fallFx', t: 'tiles', l: 'What falls', s: 'Drifts down over the background, in every theme. “Theme’s own” is snow in Obsidian, blossom in Sakura, red leaves in Blood Moon and nothing in the others', opts: [['theme', 'Theme’s own', 'theme'], ['none', 'Nothing', 'none'], ['snow', 'Snow', 'snow'], ['rain', 'Rain', 'drop'], ['stars', 'Stars', 'star'], ['hearts', 'Hearts', 'heart'], ['mine', 'My picture', 'image']], rerender: true },
     { t: 'fallpic', when: st => st.fallFx === 'mine' },
@@ -6886,7 +7011,7 @@ const UI = [
     T('stars', 'Stars'), R('starDensity', 'Star / particle amount', 10, 250, '%'),
     T('lensing', 'Light bending', 'Stars warp around the hole'),
     T('particles', 'Keep particles on screen', 'Floating particles stay when the black hole is off or a custom background is on')]},
-  { id: 'background', g: 'Background', icon: 'image', items: [{ t: 'hud' }, { t: 'bg' }, { t: 'plbg' }, { ...R('bgDim', 'Darken background', 0, 90, '%'), get l(){ return isOpal() ? 'Lighten background' : 'Darken background'; } }, R('bgBlur', 'Blur background', 0, 30, 'px'),
+  { id: 'background', g: 'Background', icon: 'image', items: [{ t: 'hud' }, { t: 'bg' }, { t: 'plbg' }, { ...R('bgDim', 'Darken background', 0, 90, '%'), get l(){ return isLight() ? 'Lighten background' : 'Darken background'; } }, R('bgBlur', 'Blur background', 0, 30, 'px'),
     { t: 'sub', l: 'Background sound' },
     T('ambOn', 'Play a sound while no music is playing', 'Your own sound or piece of music, looped with a soft cross-fade. It steps aside the moment a song starts and comes back a few seconds after the music stops', { rerender: true }),
     { t: 'ambfile', when: st => st.ambOn },
@@ -6962,6 +7087,7 @@ function ctrlHTML(o){
     case 'bootvideo': { const v = S.settings.bootVideo; return `<div class="stack"><div class="top"><span>Your video<small>${v ? `${esc(v.name)} · ${fmtCut(v.a)} to ${fmtCut(v.b)} · ${(v.b - v.a).toFixed(1)} seconds` : 'Pick a video, then choose the part that plays and how it fits the screen. Until then the black hole plays'}</small></span></div><div class="btnrow">${v ? `<button class="btn sm primary" data-act="bootVidEdit">${ic('edit', 16)}Edit it</button><button class="btn sm ghost" data-act="bootVidUpload">${ic('upload', 16)}Use a different video</button><button class="btn sm ghost" data-act="bootVidRemove">Remove it</button>` : `<button class="btn sm primary" data-act="bootVidUpload">${ic('upload', 16)}Upload a video</button>`}</div></div>`; }
     case 'cursor': { const c = S.settings.cursor; return `<div class="stack"><div class="top"><span>Your own pointer<small>Use any picture as the mouse pointer — PNG, GIF, SVG, ICO or CUR. A see-through background works best</small></span></div>${c ? `<div class="sndbox"><span class="curprev">${curURL ? `<img src="${curURL}" alt="">` : ''}</span><span class="sn">${esc(c.name)}<small>Your pointer</small></span></div>` : ''}<div class="btnrow"><button class="btn sm ${c ? 'ghost' : 'primary'}" data-act="curUpload">${ic('upload', 16)}${c ? 'Use a different picture' : 'Upload a pointer'}</button>${c ? '<button class="btn sm ghost" data-act="curRemove">Back to the normal pointer</button>' : ''}</div></div>`; }
     case 'fallpic': { const c = S.settings.fallPic; return `<div class="stack"><div class="top"><span>Your falling picture<small>A small picture that drifts down — a snowflake, a leaf, a logo. PNG, GIF, SVG or WEBP; a see-through background works best</small></span></div>${c ? `<div class="sndbox"><span class="curprev">${fallURL ? `<img src="${fallURL}" alt="">` : ''}</span><span class="sn">${esc(c.name)}<small>Falling now</small></span></div>` : ''}<div class="btnrow"><button class="btn sm ${c ? 'ghost' : 'primary'}" data-act="fallUpload">${ic('upload', 16)}${c ? 'Use a different picture' : 'Upload a picture'}</button>${c ? '<button class="btn sm ghost" data-act="fallRemove">Remove it</button>' : ''}</div></div>`; }
+    case 'appicon': { const a = DeskIcon.info; return `<div class="stack"><div class="top"><span>Wave’s icon on this computer<small>Any picture of yours: on Wave’s window and the taskbar straight away${a.shortcuts ? ', and on its desktop and Start-menu shortcuts' : ''}. Wave’s own icon is one press away</small></span></div>${a.custom && a.url ? `<div class="sndbox"><span class="curprev"><img src="${a.url}" alt=""></span><span class="sn">Your picture<small>Wave’s icon now</small></span></div>` : ''}<div class="btnrow"><button class="btn sm ${a.custom ? 'ghost' : 'primary'}" data-act="iconPick">${ic('upload', 16)}${a.custom ? 'Use a different picture' : 'Choose a picture'}</button>${a.custom ? '<button class="btn sm ghost" data-act="iconReset">Back to Wave’s icon</button>' : ''}</div></div>`; }
     case 'curfxpic': { const c = S.settings.cursorFxPic; return `<div class="stack"><div class="top"><span>Your effect picture<small>A small picture that trails behind your mouse — a star, a heart, a logo. PNG, GIF, SVG or WEBP; a see-through background works best</small></span></div>${c ? `<div class="sndbox"><span class="curprev">${curFxURL ? `<img src="${curFxURL}" alt="">` : ''}</span><span class="sn">${esc(c.name)}<small>Your effect</small></span></div>` : ''}<div class="btnrow"><button class="btn sm ${c ? 'ghost' : 'primary'}" data-act="curFxUpload">${ic('upload', 16)}${c ? 'Use a different picture' : 'Upload a picture'}</button>${c ? '<button class="btn sm ghost" data-act="curFxRemove">Remove it</button>' : ''}</div></div>`; }
     case 'bootpreview': return `<div class="stack"><div class="btnrow"><button class="btn sm ghost" data-act="bootPreview">${ic('play', 15)}Watch the start-up${S.settings.bootSound ? ' with its sound' : ''}</button></div></div>`;
     case 'bootsound': { const b = S.settings.bootSound; return `<div class="stack"><div class="top"><span>Start-up sound<small>Plays as Wave opens, and Wave opens when it ends. Up to 10 seconds of it is played</small></span></div>${b ? `<div class="sndbox"><span class="sn">${esc(b.name)}<small>Start-up sound${b.dur ? ' · ' + Math.min(10, b.dur).toFixed(1) + ' seconds' : ''}</small></span><button class="btn sm ghost" data-act="bootPlay">${bootSnd ? ic('pause', 15) + 'Playing' : ic('play', 15) + 'Play'}</button></div>` : ''}<div class="btnrow"><button class="btn sm ${b ? 'ghost' : 'primary'}" data-act="bootUpload">${ic('upload', 16)}${b ? 'Use a different sound' : 'Upload a sound'}</button>${b ? '<button class="btn sm ghost" data-act="bootRemove">Remove it</button>' : ''}</div></div>`; }
@@ -7018,12 +7144,12 @@ function isBlood(){ return !!(typeof S !== 'undefined' && S.settings && S.settin
 function isOcean(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'ocean' && !DEMO); }
 function isOpal(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'opal' && !DEMO); }
 // OLED mode paints every box true black. Opal is a light theme with dark lettering, so there it is left out (the switch is put away in Opal, too)
-function oledOn(st){ st = st || S.settings; return !!(st && st.oled && !(st.theme === 'opal' && !DEMO)); }
+function oledOn(st){ st = st || S.settings; return !!(st && st.oled && !lightLook(st)); }
 function isPhantom(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'phantom' && !DEMO); }
 function isCosmic(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'cosmic' && !DEMO); }
 // Cosmic is out for everyone (build 62; until then only Wave's owner could pick it)
 function canCosmic(){ return !DEMO; }
-function hasRows(){ return isObs() || isSak() || isBlood() || isOcean() || isOpal() || isPhantom() || isCosmic(); }   // (the themes with the picture rows on Home)
+function hasRows(){ return isObs() || isSak() || isBlood() || isOcean() || isOpal() || isPhantom() || isCosmic() || isInk(); }   // (the themes with the picture rows on Home)
 const hasHole = () => !hasRows();   // (the black hole lives in OG and Glass; the other themes paint their own background)
 const HOLE_KEYS = ['bhOn', 'stars', 'starDensity', 'lensing', 'quality'];   // (the settings that only the black hole uses: left alone while another theme is on)
 
@@ -8024,7 +8150,7 @@ const Fall = (() => {
     }
     ctx.restore(); ctx.globalAlpha = 1;
   }
-  return { draw, setPic(img){ pic = img || null; kind = ''; }, which, get info(){ return { n: parts.length, kind, sp: seen.sp, sz: seen.sz }; } };   // (info: for Wave's own checks)
+  return { draw, reset(){ sprites.clear(); }, setPic(img){ pic = img || null; kind = ''; }, which, get info(){ return { n: parts.length, kind, sp: seen.sp, sz: seen.sz }; } };   // (info: for Wave's own checks)
 })();
 let fallURL = null;
 async function loadFallPic(){ const b = S.settings.fallPic ? await DB.get('kv', 'fallpic').catch(() => null) : null; fallURL = b instanceof Blob ? await blobToDataURL(b) : null; Fall.setPic(fallURL ? await loadImg(fallURL) : null); }
@@ -8086,7 +8212,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.ma
   addEventListener('resize', () => window.paintEdges());
 }
 /* ---------- Themes: OG (the original look), Glass, and Obsidian (Glass's layout in black and white) ---------- */
-const THEMES_ALL = [['og', 'OG'], ['glass', 'Glass'], ['obsidian', 'Obsidian'], ['sakura', 'Sakura'], ['blood', 'Blood Moon'], ['ocean', 'Ocean'], ['opal', 'Opal'], ['phantom', 'Phantom'], ['cosmic', 'Cosmic']];
+const THEMES_ALL = [['og', 'OG'], ['glass', 'Glass'], ['obsidian', 'Obsidian'], ['sakura', 'Sakura'], ['blood', 'Blood Moon'], ['ocean', 'Ocean'], ['opal', 'Opal'], ['phantom', 'Phantom'], ['cosmic', 'Cosmic'], ['ink', 'I.N.K']];
 const themesNow = () => THEMES_ALL.filter(t => t[0] !== 'cosmic' || canCosmic());   // (the themes this account can pick)
 // Picking a theme sets these colours (Settings → Appearance), and you can change any of them afterwards.
 // Your changes are kept for that theme: switch away and back, and they're still there.
@@ -8099,7 +8225,12 @@ const THEME_LOOKS = { og: OG_LOOK, glass: OG_LOOK,
   ocean: { accent: '#35c8ff', accent2: '#1e6fff', btnColor: '#22b6f0', bgColor: '#03101f', autoText: false, textColor: '#eef7ff', grayCovers: false },
   opal: { accent: '#7a5fd6', accent2: '#e58fb5', btnColor: '#3c3a86', bgColor: '#f1ecf7', autoText: false, textColor: '#1f2142', grayCovers: false },
   phantom: { accent: '#ffffff', accent2: '#8c8c8c', btnColor: '#f3f3f3', bgColor: '#070708', autoText: false, textColor: '#f6f6f6', grayCovers: false },
-  cosmic: { accent: '#ffd64a', accent2: '#ff5fa8', btnColor: '#ffe9bd', bgColor: '#12051f', autoText: false, textColor: '#fff5ea', grayCovers: false } };
+  cosmic: { accent: '#ffd64a', accent2: '#ff5fa8', btnColor: '#ffe9bd', bgColor: '#12051f', autoText: false, textColor: '#fff5ea', grayCovers: false },
+  /* I.N.K has two versions: "ink" is the white one (day), "ink2" the black one (night). "ink2" is only a second set of colours, never a theme to pick. */
+  ink: { accent: '#141416', accent2: '#6f6f6f', btnColor: '#161616', bgColor: '#f3f2ef', autoText: false, textColor: '#141416', grayCovers: false },
+  ink2: { accent: '#f4f4f2', accent2: '#9a9a9a', btnColor: '#f1f1ef', bgColor: '#0c0c0c', autoText: false, textColor: '#f4f4f2', grayCovers: false } };
+const lookSlot = st => st.theme === 'ink' && st.inkNight ? 'ink2' : (st.theme || 'og');   /* (where the colours you changed in this theme are kept) */
+function enterTheme(st, t){ if (t === 'ink') st.inkNight = Ink.wantNight(); const slot = t === 'ink' && st.inkNight ? 'ink2' : t; Object.assign(st, THEME_LOOKS[slot], (st.looks || {})[slot] || {}); st.theme = t; }
 const lookOf = st => Object.fromEntries(LOOK_KEYS.map(k => [k, st[k]]));
 // one theme melts into the next (a short dip, instead of the whole screen jumping)
 function themeSwap(run){   // (the look changes inside one cross-fade; where the browser can't do that, or motion is reduced, it simply changes)
@@ -8108,21 +8239,21 @@ function themeSwap(run){   // (the look changes inside one cross-fade; where the
   try { de.classList.add('th-vt'); const vt = document.startViewTransition(once); vt.finished.then(done, done); if (vt.ready && vt.ready.catch) vt.ready.catch(() => {}); } catch (e) { done(); once(); }
 }
 /* The launch page was drawn for a dark screen. After Opal (the light theme) it came up white, so Opal is put away while nobody is signed in — and is back the moment you are in. */
-function launchLook(){ const st = S.settings; if (S.user || DEMO || st.theme !== 'opal' || st.myTheme) return false; st.looks = { ...(st.looks || {}), opal: lookOf(st) }; Object.assign(st, THEME_LOOKS.og, (st.looks || {}).og || {}); st.theme = 'og'; st.themeBack = 'opal'; saveSettings(); applySettings(); return true; }
-function launchBack(){ const st = S.settings, t = st.themeBack; if (!t) return false; delete st.themeBack; if (st.theme === 'og' && THEME_LOOKS[t] && !st.myTheme) { st.looks = { ...(st.looks || {}), og: lookOf(st) }; Object.assign(st, THEME_LOOKS[t], (st.looks || {})[t] || {}); st.theme = t; } saveSettings(); return true; }
+function launchLook(){ const st = S.settings; if (S.user || DEMO || st.myTheme || !lightLook(st)) return false; const was = st.theme; st.looks = { ...(st.looks || {}), [lookSlot(st)]: lookOf(st) }; Object.assign(st, THEME_LOOKS.og, (st.looks || {}).og || {}); st.theme = 'og'; st.themeBack = was; saveSettings(); applySettings(); return true; }   /* (Opal, and I.N.K's white version) */
+function launchBack(){ const st = S.settings, t = st.themeBack; if (!t) return false; delete st.themeBack; if (st.theme === 'og' && THEME_LOOKS[t] && t !== 'ink2' && !st.myTheme) { st.looks = { ...(st.looks || {}), og: lookOf(st) }; enterTheme(st, t); } saveSettings(); return true; }
 function guardTheme(){ const st = S.settings; if (!S.user || st.theme !== 'cosmic' || canCosmic()) return false; if (st.myTheme) { try { MyThemes.leave(); } catch (e) {} } st.looks = st.looks || {}; Object.assign(st, THEME_LOOKS.og, st.looks.og || {}); st.theme = 'og'; saveSettings(); return true; }
 /* Opal over your own picture: a wash in Opal's background colour (its own pale one if you made that colour dark), from 58% at “0” to 92% at the top of the slider */
 function opalWash(st){ const m = /^#?([0-9a-f]{6})$/i.exec(st.bgColor || ''); let n = m ? parseInt(m[1], 16) : 0xf1ecf7; if ((.3 * (n >> 16) + .59 * ((n >> 8) & 255) + .11 * (n & 255)) < 150) n = 0xf1ecf7; return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${(.58 + .34 * Math.min(90, Math.max(0, +st.bgDim || 0)) / 90).toFixed(3)})`; }
 function pickTheme(t){
-  const st = S.settings; if (!THEME_LOOKS[t] || (t === 'cosmic' && !canCosmic())) return;
+  const st = S.settings; if (!THEME_LOOKS[t] || t === 'ink2' || (t === 'cosmic' && !canCosmic())) return;
   if (st.myTheme) { MyThemes.leave(); if (st.theme === t) { saveSettings(); applySettings(); updateUndo(); renderGHome(); Player.render(true); return; } }   // (leaving a theme you made: everything it changed goes back first)
   if (st.theme === t) return;
-  st.looks = { ...(st.looks || {}), [st.theme || 'og']: lookOf(st) };
-  Object.assign(st, THEME_LOOKS[t], (st.looks || {})[t] || {}); st.theme = t;
+  st.looks = { ...(st.looks || {}), [lookSlot(st)]: lookOf(st) };
+  enterTheme(st, t);
   saveSettings(); applySettings(); updateUndo(); renderGHome(); Player.render(true);
 }
-function resetThemeLook(){ const st = S.settings, t = st.theme || 'og'; Object.assign(st, THEME_LOOKS[t] || OG_LOOK); if (st.looks) delete st.looks[t]; saveSettings(); applySettings(); updateUndo(); renderGHome(); Player.render(true); }
-const isGlass = () => ['glass', 'obsidian', 'sakura', 'blood', 'ocean', 'opal', 'phantom', 'cosmic'].includes(S.settings.theme) && !DEMO;
+function resetThemeLook(){ const st = S.settings, t = st.theme || 'og'; Object.assign(st, THEME_LOOKS[lookSlot(st)] || OG_LOOK); if (st.looks) { delete st.looks[t]; if (t === 'ink') delete st.looks.ink2; } saveSettings(); applySettings(); updateUndo(); renderGHome(); Player.render(true); }
+const isGlass = () => ['glass', 'obsidian', 'sakura', 'blood', 'ocean', 'opal', 'phantom', 'cosmic', 'ink'].includes(S.settings.theme) && !DEMO;
 const setPanes = () => (isGlass() || (S.settings.theme === 'og' && !window.__waveFlatSettings)) && !DEMO;   // (settings in categories; the flag is only for Wave's own older checks, which were written for OG's one long page)
 function applyTheme(){
   try { guardTheme(); } catch (e) {}
@@ -8132,8 +8263,9 @@ function applyTheme(){
   document.documentElement.classList.toggle('th-sak', isSak());
   document.documentElement.classList.toggle('th-blood', isBlood());
   document.documentElement.classList.toggle('th-ocean', isOcean());
-  document.documentElement.classList.toggle('th-opal', isOpal()); document.documentElement.classList.toggle('th-phantom', isPhantom()); document.documentElement.classList.toggle('th-cosmic', isCosmic());
-  document.documentElement.classList.toggle('th-light', isOpal());   // (a light theme: dark words on a pale background)
+  document.documentElement.classList.toggle('th-opal', isOpal()); document.documentElement.classList.toggle('th-phantom', isPhantom()); document.documentElement.classList.toggle('th-cosmic', isCosmic()); document.documentElement.classList.toggle('th-ink', isInk());
+  document.documentElement.classList.toggle('th-light', isLight());   // (a light look: dark words on a pale background — Opal, and I.N.K's white version)
+  try { InkPal.sync(); } catch (e) {}
   document.documentElement.classList.toggle('th-rows', hasRows());
   document.documentElement.classList.toggle('gray-covers', !!S.settings.grayCovers);
   $$('.nav button[data-page]').forEach(b => { b.dataset.tip = b.querySelector('.tl')?.textContent || ''; });
@@ -8280,8 +8412,8 @@ function opalRows(){
   const pl = p => `<div class="op-pl" data-gopen="${p.id}" role="button" tabindex="0">${plIcon(p, 'op-img')}<b>${esc(p.name)}</b><small>${plural(TH58.count(p), 'song')}</small></div>`;
   const line = e => { const m = mediaById(e.id); return m ? `<div class="op-line" data-sjump="${m.id}" role="button" tabindex="0">${songIcon(m, 't-cov')}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist)}</small></span><time>${m.duration ? fmtTime(m.duration) : ''}</time></div>` : ''; };
   const card = id => { const m = mediaById(id); return m ? `<div class="op-card" data-spick="${id}" role="button" tabindex="0">${songIcon(m, 't-cov')}<b>${esc(m.title)}</b><small>${esc(m.artist)}</small></div>` : ''; };
-  return `<div class="g-row op-row"><div class="g-row-h"><h2>Your playlists</h2><button type="button" class="op-new" data-gnew>${ic('plus', 16)}New playlist</button></div>
-      ${pls.length ? `<div class="s-scroll op-pls" data-drag>${pls.map(pl).join('')}</div>` : '<p class="s-empty">No playlists yet. Make one and it shows up here.</p>'}</div>
+  return `<div class="g-row op-row"><div class="g-row-h"><h2>Your playlists</h2></div>
+      ${pls.length ? `<div class="s-scroll op-pls" data-drag>${pls.map(pl).join('')}</div>` : '<p class="s-empty">No playlists yet. Make one on the Playlists page and it shows up here.</p>'}</div>
     <div class="op-two"><div class="g-row op-jb"><div class="g-row-h"><h2>Jump back in</h2></div>${jb.length ? `<div class="op-list">${jb.map(line).join('')}</div>` : '<p class="s-empty">Songs you play show up here.</p>'}</div>
       <div class="g-row op-pk"><div class="g-row-h"><h2>Wave picks</h2></div>${picks.length ? `<div class="s-scroll op-cards" data-drag>${picks.map(card).join('')}</div>` : '<p class="s-empty">Add a few songs and Wave picks 5 for you every day, from all your playlists.</p>'}</div></div>`;
 }
@@ -8527,11 +8659,301 @@ const Cosmic = (() => {
 function cosmicRows(){
   const pls = sortedPls(), jb = jumpBack().slice(0, 12), picks = wavePicks();
   const pl = p => `<div class="cz-pl" data-gopen="${p.id}" role="button" tabindex="0">${plIcon(p, 'cz-img')}<b>${esc(p.name)}</b><small>${plural(TH58.count(p), 'song')}</small></div>`;
-  return `<div class="g-row cz-row"><div class="g-row-h"><h2>Your playlists</h2><button type="button" class="cz-new" data-gnew>${ic('plus', 20)}New playlist</button></div>
-      ${pls.length ? `<div class="s-scroll cz-pls" data-drag>${pls.map(pl).join('')}</div>` : '<p class="s-empty">No playlists yet. Make one and it shows up here.</p>'}</div>
+  return `<div class="g-row cz-row"><div class="g-row-h"><h2>Your playlists</h2></div>
+      ${pls.length ? `<div class="s-scroll cz-pls" data-drag>${pls.map(pl).join('')}</div>` : '<p class="s-empty">No playlists yet. Make one on the Playlists page and it shows up here.</p>'}</div>
     <div class="cz-two"><div class="g-row"><div class="g-row-h"><h2>Jump back in</h2></div>${jb.length ? `<div class="s-scroll cz-songs" data-drag>${jb.map(e => TH58.songTile(e.id, 'data-sjump', 'cz-song')).join('')}</div>` : '<p class="s-empty">Songs you play show up here.</p>'}</div>
       <div class="g-row"><div class="g-row-h"><h2>Wave picks</h2></div>${picks.length ? `<div class="s-scroll cz-songs" data-drag>${picks.map(id => TH58.songTile(id, 'data-spick', 'cz-song')).join('')}</div>` : '<p class="s-empty">Add a few songs and Wave picks 5 for you every day, from all your playlists.</p>'}</div></div>`;
 }
+/* ----- I.N.K: brush and paper. Two versions — black ink on white paper by day, white ink on black paper at night — with broad brush sweeps
+   in two opposite corners, splashes, the odd drop that lands and soaks in, and a little ink person who lives on your Home page.
+   Everything is drawn here by Wave, stroke by stroke: no picture is downloaded or copied. ----- */
+const Ink = (() => {
+  const { hex, css, can, rng, noise, fbm, secs } = TH58;
+  let key = '', base = null, G = null, t = 0, drops = [], motes = [], drips = [], nextDrop = 1.2, nextDrip = 5, forced = null, wantKey = '', wantAt = 0;
+  const lum = c => (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255;
+  /* which version the clock asks for: white from 7 in the morning until 7 in the evening, black for the night */
+  const wantNight = d => { const h = forced != null ? forced : (d = d || new Date(), d.getHours() + d.getMinutes() / 60); return h < 7 || h >= 19; };
+  /* a smooth line through the given points, as n samples that know their direction */
+  function path(pts, n){
+    const out = [], P = i => pts[Math.max(0, Math.min(pts.length - 1, i))];
+    for (let k = 0; k < n; k++) { const u = k / (n - 1) * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(u)), f = u - i, a = P(i - 1), b = P(i), c = P(i + 1), d = P(i + 2);
+      const q = (p0, p1, p2, p3) => .5 * ((2 * p1) + (-p0 + p2) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (-p0 + 3 * p1 - 3 * p2 + p3) * f * f * f);
+      out.push({ x: q(a[0], b[0], c[0], d[0]), y: q(a[1], b[1], c[1], d[1]), s: k / (n - 1) }); }
+    for (let k = 0; k < n; k++) { const a = out[Math.max(0, k - 1)], b = out[Math.min(n - 1, k + 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1; out[k].tx = (b.x - a.x) / l; out[k].ty = (b.y - a.y) / l; out[k].nx = -out[k].ty; out[k].ny = out[k].tx; }
+    return out;
+  }
+  /* one sweep of a loaded brush: a wet edge that bleeds into the paper, the body of the stroke with a ragged rim, bare-paper hairlines where the brush ran dry,
+     bristles that carry on past the end, and the splashes it threw off */
+  function brush(g, pts, wide, seed, c, o){
+    const r = rng(seed), S = path(pts, 170), n = S.length, tail = o.tail || .62, head = o.head == null ? 1 : o.head;
+    const prof = s => (Math.min(1, s / .09) * (1 - head) + head) * Math.pow(Math.max(0, 1 - s), tail) * (.86 + .2 * Math.sin(s * 5.2 + seed));
+    const hw = S.map(p => wide * prof(p.s) * (.8 + .42 * noise(p.s * 7 + seed, seed * .37)));
+    const poly = (k, jit) => { g.beginPath();
+      for (let i = 0; i < n; i++) { const p = S[i], w = hw[i] * k * (1 + jit * (noise(i * .83 + seed, 3.1) - .5)), x = p.x + p.nx * w, y = p.y + p.ny * w; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+      for (let i = n - 1; i >= 0; i--) { const p = S[i], w = hw[i] * k * (1 + jit * (noise(i * .83 + seed, 9.7) - .5)); g.lineTo(p.x - p.nx * w, p.y - p.ny * w); }
+      g.closePath(); };
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    g.filter = `blur(${Math.max(2, Math.round(wide * .55))}px)`; g.fillStyle = css(c, .14); poly(1.55, 0); g.fill();
+    g.filter = `blur(${Math.max(1, Math.round(wide * .1))}px)`; g.fillStyle = css(c, .4); poly(1.1, .3); g.fill();
+    g.filter = 'none'; g.fillStyle = css(c, .95); poly(1, .36); g.fill();
+    g.globalCompositeOperation = 'destination-out';
+    const hairs = Math.round(wide * (.45 + o.dry * .95));
+    for (let j = 0; j < hairs; j++) { const u = r() * 2 - 1, s0 = .26 + Math.sqrt(r()) * .66, len = .05 + r() * .42 * (.5 + o.dry), i0 = Math.floor(s0 * (n - 1)), i1 = Math.min(n - 1, Math.floor((s0 + len) * (n - 1)));
+      g.globalAlpha = .25 + r() * .6; g.lineWidth = .5 + r() * r() * wide * .085; g.beginPath();
+      for (let i = i0; i <= i1; i++) { const p = S[i], w = hw[i] * u * .97, x = p.x + p.nx * w, y = p.y + p.ny * w; i === i0 ? g.moveTo(x, y) : g.lineTo(x, y); }
+      g.stroke(); }
+    g.globalCompositeOperation = 'source-over'; g.strokeStyle = css(c, 1);
+    const end = S[n - 1], ang = Math.atan2(end.ty, end.tx), fly = o.fly == null ? 1 : o.fly;
+    for (let j = 0; j < Math.round(8 + wide * .55); j++) { const i0 = Math.floor((.66 + r() * .33) * (n - 1)), p = S[i0], u = r() * 2 - 1, x = p.x + p.nx * hw[i0] * u, y = p.y + p.ny * hw[i0] * u, a = ang + (r() - .5) * .3 + u * .1, L = wide * (1 + r() * 3.6) * fly;
+      g.globalAlpha = .22 + r() * .68; g.lineWidth = .5 + r() * 1.5; g.beginPath(); g.moveTo(x, y);
+      g.quadraticCurveTo(x + Math.cos(a) * L * .5 + (r() - .5) * 5, y + Math.sin(a) * L * .5 + (r() - .5) * 5, x + Math.cos(a + (r() - .5) * .22) * L, y + Math.sin(a + (r() - .5) * .22) * L); g.stroke(); }
+    g.fillStyle = css(c, 1);
+    for (let j = 0; j < Math.round((26 + wide * 1.1) * (o.splash == null ? 1 : o.splash)); j++) { const i = Math.floor(r() * (n - 1)), p = S[i], side = r() < .5 ? -1 : 1, fr = Math.pow(r(), 2.4), far = hw[i] + 3 + fr * wide * 3.1, x = p.x + p.nx * side * far + (r() - .5) * 10, y = p.y + p.ny * side * far + (r() - .5) * 10, rad = .5 + Math.pow(r(), 3.3) * wide * .24 * (1 - fr * .75);
+      g.globalAlpha = .5 + r() * .5; g.beginPath(); if (r() < .3) g.ellipse(x, y, rad * (1.3 + r()), rad * .55, Math.atan2(p.ny * side, p.nx * side), 0, 6.2832); else g.arc(x, y, rad, 0, 6.2832); g.fill();
+      if (rad > wide * .13 && r() < .7) for (let q = 0; q < 3; q++) { g.beginPath(); g.arc(x + (r() - .5) * rad * 7, y + (r() - .5) * rad * 7, .5 + r() * rad * .28, 0, 6.2832); g.fill(); } }
+    g.restore();
+    return { S, hw };
+  }
+  function build(W, H, st){
+    const bg = hex(st.bgColor, 0xf3f2ef), dark = lum(bg) < .45, ink = hex(st.textColor, dark ? 0xf4f4f2 : 0x141416);
+    const q = Math.max(1, Math.min(1.5, window.devicePixelRatio || 1, Math.sqrt(3.4e6 / Math.max(1, W * H))));
+    base = can(W * q, H * q); const g = base.getContext('2d'); g.scale(q, q); g.fillStyle = css(bg); g.fillRect(0, 0, W, H);
+    /* the paper: slow clouds of tone, then a fine grain */
+    { const nw = Math.ceil(W / 14), nh = Math.ceil(H / 14), n = can(nw, nh), ng = n.getContext('2d'), im = ng.createImageData(nw, nh), d = im.data, tone = dark ? [255, 255, 255] : [64, 56, 44], ar = W / H;
+      for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) { const v = fbm(x / nw * 3.1 * ar + 11.3, y / nh * 3.1 + 4.7, 4), i = (y * nw + x) * 4; d[i] = tone[0]; d[i + 1] = tone[1]; d[i + 2] = tone[2]; d[i + 3] = Math.max(0, v - .4) * (dark ? 44 : 40); }
+      ng.putImageData(im, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(n, 0, 0, W, H); }
+    { const gr = can(220, 220), gg = gr.getContext('2d'), im = gg.createImageData(220, 220), d = im.data, r = rng(9133);
+      for (let i = 0; i < d.length; i += 4) { const v = r(); d[i] = d[i + 1] = d[i + 2] = v < .5 ? 0 : 255; d[i + 3] = Math.pow(Math.abs(v - .5) * 2, 3) * (dark ? 24 : 30); }
+      gg.putImageData(im, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = g.createPattern(gr, 'repeat'); g.fillRect(0, 0, base.width, base.height); g.restore(); }
+    /* the brush, on its own sheet (so the dry hairlines show paper, not a hole): two sweeps in opposite corners, each with a thinner one beside it */
+    const L = can(W * q, H * q), lg = L.getContext('2d'); lg.scale(q, q);
+    const U = Math.min(W, H), wide = Math.max(11, Math.min(32, U * .034)), X = v => v * W, Y = v => v * H, P = a => a.map(p => [X(p[0]), Y(p[1])]);
+    const tall = H > W * 1.15;   /* (a phone held upright: the sweeps keep to the corners, shorter) */
+    const A = brush(lg, P(tall ? [[-.1, .2], [.03, .13], [.14, .055], [.34, .02], [.62, .005], [.86, -.02]] : [[-.06, .25], [.008, .16], [.036, .062], [.12, .012], [.27, -.006], [.45, -.045]]), wide, 4101, ink, { dry: .7, tail: .6, fly: 1.1 });
+    brush(lg, P(tall ? [[-.06, .07], [.1, .035], [.3, .008], [.5, -.02]] : [[-.03, .07], [.04, .03], [.12, .002], [.24, -.035]]), wide * .42, 4102, ink, { dry: 1, tail: .5, head: .5, splash: .5 });
+    const B = brush(lg, P(tall ? [[1.1, .8], [.97, .87], [.86, .945], [.66, .98], [.38, .995], [.14, 1.02]] : [[1.06, .67], [.988, .765], [.955, .865], [.885, .94], [.77, .982], [.63, 1.04]]), wide * .92, 4103, ink, { dry: .75, tail: .6, fly: 1.1 });
+    brush(lg, P(tall ? [[1.06, .93], [.9, .965], [.7, .992], [.5, 1.02]] : [[1.03, .9], [.972, .945], [.9, .978], [.8, 1.03]]), wide * .4, 4104, ink, { dry: 1, tail: .5, head: .5, splash: .5 });
+    g.drawImage(L, 0, 0, W, H);
+    /* where a drip may run from: the underside of the top sweep, where it is still fat */
+    const under = []; for (let i = 20; i < A.S.length * .62; i += 6) { const p = A.S[i], w = A.hw[i]; if (w > wide * .45) { const s = p.ny > 0 ? 1 : -1; under.push({ x: p.x + p.nx * w * s * .9, y: p.y + p.ny * w * s * .9 }); } }
+    const along = []; for (const Q of [A, B]) for (let i = 6; i < Q.S.length * .8; i += 3) along.push({ x: Q.S[i].x, y: Q.S[i].y, nx: Q.S[i].nx, ny: Q.S[i].ny, w: Q.hw[i] });
+    G = { dark, ink, bg, W, H, wide, U, under, along };
+    const r = rng(771); motes = Array.from({ length: Math.round(Math.min(22, W * H / 60000)) }, () => ({ x: r() * W, y: r() * H, r: .5 + r() * 1.1, a: .1 + r() * .2, vx: (r() - .5) * 5, vy: -1 - r() * 4, ph: r() * 6.28 }));
+    drops = []; drips = [];
+  }
+  function draw(ctx, W, H, dt, st, on){
+    if (!on) return;
+    const k = W + 'x' + H + '|' + st.bgColor + '|' + st.textColor;
+    if (k !== key) { const now = performance.now(), size = W + 'x' + H; if (size !== wantKey) { wantKey = size; wantAt = now; }   /* (painting the sweeps takes a moment: while the window is being dragged to a new size the old picture is stretched, and the new one is painted once the size has settled) */
+      if (!base || !G || now - wantAt > 240 || (G.W === W && G.H === H)) { key = k; build(W, H, st); } }
+    const d = secs(dt, st); t += d;
+    ctx.save(); ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(base, 0, 0, W, H);
+    if (G.W !== W || G.H !== H) { ctx.restore(); return; }
+    const c = G.ink;
+    /* specks of ink that hang in the air */
+    ctx.fillStyle = css(c, 1);
+    for (const m of motes) { m.x += (m.vx + Math.sin(t * .4 + m.ph) * 3) * d; m.y += m.vy * d; if (m.y < -4) { m.y = H + 4; m.x = Math.random() * W; } if (m.x < -4) m.x = W + 4; if (m.x > W + 4) m.x = -4;
+      ctx.globalAlpha = m.a * (.6 + .4 * Math.sin(t * .7 + m.ph)); ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.2832); ctx.fill(); }
+    /* a drop lands near one of the sweeps, spreads, and soaks into the paper */
+    nextDrop -= d;
+    if (nextDrop <= 0 && drops.length < 6 && G.along.length) { nextDrop = 2.4 + Math.random() * 4.6; const p = G.along[Math.floor(Math.random() * G.along.length)], side = Math.random() < .5 ? -1 : 1, far = p.w + G.wide * (.3 + Math.random() * 1.9);   /* (they land beside a sweep, never out in the middle of the page) */
+      const x = p.x + p.nx * side * far, y = p.y + p.ny * side * far, R = G.wide * (.24 + Math.random() * .5); const inside = x > 4 && y > 4 && x < W - 4 && y < H - 4; if (!inside) nextDrop = .2;   /* (that spot was off the edge: another one, straight away) */
+      if (inside) drops.push({ x, y, R, age: 0, life: 7 + Math.random() * 6, lobes: Array.from({ length: 3 }, () => ({ a: Math.random() * 6.28, d: .18 + Math.random() * .3, k: .55 + Math.random() * .4 })), sat: Array.from({ length: 2 + Math.floor(Math.random() * 4) }, () => ({ a: Math.random() * 6.28, d: 1.5 + Math.random() * 2.6, r: .08 + Math.random() * .16 })) }); }
+    for (let i = drops.length - 1; i >= 0; i--) { const o = drops[i]; o.age += d; if (o.age > o.life) { drops.splice(i, 1); continue; }
+      const grow = 1 - Math.pow(1 - Math.min(1, o.age / 1.3), 3), fade = o.age < 1.6 ? 1 : Math.max(0, 1 - (o.age - 1.6) / (o.life - 1.6)), R = o.R * (.12 + .88 * grow) * (1 + .18 * (o.age / o.life)), a = .5 * fade;
+      const blot = (x, y, rr) => { const gr = ctx.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, css(c, a * .62)); gr.addColorStop(.78, css(c, a * .8)); gr.addColorStop(.93, css(c, a)); gr.addColorStop(1, css(c, 0)); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, rr, 0, 6.2832); ctx.fill(); };
+      ctx.globalAlpha = 1; blot(o.x, o.y, R); for (const l of o.lobes) blot(o.x + Math.cos(l.a) * R * l.d, o.y + Math.sin(l.a) * R * l.d, R * l.k);
+      ctx.fillStyle = css(c, a * 1.3); for (const s of o.sat) { ctx.beginPath(); ctx.arc(o.x + Math.cos(s.a) * o.R * s.d * grow, o.y + Math.sin(s.a) * o.R * s.d * grow, Math.max(.5, o.R * s.r), 0, 6.2832); ctx.fill(); } }
+    /* now and then the top sweep lets a drip run */
+    nextDrip -= d;
+    if (nextDrip <= 0 && drips.length < 2 && G.under.length) { nextDrip = 7 + Math.random() * 10; const p = G.under[Math.floor(Math.random() * G.under.length)]; drips.push({ x: p.x, y: p.y, len: G.wide * (1.2 + Math.random() * 2.6), w: 1.4 + Math.random() * 1.6, age: 0, run: 3 + Math.random() * 3, life: 10 + Math.random() * 5 }); }
+    for (let i = drips.length - 1; i >= 0; i--) { const o = drips[i]; o.age += d; if (o.age > o.life) { drips.splice(i, 1); continue; }
+      const k2 = Math.min(1, o.age / o.run), L = o.len * (1 - Math.pow(1 - k2, 2)), fade = o.age < o.run + 1 ? 1 : Math.max(0, 1 - (o.age - o.run - 1) / (o.life - o.run - 1));
+      ctx.globalAlpha = .9 * fade; ctx.strokeStyle = css(c, 1); ctx.lineCap = 'round'; ctx.lineWidth = o.w; ctx.beginPath(); ctx.moveTo(o.x, o.y - 2); ctx.lineTo(o.x, o.y + L); ctx.stroke();
+      ctx.fillStyle = css(c, 1); ctx.beginPath(); ctx.ellipse(o.x, o.y + L, o.w * .95, o.w * 1.35, 0, 0, 6.2832); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    /* on a narrow screen the words sit right on the picture: the sweeps step back under a wash of paper */
+    const v = TH58.veil(.66); if (v) { ctx.fillStyle = css(G.bg, v); ctx.fillRect(0, 0, W, H); }
+    ctx.restore();
+  }
+  return { draw, reset(){ key = ''; base = null; }, wantNight, setHour(h){ forced = h == null ? null : +h; }, get scene(){ return G; }, get drops(){ return drops.length; }, get clock(){ return t; }, _drop(){ nextDrop = 0; }, _drip(){ nextDrip = 0; } };
+})();
+function isInk(){ return !!(typeof S !== 'undefined' && S.settings && S.settings.theme === 'ink' && !DEMO); }
+/* a look with dark words on a pale background: Opal always; I.N.K while its paper is white */
+function lightLook(st){
+  st = st || (typeof S !== 'undefined' ? S.settings : null); if (!st || DEMO) return false; if (st.theme === 'opal') return true; if (st.theme !== 'ink') return false;
+  const m = /^#?([0-9a-f]{6})$/i.exec(st.bgColor || ''), n = m ? parseInt(m[1], 16) : 0xf3f2ef; return (.2126 * (n >> 16) + .7152 * ((n >> 8) & 255) + .0722 * (n & 255)) / 255 >= .45;
+}
+function isLight(){ return lightLook(); }
+/* I.N.K keeps two sets of colours — the white version's and the black version's — and the clock decides which one is out. Colours you change belong to the version that is showing.
+   (Called at the top of applySettings, so everything is painted once, with the right set. Not while a theme you made is on, and not on the sign-in page.) */
+function inkFlip(){
+  const st = S.settings; if (DEMO || !S.user || st.theme !== 'ink' || st.myTheme) return false;
+  const want = Ink.wantNight(); if (!!st.inkNight === want) return false;
+  st.looks = { ...(st.looks || {}), [st.inkNight ? 'ink2' : 'ink']: lookOf(st) }; st.inkNight = want;
+  const slot = want ? 'ink2' : 'ink'; Object.assign(st, THEME_LOOKS[slot], (st.looks || {})[slot] || {}); try { saveSettings(); } catch (e) {} return true;
+}
+function inkWatch(){ try { const st = S.settings; if (DEMO || !S.user || st.theme !== 'ink' || st.myTheme || !!st.inkNight === Ink.wantNight()) return false; themeSwap(() => { applySettings(); try { renderGHome(); Player.render(true); if ($('#page-settings.on')) rerenderKeepScroll(); } catch (e) {} }); return true; } catch (e) { return false; } }
+setInterval(inkWatch, 20000); document.addEventListener('visibilitychange', () => { if (!document.hidden) inkWatch(); });
+/* I.N.K's Home: your playlists across the top; under them Recently played down the left, and on the right the queue with Wave picks below it */
+function inkRows(){
+  const pls = sortedPls(), jb = jumpBack().slice(0, 5), picks = wavePicks();
+  const pl = p => `<div class="ik-pl" data-gopen="${p.id}" role="button" tabindex="0">${plIcon(p, 'ik-img')}<b>${esc(p.name)}</b><small>${plural(TH58.count(p), 'track')}</small></div>`;
+  const line = e => { const m = mediaById(e.id); return m ? `<div class="ik-line" data-sjump="${m.id}" role="button" tabindex="0">${songIcon(m, 't-cov')}<span class="meta"><b>${esc(m.title)}</b><small>${esc(m.artist)}</small></span></div>` : ''; };
+  const card = id => { const m = mediaById(id); return m ? `<div class="ik-card" data-spick="${id}" role="button" tabindex="0">${songIcon(m, 't-cov')}<b>${esc(m.title)}</b></div>` : ''; };
+  return `<div class="g-row ik-top"><div class="g-row-h"><h2>Your playlists</h2></div>
+      ${pls.length ? `<div class="s-scroll ik-pls" data-drag>${pls.map(pl).join('')}</div>` : '<p class="s-empty">No playlists yet. Make one on the Playlists page and it shows up here.</p>'}</div>
+    <div class="g-row ik-recent"><div class="g-row-h"><h2>Recently played</h2></div>${jb.length ? `<div class="ik-list">${jb.map(line).join('')}</div>` : '<p class="s-empty">Songs you play show up here.</p>'}</div>
+    <div class="g-row ik-picks"><div class="g-row-h"><h2>Wave picks</h2></div>${picks.length ? `<div class="s-scroll ik-cards" data-drag>${picks.map(card).join('')}</div>` : '<p class="s-empty">Add a few songs and Wave picks 5 for you every day, from all your playlists.</p>'}</div>`;
+}
+/* ----- the little ink person. Lives on Home in I.N.K: walks along the tops of your playlists, your picks, the drop box and the player bar, hops from one to the next,
+   sits down for a while with its legs over the edge. It is only a picture — a click goes straight through it — it never stands on a heading or a button,
+   and it moves away when the mouse comes close. An original character: a drop of ink with a tuft, a scarf and two bright eyes. ----- */
+const InkPal = (() => {
+  const SIZE = 176, FX = 88, FY = 136;   /* its small canvas, and where the feet are on it */
+  let cv = null, g = null, raf = 0, last = 0, dpr = 1, K = 1, segs = [], scanAt = 0, floorY = 0;
+  let on = null, x = 0, y = 0, dir = 1, mode = 'off', tm = 0, goal = 0, speed = 0, ph = 0, sitK = 0, sq = 1, air = 0, lean = 0, tuft = 0, front = 0, look = 0, blink = 0, nextBlink = 2, think = 1, jump = null, spl = [], gone = 0, flee = 0, shown = false, hops = 0;
+  const mouse = { x: -9999, y: -9999, at: 0 };
+  const tall = () => 46 * K;
+  const active = () => { try { return isInk() && !!S.user && !document.hidden && $('#app').classList.contains('on') && $('#page-home').classList.contains('on') && !document.documentElement.classList.contains('hud-off') && !document.documentElement.classList.contains('recap-on') && !document.body.classList.contains('resting'); } catch (e) { return false; } };
+  function make(){ if (cv && cv.isConnected) return; cv = document.createElement('canvas'); cv.id = 'inkPal'; cv.setAttribute('aria-hidden', 'true'); cv.style.display = 'none'; ($('#app') || document.body).appendChild(cv); g = cv.getContext('2d'); size(); }
+  function size(){ dpr = Math.min(3, window.devicePixelRatio || 1); K = innerWidth < 900 ? 1.08 : 1.36; cv.width = cv.height = Math.round(SIZE * dpr); cv.style.width = cv.style.height = SIZE + 'px'; }
+  /* the places to stand: the top edge of each picture and box on Home, minus wherever a heading or a button sits right above it */
+  function scan(){
+    const out = [], H = tall(), page = $('#page-home'), cont = $('#content').getBoundingClientRect(), pb = $('#pbar'), pbr = pb && !pb.hidden ? pb.getBoundingClientRect() : null;
+    floorY = pbr && pbr.height ? pbr.top : innerHeight;
+    const blocks = [...page.querySelectorAll('.g-row-h h2, #qPanel .q-head h2, #qPanel .q-head .sub, #qPanel .q-actions > :not([hidden]), .topbar .me > *, .topbar .brand, .s-empty')].map(e => e.getBoundingClientRect()).filter(b => b.width > 0 && b.height > 0);
+    const add = (el, kind) => { const r = el.getBoundingClientRect(); if (r.width < 40 || r.height < 8) return;
+      let L = Math.max(r.left, cont.left) + 9, R = Math.min(r.right, cont.right) - 9; const sc = el.closest('.s-scroll'); if (sc) { const s = sc.getBoundingClientRect(); L = Math.max(L, s.left + 6); R = Math.min(R, s.right - 6); }
+      const top = r.top; if (top - H < 3) return; if (kind !== 'bar' && top > floorY - 10) return;
+      let free = [[L, R]];
+      for (const b of blocks) { if (b.bottom < top - H + 7 || b.top > top - 1) continue; const a0 = b.left - 16, a1 = b.right + 16, nx = []; for (const [p, q] of free) { if (a1 <= p || a0 >= q) { nx.push([p, q]); continue; } if (a0 > p) nx.push([p, a0]); if (a1 < q) nx.push([a1, q]); } free = nx; }
+      for (const [p, q] of free) if (q - p >= 30) out.push({ el, kind, y: top, x0: p, x1: q, left: r.left }); };
+    page.querySelectorAll('.ik-pl .ik-img, .ik-card .t-cov').forEach(e => add(e, 'tile')); const qd = $('#qDrop'); if (qd && qd.offsetWidth) add(qd, 'wide'); if (pbr && pbr.height) add(pb, 'bar');
+    segs = out;
+  }
+  const spot = () => { const r = on.el.getBoundingClientRect(); x = r.left + on.off; y = r.top; };
+  const mine = () => segs.filter(s => s.el === on.el);
+  const here = () => mine().find(s => x >= s.x0 - 3 && x <= s.x1 + 3);
+  const seen = () => y - tall() > 2 && (on.kind === 'bar' || y < floorY - 8);
+  function splash(n){ for (let i = 0; i < n; i++) { const a = Math.PI * (1.08 + Math.random() * .84), v = 40 + Math.random() * 70; spl.push({ x: (Math.random() - .5) * 8, y: -1, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: .7 + Math.random() * 1.5, life: .45 + Math.random() * .35 }); } }
+  function rest(s){ mode = 'idle'; tm = 0; think = s == null ? .8 + Math.random() * 2.2 : s; }
+  function walkTo(tx, run){ const r = on.el.getBoundingClientRect(); goal = tx - r.left; if (Math.abs(goal - on.off) < 4) return rest(); mode = run ? 'run' : 'walk'; speed = (run ? 92 : 34) * K; dir = goal > on.off ? 1 : -1; tm = 0; }
+  function sit(s){ mode = 'sit'; tm = 0; think = s; }
+  /* a hop: a short crouch, then an arc to the landing place (which is followed if the page moves under it) */
+  function hop(s, from){
+    const w = s.x1 - s.x0, lx = s.x0 > x ? s.x0 + 8 + Math.random() * Math.min(70, Math.max(0, w - 16)) : s.x1 < x ? s.x1 - 8 - Math.random() * Math.min(70, Math.max(0, w - 16)) : Math.max(s.x0 + 8, Math.min(s.x1 - 8, x + (Math.random() - .5) * 90));
+    const x0 = from ? from.x : x, y0 = from ? from.y : y, dx = lx - x0, dy = s.y - y0, dist = Math.hypot(dx, dy);
+    jump = { x0, y0, el: s.el, kind: s.kind, off: lx - s.left, T: Math.max(.42, Math.min(1, .38 + dist / 820)), h: from ? 0 : 24 * K + Math.abs(dx) * .2 + Math.max(0, -dy) * .16, t: 0, drop: !!from };
+    dir = dx >= 0 ? 1 : -1; mode = from ? 'jump' : 'crouch'; tm = 0; hops++;
+  }
+  function reach(s){ const gap = s.x0 > x ? s.x0 - x : s.x1 < x ? x - s.x1 : 0, dy = s.y - y; return gap <= 430 && dy >= -250 && dy <= 600 ? 1 / (1 + gap / 150 + Math.abs(dy) / 190) : 0; }
+  function pick(away){
+    const cur = here(), list = segs.filter(s => s !== cur && !(cur && s.el === cur.el && Math.abs(s.x0 - cur.x1) < 2)).map(s => ({ s, w: reach(s) * (s.kind === 'tile' ? 1.3 : s.kind === 'bar' ? .45 : 1) * (away ? Math.min(3, .2 + Math.abs((s.x0 + s.x1) / 2 - mouse.x) / 160) : 1) })).filter(o => o.w > 0);
+    if (!list.length) return null; let sum = list.reduce((a, o) => a + o.w, 0) * Math.random(); for (const o of list) { sum -= o.w; if (sum <= 0) return o.s; } return list[0].s;
+  }
+  /* coming onto the page: down from above the screen, onto a picture */
+  function dropIn(){
+    const ok = segs.filter(s => s.y - tall() > 6 && (s.kind === 'bar' || s.y < floorY - 10)); if (!ok.length) return false;
+    const tiles = ok.filter(s => s.kind === 'tile'), s = (tiles.length ? tiles : ok)[Math.floor(Math.random() * (tiles.length ? tiles.length : ok.length))];
+    x = (s.x0 + s.x1) / 2; y = -70; on = { el: s.el, off: 0, kind: s.kind };
+    if (S.settings.reduceMotion) { on.off = x - s.left; spot(); sit(1e9); sitK = 1; front = 1; return true; }
+    hop(s, { x: x + (Math.random() - .5) * 60, y: -70 }); return true;
+  }
+  function decide(){
+    const cur = here();
+    if (!cur) { const near = mine().sort((a, b) => Math.min(Math.abs(a.x0 - x), Math.abs(a.x1 - x)) - Math.min(Math.abs(b.x0 - x), Math.abs(b.x1 - x)))[0]; if (near && near.x1 - near.x0 > 40) return walkTo(Math.max(near.x0 + 10, Math.min(near.x1 - 10, x)), true); const s = pick(); return s ? hop(s) : rest(1); }
+    const r = Math.random(), w = cur.x1 - cur.x0;
+    if (r < .3 && w > 70) { let tx = cur.x0 + 8 + Math.random() * (w - 16); if (Math.abs(tx - x) < 26) tx = x < (cur.x0 + cur.x1) / 2 ? cur.x1 - 10 : cur.x0 + 10; walkTo(tx, Math.random() < .32); }
+    else if (r < .66) { const s = pick(); s ? hop(s) : rest(); }
+    else if (r < .84) sit(4 + Math.random() * 7);
+    else rest();
+  }
+  function step(dt){
+    tm += dt; nextBlink -= dt; if (nextBlink <= 0) { blink = 1; nextBlink = 1.6 + Math.random() * 4; } blink = Math.max(0, blink - dt * 7); flee = Math.max(0, flee - dt);
+    for (let i = spl.length - 1; i >= 0; i--) { const d = spl[i]; d.life -= dt; if (d.life <= 0) { spl.splice(i, 1); continue; } d.vy += 420 * dt; d.x += d.vx * dt; d.y += d.vy * dt; }
+    const calm = !!S.settings.reduceMotion;
+    if (mode === 'jump' || mode === 'crouch') {
+      if (!jump.el.isConnected) { const s = segs.filter(q => reach(q) > 0)[0] || segs[0]; if (!s) { mode = 'off'; return; } jump.el = s.el; jump.kind = s.kind; jump.off = (s.x0 + s.x1) / 2 - s.left; }
+      if (mode === 'crouch') { sq += (.72 - sq) * Math.min(1, dt * 22); if (tm > .13) { mode = 'jump'; tm = 0; } return; }
+      jump.t += dt; const k = Math.min(1, jump.t / jump.T), r = jump.el.getBoundingClientRect(), x1 = r.left + jump.off, y1 = r.top;
+      x = jump.x0 + (x1 - jump.x0) * k; y = jump.drop ? jump.y0 + (y1 - jump.y0) * k * k : jump.y0 + (y1 - jump.y0) * k - 4 * jump.h * k * (1 - k);
+      air += (1 - air) * Math.min(1, dt * 14); sq += (1.14 - sq) * Math.min(1, dt * 12); tuft += (-.9 - tuft) * Math.min(1, dt * 8); sitK = Math.max(0, sitK - dt * 6); front = Math.max(0, front - dt * 6);
+      if (k >= 1) { on = { el: jump.el, off: jump.off, kind: jump.kind }; jump = null; spot(); mode = 'land'; tm = 0; sq = .66; splash(5 + Math.floor(Math.random() * 4)); }
+      return;
+    }
+    if (!on || !on.el.isConnected) {   /* Home was drawn again: the picture it stood on is a new one, in the same place */
+      const s = segs.find(q => Math.abs(q.y - y) < 7 && x >= q.x0 - 14 && x <= q.x1 + 14); if (s) on = { el: s.el, off: x - s.left, kind: s.kind }; else { const n = segs.filter(q => reach(q) > 0).sort((a, b) => reach(b) - reach(a))[0]; if (n && !calm) { on = { el: n.el, off: 0, kind: n.kind }; return hop(n, { x, y }); } mode = 'off'; return; } }
+    spot();
+    air = Math.max(0, air - dt * 9); sq += (1 - sq) * Math.min(1, dt * 11); tuft += ((mode === 'run' ? -.75 : mode === 'walk' ? -.3 : 0) - tuft) * Math.min(1, dt * 6);
+    if (!seen()) { gone += dt; if (gone > 1.1) { gone = 0; mode = 'off'; } return; } gone = 0;
+    if (calm) { if (mode !== 'sit') { sit(1e9); } sitK += (1 - sitK) * Math.min(1, dt * 8); front += (1 - front) * Math.min(1, dt * 8); return; }
+    /* the mouse is close: out of the way */
+    if (flee <= 0 && performance.now() - mouse.at < 1500 && Math.hypot(mouse.x - x, mouse.y - (y - tall() * .5)) < 62 * K && mode !== 'land') { flee = 1.3; const s = pick(true); if (s) return hop(s); const c = here(); if (c) return walkTo(mouse.x > x ? c.x0 + 10 : c.x1 - 10, true); }
+    if (mode === 'land') { if (tm > .17) rest(.35 + Math.random() * .9); return; }
+    if (mode === 'walk' || mode === 'run') {
+      const c = here(), stepX = speed * dt * dir; on.off += stepX; ph += dt * (mode === 'run' ? 17 : 9.5); lean += ((mode === 'run' ? .2 : .07) - lean) * Math.min(1, dt * 8);
+      sitK = Math.max(0, sitK - dt * 6); front = Math.max(0, front - dt * 6);
+      if ((dir > 0 && on.off >= goal) || (dir < 0 && on.off <= goal) || tm > 9) { on.off = goal; rest(); }
+      else if (c && ((dir > 0 && x + stepX > c.x1 - 2) || (dir < 0 && x + stepX < c.x0 + 2))) rest(.4);
+      return;
+    }
+    lean += (0 - lean) * Math.min(1, dt * 8);
+    if (mode === 'sit') { sitK += (1 - sitK) * Math.min(1, dt * 7); front += (1 - front) * Math.min(1, dt * 5); look = Math.sin(tm * .6) * .6; if (tm > think) { mode = 'idle'; tm = 0; think = .5; } return; }
+    sitK = Math.max(0, sitK - dt * 6); front += ((tm > .6 ? .55 : 0) - front) * Math.min(1, dt * 4); look = Math.sin(tm * 1.3) * .8;
+    if (tm > think) decide();
+  }
+  function paint(){
+    const st = S.settings, inkC = /^#[0-9a-f]{6}$/i.test(st.textColor || '') ? st.textColor : '#141416', paper = /^#[0-9a-f]{6}$/i.test(st.bgColor || '') ? st.bgColor : '#f3f2ef';
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, SIZE, SIZE);
+    g.fillStyle = inkC; for (const d of spl) { g.globalAlpha = Math.max(0, Math.min(1, d.life * 3)); g.beginPath(); g.arc(FX + d.x * K, FY + d.y * K, d.r * K, 0, 6.2832); g.fill(); } g.globalAlpha = 1;
+    const moving = mode === 'walk' || mode === 'run', run = mode === 'run', amp = run ? 6.2 : 4.2, lift = run ? 4 : 2.5, T = performance.now() / 1000;
+    const hip = -9.5 + sitK * 6.6 + (moving ? -Math.abs(Math.sin(ph)) * 1.1 : Math.sin(T * 2.1) * .35 * (1 - sitK)), bob = moving ? 0 : Math.sin(T * 2.1 + .6) * .45;
+    const hx = lean * 5 + front * -1.2, hy = hip - 18.2 + bob;
+    const L = (a, b) => a + (b - a) * sitK, A = (a, b) => a + (b - a) * air;
+    const legs = [0, Math.PI].map((o, i) => { const s = i ? 1 : -1, sx = s * 1.9;
+      let fx = sx + (moving ? Math.sin(ph + o) * amp : 0), fy = moving ? -Math.max(0, Math.cos(ph + o)) * lift : 0;
+      fx = A(fx, s * 3.6 - 1); fy = A(fy, -4.2 - i * 1.6);
+      fx = L(fx, s * 2.9 + Math.sin(T * 2.4 + i * 1.7) * 1.3); fy = L(fy, 8.4 + Math.cos(T * 2.4 + i * 1.7) * .5);
+      return { sx: L(sx, s * 2.7), sy: hip + L(0, 4.6), fx, fy, toe: L(2.7, 1.6) * (sitK > .5 ? s : 1) }; });
+    const arms = [0, Math.PI].map((o, i) => { const s = i ? 1 : -1, sx = s * 3.7, sy = hip - 9.6;
+      let ax = sx + (moving ? Math.sin(ph + o + Math.PI) * (run ? 5.6 : 3.6) : s * 1.5), ay = hip - (run ? 5.4 : 3.4) + (moving ? 0 : Math.sin(T * 2.1) * .3);
+      ax = A(ax, s * 7.8); ay = A(ay, hip - 17 - i * 1);
+      ax = L(ax, s * 6.8); ay = L(ay, -1.2);
+      return { sx, sy, ax, ay }; });
+    g.save(); g.translate(FX, FY); g.scale(K, K); g.scale(dir * (1 + (1 - sq) * .55), sq); g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const pass of [0, 1]) {   /* first a rim in the paper's colour, so the ink shows on a dark picture too; then the ink itself */
+      const ex = pass ? 0 : 3; g.strokeStyle = g.fillStyle = pass ? inkC : paper;
+      { const n = 5, fl = run ? 1.7 : moving ? 1 : air > .3 ? 1.9 : .55; let px = hx - 2.6, py = hip - 11.2;   /* the scarf, streaming behind */
+        for (let k2 = 1; k2 <= n; k2++) { const qx = hx - 2.6 - k2 * (2.6 + (run ? 1 : 0) + air * .8), qy = hip - 11.2 + Math.sin(T * (5 + fl * 2.4) + k2 * 1.15) * (.35 + k2 * .42) * fl - air * k2 * 1.5 + (1 - fl * .4) * k2 * .5;
+          g.lineWidth = Math.max(.9, 3.1 - k2 * .45) + ex; g.beginPath(); g.moveTo(px, py); g.lineTo(qx, qy); g.stroke(); px = qx; py = qy; } }
+      g.lineWidth = 2.5 + ex; for (const l of legs) { g.beginPath(); g.moveTo(l.sx, l.sy); g.lineTo(l.fx, l.fy); g.lineTo(l.fx + l.toe, l.fy + (sitK > .5 ? .8 : 0)); g.stroke(); }
+      g.beginPath(); g.ellipse(lean * 2, hip - 5.8, 4.9 + ex * .5, 6.7 + ex * .5, lean * .5, 0, 6.2832); g.fill();
+      g.lineWidth = 2.3 + ex; for (const a of arms) { g.beginPath(); g.moveTo(a.sx + lean * 3, a.sy); g.lineTo(a.ax + lean * 2, a.ay); g.stroke(); }
+      g.beginPath(); g.arc(hx, hy, 8.4 + ex * .5, 0, 6.2832); g.fill();
+      g.beginPath(); g.moveTo(hx - 3.4, hy - 7.2); g.quadraticCurveTo(hx - 1 + tuft * 3, hy - 14.6, hx + 1.6 + tuft * 6.6, hy - 15.8); g.quadraticCurveTo(hx + 2.5 + tuft * 2, hy - 11, hx + 3.7, hy - 7); g.closePath(); g.fill(); if (!pass) { g.lineWidth = ex; g.stroke(); }
+    }
+    g.fillStyle = paper; const eh = 2.2 * (1 - blink) + .22, e1 = 1.2 + (-3.6) * front + look * 1.2 * (1 - front * .4), e2 = 4.9 + (-2.5) * front + look * 1.2 * (1 - front * .4);
+    g.beginPath(); g.ellipse(hx + e1, hy - .2, 1.3, eh, 0, 0, 6.2832); g.fill(); g.beginPath(); g.ellipse(hx + e2, hy - .2, 1.25, eh, 0, 0, 6.2832); g.fill();
+    g.restore();
+  }
+  function tick(now){
+    raf = requestAnimationFrame(tick);
+    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+    if (!active()) { if (shown) { cv.style.display = 'none'; shown = false; } mode = 'off'; on = null; jump = null; return; }
+    if (now - scanAt > 400) { scanAt = now; scan(); }
+    if (mode === 'off') { spl = []; sitK = front = air = lean = 0; sq = 1; if (!segs.length || !dropIn()) { if (shown) { cv.style.display = 'none'; shown = false; } return; } }
+    step(dt); if (mode === 'off') { if (shown) { cv.style.display = 'none'; shown = false; } return; }
+    paint(); cv.style.transform = `translate3d(${(x - FX).toFixed(1)}px,${(y - FY).toFixed(1)}px,0)`; if (!shown) { cv.style.display = 'block'; shown = true; }
+  }
+  /* on while I.N.K is the theme; nothing runs, and nothing is on the page, in any other theme */
+  function sync(){ try { if (isInk()) { make(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } } else { if (raf) { cancelAnimationFrame(raf); raf = 0; } if (cv) { cv.remove(); cv = null; g = null; } shown = false; mode = 'off'; on = null; jump = null; segs = []; } } catch (e) {} }
+  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.at = performance.now(); }, { passive: true });
+  addEventListener('resize', () => { if (cv) { size(); scanAt = 0; } });
+  document.addEventListener('scroll', () => { scanAt = Math.min(scanAt, performance.now() - 300); }, { capture: true, passive: true });
+  return { sync, get state(){ return { on: !!raf, shown, mode, x: Math.round(x), y: Math.round(y), dir, kind: on ? on.kind : '', segs: segs.length, hops, sit: +sitK.toFixed(2), tall: tall() }; }, get places(){ return segs.map(s => ({ kind: s.kind, y: Math.round(s.y), x0: Math.round(s.x0), x1: Math.round(s.x1) })); },
+    _do(what){ if (!on || mode === 'off' || jump) return false; if (what === 'hop') { const s = pick(); if (!s) return false; hop(s); return true; } if (what === 'sit') { sit(6); return true; } if (what === 'walk') { const c = here(); if (!c) return false; walkTo(x < (c.x0 + c.x1) / 2 ? c.x1 - 10 : c.x0 + 10, false); return true; } if (what === 'run') { const c = here(); if (!c) return false; walkTo(x < (c.x0 + c.x1) / 2 ? c.x1 - 10 : c.x0 + 10, true); return true; } return false; }, _scan(){ scan(); return segs.length; } };
+})();
 /*END-THEMES58-JS*/
 /* ----- Ocean's Home: Continue listening and Your rotation up top; playlists, Recently loved and Wave picks below ----- */
 function oceanHero(){
@@ -8570,7 +8992,7 @@ function renderGHero(){
 function renderGHome(){
   if (!isGlass() || !S.user) { const r = $('#gRows'); if (r && r.innerHTML) r.innerHTML = ''; gHeroKey = ''; const h = $('#gHero'); if (h) h.innerHTML = ''; return; }
   renderGHero();
-  if (hasRows()) { $('#gRows').innerHTML = isOcean() ? oceanRows() : isOpal() ? opalRows() : isPhantom() ? phantomRows() : isCosmic() ? cosmicRows() : rowsHTML(); requestAnimationFrame(() => window.paintEdges && window.paintEdges()); return; }
+  if (hasRows()) { $('#gRows').innerHTML = isOcean() ? oceanRows() : isOpal() ? opalRows() : isPhantom() ? phantomRows() : isCosmic() ? cosmicRows() : isInk() ? inkRows() : rowsHTML(); requestAnimationFrame(() => window.paintEdges && window.paintEdges()); return; }
   const pls = sortedPls();
   $('#gRows').innerHTML = `<div class="g-row"><div class="g-row-h"><h2>Your playlists</h2></div><div class="g-scroll" data-drag>
     ${pls.map(p => { const n = p.songs.filter(mediaById).length; return `<div class="g-card glass" data-gopen="${p.id}" role="button" tabindex="0"><div class="gpw">${plIcon(p, 'gpc')}</div><b>${esc(p.name)}</b><small>${p.pinned ? 'Pinned · ' : ''}${plural(n, 'song')}</small></div>`; }).join('')}
@@ -8644,7 +9066,7 @@ list.addEventListener('change', e => {
   if (e.target.matches('[data-lang]')) { setSetting('lang', e.target.value); Lang.set(e.target.value); }
 });   // (shows “Use the accent” once you've picked a colour)
 list.addEventListener('click', e => {
-  const tp = e.target.closest('[data-theme-pick]'); if (tp) { const t = tp.dataset.themePick; if (S.settings.theme !== t || S.settings.myTheme) { themeSwap(() => { pickTheme(t); S.setCur = 'themes'; S.setOpen = true; rerenderKeepScroll(); }); toast(t === 'glass' ? 'Glass theme on — everything works the same, it just looks new' : t === 'obsidian' ? 'Obsidian theme on' : t === 'sakura' ? 'Sakura theme on' : t === 'blood' ? 'Blood Moon theme on' : t === 'ocean' ? 'Ocean theme on — the sky follows your clock' : t === 'opal' ? 'Opal theme on' : t === 'phantom' ? 'Phantom theme on' : t === 'cosmic' ? 'Cosmic theme on' : 'Back to the OG look'); } return; }
+  const tp = e.target.closest('[data-theme-pick]'); if (tp) { const t = tp.dataset.themePick; if (S.settings.theme !== t || S.settings.myTheme) { themeSwap(() => { pickTheme(t); S.setCur = 'themes'; S.setOpen = true; rerenderKeepScroll(); }); toast(t === 'glass' ? 'Glass theme on — everything works the same, it just looks new' : t === 'obsidian' ? 'Obsidian theme on' : t === 'sakura' ? 'Sakura theme on' : t === 'blood' ? 'Blood Moon theme on' : t === 'ocean' ? 'Ocean theme on — the sky follows your clock' : t === 'opal' ? 'Opal theme on' : t === 'phantom' ? 'Phantom theme on' : t === 'cosmic' ? 'Cosmic theme on' : t === 'ink' ? 'I.N.K theme on — white by day, black at night' : 'Back to the OG look'); } return; }
   const kb = e.target.closest('[data-kb]'); if (kb) { capturing = capturing === kb.dataset.kb ? null : kb.dataset.kb; paintKeys(); return; }
   const hm = e.target.closest('[data-hbmove]'); if (hm) { const [id, d] = hm.dataset.hbmove.split(':'), ord = homeOrder(), i = ord.indexOf(id), j = i + +d; if (i >= 0 && j >= 0 && j < ord.length) { [ord[i], ord[j]] = [ord[j], ord[i]]; S.settings.homeOrder = ord; saveSettings(); applyLayout(); rerenderKeepScroll(); } return; }
   const hs = e.target.closest('[data-hbset]'); if (hs) { const [what, id] = hs.dataset.hbset.split(':'), key = what === 'size' ? 'homeHalf' : 'homeHide'; S.settings[key] = { ...(S.settings[key] || {}), [id]: !(S.settings[key] || {})[id] }; saveSettings(); applyLayout(); rerenderKeepScroll(); return; }
@@ -8726,6 +9148,8 @@ document.addEventListener('click', async e => {
       if (!await DB.put('kv', new Blob([await f.arrayBuffer()], { type: f.type || 'image/png' }), 'curfx')) return toast("Couldn't save it — this device may be out of space");
       curFxURL = url; CurFx.pic(img); S.settings.cursorFxPic = { name: baseName(f.name) }; saveSettings(); CurFx.apply(); rerenderKeepScroll(); toast('Your effect is on — move your mouse');
     }); break;
+    case 'iconPick': DeskIcon.pick(); break;
+    case 'iconReset': DeskIcon.reset(); break;
     case 'fallUpload': pickFile('image/*,.png,.gif,.svg,.webp', async f => {
       if (f.size > 3 * 1048576) return toast('That picture is too big (3 MB at most)');
       const url = await blobToDataURL(f), img = url && await loadImg(url); if (!img || !img.width) return toast("That picture can't be used");
@@ -9496,7 +9920,7 @@ const Assist = (() => {
     R2(/^rewind$/, () => { if (!m) return reply('Nothing is playing', false); Player.seekBy(-10); reply('Back 10 seconds'); });
     R2(/^add (this|it|this song|the song) to (my |the )?(playlist )?(.+?)( playlist)?$/, async x => { if (!m) return reply('Nothing is playing', false); const p = findPl(x[4]); if (!p) return reply(`I couldn’t find a playlist called “${x[4]}”`, false); if (p.songs.includes(m.id)) return reply(`“${m.title}” is already in ${p.name}`); await addToPlaylist(p, [m.id], false); reply(`Added “${m.title}” to ${p.name}`); });
     R2(/^(make|create|new|start) (a |me a )?(new )?playlist (called |named )?(.+)$/, async x => { const name = raw.replace(/^.*?playlist (called |named )?/i, '').trim().slice(0, 60) || x[5]; if (S.playlists.some(p => norm(p.name) === norm(name))) return reply(`You already have a playlist called ${name}`, false); const now = Date.now(), p = { id: uid(), user: S.user, name, icon: null, iconType: '', songs: [], fx: { reverb: 0, room: 'hall' }, pinned: 0, created: now, updated: now }; S.playlists.push(p); await DB.put('playlists', p); try { renderGHome(); if ($('#page-playlists.on')) renderPlaylistsPage(); } catch (e) {} reply(`Made a playlist called ${name}`); });
-    R2(/^(switch to|change to|go to|use|turn on|give me|i want)( the)? (o ?g|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|opal|pearl|phantom|cosmic)( (?:theme|look|background|backdrop|bg|wallpaper|style|skin))?$|^(o ?g|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|opal|pearl|phantom|cosmic) (?:theme|look|background|backdrop|bg|wallpaper|style|skin)$|^(?:switch|change|set|put|make|turn)(?: the| my)? (?:theme|look|background|backdrop|bg|wallpaper|style|skin)(?: to| into| as)?(?: the)? (o ?g|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|opal|pearl|phantom|cosmic)(?: (?:theme|look|background|backdrop|bg|wallpaper|style|skin|one))?$/, x => { const t0 = x[3] || x[5] || x[6], t = /blood|red/.test(t0) ? 'blood' : /ocean|sea/.test(t0) ? 'ocean' : /opal|pearl/.test(t0) ? 'opal' : /^o ?g$/.test(t0) ? 'og' : t0, th = themesNow().find(y => y[0] === t); if (!th) return reply('There is no theme called that here', false); pickTheme(t); if ($('#page-settings.on')) rerenderKeepScroll(); reply(`${th[1]} theme`); });
+    R2(/^(switch to|change to|go to|use|turn on|give me|i want)( the)? (o ?g|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|opal|pearl|phantom|cosmic|i\.? ?n\.? ?k)( (?:theme|look|background|backdrop|bg|wallpaper|style|skin))?$|^(o ?g|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|opal|pearl|phantom|cosmic|i\.? ?n\.? ?k) (?:theme|look|background|backdrop|bg|wallpaper|style|skin)$|^(?:switch|change|set|put|make|turn)(?: the| my)? (?:theme|look|background|backdrop|bg|wallpaper|style|skin)(?: to| into| as)?(?: the)? (o ?g|glass|obsidian|sakura|blood ?moon|blood|red moon|ocean|sea|opal|pearl|phantom|cosmic|i\.? ?n\.? ?k)(?: (?:theme|look|background|backdrop|bg|wallpaper|style|skin|one))?$/, x => { const t0 = x[3] || x[5] || x[6], t = /blood|red/.test(t0) ? 'blood' : /ocean|sea/.test(t0) ? 'ocean' : /opal|pearl/.test(t0) ? 'opal' : /^o ?g$/.test(t0) ? 'og' : /^i\.? ?n\.? ?k$/.test(t0) ? 'ink' : t0, th = themesNow().find(y => y[0] === t); if (!th) return reply('There is no theme called that here', false); pickTheme(t); if ($('#page-settings.on')) rerenderKeepScroll(); reply(`${th[1]} theme`); });
     R2(/^(make it |let it |start the |turn on (the )?)(snow|rain|stars|hearts)( falling| effect)?$/, x => { const k = x[3]; setSetting('fallFx', k); reply({ snow: 'Let it snow', rain: 'Here comes the rain', stars: 'Stars falling', hearts: 'Hearts falling' }[k]); });
     R2(/^(stop|turn off|no more) (the )?(snow|rain|stars|hearts|falling|falling effect)$/, () => { setSetting('fallFx', hasRows() ? 'none' : 'theme'); reply('Stopped'); });
     R2(/^(what time is it|whats the time|what is the time|tell me the time)$/, () => reply('It’s ' + new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })));
@@ -9937,7 +10361,7 @@ const Lyr = (() => {
     // the ways this song may be known: as named; with artist and title the other way round; with the artist left out
     const ids = [id0]; if (id0.artist) { ids.push({ title: id0.artist, artist: id0.title, dur: id0.dur, durX: id0.durX, alt: true }); if (id0.dur) ids.push({ title: id0.title, artist: '', dur: id0.dur, durX: id0.durX, alt: true }); }
     try {
-      let best = null, bestScore = -1e9, loose = null;
+      let best = null, bestScore = -1e9, loose = null, far = null, plain = false;
       for (const id of ids) {
         const score = x => { const dd = id.dur && x.duration ? Math.abs(x.duration - (id.durX || id.dur)) : null, nt = norm(x.trackName), na = norm(x.artistName), t = norm(id.title), a = norm(id.artist);   // (of several versions of a song, the one closest in length to this file wins: that is the one whose timing fits)
           return (x.syncedLyrics ? 3 : 0) + (dd == null ? 0 : (dd < 1 ? 7 : dd < 2.5 ? 5 : dd < 6 ? 2 : dd > 12 ? -6 : 0) - Math.min(dd, 6) * .5) + (nt === t ? 3 : near(nt, t) ? 1 : -3) + (!a ? 0 : na === a ? 2 : near(na, a) ? 1 : -2) - (id.alt ? 1 : 0); };
@@ -9957,16 +10381,20 @@ const Lyr = (() => {
         // the same song by the same artist, only not this file's length (a video rip with an intro, another master): the closest one, when it is within 20 seconds
         if (!best && strict && !id.alt && id.artist && id.dur) { const t = norm(id.title), a = norm(id.artist);
           const near2 = found.filter(x => x.duration && norm(x.trackName) === t && near(norm(x.artistName), a) && Math.abs(x.duration - (id.durX || id.dur)) <= 20).sort((x, y) => (y.syncedLyrics ? 1 : 0) - (x.syncedLyrics ? 1 : 0) || Math.abs(x.duration - (id.durX || id.dur)) - Math.abs(y.duration - (id.durX || id.dur)))[0];
-          if (near2) { loose = near2; } }
+          if (near2) { loose = near2; }
+          /* a music video is often cut differently from the song (a scene before it, an ending after it): the same song by the same artist is still its words — kept WITHOUT times, because times made for another cut would light up the wrong line */
+          else if (m.kind === 'video') { const d = x => Math.abs((+x.duration || 0) - (id.durX || id.dur)), far2 = found.filter(x => norm(x.trackName) === t && near(norm(x.artistName), a)).sort((x, y) => d(x) - d(y))[0]; if (far2) far = far2; } }
       }
       if (!best && loose) best = loose;
+      if (!best && far) { best = far; plain = true; }
+      if (best && plain) return { text: String(best.plainLyrics || String(best.syncedLyrics).replace(/\[\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?\]\s?/g, '')), synced: false, plain: true, title: best.trackName || '', artist: best.artistName || '', dur: +best.duration || 0 };
       return best ? { text: String(best.syncedLyrics || best.plainLyrics), synced: !!best.syncedLyrics, title: best.trackName || '', artist: best.artistName || '', dur: +best.duration || 0 } : false;
     } catch (e) { return null; }   // (null: couldn't reach it)
   }
   // ---- making found words fit THIS file ----
   // where the sound starts in the file (seconds). Only looked at when the file is a little longer than the song the words were timed for.
   async function leadIn(m){
-    try { if (!(m.blob instanceof Blob) || m.blob.size > 60e6) return null;
+    try { if (!(m.blob instanceof Blob) || m.blob.size > (m.kind === 'video' && !window.WaveAndroid ? 160e6 : 60e6)) return null;   /* (a music video is a bigger file than a song) */
       const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new AC(1, 2, 11025), ab = await m.blob.arrayBuffer();
       const buf = await new Promise((ok, no) => { const p = ctx.decodeAudioData(ab, ok, no); if (p && p.catch) p.catch(no); });
       const sr = buf.sampleRate, n = Math.min(buf.length, Math.round(sr * 20)), chs = []; for (let c = 0; c < buf.numberOfChannels; c++) chs.push(buf.getChannelData(c));
@@ -9994,7 +10422,7 @@ const Lyr = (() => {
   }
   // a song with no words: look once, quietly, and only keep an answer that is surely this song (same name, same length); a miss is remembered for two days
   function wantOnline(m){
-    if (!m || !st().lyrOnline || !isOn() || asked.has(m.id) || cache.get(m.id) || (m.lyr && (m.lyr.off || m.lyr.text)) || m.kind === 'video') return;
+    if (!m || !st().lyrOnline || !isOn() || asked.has(m.id) || cache.get(m.id) || (m.lyr && (m.lyr.off || m.lyr.text))) return;   /* (a music video is a song too: its words are looked up the same way) */
     if (m.lyrMiss && m.lyrMissV === MISS_V && Date.now() - m.lyrMiss < 2 * 864e5) { again.set(m.id, m.lyrMiss + 2 * 864e5); return; }   // (a miss made by an older, stricter look-up does not count)
     const c = Player.cur(); if (!c || c.id !== m.id) { again.set(m.id, Date.now() + 1500); return; }
     if (DEMO) return;
@@ -10511,6 +10939,24 @@ async function profPicture(kind, f){
   if (!blob || !await DB.put('kv', blob, o.key + '.' + S.user)) return toast("Couldn't save it — this device may be out of space");
   setAcc(kind === 'banner' ? { banner: Date.now() } : { pbg: Date.now(), pstyle: 'image' }); await loadBanner(); refreshProfile(); toast(o.done);
 }
+/* ----- your own app icon (the computer app, from 1.6.15): a picture of yours on Wave's window, the taskbar and its shortcuts.
+   The picture is cut square here and handed to the app; nothing is sent anywhere. ----- */
+const DeskIcon = (() => {
+  let info = { can: false, custom: false, url: '', shortcuts: false };
+  const api = () => (DESK2 && DESK2.api >= 13 && DESK2.icon) || null;
+  const can = () => !!api();
+  const redraw = () => { try { if ($('#page-settings.on')) rerenderKeepScroll(); } catch (e) {} };
+  async function load(){ const a = api(); if (!a) return info; try { const r = await a.get(); if (r) info = r; } catch (e) {} redraw(); return info; }
+  function pick(){ const a = api(); if (!a) return; pickFile('image/*', async f => {
+    if (f.size > 25 * 1048576) return toast('That picture is too big (25 MB at most)');
+    const u = URL.createObjectURL(f), img = await loadImg(u); if (!img || !img.naturalWidth) { URL.revokeObjectURL(u); return toast("That picture can't be used"); }
+    const c = await cropImage(img, { W: 512, H: 512, title: 'Wave’s icon' }); URL.revokeObjectURL(u); if (!c) return;   // (cancelled: nothing changes)
+    let r = null; try { r = await a.set(c.toDataURL('image/png')); } catch (e) {}
+    if (!r || !r.ok) return toast('Wave couldn’t change its icon', 3200);
+    info = r; redraw(); toast(r.shortcuts ? 'New icon — Windows can take a moment to show it everywhere' : 'New icon', 4200); }); }
+  async function reset(){ const a = api(); if (!a) return; let r = null; try { r = await a.set(null); } catch (e) {} if (!r || !r.ok) return toast('Wave couldn’t change its icon', 3200); info = r; redraw(); toast('Back to Wave’s own icon'); }
+  return { can, load, pick, reset, get info(){ return info; } };
+})();
 // The cropper: the frame has the shape of the result. Drag to move the picture, zoom with the slider or the mouse wheel.
 // Zooming out further than the frame is fine: the empty space gets a blurred copy of the picture. Resolves to a canvas, or null.
 function cropImage(img, o){ return new Promise(done => {
@@ -10942,7 +11388,7 @@ const MyThemes = (() => {
     M.querySelectorAll('input[type=range][data-mk]').forEach(pc); picPaint(); holeParts();
     M.querySelectorAll('[data-mk]').forEach(i => { const on = () => { if (i.type === 'range') pc(i); const k = i.dataset.mk, v = clean(k, i.type === 'checkbox' ? i.checked : i.type === 'range' ? +i.value : i.value); if (v === undefined) return; st[k] = v; if (k === 'textColor') st.autoText = false; live(); }; i.addEventListener('input', on); if (i.type === 'checkbox' || i.tagName === 'SELECT') i.addEventListener('change', on); });
     M.querySelectorAll('[data-mk-den]').forEach(b => b.onclick = () => { st.songDensity = b.dataset.mkDen; M.querySelectorAll('[data-mk-den]').forEach(x => x.classList.toggle('on', x === b)); live(); });
-    M.querySelectorAll('[data-mk-base]').forEach(b => b.onclick = () => { const id = b.dataset.mkBase; if (!THEME_LOOKS[id]) return; st.theme = id; Object.assign(st, THEME_LOOKS[id]); live(); M.querySelectorAll('[data-mk-base]').forEach(x => x.classList.toggle('on', x === b)); sync(); holeParts(); });
+    M.querySelectorAll('[data-mk-base]').forEach(b => b.onclick = () => { const id = b.dataset.mkBase; if (!THEME_LOOKS[id]) return; st.theme = id; if (id === 'ink') st.inkNight = false; Object.assign(st, THEME_LOOKS[id]); live(); M.querySelectorAll('[data-mk-base]').forEach(x => x.classList.toggle('on', x === b)); sync(); holeParts(); });
     $('#mkPic').onclick = () => { const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*' }); inp.onchange = async () => { const f = inp.files && inp.files[0]; if (!f) return; if (!(f.type || '').startsWith('image/')) return toast("That file isn't a picture");
         const u = URL.createObjectURL(f), img = await loadImg(u); if (!img || !img.naturalWidth) { URL.revokeObjectURL(u); return toast("That picture can't be used"); }
         const k = Math.min(1, 2400 / Math.max(innerWidth, innerHeight)), W = Math.round(innerWidth * Math.max(1, devicePixelRatio || 1) * k) || 1920, H = Math.round(innerHeight * Math.max(1, devicePixelRatio || 1) * k) || 1080;
@@ -11075,7 +11521,7 @@ const Recap = (() => {
   }
   function close(){ const el = $('#recap'); if (!el) return; clearTimeout(timer); stopPrev(); el.remove(); if (wasPlaying) { try { Player.play(); } catch (e) {} } wasPlaying = false; fresh(); }
   // back in the app: its background was resting under the Recap — it is painted again from nothing, so it can never come back blank or washed out
-  function fresh(){ document.documentElement.classList.remove('recap-on'); try { Sak.reset(); Blood.reset(); Ocean.reset(); Opal.reset(); Phantom.reset(); Cosmic.reset(); } catch (e) {} try { BH.repaint(); } catch (e) {} try { applySettings(); } catch (e) {} }
+  function fresh(){ document.documentElement.classList.remove('recap-on'); try { Sak.reset(); Blood.reset(); Ocean.reset(); Opal.reset(); Phantom.reset(); Cosmic.reset(); Ink.reset(); } catch (e) {} try { BH.repaint(); } catch (e) {} try { applySettings(); } catch (e) {} }
   function savePicture(){
     if (!D) return; const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), cs = getComputedStyle(document.documentElement), acc = cs.getPropertyValue('--accent').trim() || '#5ee7ff', bg = S.settings.bgColor || '#05060c';
     let gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, bg); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
@@ -11284,17 +11730,20 @@ const Car = (() => {
    so it shows every change first and you untick what looks wrong.
    ===================================================================== */
 const FixNames = (() => {
-  const JW = /^(official|oficial|officiel|offizielles?|music|video|videoclip|clip|audio|lyrics?|letra|visuali[sz]er|mv|m\/v|hd|hq|uhd|4k|8k|\d{3,4}p|\d{2,3}\s?kbps|mp3|with|free|download|dl|out|now|premiere|explicit|high|quality|full|song|\d{4})$/i;
-  const STRONG = /^(official|oficial|officiel|offizielles?|video|videoclip|audio|lyrics?|letra|visuali[sz]er|mv|m\/v|hd|hq|uhd|4k|8k|\d{3,4}p|\d{2,3}\s?kbps|mp3|download|dl|premiere|explicit)$/i;
+  const JW = /^(official|offical|oficial|officiel|offizielles?|remaster(?:ed)?|music|video|videoclip|clip|audio|lyrics?|letra|visuali[sz]er|mv|m\/v|hd|hq|uhd|4k|8k|\d{3,4}p|\d{2,3}\s?kbps|mp3|with|free|download|dl|out|now|premiere|explicit|high|quality|full|song|\d{4})$/i;
+  const STRONG = /^(official|offical|oficial|officiel|offizielles?|video|videoclip|audio|lyrics?|letra|visuali[sz]er|mv|m\/v|hd|hq|uhd|4k|8k|\d{3,4}p|\d{2,3}\s?kbps|mp3|download|dl|premiere|explicit)$/i;
   const words = s => String(s).split(/[\s,._:;!+&|/\\-]+/).filter(Boolean);
   const junk = s => { const w = words(s); return w.length > 0 && w.every(x => JW.test(x)) && w.some(x => STRONG.test(x)); };
   const SITE = /\b[a-z0-9-]{2,}\.(com|net|org|co|io|me|cc|ru|in|biz|info|xyz|to|fm|tv|pk|ng|site|online|app)\b/i;
+  const CREDIT = /^\s*(?:dir(?:ected)?\.?|shot|filmed|edited|video|visuals?|prod(?:uced)?\.?)\s+(?:by\s+)?[@\w]/i;   /* ("(Directed by …)", "(Shot by @…)", "(Prod. by …)": who made the video, not part of the song's name) */
   const unknown = a => /^(unknown( artist)?|various( artists)?|<unknown>|n\/?a|none|-)?$/i.test(String(a || '').trim());
   const nk = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
   // one name, tidied: brackets that only say "official video", site names, a video id, a track number, underscores
   function tidy(s, isTitle){
     let t = String(s || '').replace(/\.(mp3|m4a|flac|ogg|opus|wav|aac|wma|webm|mp4|mkv)$/i, '').replace(/_+/g, ' ');
-    t = t.replace(/\s*[\(\[\{【]([^\)\]\}】]*)[\)\]\}】]/g, (all, inner) => junk(inner) || SITE.test(inner) || !inner.trim() ? ' ' : all);
+    t = t.replace(/\s*[-–—|]\s*YouTube(?:\s+Music)?\s*$/i, '').replace(/^(?:[\p{Extended_Pictographic}\uFE0F\u200D]\s*)+|(?:\s*[\p{Extended_Pictographic}\uFE0F\u200D])+$/gu, '');   /* (what a browser adds to a saved video's name; little pictures at either end) */
+    t = t.replace(/\s*[\(\[\{【]([^\)\]\}】]*)[\)\]\}】]/g, (all, inner) => junk(inner) || SITE.test(inner) || CREDIT.test(inner) || !inner.trim() ? ' ' : all);
+    t = t.replace(/\s+\((\d)\)\s*$/, '');   /* ("Song (1)": the same file saved twice) */
     t = t.replace(/\s*\[([A-Za-z0-9_-]{11})\]\s*$/, (all, id) => /[0-9_-]/.test(id) || /[a-z][A-Z]/.test(id) ? '' : all);   // (the id a video downloader leaves at the end)
     t = t.split(/\s+(?:\||\/\/|•|｜)\s+/).filter(p => !junk(p) && !(SITE.test(p) && words(p).length <= 2)).join(' | ');
     if (isTitle) t = t.replace(/^\s*(?:\d{1,3}\s*[.)\]]\s+|\d{1,3}\s*[-–—]\s+|0\d\s+(?=\S)|\[\d{1,3}\]\s*|track\s*\d{1,3}\s*[-.:]?\s+)/i, '');
@@ -11310,9 +11759,11 @@ const FixNames = (() => {
     const t0 = title, a0 = artist;
     if (artist && junk(artist.replace(/[\(\)\[\]]/g, ' '))) artist = '';
     title = tidy(title, true); if (artist) artist = artistTidy(artist.replace(/^\s*(?:\d{1,3}\s*[.)\]]\s+|0\d\s+(?=\S)|\[\d{1,3}\]\s*)/, ''));   // (a track number that ended up on the artist: "01. Artist")
-    const parts = title.split(/\s+[-–—]\s+/).map(x => x.trim()).filter(x => x && !junk(x));
+    let parts = title.split(/\s+[-–—]\s+/).map(x => x.trim()).filter(x => x && !junk(x) && !(SITE.test(x) && words(x).length <= 3));   /* (a download site's name in front is not the artist) */
+    if (parts.length === 1 && !artist) { const one = parts[0].split(/\s+[-–—](?=\S)|(?<=\S)[-–—]\s+/).map(x => x.trim()).filter(Boolean); if (one.length === 2 && one.every(x => /[a-z]/i.test(x))) parts = one; }   /* ("Artist- Title", "Artist -Title": a dash with a space on one side) */
+    const unq = x => { const q = /^["“”'‘’«»](.+)["“”'‘’«»]$/.exec(x); return q && !/["“”«»]/.test(q[1]) ? q[1].trim() : x; };
     if (parts.length > 1) {
-      if (!artist) { artist = artistTidy(parts[0]); title = tidy(parts.slice(1).join(' - '), true); why.push('split'); }
+      if (!artist) { artist = artistTidy(parts[0]); title = unq(tidy(parts.slice(1).join(' - '), true)); why.push('split'); }
       else if (nk(parts[0]) === nk(artist)) title = tidy(parts.slice(1).join(' - '), true);
       else if (nk(parts[parts.length - 1]) === nk(artist)) title = tidy(parts.slice(0, -1).join(' - '), true);
       else title = parts.join(' - ');
@@ -11324,7 +11775,7 @@ const FixNames = (() => {
     if (!why.length) why.push('tidy');
     return { id: m.id, title, artist: artistOut, why };
   }
-  function plan(list){ const seen = new Map(); for (const m of S.media) if (!unknown(m.artist)) { const k = nk(artistTidy(m.artist)); if (k) seen.set(k, (seen.get(k) || 0) + 1); } return list.filter(m => m && m.kind !== 'video').map(m => fix(m, seen)).filter(Boolean); }
+  function plan(list){ const seen = new Map(); for (const m of S.media) if (!unknown(m.artist)) { const k = nk(artistTidy(m.artist)); if (k) seen.set(k, (seen.get(k) || 0) + 1); } return list.filter(m => m).map(m => fix(m, seen)).filter(Boolean); }   /* (music videos are songs here too: their names are the ones that most need it) */
   let undo = null;
   async function apply(changes){
     const back = []; for (const c of changes) { const m = mediaById(c.id); if (!m) continue; back.push({ id: m.id, title: m.title, artist: m.artist }); m.title = c.title.slice(0, 120); m.artist = c.artist.slice(0, 120); delete m.lyrMiss; try { await DB.put('media', m); } catch (e) {} try { Lyr.forget(m.id); } catch (e) {} }
@@ -11332,14 +11783,21 @@ const FixNames = (() => {
   }
   async function undoLast(){ if (!undo) return 0; const b = undo; undo = null; const n = await apply(b); undo = null; return n; }
   // the lyrics site knows which way round a song goes: ask it about the songs Wave wasn't sure of (only when you press the button)
-  async function askOnline(list, step){
-    const out = [], base = 'https://lrclib.net/api/search?'; let n = 0;
-    const has = async (t, a) => { const r = await fetch(base + new URLSearchParams({ track_name: t, artist_name: a })); if (!r.ok) throw new Error('x'); const j = await r.json(); return Array.isArray(j) && j.some(x => nk(x.trackName) === nk(t) && nk(x.artistName).includes(nk(a))); };
-    for (const m of list) { if (step) step(++n, list.length); const t = tidy(m.title, true), a = unknown(m.artist) ? '' : artistTidy(m.artist); if (!t || !a) continue;
-      try { if (await has(t, a)) continue; if (await has(a, t)) out.push({ id: m.id, title: a, artist: t, why: ['swap', 'online'] }); } catch (e) { return { out, failed: true }; } }
-    return { out, failed: false };
+  async function askOnline(list, step, going){
+    const out = [], base = 'https://lrclib.net/api/search?'; let n = 0, failed = false, at = 0;
+    const get = async q => { const r = await fetch(base + new URLSearchParams(q)); if (!r.ok) throw new Error('x'); const j = await r.json(); return Array.isArray(j) ? j : []; };
+    const has = async (t, a) => (await get({ track_name: t, artist_name: a })).some(x => nk(x.trackName) === nk(t) && nk(x.artistName).includes(nk(a)));
+    // a song with no artist at all: the lyrics site knows who sings a song of exactly this name and this length — only taken when every answer of that length names the same artist
+    const who = async (t, dur) => { if (!dur) return ''; const l = (await get({ track_name: t })).filter(x => nk(x.trackName) === nk(t) && x.duration && Math.abs(x.duration - dur) <= 2 && !unknown(x.artistName)); if (!l.length) return '';
+      const first = x => nk(String(x.artistName).split(/\s*[;,/]\s*|\s+(?:feat\.?|ft\.?|featuring|x|&)\s+/i)[0]), k = first(l[0]); return k && l.every(x => first(x) === k) ? String(l.sort((x, y) => String(x.artistName).length - String(y.artistName).length)[0].artistName).trim() : ''; };
+    const one = async m => { const t = tidy(m.title, true), a = unknown(m.artist) ? '' : artistTidy(m.artist); if (!t) return;
+      if (!a) { const w = await who(t, Math.round(+m.duration || 0)); if (w) out.push({ id: m.id, title: t, artist: w.slice(0, 120), why: ['found', 'online'] }); return; }
+      if (await has(t, a)) return; if (await has(a, t)) out.push({ id: m.id, title: a, artist: t, why: ['swap', 'online'] }); };
+    const worker = async () => { while (at < list.length && !failed && (!going || going())) { const m = list[at++]; try { await one(m); } catch (e) { failed = true; } if (step) step(++n, list.length); } };
+    await Promise.all([worker(), worker(), worker()]);   // (three at a time: a long queue is done in a minute or two, and the lyrics site is not flooded)
+    return { out, failed, checked: n };
   }
-  const WHY = { swap: 'Artist and title were the wrong way round', split: 'The artist was inside the song name', tidy: 'Tidied up', online: 'the lyrics site knows it this way' };
+  const WHY = { swap: 'Artist and title were the wrong way round', split: 'The artist was inside the song name', tidy: 'Tidied up', found: 'Artist found from the song’s name and length', online: 'the lyrics site knows it this way' };
   const rowHTML = c => { const m = mediaById(c.id); return m ? `<label class="fx-row"><input type="checkbox" value="${c.id}" checked><span class="fx-txt"><s>${esc(m.title)}<i> · ${esc(m.artist)}</i></s><b>${esc(c.title)}<i> · ${esc(c.artist)}</i></b><small>${esc(c.why.filter(w => w !== 'online').map(w => WHY[w]).join(' · '))}${c.why.includes('online') ? ' — ' + WHY.online : ''}</small></span></label>` : ''; };
   function open(list, p){
     list = (list || []).filter(Boolean); let changes = plan(list); const where = p ? `“${esc(p.name)}”` : 'your queue';
@@ -11348,14 +11806,14 @@ const FixNames = (() => {
     const count = () => { const n = $('#modal').querySelectorAll('.fx-row input:checked').length, g = $('#fxGo'); if (g) { g.textContent = n ? `Change ${plural(n, 'song')}` : 'Nothing ticked'; g.disabled = !n; } };
     openModal(`<h3>Fix song names and artists</h3><p class="m-note">For ${where}. Wave works these out from the names alone, so it <b>won’t be right every time</b> — untick anything that looks wrong. Nothing changes until you press the button, and the files themselves are never touched.</p>
       <div class="fx-body" id="fxBody"></div>
-      ${canAsk && list.length ? `<p class="fx-ask"><button type="button" class="btn sm ghost" id="fxAsk">${ic('search', 15)}Check artist and title order online</button><small id="fxAskNote">Asks LRCLIB (the lyrics site) whether a song is known the other way round. Sends only names.</small></p>` : ''}
+      ${canAsk && list.length ? `<p class="fx-ask"><button type="button" class="btn sm ghost" id="fxAsk">${ic('search', 15)}Check artist and title order online</button><small id="fxAskNote">Asks LRCLIB (the lyrics site) whether a song is known the other way round, and who sings a song that has no artist. Sends only names.</small></p>` : ''}
       <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="fxGo">Change</button></div>`);
     draw(); $('#fxBody').addEventListener('change', count);
     $('#fxGo').onclick = async () => { const ids = new Set([...$('#modal').querySelectorAll('.fx-row input:checked')].map(i => i.value)), n = await apply(changes.filter(c => ids.has(c.id))); closeModal(); toast(n ? `Fixed ${plural(n, 'song')} — Tools → Undo puts the old names back` : 'Nothing was changed', 4200); };
-    const ask = $('#fxAsk'); if (ask) ask.onclick = async () => { ask.disabled = true; const done = new Set(changes.filter(c => c.why.includes('swap')).map(c => c.id)), todo = list.filter(m => m && m.kind !== 'video' && !done.has(m.id)).slice(0, 60), note = $('#fxAskNote');
-      const r = await askOnline(todo, (i, n) => { if (note && note.isConnected) note.textContent = `Asking… ${i} of ${n}`; }); if (!$('#fxBody')) return;
-      for (const c of r.out) { changes = changes.filter(x => x.id !== c.id); changes.push(c); } draw();
-      if (note) note.textContent = r.failed ? 'Couldn’t reach the lyrics site — try again when you’re online.' : r.out.length ? `Found ${plural(r.out.length, 'song')} the wrong way round.` : `Checked ${plural(todo.length, 'song')} — none were the wrong way round${list.length > 60 ? ' (the first 60)' : ''}.`; ask.disabled = false; };
+    const ask = $('#fxAsk'); if (ask) ask.onclick = async () => { ask.disabled = true; const done = new Set(changes.filter(c => c.why.includes('swap')).map(c => c.id)), todo = list.filter(m => m && !done.has(m.id)).map(m => { const c = changes.find(x => x.id === m.id); return c ? { id: m.id, title: c.title, artist: c.artist, duration: m.duration } : m; }), note = $('#fxAskNote'), body = $('#fxBody');   /* (every song, however long the queue — and asked about by its tidied name) */
+      const r = await askOnline(todo, (i, n) => { if (note && note.isConnected) note.textContent = `Asking… ${i} of ${n}`; }, () => !!body && body.isConnected); if (!$('#fxBody') || $('#fxBody') !== body) return;
+      for (const c of r.out) { const old = changes.find(x => x.id === c.id); changes = changes.filter(x => x.id !== c.id); changes.push(old && !c.why.includes('swap') ? { ...c, why: [...new Set([...old.why.filter(w => w !== 'tidy'), ...c.why])] } : c); } draw();
+      if (note) note.textContent = r.failed ? 'Couldn’t reach the lyrics site — try again when you’re online.' : r.out.length ? `Checked ${plural(todo.length, 'song')} — found ${r.out.length} more to fix.` : `Checked ${plural(todo.length, 'song')} — nothing more to fix.`; ask.disabled = false; };
   }
   return { open, plan, fix, tidy, artistTidy, apply, undoLast, askOnline, get canUndo(){ return !!undo; } };
 })();
@@ -12122,8 +12580,9 @@ const Net = (() => {
     await saveProfile({ [kind + '_url']: url }); return url;
   }
   const PAGE = 24, COLS = 'id,username,display_name,avatar_url,favorite_artist,created_at,badges';
-  async function people(q, page){
+  async function people(q, page, skip){
     const c = await client(), mine = await myId(); let b = c.from('profiles').select(COLS).order('username').range(page * PAGE, page * PAGE + PAGE - 1); if (mine) b = b.neq('id', mine);   // (never yourself)
+    { const ids = (skip || []).filter(x => /^[0-9a-f-]{36}$/i.test(String(x))).slice(0, 120); if (ids.length && typeof b.not === 'function') b = b.not('id', 'in', '(' + ids.join(',') + ')'); }   /* (the people you already have are on the Friends tab: the server is not asked to send them again) */
     q = keyOf(q || '').replace(/[^a-z0-9_.]/g, ''); if (q) b = b.ilike('username', '%' + q + '%');
     const { data, error } = await b; if (error) throw error; return data || [];
   }
@@ -12383,7 +12842,7 @@ async function cmLoad(what){
   try {
     if (!(await Net.session())) throw new Error('signin');
     if (CM.friends === null && what !== 'friends') CM.friends = await Net.friends() || [];
-    if (what === 'people' || what === 'more') { /* (everyone on Wave, a page at a time — never yourself) */ const rows = (await Net.people(CM.q, what === 'more' ? CM.page + 1 : 0)).filter(x => x.id !== Online.acc?.uid); if (what === 'more') { CM.page++; CM.list = (CM.list || []).concat(rows); } else { CM.page = 0; CM.list = rows; } CM.more = rows.length === Net.PAGE; }
+    if (what === 'people' || what === 'more') { /* (everyone on Wave, a page at a time — never yourself) */ if (what === 'people' || !CM.hide) CM.hide = new Set((CM.friends || []).map(f => f.user_id).filter(Boolean)); const rows = (await Net.people(CM.q, what === 'more' ? CM.page + 1 : 0, [...CM.hide])).filter(x => x.id !== Online.acc?.uid); if (what === 'more') { CM.page++; CM.list = (CM.list || []).concat(rows); } else { CM.page = 0; CM.list = rows; } CM.more = rows.length === Net.PAGE; }
     if (what === 'friends') CM.friends = await Net.friends() || [];
     { const me = (CM.list || []).find(x => x.id === Online.acc?.uid); if (me) setMyBadges(me.badges); else if (!CM.meChecked) { CM.meChecked = true; Net.me().then(p => p && setMyBadges(p.badges)).catch(() => {}); } }   // (your badges, as the server has them)
     Online.inbox.requests = (CM.friends || []).filter(f => f.status === 'pending' && f.direction === 'in').length; paintInbox();
@@ -12409,9 +12868,9 @@ function cmNotOnline(){
 }
 function cmPeopleHTML(){
   if (CM.list === null && !CM.loading && !CM.err) { setTimeout(() => cmLoad('people')); }
-  const rows = (CM.list || []).filter(p => p.id !== Online.acc?.uid);   // (everyone on Wave except you)
+  const hide = CM.hide || new Set(), rows = (CM.list || []).filter(p => p.id !== Online.acc?.uid && !hide.has(p.id));   // (everyone on Wave except you — and except the people you already have: friends and requests are on the Friends tab only)
   return `<div class="cm-ptop"><span><b>People on Wave</b><small>Tap anyone to see their profile</small></span><form class="cm-search" id="cmSearch">${ic('search', 16)}<input id="cmQ" placeholder="Search usernames" value="${esc(CM.q)}" autocapitalize="off" spellcheck="false" aria-label="Search people"></form></div>
-    <div class="cm-list">${rows.map(p => personRow(p)).join('') || (CM.loading ? '' : `<p class="cm-empty">${CM.q ? 'Nobody with that username.' : 'Nobody else here yet.'}</p>`)}
+    <div class="cm-list">${rows.map(p => personRow(p)).join('') || (CM.loading ? '' : `<p class="cm-empty">${CM.q ? (hide.size ? 'Nobody else with that username. Your friends and requests are on the Friends tab.' : 'Nobody with that username.') : (hide.size ? 'Nobody else here yet. Your friends are on the Friends tab.' : 'Nobody else here yet.')}</p>`)}
     ${CM.more ? `<button class="btn ghost full" data-cm="more">Show more</button>` : ''}</div>`;
 }
 function cmFriendsHTML(){
@@ -12457,7 +12916,7 @@ async function friendAct(kind, id){
   try {
     const r = kind === 'add' ? await Net.addFriend(id) : kind === 'accept' ? await Net.accept(id) : await Net.unfriend(id);
     toast({ sent: 'Friend request sent', accepted: 'You are now friends', removed: kind === 'unfriend' ? 'Removed from friends' : kind === 'decline' ? 'Request declined' : 'Request cancelled', already_friends: "You're already friends", already_sent: 'Request already sent', too_many: 'You have too many requests waiting — cancel some first', not_found: 'That request is gone' }[r] || 'Done');
-    CM.friends = await Net.friends() || [];
+    CM.friends = await Net.friends() || []; CM.stale = true;   /* (the Everyone list is tidied the next time it is opened — the row you just pressed stays where it is) */
     Online.inbox.requests = CM.friends.filter(f => f.status === 'pending' && f.direction === 'in').length; paintInbox();
   } catch (e) { toast(Net.why(e)); }
   paintCM();
@@ -12469,7 +12928,7 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-cm]'); if (!b) return;
   const k = b.dataset.cm, id = b.dataset.id;
   if (k !== 'open') e.stopPropagation();
-  if (k === 'tab') { CM.tab = b.dataset.tab; CM.err = ''; if (CM.tab === 'friends') CM.friends = null; paintCM(); return; }
+  if (k === 'tab') { CM.tab = b.dataset.tab; CM.err = ''; if (CM.tab === 'friends') CM.friends = null; else if (CM.tab === 'people' && CM.stale) { CM.list = null; CM.stale = false; } paintCM(); return; }
   if (k === 'open') { if (e.target.closest('button')) return; if (id === Online.acc?.uid) { S.cmView = 'me'; S.profEdit = false; refreshProfile(); $('#content').scrollTop = 0; return; } return openPerson(id); }
   if (k === 'back') { S.cmView = null; CM.person = null; paintCM(); return; }
   if (k === 'more') return cmLoad('more');
@@ -12495,7 +12954,7 @@ function startAuth(){
     DESK2.keys.onKey(a => { if (SPECIAL_KEYS.includes(a)) runAction(a); });
     if (DESK2.app && DESK2.app.onReady) DESK2.app.onReady(v => toast(`Wave ${v} is ready to install — Settings → About`, 6000, 'update'));   // a new version of the app downloaded itself
     DESK2.onPanic(v => { if (!v) { Panic.on = false; $('#panicCover').hidden = true; } });   // brought back by opening Wave again
-    syncGlobalKeys(); Widget.sync();
+    syncGlobalKeys(); Widget.sync(); try { DeskIcon.load(); } catch (e) {}
     DESK2.autoStart.get().then(r => { if (r && (r.on !== !!S.settings.autoStart || (r.on && r.as !== S.settings.autoStartAs))) { S.settings.autoStart = !!r.on; if (r.on) S.settings.autoStartAs = r.as; saveSettings(); } }).catch(() => {});
   }
   if (!DEMO && isAuthLink()) openAuthLink();   // a link from a Wave email (reset password / recovery email)
@@ -12649,7 +13108,7 @@ const Seg = (() => {
   scan();
   return { scan, sync };
 })();
-window.WaveAPI = { Own, readable, plIconURL, plTouch, bulkDelete, removeManyFromPlaylist, renderPlaylistsPage, renderQueue, Mp3Fix, ApkUp, Preview, launchLook, launchBack, Snd, Opal, Phantom, Cosmic, isOpal, isPhantom, isCosmic, canCosmic, themesNow, guardTheme, SetFind, ProfPop, themeSwap, hasHole, Seg, Sched, Alarm, Clockwork, FullScreen, AutoTune, hmOf, pickTheme, Trash, PlBg, PlExport, loadLibrary, savePl, removeFromQueue, removeFromPlaylist, deletePlaylist, curAcc, plById, BH, DEMO, Lock, Preview, Quiet, PlPos, plMore, openPlOpts, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Blood, Ocean, Obs, Notes, Rest, Lyr, Lyrics, Fav, Smart, Cover, Dupes, MyThemes, Recap, Mod, OcViz, Car, Tools, FixNames, AutoImport, Ambient, Studio, parseName, queue, addFiles, mediaById, coverSweep, logout, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
+window.WaveAPI = { Own, readable, plIconURL, plTouch, bulkDelete, removeManyFromPlaylist, renderPlaylistsPage, renderQueue, Mp3Fix, ApkUp, Preview, launchLook, launchBack, Snd, Opal, Phantom, Cosmic, Ink, InkPal, isInk, isLight, lightLook, inkFlip, inkWatch, resetThemeLook, oledOn, DeskIcon, isOpal, isPhantom, isCosmic, canCosmic, themesNow, guardTheme, SetFind, ProfPop, themeSwap, hasHole, Seg, Sched, Alarm, Clockwork, FullScreen, AutoTune, hmOf, pickTheme, Trash, PlBg, PlExport, loadLibrary, savePl, removeFromQueue, removeFromPlaylist, deletePlaylist, curAcc, plById, BH, DEMO, Lock, Preview, Quiet, PlPos, plMore, openPlOpts, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Blood, Ocean, Obs, Notes, Rest, Lyr, Lyrics, Fav, Smart, Cover, Dupes, MyThemes, Recap, Mod, OcViz, Car, Tools, FixNames, AutoImport, Ambient, Studio, parseName, queue, addFiles, mediaById, coverSweep, logout, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
 })();
 </script>
 <script src="cinema.js" defer></script>

@@ -1,6 +1,6 @@
 // Wave desktop app — the same Wave, in its own window, plus Discord status, widget mode, auto start, panic keys and file converting.
 // Made by lightskinsuicide.
-const { app, BrowserWindow, protocol, net, ipcMain, shell, Menu, screen, globalShortcut, powerMonitor } = require('electron');
+const { app, BrowserWindow, protocol, net, ipcMain, shell, Menu, screen, globalShortcut, powerMonitor, nativeImage } = require('electron');
 const { execFile, spawn } = require('child_process');
 const path = require('path');
 const { pathToFileURL } = require('url');
@@ -11,6 +11,7 @@ const { InstallerUpdate } = require('./installer-update');
 const { Voice } = require('./voice');
 const { Speech } = require('./speech');
 const { Converter } = require('./convert');
+const { AppIcon } = require('./appicon');
 
 const DISCORD_APP_ID = '1579341388506734722';
 const CREDIT = 'made by lightskinsuicide';   // third line of the Discord status
@@ -41,7 +42,7 @@ if (startUnwanted || !app.requestSingleInstanceLock()) app.quit();
 else {
   // Windows: tie the open window to the "Wave" shortcut, so the taskbar shows that name (not an old, long description)
   if (process.platform === 'win32') app.setAppUserModelId('com.lightskinsuicide.wave');
-  let win = null, widget = null, widgetMode = false, widgetTall = false, tallShift = 0, hiddenBy = null, discord = null, updater = null, installer = null, voice = null, speech = null, conv = null, ROOT = WEB;
+  let win = null, widget = null, widgetMode = false, widgetTall = false, tallShift = 0, hiddenBy = null, discord = null, updater = null, installer = null, voice = null, speech = null, conv = null, appIcon = null, ROOT = WEB;
   const startAs = process.argv.includes('--widget') ? 'widget' : process.argv.includes('--minimized') ? 'min' : 'full';
   // Opened by Windows at start-up as a widget or minimized: the full window shows first so the start-up animation and sound play
   // like any other time, and it turns into the widget (or minimizes) when they finish.
@@ -53,11 +54,13 @@ else {
   const fromWidget = e => !!widget && e.sender === widget.webContents;
   const toPage = (ch, v) => { try { if (win) win.webContents.send(ch, v); } catch (e) {} };
 
+  // the icon on Wave's windows: the picture you chose in Settings → Computer app, or Wave's own
+  const iconNow = () => { try { return (appIcon && appIcon.image()) || path.join(WEB, 'icon-512.png'); } catch (e) { return path.join(WEB, 'icon-512.png'); } };
   function createWindow() {
     win = new BrowserWindow({
       width: 1180, height: 780, minWidth: 380, minHeight: 560, show: false,
       backgroundColor: '#01020a', title: 'Wave', autoHideMenuBar: true,
-      icon: path.join(WEB, 'icon-512.png'),
+      icon: iconNow(),
       webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false, additionalArguments: ['--wave-version=' + app.getVersion()] }
     });
     let shown = false;
@@ -74,6 +77,10 @@ else {
     win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('wave://app/')) { e.preventDefault(); if (/^https:\/\//.test(url)) shell.openExternal(url); } });
     win.webContents.on('did-finish-load', () => { if (widgetMode) toPage('wave:widget-mode', true); });   // after an update reload the page must know the widget is still up
     win.on('closed', () => { win = null; if (widget) { try { widget.destroy(); } catch (e) {} } });
+    // If the part of Wave that draws this window ever dies (out of memory, a graphics fault), the window would stay blank until Wave was closed. It is loaded again instead.
+    let goneAt = 0;
+    win.webContents.on('render-process-gone', (e, d) => { if (d && d.reason === 'clean-exit') return; const now = Date.now(); if (now - goneAt < 20000) return; goneAt = now;   // (once, not in a loop, if it keeps dying)
+      setTimeout(() => { try { if (win && !(win.isDestroyed && win.isDestroyed())) win.webContents.reload(); } catch (er) {} }, 700); });
     // full screen (Settings → Appearance, or F11): the page is told when the window goes in or out of it, so its switch stays right
     win.on('enter-full-screen', () => toPage('wave:fullscreen', true));
     win.on('leave-full-screen', () => { try { if (!widgetMode && !hiddenBy && win && win.isVisible() && !win.isMinimized()) { fullWanted = false; toPage('wave:fullscreen', false); } } catch (e) {} });   // (only a real "leave": a window that is being minimized or hidden keeps its full-screen wish)
@@ -116,7 +123,7 @@ else {
       const opts = readJSON('widget-opts.json') || {};
       widget = new BrowserWindow({
         ...widgetBounds(WIDGET.h), frame: false, transparent: true, resizable: false, maximizable: false, fullscreenable: false, show: false,
-        alwaysOnTop: opts.top !== false, skipTaskbar: false, title: 'Wave', backgroundColor: '#00000000', hasShadow: false, icon: path.join(WEB, 'icon-512.png'),
+        alwaysOnTop: opts.top !== false, skipTaskbar: false, title: 'Wave', backgroundColor: '#00000000', hasShadow: false, icon: iconNow(),
         webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false }
       });
       if (opts.top !== false) widget.setAlwaysOnTop(true, 'floating');
@@ -239,6 +246,8 @@ else {
     try { voice = new Voice({ dir: path.join(app.getPath('userData'), 'voice') }); } catch (e) { voice = null; }
     try { speech = new Speech({ dir: path.join(app.getPath('userData'), 'voices'), fetchImpl: (u, o) => net.fetch(u, o) }); } catch (e) { speech = null; }
     try { installer = new InstallerUpdate({ current: app.getVersion(), dir: path.join(app.getPath('userData'), 'app-updates'), platform: process.platform, arch: process.arch, appImage: process.env.APPIMAGE || '', fetchImpl: (u, o) => net.fetch(u, o) }); } catch (e) { installer = null; }
+    try { const ad = app.getPath('appData'); appIcon = new AppIcon({ dir: app.getPath('userData'), nativeImage, shell, platform: process.platform, exe: process.execPath,
+      links: process.platform === 'win32' ? [path.join(app.getPath('desktop'), 'Wave.lnk'), path.join(ad, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Wave.lnk'), path.join(ad, 'Microsoft', 'Internet Explorer', 'Quick Launch', 'User Pinned', 'TaskBar', 'Wave.lnk')] : [] }); } catch (e) { appIcon = null; }
     protocol.handle('wave', request => {
       let p = decodeURIComponent(new URL(request.url).pathname);
       if (p.startsWith('/__media/')) { const f = conv && conv.fileFor(p.slice(9)); return f ? net.fetch(pathToFileURL(f).toString()) : new Response('Not found', { status: 404 }); }   // a converted copy, on its way into Wave's storage
@@ -312,6 +321,10 @@ else {
       return ok;
     });
     ipcMain.handle('wave:app-restart', e => { if (fromMain(e)) { app.relaunch({ args: process.argv.slice(1).filter(a => a !== AUTOSTART_ARG) }); app.exit(0); } });
+    // your own app icon (api 13): the picture goes on the windows at once, and on Wave's shortcuts (Windows)
+    const iconApply = () => { const i = iconNow(); for (const w of [win, widget]) { try { if (w && !(w.isDestroyed && w.isDestroyed())) w.setIcon(i); } catch (er) {} } };
+    ipcMain.handle('wave:icon-get', () => appIcon ? appIcon.info() : { can: false, custom: false, url: '', shortcuts: false });
+    ipcMain.handle('wave:icon-set', (e, dataUrl) => { if (!fromMain(e) || !appIcon) return { ok: false, why: 'unavailable' }; const r = dataUrl ? appIcon.set(dataUrl) : appIcon.clear(); if (r.ok) iconApply(); return { ...r, ...appIcon.info() }; });
     ipcMain.handle('wave:autostart-get', () => autoStartGet());
     ipcMain.handle('wave:autostart-set', (e, on, as) => fromMain(e) ? autoStartSet(on, as) : autoStartGet());
     ipcMain.handle('wave:panic', (e, want) => fromMain(e) ? panic(want) : !!hiddenBy);
@@ -353,6 +366,7 @@ else {
     // for example after an update restart): wait until you're actually in, so the start-up animation and sound happen in front of you.
     await untilSignedIn();
     createWindow();
+    setTimeout(() => { try { if (appIcon) appIcon.sync(); } catch (e) {} }, 4000);   // (after an update of the app its shortcuts are new: your picture goes back on them)
     app.on('activate', () => { if (!win) createWindow(); });
     const told = r => { if (r && r.updated && win && updater.root() !== ROOT) win.webContents.send('wave:update', r.build); };
     if (early) early.then(told);
