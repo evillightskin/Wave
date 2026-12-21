@@ -1204,7 +1204,9 @@ html.th-rows .q-more{display:grid;width:44px;height:44px;color:var(--text);trans
 html.th-rows #qPanel.q-open .q-more{transform:rotate(180deg)}
 html.th-rows #qPanel:not(.q-open) #qList,html.th-rows #qPanel:not(.q-open) .q-foot{display:none}
 html.th-rows #qPanel.q-open #qList{margin-top:14px}
-html.th-rows #qPanel:not(.q-open) #addAllPl,html.th-rows #qPanel:not(.q-open) #selBtn{display:none}
+html.th-rows #qPanel:not(.q-open) #selBtn{display:none}
+@media (min-width:641px) and (max-width:1099px){html.th-rows #qPanel:not(.q-open) #addAllPl{display:none}}
+@media (min-width:641px) and (max-width:729px){html.th-rows #qPanel:not(.q-open) .q-ico{display:none}html.th-rows #qPanel:not(.q-open) .q-actions{gap:6px}html.th-rows #qPanel:not(.q-open) .q-actions .btn{padding:0 11px}}
 @media (max-width:1100px){html.th-rows .q-drop{display:none}}
 @media (min-width:1101px){html.th-rows #qPanel.q-empty #qList,html.th-rows #qPanel.q-empty .q-more{display:none}}   /* (an empty queue on a wide screen: the drop strip in its bar is the one place to drop — not a second box under it) */
 @media (max-width:640px){html.th-rows .q-ico{display:none}html.th-rows #qPanel .q-head{flex-wrap:wrap;row-gap:10px}html.th-rows #qPanel .q-head>div:not(.q-actions){border-right:0;padding-right:0;flex:1 1 100%;min-width:0}html.th-rows #qPanel .q-head .sub{max-width:none}html.th-rows #qPanel .q-actions{width:100%;flex-wrap:wrap}html.th-rows #qPanel .q-actions .btn{padding:0 14px;height:40px}html.th-rows #qPanel .q-head{position:relative}html.th-rows #qPanel .q-head>div:not(.q-actions){padding-right:46px}html.th-rows #qPanel .q-more{position:absolute;right:-6px;top:-6px;margin:0}}
@@ -1420,6 +1422,7 @@ html.th-phantom #qPanel .q-head h2{font-size:19px;font-weight:700}
   html.th-phantom #qPanel:not(.q-open) .q-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
   html.th-phantom #qPanel:not(.q-open) .q-actions .btn{height:40px;padding:0 6px;justify-content:center;border-radius:calc(9px*var(--rk));font-size:13.5px;gap:6px;min-width:0}
   html.th-phantom #qPanel:not(.q-open) .q-actions .q-more{position:absolute;right:-6px;top:-4px}
+  html.th-phantom #qPanel:not(.q-open) #addAllPl{grid-column:1/-1}
 }
 html.th-phantom #qPanel .q-actions .btn{background:var(--btn);color:var(--on-btn);border-color:transparent;font-weight:600}
 html.th-phantom #qPanel .q-actions .btn:hover{filter:brightness(.9);background:var(--btn)}
@@ -1769,6 +1772,8 @@ body.as-pill #toast{top:calc(var(--sat) + var(--topx,0px) + 76px)}
 .tb-list{display:grid;gap:6px;max-height:min(52vh,460px);overflow-y:auto;margin:2px 0 14px;scrollbar-width:none}.tb-list::-webkit-scrollbar{display:none}
 .tb-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--hover);min-width:0}.tb-ic{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--text) 8%,transparent);flex:none;overflow:hidden;color:var(--muted)}.tb-ic img{width:100%;height:100%;object-fit:cover}
 .tb-t{flex:1;min-width:0;display:grid}.tb-t b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb-t small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb-row .btn{flex:none}.tb-row .tb-del{padding:0 10px}.tb-none{color:var(--muted);text-align:center;padding:26px 0 30px;margin:0}
+.search.tb-find{flex:none;min-width:0;margin:0 0 10px}
+.search.tb-find[hidden]{display:none}
 .lk-min{display:inline-flex;align-items:center;gap:8px;flex:none;font-size:14px;color:var(--muted)}.lk-min .field{width:92px;height:42px;text-align:center}
 .sch-rows{display:grid;gap:8px;margin-bottom:10px}.sch-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}.sch-row.alm{grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end;margin-bottom:10px}.sch-row .field{width:100%;min-width:0;height:42px}.sch-now{margin:10px 0 0;font-size:13px;line-height:1.5}#almBox .sch-now{margin:0 0 12px}
 .tpick{display:inline-flex;align-items:center;gap:6px}.tpick select.field{width:76px;padding:0 4px 0 12px;font-variant-numeric:tabular-nums}.tpick select[data-tp=ap]{width:88px}.tpick i{font-style:normal;font-weight:800;color:var(--muted)}
@@ -2642,7 +2647,7 @@ window.WaveBoot = (() => {
               <button class="tlink" data-act="credits">Credits</button>
             </div>
             <button class="logout" data-act="logout">Log out</button>
-            <button class="tmic" data-act="assist" aria-label="Wave Assistant"><span data-ic="mic" data-s="20"></span></button>
+            <button class="tmic" data-act="assist" aria-label="Wave Assistant"><span data-ic="spark" data-s="20"></span></button>
             <button class="avatar" data-gopage="settings" aria-label="Your account"></button>
           </div>
         </div>
@@ -2690,7 +2695,7 @@ window.WaveBoot = (() => {
         <div class="set-list" id="setList"></div>
       </div>
     </main>
-    <div class="selbar glass" id="selBar" hidden><span id="selCount"></span><button class="linkbtn" id="selAll">Select all</button><span class="sp"></span><button class="btn sm primary" data-sel="artist" data-selneed><span data-ic="edit" data-s="15"></span>Change artist</button><button class="btn sm ghost" data-sel="pl" data-selneed><span data-ic="plus" data-s="15"></span>Add to playlist</button><button class="btn sm ghost" data-sel="done">Done</button></div>
+    <div class="selbar glass" id="selBar" hidden><span id="selCount"></span><button class="linkbtn" id="selAll">Select all</button><span class="sp"></span><button class="btn sm primary" data-sel="artist" data-selneed><span data-ic="edit" data-s="15"></span>Change artist</button><button class="btn sm ghost" data-sel="pl" data-selneed><span data-ic="plus" data-s="15"></span>Add to playlist</button><button class="btn sm ghost" data-sel="del" data-selneed><span data-ic="trash" data-s="15"></span>Delete</button><button class="btn sm ghost" data-sel="done">Done</button></div>
     <div class="pbar glass" id="pbar" hidden></div>
   </div>
 </section>
@@ -2908,6 +2913,7 @@ function idb(store, mode, fn){ return new Promise(r => { try {
 } catch (e) { r(FAIL); } }); }
 let warnedSave = 0;
 function warnSave(){ if (Date.now() - warnedSave > 8000) { warnedSave = Date.now(); toast("Couldn't save to this device — its storage may be full", 4000); } }
+const readable = async b => { try { await b.slice(0, 1).arrayBuffer(); return true; } catch (e) { return false; } };   // (a file that was moved, changed or deleted after it was picked can't be read any more)
 async function safeBlob(v){   // some browsers refuse to store File objects; retry as a plain Blob
   if (v && v.blob instanceof Blob) return { ...v, blob: new Blob([await v.blob.arrayBuffer()], { type: v.blob.type || v.type || '' }) };
   if (v instanceof Blob) return new Blob([await v.arrayBuffer()], { type: v.type });
@@ -2919,7 +2925,11 @@ const DB = {
   async put(s, v, k){
     if (!db) { memDB[s].set(k ?? v.id, v); return true; }
     let res = await idb(s, 'readwrite', o => k === undefined ? o.put(v) : o.put(v, k));
-    if (res === FAIL) { const v2 = await safeBlob(v); res = await idb(s, 'readwrite', o => k === undefined ? o.put(v2) : o.put(v2, k)); }
+    if (res === FAIL && s === 'media' && v && v.id && v.blob instanceof Blob && !(await readable(v.blob))) {   // the file this song or video was added from can't be read any more: Wave's own stored copy takes its place
+      const rec = await DB.get('media', v.id);
+      if (rec && rec.blob instanceof Blob && rec.blob.size) { v.blob = rec.blob; try { Own.drop(v.id); } catch (e) {} res = await idb(s, 'readwrite', o => o.put(v)); }
+    }
+    if (res === FAIL) { let v2 = null; try { v2 = await safeBlob(v); } catch (e) {} if (v2 != null) res = await idb(s, 'readwrite', o => k === undefined ? o.put(v2) : o.put(v2, k)); }
     if (res === FAIL) { warnSave(); return false; } return true;
   },
   async putMany(s, items){
@@ -2965,7 +2975,7 @@ const DEFAULTS = {
   playerBar: true, plLayout: 'grid', plGridSize: 'm', removeFromQueue: true, nowPlayingBanner: true, tabCinema: true, tabStudio: true, tabUsage: true, tabCommunity: true, anyFx: null, myTheme: '', ambOn: false, ambKind: 'theme', ambVol: 40, lockHold: true, font: 'system', bgOverNav: false,
   theme: 'og', lang: 'en',
   rpcOn: true, rpcArt: true, rpcPaused: true, rpcBtnDiscord: true, rpcBtnDownload: true,
-  notesShow: true, lyrOn: true, lyrHud: true, lyrOnline: true, autoCover: true, myThemes: [], lyrColor: '', lyrSize: 100, bigLyr: false, restClock: true, assistOn: true, assistTalk: false, assistWake: false, assistSure: 'normal', assistVoice: '', assistRate: 100, mono: false, navIcons: {},
+  notesShow: true, lyrOn: true, lyrHud: true, lyrOnline: true, autoCover: true, myThemes: [], lyrColor: '', lyrSize: 100, bigLyr: false, restClock: true, widgetPlace: 'free', assistOn: true, assistTalk: false, assistWake: false, assistSure: 'normal', assistVoice: '', assistRate: 100, mono: false, navIcons: {},
   notifyOff: {}, fallFx: 'theme', fallAmount: 100, fallSpeed: 100, fallSize: 100, fallColor: '', fallPic: null, notify: true, pb8d: true, pbFlow: true, pbSound: true, pbAB: true, grayCovers: false, looks: {},
   bootOn: true, bootStyle: 'hole', bootVideo: null, bootSound: null, bootVol: 80, myFont: null, tabNames: {},
   cursor: null, cursorSize: 32, cursorPoint: 'tip', cursorFx: 'none', cursorFxColor: '#5ee7ff', cursorFxPic: null, cursorFxSize: 26,
@@ -3013,6 +3023,7 @@ function loadSettings(){
   if (st.fallFx === 'petals') st.fallFx = 'theme';   // (petals were taken out)
   if (!st.lyr49) { st.lyrOnline = true; st.lyr49 = true; }   // build 49: looking lyrics up online is on unless you switch it off (it was off before)
   st.assistTalk = false;   // build 51: Wave does what you ask and shows a short line — it no longer speaks
+  st.assistWake = false;   // build 63: Wave Assistant takes typed commands only — nothing listens any more
   if (!st.as51) { st.assistOn = true; st.as51 = true; }   // …and the assistant is switched on once for everyone   // build 48: Talk back is switched on once for everyone (it had been left off on some computers); turn it off again in Settings → Wave Assistant if you like
   if (!st.cin50) { st.tabCinema = false; st.cin50 = true; if (st.looks && st.looks.obsidian) st.looks.obsidian.grayCovers = false; if (st.theme === 'obsidian') st.grayCovers = false; }   // build 50: Studio takes Cinema's place (Cinema: Settings → Appearance); Obsidian shows covers in colour
   if (!st.comm46) { st.tabCommunity = false; st.comm46 = st.comm39 = true; }   // build 46: the Community tab is off until you switch it on (Settings → Appearance), on phones and computers alike   // (the Community tab is on for everyone from build 39; it can still be hidden in Settings)   // (the Ambient theme was taken out again)
@@ -3616,7 +3627,7 @@ const Player = (() => {
   const songVol = () => 1;   // (build 57: a song's own volume was taken out — every song plays at your volume)
   const vol01 = () => S.pmute ? 0 : (PHONE_VOLUME ? 1 : st().volume / 100) * (P.duckBy || 1) * songVol();
   function duck(on){ const v = on ? .22 : 1; if ((P.duckBy || 1) === v) return; P.duckBy = v;
-    if (P.master && P.ctx) { try { const a = vol01(), to = a <= 1 ? a * a : 2 * a - 1, g = P.master.gain, t = P.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(to, t + (on ? .14 : .5)); boost(a > 1.001); return; } catch (e) {} }   // (a glide, not a jump: a jump is heard as a click)
+    if (P.master && P.ctx) { try { const a = vol01(), to = a <= 1 ? a * a : 2 * a - 1, g = P.master.gain, t = P.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); P.glideEnd = t + (on ? .14 : .5); g.linearRampToValueAtTime(to, P.glideEnd); boost(a > 1.001); return; } catch (e) {} }   // (a glide, not a jump: a jump is heard as a click)
     try { applyAudio(); } catch (e) {} }   // (while Wave Assistant listens, so it hears you and not the song)
   // up to 200% when the sound engine is on (it can make the sound louder than the file); otherwise 100%
   const volMax = () => PHONE_VOLUME ? 100 : (!isIOS && st().fxEngine && !P.failed && !!(window.AudioContext || window.webkitAudioContext)) ? 200 : 100;
@@ -3626,7 +3637,11 @@ const Player = (() => {
     const s = st(), v = vol01();
     if (P.master) {
       setMono(!!s.mono);
-      P.master.gain.value = v <= 1 ? v * v : 2 * v - 1; boost(v > 1.001);   // (past 100% it keeps getting louder at the same rate)
+      { const g = P.master.gain, to = v <= 1 ? v * v : 2 * v - 1, t = P.ctx.currentTime;   // (past 100% it keeps getting louder at the same rate)
+        try { g.cancelScheduledValues(t); } catch (e) {}
+        if (P.glideEnd && t < P.glideEnd - .02) { g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(to, P.glideEnd); }   // (a glide is still on its way — it lands on the volume that is wanted NOW. Until build 62 it finished on the old volume: "mute" right after it left the music audible while the slider said 0)
+        else g.value = to; }
+      boost(v > 1.001);
       P.eq[0].gain.value = s.eqBass; P.eq[1].gain.value = s.eqMid; P.eq[2].gain.value = s.eqTreble;
       const fx = fxFor(), w = fx.reverb / 100;
       if (P.conv.buffer !== impulse(fx.room)) P.conv.buffer = impulse(fx.room);
@@ -3880,12 +3895,22 @@ const Player = (() => {
     e.addEventListener('error', () => {
       if (k !== P.active || !e.getAttribute('src')) return;
       const m = cur(); if (!m) return;
-      if (P.errTry !== m.id) { P.errTry = m.id; load(P.intent === 'play', false, P.pendingSeek ?? P.pos ?? 0, true); return; }   // first try the same song once more
-      if (P.intent !== 'play') return;
-      if (++P.skips >= Math.min(4, P.order.length)) { setIntent('pause'); toast("These files can't be played on this device", 3500); refresh(); return; }
-      toast("This device can't play that file — skipping"); next(true);
+      if (mend(m, () => load(P.intent === 'play', false, P.pendingSeek ?? P.pos ?? 0, true))) return;   // first aid, then the same song once more
+      cantPlay();
     });
   });
+  // A song would not load. First aid, in this order: Wave's own stored copy of the file (the file it was added from may have been moved, changed
+  // or deleted since); then, for a file Wave gave a seek table, the file as it was before. Only when that does not help is the song skipped.
+  function mend(m, again){
+    if (P.errTry !== m.id) { P.errTry = m.id; P.errStep = 1; Own.adopt(m).then(() => { if (cur() === m) again(); }); return true; }
+    if (P.errStep === 1 && m.sk === 2) { P.errStep = 2; Mp3Fix.undo(m).then(ok => { if (cur() !== m) return; if (ok) again(); else cantPlay(); }); return true; }
+    return false;
+  }
+  function cantPlay(){
+    if (P.intent !== 'play') return;
+    if (++P.skips >= Math.min(4, P.order.length)) { setIntent('pause'); toast("These files can't be played on this device", 3500); refresh(); return; }
+    toast("This device can't play that file — skipping"); next(true);
+  }
   function onEnded(e){
     if (P.sleep?.end === 'song') return finishSleep();
     if (abOn()) { const A = P.ab.a; try { e.currentTime = A; } catch (er) {} P.lastT = P.pos = A; P.want = null; if (SIMPLE) P.progT = -1; setIntent('play'); go(e); return; }
@@ -4130,10 +4155,8 @@ const Player = (() => {
       if (P.holdOn) { sHoldStop('the silent clip failed'); return; }
       if (!e.getAttribute('src')) return;
       const m = cur(); if (!m) return;
-      if (P.errTry !== m.id) { P.errTry = m.id; sLoad(P.intent === 'play', P.want ?? P.pos ?? 0, true); return; }   // first try the same song once more
-      if (P.intent !== 'play') return;
-      if (++P.skips >= Math.min(4, P.order.length)) { setIntent('pause'); toast("These files can't be played on this device", 3500); refresh(); return; }
-      toast("This device can't play that file — skipping"); next(true);
+      if (mend(m, () => sLoad(P.intent === 'play', P.want ?? P.pos ?? 0, true))) return;   // first aid, then the same song once more
+      cantPlay();
     });
   }
   // iPhone heartbeat: keeps the screen truthful and notices a song end that the phone never reported. It does not restart anything by itself.
@@ -4577,7 +4600,7 @@ const Player = (() => {
   return { get sleeping(){ return !!P.sleep; }, peekNext, start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop, remote, androidState, setSleep, duck, get ducked(){ return (P.duckBy || 1) < 1; }, barOn, songVol, get monoOn(){ return !!P.isMono; }, get monoNode(){ return P.mono || null; },
     upNext(){ if (!P.order.length || P.i < 0) return null; const k = P.i < P.order.length - 1 ? P.i + 1 : 0; return P.order.length > 1 || st().repeat === 'all' ? mediaById(P.order[k]) : null; }, get sleepLeft(){ return !P.sleep ? 0 : P.sleep.end === 'song' ? -1 : Math.max(0, P.sleep.end - Date.now()); }, abPress, abSet, abClear(){ P.ab = null; paintAB(); }, get ab(){ return abOf() ? { ...P.ab } : null; },
     pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, is8D: () => !!P.is8d, soundState: () => ({ rate: els[P.active].playbackRate, keep: els[P.active].preservesPitch, shifting: !!P.shifting, ratio: P.shift ? P.shift.parameters.get('ratio').value : 1, reverb: P.wet ? Math.round(P.wet.gain.value / 1.1 * 100) : 0 }), audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, boosted: !!P.boosted, sleepFading: !!(P.sleep && P.sleep.fading), sleepGain: P.sleepGain ? +P.sleepGain.gain.value.toFixed(3) : null }), eqState: () => (P.eq ? P.eq.map(f => +f.gain.value.toFixed(2)) : null), xfading: () => !!P.xfading, toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
-    get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, get latency(){ try { const c = P.ctx; return c && c.state === 'running' ? Math.min(.4, (c.outputLatency || 0) + (c.baseLatency || 0)) : 0; } catch (e) { return 0; } }, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
+    get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, uses: u => els.some(e => e.getAttribute('src') === u), get latency(){ try { const c = P.ctx; return c && c.state === 'running' ? Math.min(.4, (c.outputLatency || 0) + (c.baseLatency || 0)) : 0; } catch (e) { return 0; } }, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
     syncSet(ids){   // the setlist was reordered or changed while it is playing
       if (P.src?.type !== 'setlist' || !P.order.length) return; const c = P.order[P.i], was = P.i;
       const next = ids.filter(id => mediaById(id)); if (!next.includes(c)) next.splice(Math.min(was, next.length), 0, c);   // the song that is on stays on
@@ -4774,7 +4797,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version ("Release 1.0") until the owner says otherwise. BUILD is never shown anywhere: it only tells Wave whether a newer upload is out. */
-const APP_VERSION = 1, BUILD = 62;
+const APP_VERSION = 1, BUILD = 63;
 const PC_VERSION = '1.0';   // what Wave calls the computer app. It stays 1.0 until it is deliberately changed here (the number the updater compares is separate and never shown)
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
@@ -4952,7 +4975,7 @@ const FEATURES = [
   'Use Wave as a guest, without an account — make one any time for friends and profiles',
   'Wave for Android phones and tablets (download the APK on the website)',
   'Wave in 20 languages (Settings → Appearance → Language)',
-  'Wave Assistant: say or type “play my most listened song”, “next”, “volume 50”, “resting mode”… (the mic at the top, or press A). “Hey Wave” only acts when it clearly hears those words first, and you can choose its voice',
+  'Wave Assistant: type “play my most listened song”, “next”, “volume 50”, “resting mode”… (its button at the top, or press A)',
   'Resting mode: a black screen with the time and how long you’ve been resting, while your music plays (press Z)',
   'Lyrics: a song’s words with the line being sung lit up — from the song file, pasted, imported, or looked up if you switch that on (press L); they stay on the cleared screen too',
   'Song notes: leave a note at any moment of a song — it pops up when the song gets there (press N)',
@@ -5123,6 +5146,27 @@ const plById = id => S.playlists.find(p => p.id === id);
 const queue = () => S.media.filter(m => m.inQueue !== false).sort((a, b) => a.order - b.order);
 const urls = new Map();
 function mediaURL(m){ if (m.url) return m.url; if (!urls.has(m.id)) urls.set(m.id, URL.createObjectURL(m.blob)); return urls.get(m.id); }
+/* ----- Wave's own copy -----
+   A song you have just added is first held as the file it came from (your Downloads, the auto-import folder, a USB stick, a phone's file picker).
+   If that file is moved, renamed, changed or deleted afterwards — or the phone takes its permission back — it can't be read any more, although Wave
+   has stored its own copy: the song "can't be played" until Wave is restarted, and nothing about it can be saved. So as soon as the copy is stored,
+   Wave lets go of the outside file and uses its own copy. The same step is the first aid when a song will not load. */
+const Own = (() => {
+  const later = [];   // addresses that were still loaded in the player when their song changed files: freed once nothing uses them
+  const using = u => { try { return Player.uses(u); } catch (e) { return false; } };
+  function tidy(){ for (let i = later.length - 1; i >= 0; i--) if (!using(later[i])) { try { URL.revokeObjectURL(later[i]); } catch (e) {} later.splice(i, 1); } }
+  function drop(id){ const u = urls.get(id); if (u) { urls.delete(id); later.push(u); } tidy(); }
+  async function adopt(m){
+    try {
+      if (!db || DEMO || !m || !m.id) return false;
+      const rec = await DB.get('media', m.id);
+      if (!rec || !(rec.blob instanceof Blob) || !rec.blob.size) return false;
+      if (mediaById(m.id) !== m) return false;
+      m.blob = rec.blob; if (!m.size) m.size = rec.blob.size; drop(m.id); return true;
+    } catch (e) { return false; }
+  }
+  return { adopt, drop, tidy, get waiting(){ return later.length; } };
+})();
 /* Video files (MP4, MOV, M4V) carry a picture track next to the sound. An iPhone treats those as video: it reads the whole picture too,
    which is slow from storage and is exactly what gets stalled or paused when the app is in the background.
    Wave finds the picture track(s) and labels them as unused space in the copy it hands to the player (4 bytes each; your file is not changed),
@@ -5183,7 +5227,14 @@ async function scanVideo(){
   vtBusy = false;
   if (S.media.some(m => m.vt === undefined)) scanVideo();
 }
-function plIconURL(p){ const k = 'pl:' + p.id + ':' + p.updated; if (!urls.has(k)) urls.set(k, URL.createObjectURL(p.icon)); return urls.get(k); }
+// One address per playlist picture, for as long as it is that picture. (Until build 62 every save of the playlist — each song taken out — made a new
+// address, so the picture was loaded again: it blinked, and a moving one started over.)
+const plIconSeen = new Map();
+function plIconURL(p){
+  const had = plIconSeen.get(p.id); if (had && had[0] === p.icon) return had[1];
+  if (had) { const old = had[1]; setTimeout(() => { try { URL.revokeObjectURL(old); } catch (e) {} }, 8000); }
+  const u = URL.createObjectURL(p.icon); plIconSeen.set(p.id, [p.icon, u]); return u;
+}
 function parseName(n){
   const base = n.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
   const parts = base.split(/\s+[-–—]\s+/);
@@ -5242,25 +5293,37 @@ const Trash = (() => {
   async function empty(){ for (const m of box().media.slice()) await wipeSong(m); for (const p of box().pls.slice()) await wipePl(p); }
   function after(){ try { renderQueue(); renderPlaylistsPage(); Player.markPlaying(); } catch (e) {} try { if ($('#trashBtn')) rerenderKeepScroll(); } catch (e) {} }
   const when = x => { const n = left(x); return n === 1 ? 'removed for good tomorrow' : `${n} days left`; };
-  function listHTML(){
-    const b = box(), items = [...b.pls.map(p => ({ p, t: p.trashed || 0 })), ...b.media.map(m => ({ m, t: m.trashed || 0 }))].sort((x, y) => y.t - x.t);
-    if (!items.length) return `<p class="tb-none">The trash is empty.</p>`;
+  function listHTML(q){
+    const b = box(), all = [...b.pls.map(p => ({ p, t: p.trashed || 0 })), ...b.media.map(m => ({ m, t: m.trashed || 0 }))].sort((x, y) => y.t - x.t);
+    if (!all.length) return `<p class="tb-none">The trash is empty.</p>`;
+    const f = String(q || '').trim().toLowerCase(), items = f ? all.filter(it => (it.p ? it.p.name : it.m.title + ' ' + (it.m.artist || '')).toLowerCase().includes(f)) : all;
+    if (!items.length) return `<p class="tb-none">Nothing in the trash matches “${esc(String(q).trim())}”.</p>`;
     return `<div class="tb-list">${items.map(it => it.p
       ? `<div class="tb-row" data-tb-pl="${it.p.id}"><span class="tb-ic">${ic('list', 18)}</span><span class="tb-t"><b>${esc(it.p.name)}</b><small>Playlist · ${plural(it.p.songs.length, 'song')} · ${when(it.p)}</small></span><button class="btn sm ghost" data-tb="restore">Restore</button><button class="btn sm ghost tb-del" data-tb="delete" aria-label="Delete “${esc(it.p.name)}” for good">${ic('trash', 15)}</button></div>`
       : `<div class="tb-row" data-tb-song="${it.m.id}"><span class="tb-ic">${it.m.icon ? `<img src="${it.m.icon}" alt="">` : ic('music', 18)}</span><span class="tb-t"><b>${esc(it.m.title)}</b><small>${esc(it.m.artist || '')}${it.m.artist ? ' · ' : ''}${when(it.m)}</small></span><button class="btn sm ghost" data-tb="restore">Restore</button><button class="btn sm ghost tb-del" data-tb="delete" aria-label="Delete “${esc(it.m.title)}” for good">${ic('trash', 15)}</button></div>`).join('')}</div>`;
   }
-  function open(){
-    openModal(`<h3>Trash</h3><p class="sub" id="tbSub"></p><div id="tbBody"></div><div class="m-row"><button class="btn ghost" id="tbEmpty">${ic('trash', 15)}Empty the trash</button><button class="btn primary" data-m="close">Done</button></div>`);
-    const paint = () => { const n = count(); $('#tbSub').textContent = `Songs and playlists you delete wait here for ${DAYS} days, then they are removed for good.` + (n ? ` They use ${fmtBytes(size())} on this device until then.` : ''); $('#tbBody').innerHTML = listHTML(); $('#tbEmpty').hidden = !n; };
-    paint();
+  // (keep: what you had typed in the search and how far the list was scrolled — so the trash comes back exactly where you were after a question)
+  function open(keep){
+    const k = keep && typeof keep.top === 'number' ? keep : null;
+    openModal(`<h3>Trash</h3><p class="sub" id="tbSub"></p><label class="search tb-find" id="tbFindBox" hidden>${ic('search', 16)}<input id="tbFind" placeholder="Search the trash" autocomplete="off" spellcheck="false" maxlength="80"></label><div id="tbBody"></div><div class="m-row"><button class="btn ghost" id="tbEmpty">${ic('trash', 15)}Empty the trash</button><button class="btn primary" data-m="close">Done</button></div>`);
+    if (k) { const c = $('#modal .m-card'); if (c) c.style.animation = 'none'; }   // (back from a question: the box does not slide in again)
+    const find = $('#tbFind'); find.value = k ? k.q || '' : '';
+    const paint = top => { const n = count(), was = $('#tbBody .tb-list'), at = top != null ? top : was ? was.scrollTop : 0;
+      $('#tbSub').textContent = `Songs and playlists you delete wait here for ${DAYS} days, then they are removed for good.` + (n ? ` They use ${fmtBytes(size())} on this device until then.` : '');
+      $('#tbFindBox').hidden = !n; $('#tbBody').innerHTML = listHTML(find.value); $('#tbEmpty').hidden = !n;
+      const l = $('#tbBody .tb-list'); if (l) l.scrollTop = at; };   // (the list stays where you were)
+    const here = () => ({ q: find.value, top: ($('#tbBody .tb-list') || {}).scrollTop || 0 });
+    paint(k ? k.top : 0);
+    find.oninput = () => paint(0);
     $('#tbBody').onclick = async e => {
       const b = e.target.closest('[data-tb]'); if (!b) return; const row = b.closest('.tb-row'), pid = row.dataset.tbPl, sid = row.dataset.tbSong;
       if (b.dataset.tb === 'restore') { b.disabled = true; if (pid) { await restorePl(pid); toast('Playlist restored'); } else { const r = await restoreSong(sid); toast(typeof r === 'string' ? `Restored to “${r}”` : 'Restored to your queue'); } if ($('#tbBody')) paint(); return; }
       const p = pid && box().pls.find(x => x.id === pid), m = sid && box().media.find(x => x.id === sid), nm = p ? p.name : m ? m.title : ''; if (!p && !m) return;
-      if (!await confirmBox(`Delete “${nm}” for good?`, p ? 'The playlist is removed from this device now. This can’t be undone. Its songs that are in the trash stay there.' : 'The song is removed from this device now. This can’t be undone.', 'Delete for good', true)) return open();
-      if (p) await wipePl(p); else await wipeSong(m); after(); open();
+      const at = here();
+      if (!await confirmBox(`Delete “${nm}” for good?`, p ? 'The playlist is removed from this device now. This can’t be undone. Its songs that are in the trash stay there.' : 'The song is removed from this device now. This can’t be undone.', 'Delete for good', true)) return open(at);
+      if (p) await wipePl(p); else await wipeSong(m); after(); open(at);
     };
-    $('#tbEmpty').onclick = async () => { const n = count(); if (!n) return; if (!await confirmBox('Empty the trash?', `${plural(n, 'thing')} in it ${n === 1 ? 'is' : 'are'} removed from this device now. This can’t be undone.`, 'Empty the trash', true)) return open(); await empty(); after(); toast('The trash is empty'); open(); };
+    $('#tbEmpty').onclick = async () => { const n = count(); if (!n) return; const at = here(); if (!await confirmBox('Empty the trash?', `${plural(n, 'thing')} in it ${n === 1 ? 'is' : 'are'} removed from this device now. This can’t be undone.`, 'Empty the trash', true)) return open(at); await empty(); after(); toast('The trash is empty'); open(); };
   }
   return { DAYS, song, playlist, restoreSong, restorePl, purge, empty, open, count, left, size, get media(){ return box().media; }, get pls(){ return box().pls; } };
 })();
@@ -5527,31 +5590,58 @@ const Mp3Fix = (() => {
     } catch (e) {}
     return null;
   }
-  // one song, looked at once (m.sk: 1 = fine as it is, 2 = it got its table). Never the song that is loaded in the player right now.
+  // Which songs have been looked at and are fine as they are: one small note per profile. (Build 62 saved every song again just to remember this —
+  // the whole library was rewritten once. A song's file is only saved again when it really got its table.)
+  let seen = null, seenFor = '', seenT = 0, full = false;
+  async function notes(){ if (seenFor !== S.user || !seen) { const u = S.user; let v = null; try { v = await DB.get('kv', 'sk.' + u); } catch (e) {} seen = v && typeof v === 'object' ? v : {}; seenFor = u; } return seen; }
+  function fine(m){ m.sk = 1; if (!seen || seenFor !== S.user) return; seen[m.id] = 1; clearTimeout(seenT); const u = S.user, v = seen; seenT = setTimeout(() => { try { DB.put('kv', v, 'sk.' + u); } catch (e) {} }, 1500); }
+  // one song, looked at once (m.sk: 1 = fine as it is, 2 = it got its table, 3 = the table was taken out again). Never the song that is loaded in the player right now.
   async function one(m, force){
     try {
-      if (!m || !m.blob || m.sk || DEMO || m.kind === 'video') return false;
+      if (!m || !m.blob || m.sk || DEMO || m.kind === 'video' || (full && !force)) return false;
       if (!(m.ext === 'mp3' || /mpeg|mp3/i.test(m.type || m.blob.type || ''))) return false;
       if (!force) { const c = Player.cur(); if (c && c.id === m.id) return false; }
-      if (await hasTable(m.blob) !== 'no') { m.sk = 1; await DB.put('media', m); return false; }   // (most files: two small reads and done — the whole file is read only when the table really is missing)
+      const N = await notes(); if (N[m.id]) { m.sk = 1; return false; }
+      if (!(await readable(m.blob))) return false;   // (can't be read right now: it is looked at another time)
+      if (await hasTable(m.blob) !== 'no') { fine(m); return false; }   // (most files: two small reads and done — the whole file is read only when the table really is missing)
       const u = new Uint8Array(await m.blob.arrayBuffer()), r = fixBytes(u);
       if (!S.media.includes(m)) return false;   // (deleted meanwhile, or another account by now)
-      if (r) { const old = m.duration || 0; m.blob = new Blob([r.bytes], { type: m.blob.type || m.type || 'audio/mpeg' }); m.size = m.blob.size; if (r.dur > 1) m.duration = r.dur;
-        if (Math.abs(old - r.dur) > 2 && m.lyrMiss) { delete m.lyrMiss; delete m.lyrMissV; }   // (its length was a guess: with the real one the words may be found)
-        m.sk = 2; if (urls.has(m.id)) urls.delete(m.id); }   // (the next time it is loaded it gets the new file; an address still in use is left alone)
-      else m.sk = 1;
-      await DB.put('media', m); return !!r;
+      if (!r) { fine(m); return false; }
+      const was = m.blob, old = m.duration || 0, hadMiss = [m.lyrMiss, m.lyrMissV];
+      m.blob = new Blob([r.bytes], { type: was.type || m.type || 'audio/mpeg' }); m.size = m.blob.size; if (r.dur > 1) m.duration = r.dur;
+      if (Math.abs(old - r.dur) > 2 && m.lyrMiss) { delete m.lyrMiss; delete m.lyrMissV; }   // (its length was a guess: with the real one the words may be found)
+      m.sk = 2;
+      if (!(await DB.put('media', m))) { m.blob = was; m.size = was.size; m.duration = old; delete m.sk; if (hadMiss[0]) { m.lyrMiss = hadMiss[0]; m.lyrMissV = hadMiss[1]; } full = true; return false; }   // (it couldn't be stored: the song stays exactly as it was, and nothing more is tried until Wave is opened again)
+      Own.drop(m.id); await Own.adopt(m);   // (the next time it is loaded it gets the new file — Wave's stored copy of it, so the repaired bytes need not stay in memory; an address still in use is left alone)
+      return true;
+    } catch (e) { return false; }
+  }
+  // The way back, for a song that will not load after it got its table: the table frame is taken out again, which gives back the file exactly as it was.
+  async function undo(m){
+    try {
+      if (!m || m.sk !== 2 || !(m.blob instanceof Blob) || mediaById(m.id) !== m) return false;
+      const u = new Uint8Array(await m.blob.arrayBuffer()), s = scan(u); if (!s || !s.table || s.pos.length < 3) return false;
+      const x = s.first + 4 + s.side; if (String.fromCharCode(u[x], u[x + 1], u[x + 2], u[x + 3]) !== 'Xing') return false;
+      const len = s.pos[1] - s.first, out = new Uint8Array(u.length - len); out.set(u.subarray(0, s.first), 0); out.set(u.subarray(s.first + len), s.first);
+      const s2 = scan(out); if (!s2 || s2.table || s2.pos.length !== s.pos.length - 1) return false;
+      if (mediaById(m.id) !== m) return false;
+      const was = m.blob; m.blob = new Blob([out], { type: was.type || m.type || 'audio/mpeg' }); m.size = m.blob.size; m.sk = 3;
+      if (!(await DB.put('media', m))) { m.blob = was; m.size = was.size; m.sk = 2; return false; }
+      Own.drop(m.id); await Own.adopt(m); return true;
     } catch (e) { return false; }
   }
   // the whole library, quietly, one song at a time
   let sweeping = false, fixed = 0;
   async function sweep(){
-    if (sweeping || DEMO || !S.user) return 0; sweeping = true; let n = 0;
-    try { const user = S.user; for (const m of S.media.slice()) { if (S.user !== user) break; if (m.sk || !m.blob || m.kind === 'video') continue; if (await one(m)) n++; await new Promise(r => setTimeout(r, 90)); } } catch (e) {}
+    if (sweeping || DEMO || !S.user || full) return 0; sweeping = true; let n = 0;
+    try { const user = S.user, N = await notes(); let whole = true;
+      for (const m of S.media.slice()) { if (S.user !== user || full) { whole = false; break; } if (m.sk || !m.blob || m.kind === 'video') continue; if (N[m.id]) { m.sk = 1; continue; } if (await one(m)) n++; await new Promise(r => setTimeout(r, 90)); }
+      if (whole && S.user === user && seenFor === user) { const ids = new Set(S.media.map(m => m.id)); let cut = 0; for (const k in N) if (!ids.has(k)) { delete N[k]; cut++; } if (cut) { try { DB.put('kv', N, 'sk.' + user); } catch (e) {} } }   // (notes about songs that are gone)
+    } catch (e) {}
     sweeping = false; fixed += n; return n;
   }
   setInterval(() => { try { if (S.user && !document.hidden) sweep(); } catch (e) {} }, 600000);
-  return { head, scan, needs, withTable, fixBytes, hasTable, one, sweep, get fixed(){ return fixed; } };
+  return { head, scan, needs, withTable, fixBytes, hasTable, one, undo, sweep, notes, get fixed(){ return fixed; } };
 })();
 
 /* ---------- queue ---------- */
@@ -5571,8 +5661,9 @@ async function addFiles(fileList){
   S.media.push(...added); renderQueue();
   toast(`Added ${plural(files.length, 'file')} to your queue${skipped ? ` (skipped ${skipped} non-media)` : ''}`);
   await DB.putMany('media', added); scanVideo();
+  for (const it of added) await Own.adopt(it);   // (stored: from here on Wave uses its own copy, not the file each song was added from)
   let i = 0;
-  const worker = async () => { while (i < added.length) { const it = added[i++]; try { await Mp3Fix.one(it, true); } catch (e) {} it.duration = await getDuration(it.blob); DB.put('media', it); $$(`.song[data-mid="${it.id}"] .dur`).forEach(d => d.textContent = fmtDur(it.duration)); updateQueueTotals(); } };
+  const worker = async () => { while (i < added.length) { const it = added[i++]; try { await Mp3Fix.one(it, true); } catch (e) {} it.duration = await getDuration(it.blob); if (mediaById(it.id) === it) await DB.put('media', it); $$(`.song[data-mid="${it.id}"] .dur`).forEach(d => d.textContent = fmtDur(it.duration)); updateQueueTotals(); } };
   await Promise.all([worker(), worker(), worker()]);
   if (S.settings.autoCover !== false) { try { const n = await Cover.fill(added.filter(m => mediaById(m.id))); if (n) { renderQueue(); try { Player.render(true); } catch (e) {} } } catch (e) {} }   // (the picture that came inside the file)
 }
@@ -5590,7 +5681,9 @@ function renderQueue(){
 }
 async function removeFromQueue(ids, silent){
   try { if (Preview.on && ids.includes(Preview.id)) Preview.stop(true); } catch (e) {}   // (the song you are hearing a preview of leaves the queue: it stops)
-  for (const id of ids) { const m = mediaById(id); if (!m) continue; m.inQueue = false; await DB.put('media', m); }
+  const stay = [];   // (songs a playlist still has: only their "in the queue" mark is saved. The others are saved once, on their way to the trash)
+  for (const id of ids) { const m = mediaById(id); if (!m) continue; m.inQueue = false; if (S.playlists.some(p => p.songs.includes(id))) stay.push(m); }
+  if (stay.length) await DB.putMany('media', stay);
   await cleanup(ids, { queue: true }); renderQueue(); Player.markPlaying();
   if (!silent) toast(ids.length === 1 ? 'Removed from queue' : `Removed ${plural(ids.length, 'song')} from queue`);
 }
@@ -5637,8 +5730,19 @@ $('#selBar').addEventListener('click', e => {
   if (b.dataset.sel === 'done') return Sel.stop();
   const ids = [...Sel.ids].filter(id => mediaById(id)); if (!ids.length) return;
   if (b.dataset.sel === 'pl') { choosePlaylist(ids, Sel.box === '#qList'); return; }
+  if (b.dataset.sel === 'del') { bulkDelete(ids, Sel.box === '#qList'); return; }
   bulkArtist(ids);
 });
+// several songs at once: out of the queue, or out of the playlist that is open. (A song that is nowhere else afterwards waits in the trash, like one removed with its ✕.)
+async function bulkDelete(ids, inQueue){
+  const p = inQueue ? null : (S.openPl && plById(S.openPl)); if (!inQueue && !p) return;
+  const n = ids.length;
+  if (!await confirmBox(inQueue ? `Delete ${plural(n, 'song')} from your queue?` : `Delete ${plural(n, 'song')} from “${p.name}”?`,
+    (inQueue ? 'Songs that are also in a playlist stay in that playlist.' : 'Songs that are also in your queue or in another playlist stay there.') + ` The others go to the trash, where they wait ${Trash.DAYS} days.`, `Delete ${n}`, true)) return;
+  Sel.stop(); if (n > 15) toast('Deleting…', 60000);
+  if (inQueue) { await removeFromQueue(ids, true); toast(`Deleted ${plural(n, 'song')} from your queue`); }
+  else { const k = await removeManyFromPlaylist(p.id, ids); renderPlaylistsPage(); toast(`Deleted ${plural(k, 'song')} from ${p.name}`); }
+}
 function bulkArtist(ids){
   const songs = ids.map(mediaById).filter(Boolean), same = songs.every(m => m.artist === songs[0].artist) ? songs[0].artist : '';
   openModal(`<h3>Change artist</h3><p class="sub">For ${plural(songs.length, 'song')}. Handy when a whole album came in with the wrong name.</p>
@@ -5704,7 +5808,21 @@ async function removeFromPlaylist(plId, id){
   const p = plById(plId); if (!p) return;
   p.songs = p.songs.filter(x => x !== id); await savePl(p);
   if (Player.src?.id === plId) { if (Player.cur()?.id === id) Player.stop(); else Player.removeIds([id]); }
-  await cleanup([id], { pl: plId }); renderPlaylistsPage(); toast('Removed from playlist');
+  await cleanup([id], { pl: plId }); if (!plTouch(p)) renderPlaylistsPage(); toast('Removed from playlist');
+}
+async function removeManyFromPlaylist(plId, ids){
+  const p = plById(plId); if (!p) return 0; const gone = new Set(ids), had = p.songs.length;
+  p.songs = p.songs.filter(x => !gone.has(x)); await savePl(p);
+  if (Player.src?.id === plId) { const c = Player.cur(); if (c && gone.has(c.id)) Player.stop(); else Player.removeIds(ids); }
+  await cleanup(ids, { pl: plId }); return had - p.songs.length;
+}
+// The open playlist lost a song: only its song count and its list are drawn again. The page itself — and with it the playlist's picture — is left
+// as it is, so nothing blinks when you take out one song after another.
+function plTouch(p){
+  const page = $('#page-playlists'); if (!page || !p || S.openPl !== p.id || S.setView || !$('#plSongs')) return false;
+  const sub = page.querySelector('.pl-hero .info .sub'), songs = p.songs.map(mediaById).filter(Boolean); if (!sub || !songs.length) return false;   // (the last song went: the page changes to its empty look)
+  const total = songs.reduce((a, m) => a + (m.duration || 0), 0); sub.textContent = `${plural(songs.length, 'song')}${total ? ' · ' + fmtLong(total) : ''}`;
+  paintSongList(p); renderGHome(); try { Player.render(true); } catch (e) {} return true;
 }
 function choosePlaylist(ids, fromQueue){
   const pls = sortedPls().filter(p => p.id !== S.openPl || fromQueue);
@@ -6715,6 +6833,8 @@ const UI = [
     { t: 'sub', l: 'Widget', when: () => !!DESK2 },
     { ...T('widgetTop', 'Keep the widget on top of other windows'), when: () => !!DESK2 },
     { ...R('widgetAlpha', 'Widget background', 35, 100, '%', 'Lower lets your desktop show through'), when: () => !!DESK2 },
+    { k: 'widgetPlace', t: 'seg', l: 'Where the widget sits', s: 'Top middle puts it in the middle of the very top of your screen, every time it opens', opts: [['free', 'Where I put it'], ['top', 'Top middle']], when: () => !!DESK2 && DESK2.api >= 12 },
+    { t: 'info', l: 'A new place for the widget — the top middle of your screen — comes with the newest computer app: Settings → About → Check for updates.', when: () => !!DESK2 && !(DESK2.api >= 12) },
     { t: 'sub', l: 'Start with your PC', when: () => !!DESK2 },
     { ...T('autoStart', 'Open Wave when the computer starts', 'Wave opens by itself after you sign in to Windows', { rerender: true }), when: () => !!DESK2 },
     { k: 'autoStartAs', t: 'seg', l: 'Open as', opts: [['full', 'Full window'], ['widget', 'Widget'], ['min', 'Minimized']], when: st => !!DESK2 && st.autoStart }] },
@@ -6749,15 +6869,9 @@ const UI = [
     { ...T('lyrOnline', 'Look for lyrics online', 'On: when a song has no words of its own, Wave asks LRCLIB (lrclib.net, an open lyrics database) and keeps the answer only if the name and the length match your song. It sends the song’s name, artist and length — nothing else. Off: Wave never goes online for words'), when: st => st.lyrOn !== false },
     { k: 'lyrColor', t: 'lyrcolor', l: 'Color of the line being sung', s: 'Your own color', when: st => st.lyrOn !== false },
     { ...R('lyrSize', 'Size of the words', 70, 160, '%', '', 5), when: st => st.lyrOn !== false }] },
-  { id: 'assistant', g: 'Wave Assistant', icon: 'mic', items: [
-    { t: 'info', l: 'Tell Wave what to do: “play my most listened song”, “play Late Nights playlist”, “next”, “volume 50”, “what’s playing?”, “sleep timer 30 minutes”, “resting mode”… Tap the mic at the top, or press A. You can always type instead.' },
-    T('assistOn', 'Show the Wave Assistant button', '', { rerender: true }),
-    { t: 'sub', l: 'Hey Wave', when: st => st.assistOn !== false && !!(DESKTOP && DESKTOP.voice) },
-    { t: 'wakeold', when: st => st.assistOn !== false && !!(DESKTOP && DESKTOP.voice) && !Assist.canWake() },
-    { ...T('assistWake', 'Listen for “Hey Wave”', 'Say “Hey Wave”: Wave plays a sound, turns the music down and shows that it’s listening — then say what you want. “Hey Wave, next song” in one go works too. Ordinary talking, videos and the music are ignored. Uses Windows’ own speech recognizer — nothing leaves your computer', { rerender: true }), when: st => st.assistOn !== false && Assist.canWake() },
-    { k: 'assistSure', t: 'seg', l: 'How sure Wave has to be', s: 'Strict makes mistakes very unlikely, but you may have to speak more clearly. Relaxed hears you more easily', opts: [['relaxed', 'Relaxed'], ['normal', 'Normal'], ['strict', 'Strict']], when: st => st.assistOn !== false && Assist.canWake() },
-    { t: 'wakeword', when: st => st.assistOn !== false && Assist.canWake() && !!st.assistWake },
-    { t: 'info', l: 'Wave doesn’t talk back: it does what you asked and shows a short line at the top.', when: st => st.assistOn !== false }] },
+  { id: 'assistant', g: 'Wave Assistant', icon: 'spark', items: [
+    { t: 'info', l: 'Type what Wave should do: “play my most listened song”, “play Late Nights playlist”, “next”, “volume 50”, “what’s playing?”, “sleep timer 30 minutes”, “resting mode”… Press the Wave Assistant button at the top, or the A key, type it and press Enter. Wave Assistant takes typed commands only — it does not listen to the microphone.' },
+    T('assistOn', 'Show the Wave Assistant button', '', { rerender: true })] },
   { id: 'pbar', g: 'Player bar', icon: 'list', items: [
     { t: 'info', l: 'Add buttons from the playlist page to the bar at the bottom. They work on the playlist that’s playing.' },
     T('pbFlow', 'Whole playlist or one song', 'Whether the music carries on to the next song by itself'),
@@ -8219,12 +8333,16 @@ function phantomRows(){
 }
 /* ----- Cosmic: breakfast in space, drawn by Wave. A grainy violet night with rose clouds at its edges, a river of milk
    that pours in from the top and runs off to the right, a cereal loop for a planet with a sugar ring, and a few small
-   loops drifting about. Everything moves a little: the milk flows, the loops bob and turn, the stars blink. ----- */
+   loops drifting about. Everything moves a little: the milk flows and drips, the loops bob and turn, the stars blink.
+   Build 63: nothing that moves can leave through the top of the screen (it bounces back off the edge); the milk drips;
+   and the stars, the drops and the drips are spread out and keep clear of the cereal loops, the planet and each other. ----- */
 const Cosmic = (() => {
   const { hex, mix, css, can, rng, fbm, secs } = TH58;
   const INK = [38, 9, 46], CREAM = [255, 243, 230], BLUSH = [248, 190, 214];
   let key = '', bg = null, sp = null, G = null, t = 0;
   const ss = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
+  // the top of the screen is a wall: whatever would rise past it (m: how far its middle has to stay from the edge) comes back down by as much
+  const bounce = (y, m) => y < m ? 2 * m - y : y;
   // a cereal loop seen a little from above: toasted, pitted, lit from the top left. frost: a colour for icing on top (with sprinkles), or null
   function loopSprite(R, body, frost, seed){
     const S = Math.ceil(R * 2.5), c = can(S, S), g = c.getContext('2d'), r = rng(seed), m = S / 2, ol = Math.max(2, R * .055);
@@ -8268,9 +8386,47 @@ const Cosmic = (() => {
     const pts = wide ? [[.4, -.07], [.455, .07], [.555, .03], [.64, .12], [.705, .255], [.82, .348], [.95, .325], [1.07, .22]] : [[-.12, .6], [.1, .665], [.3, .625], [.5, .7], [.7, .66], [.88, .74], [1.12, .71]];
     const wid = wide ? [17, 26, 30, 33, 37, 35, 31, 28] : [34, 44, 50, 54, 58, 58, 52];
     const smalls = (wide ? [[.535, .115, 27, 1], [.615, .285, 24, 1], [.968, .2, 18, 2], [.742, .04, 13, 0], [.5, .235, 11, 0]] : [[.16, .5, 46, 1], [.88, .55, 38, 2]]).map(([x, y, s, k], i) => ({ x: W * x, y: H * y, k, s: U * s, ph: r() * 6.28, sp: .25 + r() * .3, rot: (r() - .5) * .5 }));
-    const tw = Array.from({ length: wide ? 26 : 16 }, (_, i) => ({ x: W * (wide ? .3 + r() * .7 : r()), y: H * r() * (wide ? .46 : .34), s: U * (4 + r() * 9), ph: r() * 6.28, sp: .7 + r() * 1.6, c: i % 3 === 0 ? gold : i % 3 === 1 ? [255, 255, 255] : mix(pink, [255, 255, 255], .5) })).concat(Array.from({ length: 12 }, () => ({ x: W * r(), y: H * (.46 + r() * .54), s: U * (3 + r() * 5), ph: r() * 6.28, sp: .6 + r() * 1.2, c: [255, 255, 255], dim: .5 })));
-    const drops = Array.from({ length: wide ? 15 : 9 }, (_, i) => ({ s: .08 + r() * .86, side: r() < .5 ? -1 : 1, off: 1.25 + r() * 1.3, size: U * (4 + r() * 8), ph: r() * 6.28, sp: .5 + r() * .7 }));
-    G = { W, H, U, wide, P, pts: pts.map(([x, y]) => [W * x, H * y]), wid: wid.map(v => v * U), smalls, tw, drops, pink, gold, base };
+    G = { W, H, U, wide, P, pts: pts.map(([x, y]) => [W * x, H * y]), wid: wid.map(v => v * U), smalls, pink, gold, base };
+    // ---- what is scattered about keeps its distance: from the cereal loops (with the room they move in), the planet and its ring, the milk, and from each other ----
+    const mid = []; for (let i = 0; i <= 90; i++) mid.push(river(i / 90));
+    const nearMilk = (x, y, pad) => mid.some(m => Math.hypot(x - m[0], y - m[1]) < m[2] + pad);
+    const nearLoop = (x, y, pad) => smalls.some(q => Math.hypot(x - q.x, y - q.y) < q.s + U * 12 + pad);
+    const ct = Math.cos(.33), sn = Math.sin(.33);
+    const nearPlanet = (x, y, pad) => { const dx = x - P.x, dy = y - P.y, xr = dx * ct - dy * sn, yr = dx * sn + dy * ct; return (xr / (P.R * 1.95 + pad)) ** 2 + (yr / (P.R * 1.15 + U * 6 + pad)) ** 2 < 1; };
+    const edgeAt = u => { const [x, y, w] = river(u), [x2, y2] = river(Math.min(1, u + .01)); let nx = -(y2 - y), ny = x2 - x; const l = Math.hypot(nx, ny) || 1; return [x, y, w, nx / l, ny / l]; };
+    const FALL = U * 118;   // how far a drop of milk falls before it has faded
+    // the milk drips: tongues that hang from its under side (only where that really faces down), swell, let a drop go and start again
+    const drips = []; for (let tries = 0; drips.length < (wide ? 7 : 5) && tries < 700; tries++) {
+      const u = .1 + r() * .82, [x, y, w, nx, ny] = edgeAt(u); if (Math.abs(ny) < .78) continue;
+      const sg = ny > 0 ? 1 : -1, ex = x + nx * w * sg, ey = y + ny * w * sg, dw = U * (5 + r() * 4.5), len = U * (20 + r() * 28);
+      if (ex < dw * 3 || ex > W - dw * 3 || ey < U * 4 || ey + len + dw * 2 > H) continue;
+      if (drips.some(o => Math.abs(o.ex - ex) < (o.w + dw) * 2.4 + U * 30)) continue;
+      if (smalls.some(q => Math.abs(q.x - ex) < q.s + dw * 2.4 + U * 12 && q.y > ey - q.s - U * 12 && q.y < ey + len + FALL + q.s)) continue;   // (never onto a cereal loop)
+      if ([0, .5, 1].some(k => nearPlanet(ex, ey + len + FALL * k, dw * 2.4))) continue;
+      drips.push({ u, sg, ex, ey, w: dw, len, per: 5.5 + r() * 5, ph: r() });
+    }
+    const inDrip = (x, y, pad) => drips.some(o => Math.abs(o.ex - x) < o.w * 2.4 + pad && y > o.ey - pad && y < o.ey + o.len + FALL + pad);
+    // drops that hop beside the milk
+    const drops = []; for (let tries = 0; drops.length < (wide ? 13 : 8) && tries < 1200; tries++) {
+      const d = { s: .06 + r() * .9, side: r() < .5 ? -1 : 1, off: 1.3 + r() * 1.2, size: U * (6 + r() * 6), ph: r() * 6.28, sp: .5 + r() * .7 };
+      const [x, y, w, nx, ny] = edgeAt(d.s), pad = d.size * 1.3 + U * 5;
+      const at = k => [x + nx * w * (d.off + k * .55) * d.side, y + ny * w * (d.off + k * .55) * d.side], a = at(0), b = at(1);
+      const bad = p => p[0] < pad || p[0] > W - pad || p[1] < pad || p[1] > H - pad || nearLoop(p[0], p[1], pad) || nearPlanet(p[0], p[1], pad) || inDrip(p[0], p[1], pad);
+      if (bad(a) || bad(b)) continue;
+      if (drops.some(o => [o.a, o.b].some(p => [a, b].some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < (o.size + d.size) * 1.3 + U * 9)))) continue;
+      d.a = a; d.b = b; drops.push(d);
+    }
+    // the stars: bright ones in the open sky up top, a few dim ones lower down. No two close together, none cut off by the edge of the screen
+    const tw = [], scatter = (n, x0, x1, y0, y1, s0, s1, gap, more) => { for (let tries = 0, got = 0; got < n && tries < 3200; tries++) {
+      const z = U * (s0 + r() * (s1 - s0)), x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0), pad = z + U * 7;
+      if (x < pad || x > W - pad || y < pad || y > H - pad) continue;
+      if (nearMilk(x, y, pad + U * 5) || nearLoop(x, y, pad) || nearPlanet(x, y, pad) || inDrip(x, y, pad)) continue;
+      if (drops.some(d => [d.a, d.b].some(p => Math.hypot(x - p[0], y - p[1]) < d.size * 1.3 + pad))) continue;
+      if (tw.some(o => Math.hypot(x - o.x, y - o.y) < gap * U + z + o.s)) continue;
+      tw.push({ x, y, s: z, ph: r() * 6.28, sp: .7 + r() * 1.6, ...more(tw.length) }); got++; } };
+    scatter(wide ? 22 : 13, wide ? W * .3 : 0, W, 0, H * (wide ? .46 : .34), 4, 13, 44, i => ({ c: i % 3 === 0 ? gold : i % 3 === 1 ? [255, 255, 255] : mix(pink, [255, 255, 255], .5) }));
+    scatter(11, 0, W, H * .46, H, 3, 8, 72, () => ({ c: [255, 255, 255], dim: .5 }));
+    Object.assign(G, { tw, drops, drips, FALL });
     const tan = [236, 160, 62];
     sp = { planet: loopSprite(P.R, tan, null, 11), s0: loopSprite(U * 34, [226, 170, 96], null, 21), s1: loopSprite(U * 34, [214, 150, 80], pink, 31), s2: loopSprite(U * 34, [150, 86, 60], mix(pink, [255, 255, 255], .25), 41) };
   }
@@ -8292,7 +8448,20 @@ const Cosmic = (() => {
     for (let i = 0; i <= N; i++) { const u = i / N, [x, y, w] = river(u), [x2, y2] = river(Math.min(1, u + .004)), [x1, y1] = river(Math.max(0, u - .004)); let nx = -(y2 - y1), ny = x2 - x1; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; L.push([x + nx * w, y + ny * w, x, y, nx, ny, w]); Rr.push([x - nx * w, y - ny * w]); }
     const body = () => { g.beginPath(); g.moveTo(L[0][0], L[0][1]); for (let i = 1; i <= N; i++) g.lineTo(L[i][0], L[i][1]); for (let i = N; i >= 0; i--) g.lineTo(Rr[i][0], Rr[i][1]); g.closePath(); };
     g.lineJoin = 'round'; g.lineCap = 'round';
-    body(); g.strokeStyle = css(INK); g.lineWidth = U * 6; g.stroke(); g.fillStyle = css(CREAM); g.fill();
+    // the drips: where each one hangs right now (the milk sways a little), how long it is, and the drop it has let go
+    const DR = G.drips.map(d => { const i = Math.round(d.u * N), e = d.sg > 0 ? L[i] : Rr[i], j0 = Math.max(0, i - 2), j1 = Math.min(N, i + 2), e0 = d.sg > 0 ? L[j0] : Rr[j0], e1 = d.sg > 0 ? L[j1] : Rr[j1];
+      const slope = Math.abs((e1[1] - e0[1]) / ((e1[0] - e0[0]) || 1)), p = ((t / d.per + d.ph) % 1 + 1) % 1, grow = p < .72 ? ss(0, 1, p / .72) : 0;
+      const len = d.len * (p < .72 ? .22 + .78 * grow : p < .8 ? 1 - .78 * ss(0, 1, (p - .72) / .08) : .22), rb = d.w * (.9 + .38 * (p < .72 ? grow : p < .8 ? 1 - ss(0, 1, (p - .72) / .08) : 0));
+      return { x: e[0], y: e[1], base: e[1] - Math.min(L[i][6] * 1.2, slope * d.w * 2 + U * 5), w: d.w, len, rb, fall: p >= .72 ? (p - .72) / .28 : -1, tip: e[1] + d.len }; });
+    const drip = o => { const yt = o.y + o.len, x0 = o.x - o.w * 1.9, x1 = o.x + o.w * 1.9, dy = yt - o.base; g.beginPath(); g.moveTo(x0, o.base);
+      g.bezierCurveTo(x0 + o.w * 1.15, o.base + dy * .3, o.x - o.rb * .7, yt - dy * .5, o.x - o.rb, yt); g.arc(o.x, yt, o.rb, Math.PI, 0, true);
+      g.bezierCurveTo(o.x + o.rb * .7, yt - dy * .5, x1 - o.w * 1.15, o.base + dy * .3, x1, o.base); g.closePath(); };
+    for (const o of DR) if (o.fall >= 0 && o.fall < 1) { const k = o.fall, fy = o.tip + G.FALL * k * k, rr = o.w * (.8 - .2 * k), al = Math.pow(1 - k, 1.3);   // the drop a drip let go: it falls faster and faster and has faded before it reaches anything. (Drawn first: it comes out from behind the tongue as that pulls back)
+      g.globalAlpha = al; g.fillStyle = css(CREAM); g.strokeStyle = css(INK); g.lineWidth = U * 3.2; g.beginPath(); g.ellipse(o.x, fy, rr * (1 - .18 * k), rr * (1.15 + .5 * k), 0, 0, 6.2832); g.fill(); g.stroke();
+      g.fillStyle = css(BLUSH, .9); g.beginPath(); g.arc(o.x + rr * .22, fy + rr * .3, rr * .32, 0, 6.2832); g.fill(); g.globalAlpha = 1; }
+    g.strokeStyle = css(INK); g.lineWidth = U * 6; body(); g.stroke(); for (const o of DR) { drip(o); g.stroke(); }
+    g.fillStyle = css(CREAM); body(); g.fill(); for (const o of DR) { drip(o); g.fill(); }   // (outlines first, then the milk: a drip and the river are one piece)
+    for (const o of DR) { const yt = o.y + o.len; g.fillStyle = css(BLUSH, .9); g.beginPath(); g.arc(o.x + o.rb * .26, yt + o.rb * .22, o.rb * .42, 0, 6.2832); g.fill(); g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.arc(o.x - o.rb * .34, yt - o.rb * .3, o.rb * .2, 0, 6.2832); g.fill(); }
     g.save(); body(); g.clip();
     // shade along the under side, a soft light along the top
     g.strokeStyle = css(BLUSH, .9); g.lineWidth = U * 11; g.beginPath(); for (let i = 0; i <= N; i++) { const p = L[i], x = p[2] + p[4] * p[6] * .78, y = p[3] + p[5] * p[6] * .78; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
@@ -8304,8 +8473,8 @@ const Cosmic = (() => {
     g.setLineDash([]); g.restore();
     // drops that jump off the river and fall back
     for (const d of G.drops) { const [x, y, w] = river(d.s), [x2, y2] = river(Math.min(1, d.s + .01)); let nx = -(y2 - y), ny = x2 - x; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
-      const hop = Math.max(0, Math.sin(t * d.sp + d.ph)), out = w * (d.off + hop * .55) * d.side, cx = x + nx * out, cy = y + ny * out, rr = d.size * (.75 + .25 * hop);
-      g.fillStyle = css(CREAM); g.strokeStyle = css(INK); g.lineWidth = U * 3.2; g.beginPath(); g.ellipse(cx, cy, rr, rr * 1.18, Math.atan2(ny * d.side, nx * d.side) + 1.57, 0, 6.2832); g.fill(); g.stroke();
+      const hop = Math.max(0, Math.sin(t * d.sp + d.ph)), out = w * (d.off + hop * .55) * d.side, cx = x + nx * out, rr = d.size * (.75 + .25 * hop), cy = bounce(y + ny * out, rr * 1.18 + U * 3);
+      g.fillStyle = css(CREAM); g.strokeStyle = css(INK); g.lineWidth = Math.min(U * 3.2, rr * .42); g.beginPath(); g.ellipse(cx, cy, rr, rr * 1.18, Math.atan2(ny * d.side, nx * d.side) + 1.57, 0, 6.2832); g.fill(); g.stroke();
       g.fillStyle = css(BLUSH, .9); g.beginPath(); g.arc(cx + rr * .25, cy + rr * .3, rr * .34, 0, 6.2832); g.fill(); }
     // ---- the planet: a ring behind, the loop, the ring in front ----
     const P = G.P, bob = Math.sin(t * .55) * U * 6, tilt = -.33 + Math.sin(t * .23) * .03, ringRx = P.R * 1.72, ringRy = P.R * .44;
@@ -8319,23 +8488,28 @@ const Cosmic = (() => {
     g.save(); g.translate(P.x, P.y + bob); g.rotate(Math.sin(t * .19) * .05); g.drawImage(sp.planet.c, -sp.planet.half, -sp.planet.half); g.restore();
     ringHalf(true);
     // ---- small loops, drifting and turning ----
-    for (const s of G.smalls) { const q = s.k === 1 ? sp.s1 : s.k === 2 ? sp.s2 : sp.s0, sc = s.s / (U * 34), y = s.y + Math.sin(t * s.sp + s.ph) * U * 7;
+    for (const s of G.smalls) { const q = s.k === 1 ? sp.s1 : s.k === 2 ? sp.s2 : sp.s0, sc = s.s / (U * 34), y = bounce(s.y + Math.sin(t * s.sp + s.ph) * U * 7, s.s + U * 4);
       g.save(); g.translate(s.x + Math.cos(t * s.sp * .6 + s.ph) * U * 4, y); g.rotate(s.rot + t * .12 * (s.k === 1 ? 1 : -1)); g.scale(sc, sc); g.drawImage(q.c, -q.half, -q.half); g.restore(); }
     flyer(g, U, W, H, st);
     const v = TH58.veil(.5); if (v) { g.globalAlpha = 1; g.fillStyle = css(G.base, v); g.fillRect(0, 0, W, H); }
     g.restore();
   }
-  // ---- now and then a stick figure flies across the sky (not with Reduce motion on). Just the figure: nothing trails behind it ----
-  const fly = { on: false, next: 16 + Math.random() * 14 };
+  // ---- now and then a stick figure flies across the sky (not with Reduce motion on). Just the figure: nothing trails behind it.
+  //      If its way takes it up to the top of the screen it bounces off the edge and carries on downwards — it never leaves through the top ----
+  const fly = { on: false, next: 16 + Math.random() * 14, up: false, top: 1e9 };
   function flyer(g, U, W, H, st){
     if (!fly.on) {
       if (t < fly.next || (st && st.reduceMotion)) return;
       const dir = Math.random() < .5 ? 1 : -1, m = U * 90;
-      Object.assign(fly, { on: true, t0: t, dur: 7.5 + Math.random() * 3, x0: dir > 0 ? -m : W + m, x1: dir > 0 ? W + m : -m, y0: H * (.16 + Math.random() * .5), y1: H * (.14 + Math.random() * .5), arc: H * (.07 + Math.random() * .12) * (Math.random() < .5 ? -1 : 1) });
+      Object.assign(fly, { on: true, t0: t, dur: 7.5 + Math.random() * 3, x0: dir > 0 ? -m : W + m, x1: dir > 0 ? W + m : -m, y0: H * (.16 + Math.random() * .5), y1: H * (.14 + Math.random() * .5), arc: H * (.07 + Math.random() * .12) * (Math.random() < .5 ? -1 : 1), top: 1e9 });
+      if (fly.up) { fly.up = false; fly.y0 = H * .12; fly.y1 = H * .1; fly.arc = -H * .3; }   // (asked for by a test: a way that would lead far above the screen)
     }
     const k = (t - fly.t0) / fly.dur; if (k >= 1 || k < 0) { fly.on = false; fly.next = t + 40 + Math.random() * 50; return; }
-    const at = q => [fly.x0 + (fly.x1 - fly.x0) * q, fly.y0 + (fly.y1 - fly.y0) * q + Math.sin(q * Math.PI) * fly.arc + Math.sin(q * 24) * U * 4];
-    const [x, y] = at(k), [xb, yb] = at(k - .012), ang = Math.atan2(y - yb, x - xb), s = U * 1.55, kick = Math.sin(t * 9) * 3.2;
+    const s = U * 1.55, reach = a => s * (29 * Math.abs(Math.sin(a)) + 13 * Math.abs(Math.cos(a)) + 3);   // how far the figure reaches above its middle, turned by a
+    const raw = q => [fly.x0 + (fly.x1 - fly.x0) * q, fly.y0 + (fly.y1 - fly.y0) * q + Math.sin(q * Math.PI) * fly.arc + Math.sin(q * 24) * U * 4];
+    const at = q => { const [x0, y0] = raw(q), [x1, y1] = raw(q - .012); return [x0, bounce(y0, reach(Math.atan2(y0 - y1, x0 - x1)) + U * 2)]; };   // (the wall: no part of it crosses the top edge, whichever way it is turned)
+    const [x, y] = at(k), [xb, yb] = at(k - .012), ang = Math.atan2(y - yb, x - xb), kick = Math.sin(t * 9) * 3.2;
+    if (x > 0 && x < W) fly.top = Math.min(fly.top, y - reach(ang));
     g.save(); g.translate(x, y); g.rotate(ang); g.lineCap = 'round'; g.lineJoin = 'round';
     const limbs = () => { g.beginPath();
       g.moveTo(11 * s, 0); g.lineTo(-11 * s, 0);                                   // body
@@ -8347,7 +8521,7 @@ const Cosmic = (() => {
     g.strokeStyle = css(CREAM); g.lineWidth = 3.4 * s; limbs(); g.beginPath(); g.arc(18 * s, -1.5 * s, 5.6 * s, 0, 6.2832); g.fillStyle = css(CREAM); g.fill();
     g.restore();
   }
-  return { draw, reset(){ key = ''; }, flyNow(){ fly.on = false; fly.next = 0; }, get flying(){ return fly.on; } };
+  return { draw, reset(){ key = ''; }, flyNow(up){ fly.on = false; fly.next = 0; fly.up = !!up; }, get flying(){ return fly.on; }, get flyTop(){ return fly.top; }, get scene(){ return G; }, get clock(){ return t; }, river, bounce };
 })();
 /* Cosmic's Home: the greeting in marker capitals under the picture, the queue as one long pill, your playlists, then Jump back in and Wave picks side by side */
 function cosmicRows(){
@@ -8452,7 +8626,7 @@ function setSetting(k, v){
   if (/^assist(On|Wake|Sure)$/.test(k)) { Assist.paintBtn(); Assist.syncWake(); }
   if (k === 'autoStart' || k === 'autoStartAs') syncAutoStart();
   if (k === 'globalKeys' || k === 'keysOn') syncGlobalKeys();
-  if (k === 'widgetTop' || k === 'widgetAlpha' || k === 'font') Widget.sync();
+  if (k === 'widgetTop' || k === 'widgetPlace' || k === 'widgetAlpha' || k === 'font') Widget.sync();
   if (k === 'font') { const d = $('#fontDrop'); if (d) rerenderKeepScroll(); }
   if (k === 'cursorSize' || k === 'cursorPoint') applyCursor();
   if (['cursorFx', 'cursorFxColor', 'cursorFxSize', 'accent'].includes(k)) CurFx.apply();
@@ -8932,7 +9106,7 @@ const Widget = (() => {
     available: true, get on(){ return on; },
     async toggle(){ try { if (on) await W.close(); else await W.open(); } catch (e) {} },
     async hideShow(){ let r = null; try { r = await W.visible(); } catch (e) {} if (r === null && !Panic.on) toast('Widget mode is off — turn it on first'); },
-    sync(){ lastKey = ''; send(); try { W.options({ top: S.settings.widgetTop !== false }); } catch (e) {} }
+    sync(){ lastKey = ''; send(); try { W.options({ top: S.settings.widgetTop !== false, place: S.settings.widgetPlace === 'top' ? 'top' : 'free' }); } catch (e) {} }
   };
 })();
 function paintWidgetBtns(){ $$('[data-act="widgetOn"]').forEach(b => { b.hidden = !Widget.available; }); }
@@ -9232,7 +9406,7 @@ const Assist = (() => {
   }
   function hearEnd(miss){
     const was = hearing; hearing = false; clearTimeout(hearT); Player.duck(false); paintBtn();
-    if (miss && was) { if (S.settings.assistTalk !== false && canSpeak()) { pill(null); speak('I didn’t hear you.'); chime(true); } else pill('bad', 'I didn’t hear you — say “Hey Wave” to try again', 3400); }
+    if (miss && was) { if (S.settings.assistTalk !== false && canSpeak()) { pill(null); speak('I didn’t hear you.'); chime(true); } else pill('bad', 'I didn’t hear you — type “Hey Wave” to try again', 3400); }
   }
   const canSpeak = () => false;
   function reply(text, ok = true){
@@ -9266,10 +9440,10 @@ const Assist = (() => {
     let q = norm(raw).replace(/^(hey|hi|ok|okay|yo) wave\b ?/, '').replace(/^wave\b ?/, '').replace(/^((please|can you|could you|would you|will you|i want you to|i need you to|id like you to|i want to|i wanna|i need to|id like to|lets|go ahead and|just) )+/, '').replace(/( (please|for me|thanks|thank you))+$/, '').replace(/\s+/g, ' ').trim();
     q = unHear(q);
     const q0 = norm(raw).replace(/^(hey|hi|ok|okay|yo) wave\b ?/, '').trim();   // (what was said, before “can you…” and the like were taken off the front)
-    if (!q) return quiet ? false : reply('I’m listening — try “play my most listened song”.', false);
+    if (!q) return quiet ? false : reply('Type what you want — try “play my most listened song”.', false);
     const m = Player.cur();
     let done = false, notFound = ''; const R2 = (re, f) => { if (!done && q.match(re)) { done = true; f(q.match(re)); } };
-    R2(/^(help|what can you do|what do you do|commands|what can i say)$/, () => { open(); const h = $('#asHelp'); if (h) h.open = true; reply('Here’s what you can say'); });
+    R2(/^(help|what can you do|what do you do|commands|what can i say)$/, () => { open(); const h = $('#asHelp'); if (h) h.open = true; reply('Here’s what you can type'); });
     R2(/^(?!(what|whats|which|who|whos|tell me|do you know|name|how)\b).*(\b(most (listened|played)|top|favou?rite|number one)\b.*\b(song|track|tune)\b|\b(song|track) i (listen|play)(ed)? (to )?(the )?most\b)/, () => { const id = mostPlayed(); const s = id && mediaById(id); if (!s) return reply('Play some songs first — then I’ll know your favourite', false); playSong(s, 'Playing your most listened song,'); });
     R2(/^(pause|stop|halt|freeze|hold on|wait|hush|shush|stop playing|quit playing|make it stop|thats enough|enough)( (the|my|this|that|all the|all))?( (music|song|songs|track|tune|playback|player|audio|sound|playing|it|everything))?( (now|right now|for now|for a (sec|second|minute|moment|bit)))?$/, () => { if (!m) return reply('Nothing is playing', false); if (!Player.isPlaying()) return reply('It’s already paused'); Player.pause(); reply('Paused'); });
     R2(/^(stop|pause) (after|at the end of) (this|the) (song|track|one)$|^(stop|pause) when (this|the) song (ends|is over|finishes)$/, () => { if (!m) return reply('Nothing is playing', false); Player.setSleep('song'); reply('I’ll stop when this song ends'); });
@@ -9280,7 +9454,7 @@ const Assist = (() => {
     R2(/^(volume up|turn it up|louder|turn up the volume|turn the volume up|raise the volume|increase the volume)$/, () => { Player.setVolume(S.settings.volume + 10); reply(`Volume ${S.settings.volume}%`); });
     R2(/^(volume down|turn it down|quieter|softer|turn down the volume|turn the volume down|lower the volume|decrease the volume)$/, () => { Player.setVolume(S.settings.volume - 10); reply(`Volume ${S.settings.volume}%`); });
     R2(/^(max volume|maximum volume|full volume|volume max|volume all the way up)$/, () => { Player.setVolume(100); reply('Volume 100%'); });
-    R2(/^(set )?(the )?volume (to |at )?(.+?)( percent| %)?$/, x => { const n = num(x[4]); if (!isFinite(n)) return reply('Say a number, like “volume 50”', false); Player.setVolume(n); reply(`Volume ${S.settings.volume}%`); });
+    R2(/^(set )?(the )?volume (to |at )?(.+?)( percent| %)?$/, x => { const n = num(x[4]); if (!isFinite(n)) return reply('Type a number, like “volume 50”', false); Player.setVolume(n); reply(`Volume ${S.settings.volume}%`); });
     R2(/^(mute|be quiet|silence|mute it|mute the music)$/, () => { if (S.settings.volume) Player.toggleMute(); reply('Muted'); });
     R2(/^(unmute|sound on|unmute it)$/, () => { if (!S.settings.volume) Player.toggleMute(); reply(`Volume ${S.settings.volume}%`); });
     R2(/^(shuffle|turn on shuffle|shuffle on|turn shuffle on)$/, () => { if (!S.settings.shuffle) Player.toggleShuffle(); reply('Shuffle on'); });
@@ -9299,7 +9473,7 @@ const Assist = (() => {
     R2(/^(open|go to|show|show me|take me to) (the |my )?(studio|editor|song editor|music editor)( page| tab)?$|^(studio|the studio)$/, () => { if (STUDIO_OFF) return reply('The Studio is switched off for now', false); close(); if (S.settings.tabStudio === false) setSetting('tabStudio', true); setPage('studio'); reply('Opening the Studio'); });
     R2(/^(normal|regular|original|reset( the)?) speed$|^speed (normal|back to normal|reset|off)$|^(reset|normal) (the )?(speed and pitch|pitch and speed)$/, () => { const p = fxOwner(); if (!p) return reply('Play something first', false); p.fx = { ...(p.fx || { reverb: 0, room: 'hall' }), speed: 1, pitch: 0 }; saveFx(p); if (fxLive(p)) { Player.applyAudio(); Player.render(true); } reply('Normal speed'); });
     R2(/^(speed( it)? up|faster|go faster|make it faster|play (it )?faster|slow( it)? down|slower|go slower|make it slower|play (it )?slower)$/, () => { const p = fxOwner(); if (!p) return reply('Play something first', false); const up = /fast|up/.test(q), cur0 = (p.fx && +p.fx.speed) || 1, v = Math.max(.5, Math.min(2, Math.round((cur0 + (up ? .1 : -.1)) * 100) / 100)); p.fx = { ...(p.fx || { reverb: 0, room: 'hall' }), speed: v }; saveFx(p); if (fxLive(p)) { Player.applyAudio(); Player.render(true); } reply(`Speed ${v.toFixed(2).replace(/0$/, '')}×`); });
-    R2(/^(set )?(the )?(playback )?speed (to |at )?(.+?)( percent| times| x)?$/, x => { const p = fxOwner(); if (!p) return reply('Play something first', false); let n = spokenNum(x[5]); if (!isFinite(n)) return reply('Say a speed, like “speed 1.25” or “speed 80 percent”', false); if (n > 4) n /= 100; n = Math.max(.5, Math.min(2, Math.round(n * 100) / 100)); p.fx = { ...(p.fx || { reverb: 0, room: 'hall' }), speed: n }; saveFx(p); if (fxLive(p)) { Player.applyAudio(); Player.render(true); } reply(`Speed ${n.toFixed(2).replace(/0$/, '')}×`); });
+    R2(/^(set )?(the )?(playback )?speed (to |at )?(.+?)( percent| times| x)?$/, x => { const p = fxOwner(); if (!p) return reply('Play something first', false); let n = spokenNum(x[5]); if (!isFinite(n)) return reply('Type a speed, like “speed 1.25” or “speed 80 percent”', false); if (n > 4) n /= 100; n = Math.max(.5, Math.min(2, Math.round(n * 100) / 100)); p.fx = { ...(p.fx || { reverb: 0, room: 'hall' }), speed: n }; saveFx(p); if (fxLive(p)) { Player.applyAudio(); Player.render(true); } reply(`Speed ${n.toFixed(2).replace(/0$/, '')}×`); });
     R2(/^(open |show |change )?(the )?(speed and pitch|speed pitch|pitch and speed|sound settings)$/, () => { const p = fxOwner(); if (!p) return reply('Play something first', false); close(); openSound(p); reply('Speed and pitch'); });
     R2(/^(go|jump|skip|seek|move) to (the )?(start|beginning|middle|halfway|half way|end)$/, x => { if (!m) return reply('Nothing is playing', false); const d = Player.pos().d || 0, w = x[3]; Player.seekTo(/start|begin/.test(w) ? 0 : /end/.test(w) ? Math.max(0, d - 10) : d / 2); reply(/start|begin/.test(w) ? 'From the start' : /end/.test(w) ? 'Near the end' : 'Halfway'); });
     R2(/^(go|jump|skip|seek|move) to (\d+|[a-z]+)( minutes?| min)?( and)?( (\d+|[a-z ]+?))?( seconds?| sec)?$/, x => { if (!m) return reply('Nothing is playing', false); const a = num(x[2]), b = x[6] ? num(x[6]) : 0; if (!isFinite(a) || !isFinite(b)) { done = false; return; } const t = x[3] || x[6] ? a * 60 + b : a; Player.seekTo(t); reply(`At ${fmtTime(t)}`); });
@@ -9328,7 +9502,6 @@ const Assist = (() => {
     R2(/^(what time is it|whats the time|what is the time|tell me the time)$/, () => reply('It’s ' + new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })));
     R2(/^how (many songs|much music) do i have$/, () => reply(`You have ${plural(songs().length, 'song')} and ${plural(S.playlists.length, 'playlist')}`));
     R2(/^how (long|much) (is|time is) left$|^how long is this song$/, () => { if (!m) return reply('Nothing is playing', false); const p = Player.pos(); reply(`${fmtTime(Math.max(0, p.d - p.t))} left of ${fmtTime(p.d)}`); });
-    R2(/^(stop listening|go to sleep wave|turn off hey wave)$/, () => { setSetting('assistWake', false); reply('Okay — I’ve stopped listening for “Hey Wave”'); });
     R2(/^(never ?mind|cancel|nothing|close)$/, () => { close(); pill(null); });
     R2(/^(leave|exit|close|stop|end|quit) (the )?(resting|rest|relax|sleep) mode$/, () => { Rest.close(); reply('Back to Wave'); });
     R2(/^((show|open|turn on|put on)( me)?( the)? )?lyrics( on)?$|^(show|what are) the words$/, () => { if (Lyr.show()) reply(Lyr.get(Player.cur()) ? 'Lyrics' : 'No lyrics for this song yet — you can add them here'); else reply('Play a song first', false); });
@@ -9349,7 +9522,7 @@ const Assist = (() => {
       done = false; notFound = name; });   // (not a song or playlist: maybe it's a question or a part of Wave — see “understand” below)
     if (!done && !run.again) { const c = nearCmd(q); if (c) { run.again = true; try { return run(c, voice, quiet); } finally { run.again = false; } } }   // (one letter off a plain command: that is what was meant)
     if (!done) { try { done = !!understand(q, q0); } catch (e) { done = false; } }
-    if (!done && !quiet) reply(notFound && /^(play|shuffle|put on|start) /.test(q) ? `I couldn’t find “${notFound}” in your music` : 'I’m not sure about that one. I can play your music, change any setting by its name, and answer questions about Wave — say “help” for examples.', false);
+    if (!done && !quiet) reply(notFound && /^(play|shuffle|put on|start) /.test(q) ? `I couldn’t find “${notFound}” in your music` : 'I’m not sure about that one. I can play your music, change any setting by its name, and answer questions about Wave — type “help” for examples.', false);
     return done;
   }
   /* ----- Things said in your own words (build 46) -----
@@ -9383,7 +9556,7 @@ const Assist = (() => {
   // ---- Settings by name ----
   const ctrlWords = o => norm(String(o.l || '').replace(/&/g, ' and '));
   const ALIAS = [[/^(the )?(community|friends)( tab| page)?$/, 'tabCommunity'], [/^(the )?cinema( tab| page)?$/, 'tabCinema'], [/^(the )?(player bar|bottom player|bottom bar|play bar|mini player bar)$/, 'playerBar'],
-    [/^(auto ?play|autoplay next|play next automatically)$/, 'autoplay'], [/^mono( audio| sound| mode)?$/, 'mono'], [/^(all )?notifications?$/, 'notify'], [/^(hey wave|the wake word|wake word|listening for hey wave)$/, 'assistWake'],
+    [/^(auto ?play|autoplay next|play next automatically)$/, 'autoplay'], [/^mono( audio| sound| mode)?$/, 'mono'], [/^(all )?notifications?$/, 'notify'], 
     [/^(talk(ing)? back|your voice|speaking|voice replies|voice answers|spoken answers)$/, 'assistTalk'], [/^(the )?bass$/, 'eqBass'], [/^(the )?(treble|highs)$/, 'eqTreble'], [/^(the )?(mids?|middle)$/, 'eqMid'], [/^(the )?cross ?fade$/, 'crossfade'],
     [/^(start(ing)? with (the |my )?(pc|computer|windows)|auto ?start|launch (at|on) start ?up|open (at|on) start ?up|start ?up launch)$/, 'autoStart'], [/^(the )?discord( status| rpc| presence| rich presence)?$/, 'rpcOn'], [/^(the )?(equali[sz]er|eq)( preset)?$/, 'eqPreset'],
     [/^(the )?(playback |song |music )?speed$/, 'speed'], [/^(the )?(falling effect|what falls)$/, 'fallFx'], [/^(the )?(black ?hole)$/, 'bhOn'], [/^(the )?(start ?up|boot|intro) (animation|video)$/, 'bootOn'], [/^(the )?(accent|main|theme) colou?r$/, 'accent'], [/^(the )?background colou?r$/, 'bgColor'], [/^(the )?text colou?r$/, 'textColor'],
@@ -9405,13 +9578,13 @@ const Assist = (() => {
   function rangeTo(c, word){ const o = c.o, min = +o.min, max = +(typeof o.max === 'number' ? o.max : o.max), cur = +S.settings[o.k] || 0, step = Math.max(+o.step || 1, Math.round((max - min) / 10));
     word = String(word || '').replace(/\b(percent|seconds?|secs?|minutes?|pixels?|px|db|decibels?|times|x)\b/g, '').trim();
     let v = /^(max|maximum|full|highest|all the way( up)?|the most)$/.test(word) ? max : /^(min|minimum|lowest|zero|nothing|none|off|all the way down|the least)$/.test(word) ? min : /^(up|more|higher|increase)$/.test(word) ? cur + step : /^(down|less|lower|decrease)$/.test(word) ? cur - step : /^minus /.test(word) ? -num(word.slice(6)) : num(word);
-    if (!isFinite(v)) return reply(`Say a number for ${ctrlLabel(o)} — it goes from ${min} to ${max}`, false);
+    if (!isFinite(v)) return reply(`Type a number for ${ctrlLabel(o)} — it goes from ${min} to ${max}`, false);
     if (o.k === 'volume') { Player.setVolume(v); return reply(`Volume ${S.settings.volume}%`); }
     return setCtrl(c, clamp(Math.round(v / (+o.step || 1)) * (+o.step || 1), min, max)); }
   function choiceTo(c, word){ const o = c.o, opts = o.opts || []; let best = null, b = 0; for (const e of opts) { const s = Math.max(score(word, String(e[1])), norm(String(e[0])) === norm(word) ? 1 : 0); if (s > b) { b = s; best = e; } }
     if (!best || b < .5) return reply(`${ctrlLabel(o)} can be ${opts.map(e => String(e[1])).join(', ')}`, false); return setCtrl(c, best[0]); }
   function colorTo(c, word){ const w = norm(word).replace(/ /g, ''), hex = COLORS[w] || (/^#?[0-9a-f]{6}$/.test(String(word).trim().toLowerCase()) ? '#' + String(word).trim().toLowerCase().replace('#', '') : null);
-    if (!hex) return reply('Say a colour like red, blue, pink, purple, green, orange, white or black', false); if (c.o.k === 'textColor') setSetting('autoText', false); return setCtrl(c, hex); }
+    if (!hex) return reply('Type a colour like red, blue, pink, purple, green, orange, white or black', false); if (c.o.k === 'textColor') setSetting('autoText', false); return setCtrl(c, hex); }
   function settingsTalk(q){
     let x;
     // "turn on X" / "turn X off" / "enable X" / "hide X" …
@@ -9475,7 +9648,7 @@ const Assist = (() => {
     if (has(/\bhow many (songs|tracks|music)\b|\bhow much music\b|\bhow big is my library\b/)) { const all = songs(), secs = all.reduce((n, s) => n + (s.duration || 0), 0); reply(`You have ${plural(all.length, 'song')} in ${plural(S.playlists.length, 'playlist')}${secs ? ' — ' + secsText(secs) + ' of music' : ''}`); return true; }
     if (has(/\bhow many playlists\b/)) { reply(`You have ${plural(S.playlists.length, 'playlist')}`); return true; }
     if (has(/\bhow many (videos|movies|films)\b/)) { const n = S.media.filter(v => v.kind === 'video').length; reply(`You have ${plural(n, 'video')}`); return true; }
-    if (has(/\b(what|which|whats) playlists\b|\b(list|name|tell me) (my |all my |the )?playlists\b|^my playlists$/)) { const n = S.playlists.map(p => p.name); reply(n.length ? `Your playlists: ${n.slice(0, 8).join(', ')}${n.length > 8 ? ` and ${n.length - 8} more` : ''}` : 'You don’t have any playlists yet — say “make a playlist called …”', !!n.length); return true; }
+    if (has(/\b(what|which|whats) playlists\b|\b(list|name|tell me) (my |all my |the )?playlists\b|^my playlists$/)) { const n = S.playlists.map(p => p.name); reply(n.length ? `Your playlists: ${n.slice(0, 8).join(', ')}${n.length > 8 ? ` and ${n.length - 8} more` : ''}` : 'You don’t have any playlists yet — type “make a playlist called …”', !!n.length); return true; }
     if (has(/\b(what|which|whats) playlist\b|\bplaying from\b|\bwhere is this (song )?(playing )?from\b/)) { if (!m) return np(), true; reply(`This is playing from ${Player.src?.type === 'playlist' ? 'your playlist “' + Player.srcName() + '”' : Player.srcName() || 'your music'}`); return true; }
     if (has(/\b(what|which) (artist|band|singer)\b|^who is (it|this|that)$/) || has(/\b(who|whos)\b/) && !has(/\b(wave|you|your|app|nightmare|i|my|me)\b/) && has(/\b(sing|sings|singing|sang|artist|made|wrote|this|that|it|playing|by|plays)\b/)) { if (!m) return np(), true; reply(`This is ${m.artist} — “${m.title}”`); return true; }
     if (has(/^(what|whats|which)( is| s)?( this| the| that)? (song|track|tune|music)( is)?( this| that| it| playing| on| called)*( now| right now)?$|\bwhat (am i|are we|is it|s it) (listening to|hearing|playing)\b|\b(name|title) of (this|the|that) (song|track|tune)\b|^(whats|what is|what s) (this|that|playing|on)( called| song| now| right now)*$|^(song name|name this song|name that song|what is this called|whats this called)$/) && (m || !has(/^(whats|what is|what s) (this|that)$/))) { if (!m) return np(), true; reply(`This is “${m.title}” by ${m.artist}${Player.isPlaying() ? '' : ' — paused'}`); return true; }
@@ -9484,17 +9657,17 @@ const Assist = (() => {
     if (has(/\bis (it on |the )?shuffle\b|\bshuffle (on|off)\?*$|^am i (on|in) shuffle$|\bis it shuffl/)) { reply(`Shuffle is ${S.settings.shuffle ? 'on' : 'off'}`); return true; }
     if (has(/\bis (it on |the )?repeat\b|^am i (on|in) repeat$|\bis (it|this) (looping|repeating)\b/)) { const ab = Player.ab; reply(ab && ab.b != null ? `A-B repeat is on, from ${fmtTime(ab.a)} to ${fmtTime(ab.b)}` : `Repeat is ${S.settings.repeat === 'one' ? 'on for this song' : S.settings.repeat === 'all' ? 'on for the whole playlist' : 'off'}`); return true; }
     if (has(/\bis (8 ?d|eight d)( audio)? on\b/)) { reply(`8D is ${Player.is8D() ? 'on' : 'off'}`); return true; }
-    if (has(/\bis (the |a |my )?sleep timer (on|set|running|going|active)\b|\bsleep timer\b.*\b(left|remaining|status)\b|\bhow (long|much)\b.*\bsleep timer\b|\bwhen (does|will) the (music|sleep timer) (stop|end|go off)\b|\bis there a sleep timer\b/)) { const l = Player.sleepLeft; reply(l < 0 ? 'The music stops when this song ends' : l > 0 ? `The music stops in ${secsText(l / 1000)}` : 'No sleep timer is set — say “sleep timer 30 minutes”'); return true; }
+    if (has(/\bis (the |a |my )?sleep timer (on|set|running|going|active)\b|\bsleep timer\b.*\b(left|remaining|status)\b|\bhow (long|much)\b.*\bsleep timer\b|\bwhen (does|will) the (music|sleep timer) (stop|end|go off)\b|\bis there a sleep timer\b/)) { const l = Player.sleepLeft; reply(l < 0 ? 'The music stops when this song ends' : l > 0 ? `The music stops in ${secsText(l / 1000)}` : 'No sleep timer is set — type “sleep timer 30 minutes”'); return true; }
     if (!PHONE_VOLUME && (x = q.match(/\b(louder|turn (?:it|that|this|the (?:music|volume|sound|song)) up|(?:volume|sound|music) up|crank it|pump it up|raise (?:it|the volume)|too quiet|cant hear (?:it|the music|anything)|quieter|softer|turn (?:it|that|this|the (?:music|volume|sound|song)) down|(?:volume|sound|music) down|too loud|lower (?:it|the volume)|not so loud|keep it down)\b/))) {
       const up = /louder|up|crank|pump|raise|too quiet|cant hear/.test(x[1]), step = (/\b(a bit|a little|slightly|a tad|a touch|just a)\b/.test(q) ? 5 : /\b(a lot|way|much|really)\b/.test(q) ? 20 : 10) * (up ? 1 : -1);
-      const v0 = S.settings.volume; Player.setVolume(up ? Math.max(v0, Math.min(100, v0 + step)) : Math.max(0, v0 + step)); reply(up && v0 >= 100 ? `Volume is at ${S.settings.volume}% — say a number to go higher, like “volume 120”` : `Volume ${S.settings.volume}%`); return true; }   // (“louder” stops at 100%; past that you ask for it by number)
+      const v0 = S.settings.volume; Player.setVolume(up ? Math.max(v0, Math.min(100, v0 + step)) : Math.max(0, v0 + step)); reply(up && v0 >= 100 ? `Volume is at ${S.settings.volume}% — type a number to go higher, like “volume 120”` : `Volume ${S.settings.volume}%`); return true; }   // (“louder” stops at 100%; past that you ask for it by number)
     // editing the song that is on
     if ((x = q.match(/^(?:rename|call|name) (?:this|the|that)(?: song| track| one)? (?:to |as )?(.+)$/)) || (x = q.match(/^(?:change|set) (?:this|the|that) (?:songs?|tracks?) (?:name|title) to (.+)$/))) { if (!m) return np(), true; const name = (rawText.match(/\b(?:to|as)\s+(.+)$/i) || [0, x[1]])[1].trim().slice(0, 120); if (!name) return false; m.title = name; DB.put('media', m); try { renderQueue(); if ($('#page-playlists').classList.contains('on')) renderPlaylistsPage(); Player.render(true); } catch (e) {} reply(`This song is now called “${name}”`); return true; }
     if ((x = q.match(/^(?:change|set) (?:this|the|that) (?:songs?|tracks?)? ?artist to (.+)$/)) || (x = q.match(/^(?:this|the) (?:song|track) is by (.+)$/))) { if (!m) return np(), true; const name = (rawText.match(/\b(?:to|by)\s+(.+)$/i) || [0, x[1]])[1].trim().slice(0, 120); m.artist = name; DB.put('media', m); try { renderQueue(); if ($('#page-playlists').classList.contains('on')) renderPlaylistsPage(); Player.render(true); } catch (e) {} reply(`“${m.title}” is now by ${name}`); return true; }
     if (has(/^(edit|change|fix) (this|the|that) (song|track)$|^(rename|edit) (this|it|this song|the song)$|^(change|set) (this|the) (songs?|tracks?) (picture|cover|art|artwork|image)$|^trim (this|the|that) (song|track)$/)) { if (!m) return np(), true; close(); openEditSong(m); reply('Here’s the song’s editor — name, artist, picture, lyrics and Trim'); return true; }
     // A-B repeat
-    if (has(/^(start |turn on |set |do )?(an? )?(a b|ab|a to b)( repeat| loop)?$|^(repeat|loop) (this|a|one|that) (part|bit|section)$|^(mark|set|start) (point )?a$|^(start|begin) (the )?(loop|part) here$/)) { if (!m) return np(), true; const a = Player.ab; if (a && a.b != null) { reply(`Already repeating ${fmtTime(a.a)} to ${fmtTime(a.b)} — say “stop A-B repeat” to end it`); return true; } Player.abPress(); const n = Player.ab; reply(n && n.b != null ? `Repeating ${fmtTime(n.a)} to ${fmtTime(n.b)}` : n ? `A is at ${fmtTime(n.a)} — say “set B” where the part should end` : 'Let the song play a little further, then say it again', !!n); return true; }
-    if (has(/^(mark|set) (point )?b$|^(end|stop) (the )?(loop|part) here$/)) { if (!m) return np(), true; const a = Player.ab; if (!a) { reply('Say “set A” first, where the part should start', false); return true; } if (a.b == null) Player.abPress(); const n = Player.ab; reply(n && n.b != null ? `Repeating ${fmtTime(n.a)} to ${fmtTime(n.b)}` : 'That’s too short — let it play a little further, then say “set B”', !!(n && n.b != null)); return true; }
+    if (has(/^(start |turn on |set |do )?(an? )?(a b|ab|a to b)( repeat| loop)?$|^(repeat|loop) (this|a|one|that) (part|bit|section)$|^(mark|set|start) (point )?a$|^(start|begin) (the )?(loop|part) here$/)) { if (!m) return np(), true; const a = Player.ab; if (a && a.b != null) { reply(`Already repeating ${fmtTime(a.a)} to ${fmtTime(a.b)} — type “stop A-B repeat” to end it`); return true; } Player.abPress(); const n = Player.ab; reply(n && n.b != null ? `Repeating ${fmtTime(n.a)} to ${fmtTime(n.b)}` : n ? `A is at ${fmtTime(n.a)} — type “set B” where the part should end` : 'Let the song play a little further, then type it again', !!n); return true; }
+    if (has(/^(mark|set) (point )?b$|^(end|stop) (the )?(loop|part) here$/)) { if (!m) return np(), true; const a = Player.ab; if (!a) { reply('Type “set A” first, where the part should start', false); return true; } if (a.b == null) Player.abPress(); const n = Player.ab; reply(n && n.b != null ? `Repeating ${fmtTime(n.a)} to ${fmtTime(n.b)}` : 'That’s too short — let it play a little further, then type “set B”', !!(n && n.b != null)); return true; }
     if (has(/^(stop|end|turn off|cancel|clear|no more) (the )?(a b|ab|a to b|loop|part)( repeat| loop)?$|^(a b|ab)( repeat)? off$/)) { const a = Player.ab; if (a) { Player.abClear(); reply('A-B repeat off'); } else reply('A-B repeat isn’t on'); return true; }
     if (has(/^(close|leave|exit|hide|minimi[sz]e) (the )?(big view|big player|full ?screen|now playing)$/)) { Player.closeBig(); reply('Closed'); return true; }
     if (has(/\b(what time is it|whats the time|what is the time|tell me the time|current time|time is it|what day is it|what day is today|whats the date|what is the date|todays date|what date is it|what is today)\b/)) { const d = new Date(); reply(has(/day|date/) ? 'It’s ' + d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) : 'It’s ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })); return true; }
@@ -9507,7 +9680,7 @@ const Assist = (() => {
     [/\b(terms|conditions|tos|agreement|legal|policy|policies)\b|\bwhat (did|do) i agree\b|\b(the|any|what are the) rules\b|\bam i allowed\b|\bis (it|this|wave) legal\b|\bcopyright\b/,
       () => { close(); openTerms(); return 'In short: Wave only plays files you add, and you’re responsible for having the right to them. Your music stays on your device — only your account and the profile you choose to show are kept on Wave’s server. Wave comes as it is, with no warranty. I’ve opened the full Terms.'; }],
     [/\b(privacy|private|my data|personal (data|info)|collect|tracking|track me|spy|listening to me|recording me|sell my)\b|\bwhere (is|are|does) (my |the )?(music|songs|files|data|stuff)\b.*\b(stored|kept|saved|go|live)\b|\bdo you (upload|send|share|store|keep|save|see)\b|\bis (my (music|data)|it) (safe|uploaded|private|secure)\b|\bcan (anyone|people|others) see\b/,
-      () => 'Your music, playlists, settings and listening numbers stay on this device — nothing is uploaded. Only your account and the profile you choose to show are kept on Wave’s server, so friends can find you. What you say to me is worked out on this device too.'],
+      () => 'Your music, playlists, settings and listening numbers stay on this device — nothing is uploaded. Only your account and the profile you choose to show are kept on Wave’s server, so friends can find you. What you type to me is worked out on this device too.'],
     [/\bwho (made|created|built|developed|designed|is behind|owns|wrote|coded|programmed)\b|\bwho s the (dev|developer|creator|owner)\b|\bwho is the (dev|developer|creator|owner)\b|\bcredits?\b|\bwho is nightmare\b|\b(the )?testers?\b/,
       q => { if (!fromVoice) { close(); openCredits(); } return 'Wave was made by Nightmare — lightskinsuicide on Discord. The app testers are Siah Wonger and Yadiel Rodriguez.'; }],
     [/\bdiscord (status|rpc|presence|activity|profile)\b|\brich presence\b|\b(show|display|put)\b.*\bon (my )?discord\b/,
@@ -9542,37 +9715,37 @@ const Assist = (() => {
       q => { const NAMES = { english: 'en', spanish: 'es', espanol: 'es', french: 'fr', portuguese: 'pt', german: 'de', italian: 'it', dutch: 'nl', polish: 'pl', turkish: 'tr', romanian: 'ro', swedish: 'sv', russian: 'ru', ukrainian: 'uk', indonesian: 'id', vietnamese: 'vi', filipino: 'fil', tagalog: 'fil', japanese: 'ja', korean: 'ko', chinese: 'zh', hindi: 'hi' };
         const w = Object.keys(NAMES).find(n => new RegExp('\\b' + n + '\\b').test(q)); if (w && /\b(change|switch|set|use|put|make|speak|in|to)\b/.test(q)) { const c = NAMES[w]; setSetting('lang', c); try { Lang.set(c); } catch (e) {} if ($('#page-settings.on')) { try { rerenderKeepScroll(); } catch (e) {} } return `Wave is now in ${(LANGS.find(l => l[0] === c) || [0, w])[1]}. Song names and what you type are never changed.`; }
         close(); openSetAt('appearance'); return `Wave’s buttons and menus come in ${LANGS.length} languages — Settings → Appearance → Language, or tell me “change the language to Spanish”. I only understand English myself.`; }],
-    [/\bwhat version\b|\bwhich version\b|\bversion (number|of wave)\b|\bbuild( number)?\b|\bwhat release\b|\bwave version\b|\bam i up to date\b/, () => `This is Wave Release ${RELEASE}${DESKTOP ? ` — computer app ${PC_VERSION}` : window.WaveAndroid ? ' — the Android app' : ''}. Say “check for updates” to look for a newer one.`],
+    [/\bwhat version\b|\bwhich version\b|\bversion (number|of wave)\b|\bbuild( number)?\b|\bwhat release\b|\bwave version\b|\bam i up to date\b/, () => `This is Wave Release ${RELEASE}${DESKTOP ? ` — computer app ${PC_VERSION}` : window.WaveAndroid ? ' — the Android app' : ''}. Type “check for updates” to look for a newer one.`],
     [/\b(check|look|search|any|is there|get|install|download)\b.*\bupdates?\b|\bupdate (wave|the app|it|now)\b|\bnew(er)? version\b|\bwhats new\b|\blatest version\b/, () => { close(); openSetAt('about'); setTimeout(() => { try { checkUpdates(); } catch (e) {} }, 400); return 'Checking for updates — it’s in Settings → About.'; }],
     [/\b(download|find|get|search for|look up|buy)\b.*\b(songs?|music|albums?|tracks?)\b|\b(spotify|youtube|apple music|soundcloud|deezer|tidal|pandora)\b|\bstream(ing)? (music|songs)\b|\bwhere (do|can) i get (music|songs)\b/, () => 'Wave doesn’t download or stream music — it plays the files you already have on this device. Add them on Home with Add files.'],
     [/\b(iphone|ios|ipad|apple|android|samsung|phone|mobile|tablet|mac|macbook|windows|linux|chromebook|chrome ?os|pc|computer|laptop|desktop)\b.*\b(app|version|download|support|work|works|available|get|use|install|run)\b|\b(is there|do you have|got) an? (app|version)\b|\bwhere (do|can) i (download|get|install)\b|\bhow (do|can) i (download|install|get) (wave|the app|it)\b|\bapk\b/,
       q => { link(q, 'https://evillightskin.github.io/Wave/', 'Open the Wave website'); return 'Wave is an app for Windows, Linux and Chromebooks, and an APK for Android — all on the Wave website. There’s no iPhone or Mac app yet.'; }],
-    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\bcinema\b|\bcinema (tab|page|mode)\b|\b(watch|play|add)\b.*\b(videos?|movies?|films?)\b/, () => 'Cinema is for watching your own video files: add an MP4 or other video and it plays with its picture, with skip, shuffle, repeat, a sleep timer and Stream. Say “open cinema”.'],
+    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\bcinema\b|\bcinema (tab|page|mode)\b|\b(watch|play|add)\b.*\b(videos?|movies?|films?)\b/, () => 'Cinema is for watching your own video files: add an MP4 or other video and it plays with its picture, with skip, shuffle, repeat, a sleep timer and Stream. Type “open cinema”.'],
     [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\bcommunity\b|\b(add|find|make|search for|look for)\b.*\b(friends?|people|users?)\b|\bfriend requests?\b|\bother (people|users)\b|\bmy friends\b/,
-      () => S.settings.tabCommunity === false ? 'Community is where your profile lives and where you find people and add friends. Its tab is switched off — tell me “turn on the community tab”, or use Settings → Appearance.' : 'Community is where your profile lives: search for people by name, open their profile and send a friend request. Say “open community”.'],
+      () => S.settings.tabCommunity === false ? 'Community is where your profile lives and where you find people and add friends. Its tab is switched off — tell me “turn on the community tab”, or use Settings → Appearance.' : 'Community is where your profile lives: search for people by name, open their profile and send a friend request. Type “open community”.'],
     [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\busage\b|\busage (page|tab)\b|\bmy (stats|statistics|numbers)\b/, () => { close(); openSetAt('usage'); return 'Usage shows how long you listen and use Wave, on which days, and your top songs, artists and playlists. Those numbers never leave your device. I’ve opened it — or ask me, like “how long did I listen this week?”'; }],
     [/\bmilestones?\b/, () => 'Milestones on Home count songs added, songs played, the days you opened Wave and your streak. They’re worked out and kept on this device only.'],
-    [/\bwidget mode\b|\b(what is|whats|what s) (the |a )?widget\b|\bmini ?player\b|\bsmall (player|window)\b|\bpicture in picture\b|\balways on top\b|\bfloating (player|window)\b/, () => DESKTOP ? 'Widget mode shrinks Wave to a small player that can stay on top of other windows. Say “widget mode”, or press the button at the bottom of the side panel.' : 'Widget mode — a small player that stays on top of other windows — is part of the computer app.'],
-    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\b(resting|rest|relax) mode\b/, () => 'Resting mode turns Wave into a black screen that shows the time and how long you’ve been resting, while the music keeps playing. Wave stops drawing everything else, so your device has almost nothing to do. Say “resting mode”, or press Z.'],
+    [/\bwidget mode\b|\b(what is|whats|what s) (the |a )?widget\b|\bmini ?player\b|\bsmall (player|window)\b|\bpicture in picture\b|\balways on top\b|\bfloating (player|window)\b/, () => DESKTOP ? 'Widget mode shrinks Wave to a small player that can stay on top of other windows. Type “widget mode”, or press the button at the bottom of the side panel.' : 'Widget mode — a small player that stays on top of other windows — is part of the computer app.'],
+    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\b(resting|rest|relax) mode\b/, () => 'Resting mode turns Wave into a black screen that shows the time and how long you’ve been resting, while the music keeps playing. Wave stops drawing everything else, so your device has almost nothing to do. Type “resting mode”, or press Z.'],
     [/\b(what are|what is|whats|what s|how do|how does|how can|explain|tell me about)\b.*\bnotes?\b|\btime ?stamps?\b|\bcomment on (a|the|this) song\b/, () => 'Song notes are little messages you leave at a moment in a song, like on SoundCloud — they pop up when the song gets there. Press N, or tell me “add a note that says …” while the song plays.'],
     [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\b(a b|ab)\b|\bhow (do|can) i (repeat|loop|replay)\b.*\b(part|section|bit|piece|chorus|verse)\b|\b(repeat|loop) (just )?(a |one |the )?(part|section|chorus|verse)\b/, () => 'A-B repeat plays one part of a song over and over. Press A-B (or the B key) where the part starts and again where it ends — or tell me “set A”, then “set B”. “Stop A-B repeat” ends it.'],
     [/\b(what is|whats|what s|how does|how do i (use|set)|explain|tell me about)\b.*\bsleep timer\b|\bfall(ing)? asleep\b|\bstop (the music |playing )?(by itself|automatically|after a while)\b/, () => 'The sleep timer fades the music out and stops it after a while. Tell me “sleep timer 30 minutes”, or “stop the music in an hour”.'],
-    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\b(8 ?d|eight d)\b/, () => '8D audio makes the music slowly circle around your head — best with headphones. It’s set per playlist: play a playlist and say “turn on 8D”.'],
+    [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\b(8 ?d|eight d)\b/, () => '8D audio makes the music slowly circle around your head — best with headphones. It’s set per playlist: play a playlist and type “turn on 8D”.'],
     [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\bmono\b|\bone (ear ?bud|ear ?phone|ear|headphone)\b|\bonly (one|left|right) (ear|side|speaker)\b/, () => 'Mono audio mixes left and right together, so both ears get the whole song — good with one earbud, or songs that only play on one side. Tell me “turn on mono audio”.'],
     [/\b(what is|whats|what s|how does|explain|tell me about)\b.*\bcross ?fade\b/, () => 'Crossfade blends the end of one song into the start of the next. Tell me “set crossfade to 5”, or “turn off crossfade”.'],
     [/\b(equali[sz]er|bass boost|more bass|treble)\b|\beq\b/, () => { close(); openSetAt('playback'); return 'The equalizer — bass, mids and treble, with presets — is in Settings → Playback, which I’ve opened. Or tell me “more bass” or “set the equalizer to vocal”.'; }],
     [/\btrim\b|\bcut\b.*\b(song|part|intro|outro|start|end|beginning)\b|\bshorten\b|\bskip the (intro|outro)\b/, () => 'Press the pencil next to a song, then Trim: drag the ends to start later or stop earlier, and cut parts out of the middle. The file itself is never changed.'],
     [/\b(key ?board|shortcuts?|hot ?keys?|key ?binds?|keys)\b/, q => { const x = q.match(/\b(?:key|shortcut|hotkey|button) (?:for|to) (.+)$/) || q.match(/\bhow do i (.+?) with (?:the )?keyboard$/); if (x) { let best = null, b = 0; for (const a of KEY_ACTIONS) { const s = score(x[1], a[1]); if (s > b) { b = s; best = a; } } if (best && b >= .45) return `${best[1]}: ${prettyKey((S.settings.keys || {})[best[0]])}`; }
         if (isTouchOnly) return 'Keyboard shortcuts are for computers — there’s nothing to press on a phone.'; close(); openSetAt('keys'); return `Play and pause is ${prettyKey((S.settings.keys || {}).toggle || (S.settings.keys || {}).play)}, A opens me, B is A-B repeat and N adds a note. All of them are in Settings → Keyboard shortcuts, which I’ve opened — you can change every one.`; }],
-    [/\b(lyrics|sing along|words to (this|the) song)\b/, () => 'Wave shows a song’s lyrics with the line being sung lit up: open the big player and press Lyrics, or press L — or say “show lyrics”. It uses the words inside the song file when there are some; otherwise paste them or import a file (Edit song → Lyrics), or switch on “Look for lyrics online” in Settings → Lyrics. Press H and the words stay on the cleared screen.'],
+    [/\b(lyrics|sing along|words to (this|the) song)\b/, () => 'Wave shows a song’s lyrics with the line being sung lit up: open the big player and press Lyrics, or press L — or type “show lyrics”. It uses the words inside the song file when there are some; otherwise paste them or import a file (Edit song → Lyrics), or switch on “Look for lyrics online” in Settings → Lyrics. Press H and the words stay on the cleared screen.'],
     [/\b(cast|casting|chromecast|airplay|bluetooth|tv|television|speaker|speakers|another device|stream to)\b/, () => 'Play a playlist and press Stream on its player to send the sound to a TV, speaker or headphones — your device’s own casting or Bluetooth does the sending.'],
-    [/\b(wave picks|jump back in)\b/, () => 'Wave picks is five songs chosen for you each day from all your playlists. Jump back in is the songs you’ve been coming back to. Both are on Home — say “play Wave picks”.'],
+    [/\b(wave picks|jump back in)\b/, () => 'Wave picks is five songs chosen for you each day from all your playlists. Jump back in is the songs you’ve been coming back to. Both are on Home — type “play Wave picks”.'],
     [/\b(slowed|sped up|nightcore|speed up|slow down|slower|faster|pitch|reverb|echo)\b|\bslow\b.*\bdown\b|\bspeed\b.*\bup\b/, () => 'Speed & pitch and reverb belong to a playlist: play one and use the Speed & pitch button on the player — slowed, sped up, or anything in between, with or without the pitch changing. Playback speed for everything is in Settings → Playback: tell me “set speed to 90”.'],
     [/\b(lag|laggy|lagging|stutter|stutters|choppy|fps|frame rate|performance|battery|overheat|overheating|freez\w*)\b|\b(is|so|too|very|really|running|runs|feels|gets|got|kinda|pretty) (slow|hot)\b/, () => { close(); openSetAt('performance'); return 'Settings → Performance, which I’ve opened, makes Wave lighter: lower the frame rate, reduce motion, or pause the background when you’re not using it. Obsidian and Sakura have no black hole to draw at all.'; }],
     [/\b(wont|will not|doesnt|does not|cant|cannot|isnt|not) (play|playing|work|working|load|loading|hear|open|start)\b|\bno sound\b|\b(broken|bug|glitch|crash|crashes|crashing|error|stuck|problem|issue)\b/, q => { link(q, LINKS.discord, 'Report it on Discord'); return 'First check the volume here and on your device, and that the file plays elsewhere on this device — some file types don’t play everywhere. If it keeps happening, tell us on the Discord server.'; }],
     [/\b(customi[sz]e|personali[sz]e|make it mine|rearrange|move (the |things |boxes )|layout|home (boxes|page layout)|picture widgets?|widgets? on home)\b/, () => { close(); openSetAt('appearance'); return 'Settings → Appearance, which I’ve opened, is where you make Wave yours: colours, font, your own side-panel icons, the order of the tabs and of the boxes on Home, and pictures of any size on Home.'; }],
-    [/\bhey wave\b|\bwake word\b|\bhow (do|can) i (talk|speak) to you\b|\b(do|can|are) you (hear|listen|listening)\b|\bmicrophone\b|\bmic\b/, () => { const k = voiceKind(); return k === 'windows' ? `Press the mic and speak — or switch on “Hey Wave” in Settings → Wave Assistant and just say my name. “Hey Wave” is ${S.settings.assistWake ? 'on' : 'off'} right now. I only listen for my name, and nothing you say leaves this computer.` : k ? 'Tap the mic and say what you want. You can also type to me.' : 'Voice works in the Windows app and on Android. Here you can type to me.'; }],
-    [/\b(your|a different|another|change the|new) voice\b|\bsound(s)? (different|like)\b|\bvoices\b/, () => { close(); openSetAt('assistant'); return 'My voices are in Settings → Wave Assistant, which I’ve opened: press ▶ to hear one and Get to use it.'; }],
+    [/\bhey wave\b|\bwake word\b|\bhow (do|can) i (talk|speak) to you\b|\b(do|can|are) you (hear|listen|listening)\b|\bmicrophone\b|\bmic\b/, () => 'I take typed commands only: press the Wave Assistant button at the top (or the A key), type what you want and press Enter. I don’t listen to the microphone.'],
+    [/\b(your|a different|another|change the|new) voice\b|\bsound(s)? (different|like)\b|\bvoices\b/, () => 'I don’t have a voice: you type what you want, I do it and show a short line.'],
     [/\bwho are you\b|\bwhat are you\b|\b(whats|what is|what s) your name\b|\bare you (an? )?(ai|a i|robot|bot|human|person|real|alive|chat ?gpt|siri|alexa)\b|\bwhat is wave assistant\b|\bintroduce yourself\b/, () => 'I’m Wave Assistant. I live inside Wave, on your device: I can play your music, change any setting and answer questions about Wave and what you listen to. I’m not an internet AI — I can’t look things up online.'],
     [/\b(how does|how do) (wave|this|the app|it|you|this app)( mp4)? work\b|\bhow (do|can|should) i (use|start|begin|get started)\b|\bwhat (is|s|does) (wave|this app|this|the app)( mp4)?( do| for| about)?$|\bwhat is this\b|\bgetting started\b|\btutorial\b|\binstructions\b|\bguide\b|\bwhat can (wave|this app|it) do\b|\bfeatures\b|\bhow it works\b/,
       () => { close(); openHow(); return 'Wave plays your own music files, offline. Add files on Home, put them in a playlist, then open the playlist and press a song. There’s also Cinema for videos, themes, a sleep timer, notes, resting mode and more — I’ve opened How it works.'; }],
@@ -9628,35 +9801,22 @@ const Assist = (() => {
     ['Settings — any of them, by name', ['turn on mono audio', 'turn off notifications', 'set crossfade to 5', 'more bass', 'make the accent colour pink', 'is autoplay on?', 'turn on the community tab', 'open appearance', 'where do I change the font?']],
     ['Your listening', ['how long did I listen today?', 'what’s my most listened song?', 'who’s my top artist this week?', 'what’s my streak?', 'how many songs do I have?']],
     ['About Wave', ['how does the app work?', 'what are the terms and conditions?', 'how can I donate?', 'who made Wave?', 'does it work offline?', 'where is my music stored?', 'check for updates', 'how do I get help?']],
-    ['Wave', ['sleep timer 30 minutes', 'resting mode', 'make a playlist called …', 'sakura theme', 'make it rain', 'open settings', 'what time is it?', 'stop listening']]];
+    ['Wave', ['sleep timer 30 minutes', 'resting mode', 'make a playlist called …', 'sakura theme', 'make it rain', 'open settings', 'what time is it?']]];
   const SR = () => !DESKTOP && (window.SpeechRecognition || window.webkitSpeechRecognition);
-  const voiceKind = () => window.WaveAndroid && typeof WaveAndroid.listen === 'function' ? 'android' : DESKTOP && DESKTOP.voice ? 'desktop' : SR() ? 'browser' : '';
+  const voiceKind = () => '';   // (build 63: no way of speaking to Wave any more)
   function state(s, msg){ const p = $('#assist'); if (p) p.dataset.st = s; const e = $('#asState'); if (e && msg) e.textContent = msg; }
-  function heard(text){ busy = false; Player.duck(false); if (Lock.on) return state('idle', '');   // (locked: nothing is done)
-    { const w = wakeWord(); if (w && String(text).toLowerCase().startsWith(w + ' ')) text = String(text).slice(w.length + 1); }
-    state('idle', `“${text}”`); run(text, true); }
-  function missed(why){ busy = false; Player.duck(false); state('idle', why === 'cancel' ? 'Tap the mic and say what you want — or type it.' : why === 'no-mic' ? 'No microphone found. Plug one in, or type your command.' : why === 'no-recognizer' || why === 'no-speech' ? 'This computer has no English speech recognizer (Windows Settings → Time & language → Speech). You can type instead.' : why === 'not-windows' ? 'Voice works in the Windows and Android apps. Type your command here instead.' : 'Didn’t catch that — try again, or type it.'); }
-  async function listen(){
-    if (busy) return; const k = voiceKind();
-    if (!k) return state('idle', DESKTOP ? 'Voice needs the newest computer app — Settings → About → Check for updates. You can type instead.' : 'Voice isn’t available here. Type your command instead.');
-    busy = true; state('listening', 'Listening…'); try { Talk.stop(); speechSynthesis.cancel(); Talk.warm(); } catch (e) {}
-    if (k === 'android') { try { WaveAndroid.listen('Hey Wave…'); } catch (e) { missed(); } return; }   // (the answer comes back through __waveNative)
-    if (k === 'desktop') { state('listening', 'Getting ready…'); try { const r = await DESKTOP.voice.listen(phrases(), { level: S.settings.assistSure || 'normal' }); if (r && r.text) heard(r.text); else missed(r && r.error); } catch (e) { missed(); } return; }
-    try { const rec = new (SR())(); rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 3; let got = false;
-      rec.onresult = e => { got = true; heard(e.results[0][0].transcript); }; rec.onerror = e => { if (!got) missed(e.error === 'not-allowed' ? 'no-mic' : e.error); }; rec.onend = () => { if (!got && busy) missed(); }; rec.start();
-    } catch (e) { missed(); }
-  }
-  // the box: a big mic button, a place to type, the answer, and a few ideas
+  function heard(){ busy = false; }    // (an older computer or Android app may still report speech: it is ignored)
+  function missed(){ busy = false; }
+  function listen(){ open(); }
+  // the box: a place to type, the answer, and a few ideas (build 63: typed commands only — the mic button, "Hey Wave" and the wake word are gone)
   function open(){
     let p = $('#assist'); if (!p) { p = document.createElement('div'); p.id = 'assist'; p.className = 'assist'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Wave Assistant'); $('#app').appendChild(p); }
-    const k = voiceKind();
     p.innerHTML = `<div class="as-head"><b>${ic('spark', 18)}Wave Assistant</b><button class="iconbtn" data-as="close" aria-label="Close">${ic('x', 18)}</button></div>
-      <button class="as-mic" data-as="mic" aria-label="Speak">${ic('mic', 30)}</button>
-      <p class="as-state" id="asState">${k ? 'Tap the mic and say what you want — or type it.' : DESKTOP ? 'Voice needs the newest computer app — type here for now.' : 'Type what you want Wave to do.'}</p>
+      <p class="as-state" id="asState">Type what you want Wave to do.</p>
       <form class="as-type" id="asForm"><input class="field" id="asIn" placeholder="Try “play my most listened song”" autocomplete="off" spellcheck="false"><button class="btn primary sm" type="submit">${ic('arrow', 16)}</button></form>
       <div class="as-reply" id="asReply" hidden></div>
       <div class="as-try">${['Play my most listened song', 'Next', 'Volume 50', 'What’s playing?', 'Resting mode'].map(x => `<button data-as-try="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-      <details class="as-help" id="asHelp"><summary>Everything you can say</summary><div>${SAY.map(([h, l]) => `<b>${h}</b><p>${l.map(esc).join(' · ')}</p>`).join('')}</div></details>`;
+      <details class="as-help" id="asHelp"><summary>Everything you can type</summary><div>${SAY.map(([h, l]) => `<b>${h}</b><p>${l.map(esc).join(' · ')}</p>`).join('')}</div></details>`;
     p.classList.add('on'); p.dataset.st = 'idle';
     $('#asForm').onsubmit = e => { e.preventDefault(); const v = $('#asIn').value; if (!v.trim()) return; $('#asIn').value = ''; state('idle', `“${v}”`); run(v); };
     if (!matchMedia('(hover:none)').matches) setTimeout(() => $('#asIn')?.focus(), 50);
@@ -9666,19 +9826,19 @@ const Assist = (() => {
     if (e.target.closest('[data-act="assist"]')) { $('#assist.on') ? close() : open(); return; }
     const b = e.target.closest('[data-as],[data-as-try]'); if (!b) { const p = $('#assist.on'); if (p && !p.contains(e.target) && !e.target.closest('#modal,#rest')) close(); return; }
     if (b.dataset.asTry) { state('idle', `“${b.dataset.asTry}”`); run(b.dataset.asTry); return; }
-    if (b.dataset.as === 'close') close(); if (b.dataset.as === 'mic') listen();
+    if (b.dataset.as === 'close') close();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#assist.on')) close(); });
   // “Hey Wave”, always listening (Windows app): heard commands come here
   // (the listener in computer app 1.6.7 acted on ordinary talk, so “Hey Wave” is only switched on from 1.6.8)
-  const canWake = () => !!(DESKTOP && DESKTOP.voice && DESKTOP.api >= 8);
+  const canWake = () => false;   // (build 63: "Hey Wave" is gone — syncWake() below tells the computer app's listener to stop, once)
   // your own wake word: plain words only, at most four of them ("hey wave" always keeps working)
   const cleanWake = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 4).join(' ').slice(0, 30);
   const wakeWord = () => { const w = cleanWake(S.settings.assistWakeWord); return w && w !== 'hey wave' && w !== 'okay wave' && w.replace(/ /g, '').length >= 3 ? w : ''; };
   function setWakeWord(v){ const w = cleanWake(v); if (w && w.replace(/ /g, '').length < 3) return toast('That is too short for Wave to hear reliably — use at least three letters'); S.settings.assistWakeWord = w; saveSettings(); syncWake.done = false; syncWake(); try { rerenderKeepScroll(); } catch (e) {} toast(w ? `Wave now also listens for “${w}”` : 'Wave only listens for “Hey Wave” now', 2800); }
   function syncWake(){
     if (!DESKTOP || !DESKTOP.voice) return;
-    const want = !!S.settings.assistWake && S.settings.assistOn !== false && canWake() && !!S.user;
+    const want = false;
     if (!syncWake.done || want !== wakeOn || want) { syncWake.done = true; wakeOn = want; armed = false; if (!want) hearEnd(); try { DESKTOP.voice.wake(want, want ? phrases() : [], { level: S.settings.assistSure || 'normal', wait: LISTEN_MS / 1000, wakeWord: wakeWord() }); } catch (e) {} paintBtn(); }
   }
   const V = DESKTOP && DESKTOP.voice;
@@ -9688,7 +9848,7 @@ const Assist = (() => {
   if (V && V.onHeard) V.onHeard(text => { if (!S.user || !wakeOn) return; hearEnd(); if (S.settings.assistTalk !== false && canSpeak()) pill(null); else pill('heard', `“${text}”`, 4000); state('idle', `“${text}”`); run(text, true); });
   // (computer app 1.6.9) something was said after “Hey Wave” that isn't word for word one of the commands: Wave tries to make sense of it
   if (V && V.onGuess) V.onGuess(text => { if (!S.user || !wakeOn) return; const was = hearing, aloud = S.settings.assistTalk !== false && canSpeak(); hearEnd(); if (aloud) pill(null); else pill('heard', `“${text}”`, 4000);
-    if (!run(text, true, true)) { if (was) chime(true); if (aloud && was) speak('Sorry, I didn’t catch that.'); else pill('bad', 'Didn’t catch that — say “Hey Wave” again', 2800); } });
+    if (!run(text, true, true)) { if (was) chime(true); if (aloud && was) speak('Sorry, I didn’t catch that.'); else pill('bad', 'Didn’t catch that — type “Hey Wave” again', 2800); } });
   if (V && V.onArmed) V.onArmed(() => { armed = true; paintBtn(); });
   if (V && V.onError) V.onError(why => { armed = false; hearEnd(); paintBtn(); if (!wakeOn || onError.told === why) return; onError.told = why;
     toast(why === 'no-mic' ? '“Hey Wave” can’t hear you: no microphone was found' : why === 'no-recognizer' || why === 'no-speech' ? '“Hey Wave” needs Windows’ English speech recognizer (Windows Settings → Time & language → Speech)' : '“Hey Wave” stopped listening — switch it off and on again in Settings', 5200); });
@@ -11016,7 +11176,8 @@ const Mod = (() => {
   const logRow = l => `<div class="adm-log"><b>${esc(ACT[l.action] || l.action)} @${esc(l.target_name || '?')}</b><small>${esc(when(l.at))}${l.until ? ' · until ' + esc(when(l.until)) : ''}${l.detail ? ' · ' + esc(l.detail) : ''}</small>${l.reason ? `<p>${esc(l.reason)}</p>` : ''}</div>`;
   function inner(){
     if (!admin) return setupNeeded() ? `<div class="adm-setup"><b>One step left</b><p>The admin page’s part of Wave’s database isn’t installed yet, so there is nothing to show. Once it is installed, open Wave again and this page fills in.</p></div>` : '';
-    const rows = A.tab === 'people' ? (A.users == null ? `<div class="empty">${A.err ? '' : 'Loading…'}</div>` : A.users.length ? A.users.map(userRow).join('') : `<div class="empty">Nobody matches “${esc(A.q)}”.</div>`)
+    const mine = Online.acc && Online.acc.uid, others = (A.users || []).filter(u => u.id !== mine);   // (your own account is not listed: there is nothing to do with it here)
+    const rows = A.tab === 'people' ? (A.users == null ? `<div class="empty">${A.err ? '' : 'Loading…'}</div>` : others.length ? others.map(userRow).join('') : `<div class="empty">${A.q ? `Nobody matches “${esc(A.q)}”.` : 'Nobody else is on Wave yet.'}</div>`)
       : (A.log == null ? `<div class="empty">${A.err ? '' : 'Loading…'}</div>` : A.log.length ? A.log.map(logRow).join('') : `<div class="empty">Nothing yet. Everything you do here is listed on this tab.</div>`);
     return `<p class="adm-note">Only your account sees this page, and Wave’s server checks every action again. People are shown the reason you type.</p>
       <div class="adm-top"><div class="seg" role="group" aria-label="Show"><button data-adm-tab="people" class="${A.tab === 'people' ? 'on' : ''}">People</button><button data-adm-tab="log" class="${A.tab === 'log' ? 'on' : ''}">History</button></div>${A.tab === 'people' ? `<label class="search">${ic('search', 16)}<input id="admQ" placeholder="Search by username or name" value="${esc(A.q)}" autocomplete="off" maxlength="40"></label>` : '<span class="sp"></span>'}<button class="iconbtn" data-adm-refresh aria-label="Refresh">${ic('refresh', 18)}</button></div>
@@ -12488,7 +12649,7 @@ const Seg = (() => {
   scan();
   return { scan, sync };
 })();
-window.WaveAPI = { Mp3Fix, ApkUp, Preview, launchLook, launchBack, Snd, Opal, Phantom, Cosmic, isOpal, isPhantom, isCosmic, canCosmic, themesNow, guardTheme, SetFind, ProfPop, themeSwap, hasHole, Seg, Sched, Alarm, Clockwork, FullScreen, AutoTune, hmOf, pickTheme, Trash, PlBg, PlExport, loadLibrary, savePl, removeFromQueue, removeFromPlaylist, deletePlaylist, curAcc, plById, BH, DEMO, Lock, Preview, Quiet, PlPos, plMore, openPlOpts, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Blood, Ocean, Obs, Notes, Rest, Lyr, Lyrics, Fav, Smart, Cover, Dupes, MyThemes, Recap, Mod, OcViz, Car, Tools, FixNames, AutoImport, Ambient, Studio, parseName, queue, addFiles, mediaById, coverSweep, logout, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
+window.WaveAPI = { Own, readable, plIconURL, plTouch, bulkDelete, removeManyFromPlaylist, renderPlaylistsPage, renderQueue, Mp3Fix, ApkUp, Preview, launchLook, launchBack, Snd, Opal, Phantom, Cosmic, isOpal, isPhantom, isCosmic, canCosmic, themesNow, guardTheme, SetFind, ProfPop, themeSwap, hasHole, Seg, Sched, Alarm, Clockwork, FullScreen, AutoTune, hmOf, pickTheme, Trash, PlBg, PlExport, loadLibrary, savePl, removeFromQueue, removeFromPlaylist, deletePlaylist, curAcc, plById, BH, DEMO, Lock, Preview, Quiet, PlPos, plMore, openPlOpts, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Blood, Ocean, Obs, Notes, Rest, Lyr, Lyrics, Fav, Smart, Cover, Dupes, MyThemes, Recap, Mod, OcViz, Car, Tools, FixNames, AutoImport, Ambient, Studio, parseName, queue, addFiles, mediaById, coverSweep, logout, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
 })();
 </script>
 <script src="cinema.js" defer></script>

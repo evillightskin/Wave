@@ -145,7 +145,9 @@
       toast(`Adding video ${++n} of ${vids.length}…`, 60000);
       const info = await probe(f), audio = await audioKind(f);
       const rec = { id: uid(), user: S.user, cinema: true, audio, title: f.name.replace(/\.[^.]+$/, '').replace(/_+/g, ' ').trim() || 'Video', fileName: f.name, type: f.type || '', size: f.size, duration: info.duration, poster: info.poster, added: Date.now() + n, blob: f };
-      try { await DB.put('media', rec); C.items.push(rec); } catch (e) { failed++; }
+      let ok = false; try { ok = await DB.put('media', rec); } catch (e) {}
+      if (ok) { try { const own = await DB.get('media', rec.id); if (own && own.blob instanceof Blob && own.blob.size) rec.blob = own.blob; } catch (e) {} C.items.push(rec); }   // (stored: Wave plays its own copy from here on, not the file the video was added from — that one may be moved or deleted)
+      else failed++;
     }
     toast(failed ? `${failed === vids.length ? 'Those videos' : plural(failed, 'video')} couldn't be saved — this device may be out of storage` : `${plural(vids.length, 'video')} added`, 3200);
     render();

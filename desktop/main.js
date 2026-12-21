@@ -95,9 +95,19 @@ else {
   /* ---------- widget mode: a small player that floats on the desktop; the full window is hidden but keeps playing ---------- */
   function widgetBounds(h) {
     const saved = readJSON('widget.json') || {}, wa = (saved.x != null ? screen.getDisplayMatching({ x: saved.x, y: saved.y, width: WIDGET.w, height: h }) : screen.getPrimaryDisplay()).workArea;
+    // "top middle" (Settings → Widget & PC → Where the widget sits): centred against the very top of the screen it was last on
+    if ((readJSON('widget-opts.json') || {}).place === 'top') return { x: Math.round(wa.x + (wa.width - WIDGET.w) / 2), y: Math.round(wa.y), width: WIDGET.w, height: h };
     let x = saved.x != null ? saved.x : wa.x + wa.width - WIDGET.w - WIDGET.margin, y = saved.y != null ? saved.y : wa.y + wa.height - WIDGET.h - WIDGET.margin;
     x = Math.min(Math.max(x, wa.x), wa.x + wa.width - WIDGET.w); y = Math.min(Math.max(y, wa.y), wa.y + wa.height - h);
     return { x: Math.round(x), y: Math.round(y), width: WIDGET.w, height: h };
+  }
+  // the widget goes to where the setting says it sits (right after "Where the widget sits" was changed)
+  let placing = false;
+  function placeWidget() {
+    if (!widget) return;
+    placing = true; tallShift = 0;
+    try { widget.setResizable(true); widget.setBounds(widgetBounds(widgetTall ? WIDGET.tall : WIDGET.h)); widget.setResizable(false); } catch (e) {}
+    setTimeout(() => { placing = false; }, 400);
   }
   function openWidget() {
     widgetMode = true;
@@ -112,7 +122,8 @@ else {
       if (opts.top !== false) widget.setAlwaysOnTop(true, 'floating');
       widget.loadURL('wave://app/widget.html');
       widget.once('ready-to-show', () => { if (widget && widgetMode && !hiddenBy) widget.show(); });
-      widget.on('moved', () => { if (!widget) return; const b = widget.getBounds(); writeJSON('widget.json', { x: b.x, y: widgetTall ? b.y + tallShift : b.y }); });
+      widget.on('moved', () => { if (!widget || placing) return; const b = widget.getBounds(); if ((readJSON('widget-opts.json') || {}).place === 'top') return;   // ("top middle": the place you chose for "Where I put it" is kept for when you switch back)
+        writeJSON('widget.json', { x: b.x, y: widgetTall ? b.y + tallShift : b.y }); });
       widget.on('closed', () => { widget = null; if (widgetMode) closeWidget(); });
       widget.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
       widget.webContents.on('will-navigate', e => e.preventDefault());
@@ -266,8 +277,9 @@ else {
     });
     ipcMain.handle('wave:widget-opts', (e, o) => {
       if (!fromMain(e) || !o) return;
-      const top = o.top !== false; writeJSON('widget-opts.json', { top });
-      if (widget) widget.setAlwaysOnTop(top, 'floating');
+      const was = readJSON('widget-opts.json') || {}, top = o.top !== false, place = o.place === 'top' ? 'top' : o.place === 'free' ? 'free' : (was.place === 'top' ? 'top' : 'free');   // (an older Wave page does not send "place": it stays as it was)
+      writeJSON('widget-opts.json', { top, place });
+      if (widget) { widget.setAlwaysOnTop(top, 'floating'); if (place !== (was.place === 'top' ? 'top' : 'free')) placeWidget(); }
     });
     // auto start, panic, keys that work everywhere
     // Settings → About → Check for updates: Wave's page (downloaded by itself; restart to use it) and the app itself
