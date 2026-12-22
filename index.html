@@ -347,6 +347,9 @@ body.is-playing .song.playing .eqm{display:flex}
 .q-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}
 @media (max-width:640px){.qinfo .badge{display:none}.q-actions .btn{flex:1 1 auto}}
 @media (max-width:480px){.dur{display:none}.song .qbtns .iconbtn{width:32px}.song .qicon{width:40px;height:40px}}
+@media (max-width:480px){.song .qbtns .iconbtn.pnx{display:none}}
+.m-row .e-next{display:none}
+@media (max-width:480px){.m-row .e-next{display:inline-flex;margin-right:auto}}   /* (a phone's row has no room for a fifth button: "Play next" is for wider screens) */
 @media (max-width:420px){.song{gap:8px}.song .qbtns .iconbtn{width:30px}.song .rowplay~.qicon{display:none}}   /* small phones: in a playlist the row keeps its play button and gives the cover's room to the song's name */
 
 /* playlists */
@@ -518,7 +521,7 @@ body.is-playing .pb-close{display:none}
 .cm-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit}
 .cm-row-p{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:calc(14px*var(--rk));cursor:pointer;transition:background .15s}
 .cm-row-p:hover{background:var(--hover)}
-.cm-row-p .av{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800}
+.cm-row-p .av{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent,#fff);font-weight:800}
 .cm-row-p .av img{width:100%;height:100%;object-fit:cover}
 .cm-row-p .who{flex:1;min-width:0;display:grid;gap:1px}.cm-row-p .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cm-row-p .who small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -541,7 +544,7 @@ body.is-playing .pb-close{display:none}
 .cm-bar .page-title{margin:0}
 .cm-mebtn{display:flex;align-items:center;gap:12px;padding:6px 14px 6px 6px;border-radius:999px;text-align:left;transition:background .2s}
 .cm-mebtn:hover{background:var(--hover)}
-.cm-mebtn .av{width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;flex:none}
+.cm-mebtn .av{width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent,#fff);font-weight:800;flex:none}
 .cm-mebtn .av img{width:100%;height:100%;object-fit:cover;display:block}
 .cm-mebtn b{display:block;font-size:15px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cm-mebtn small{display:block;color:var(--muted);font-size:12.5px}
 .cm-mebtn>svg{color:var(--muted);flex:none}
@@ -917,6 +920,7 @@ body.pmuted .side-brand::after{content:"muted";font-size:11px;font-weight:700;le
 /* ---------- start-up animation: the black hole, or your own video (Settings → Start-up). Plays once each time Wave opens ---------- */
 #boot{position:fixed;inset:0;z-index:2147483000;background:var(--bt-bg,#01020a);color:#fff;overflow:hidden;opacity:1;transition:opacity .95s ease,filter .95s ease,transform .95s cubic-bezier(.4,0,.2,1);cursor:default;font-family:var(--font,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif)}
 #boot[hidden]{display:none}#boot.out{opacity:0;filter:blur(10px);transform:scale(1.06);pointer-events:none}
+#boot.lite.out{filter:none}
 /* as it fades, Wave settles into place underneath (moved, not faded: a faded screen loses the blur of its glass for a moment) */
 body.boot-reveal .screen.on{animation:bootReveal 1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes bootReveal{from{transform:scale(1.025)}to{transform:none}}
@@ -1387,6 +1391,7 @@ html.th-phantom h1,html.th-phantom h2,html.th-phantom .page-title{font-weight:70
 @media (min-width:900px){
   html.th-phantom .nav{background:none;border-right:0}
   html.th-phantom .nav button{background:none;border:0;box-shadow:none;color:color-mix(in srgb,var(--text) 78%,transparent);border-radius:14px}
+  html.th-phantom .nav button svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.9)) drop-shadow(0 0 5px rgba(0,0,0,.6))}   /* (build 66: the smoke drifts behind the side icons, and a pale wisp left a white icon on light grey — a dark edge keeps it readable) */
   html.th-phantom .nav button:hover{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}
   html.th-phantom .nav button.on{background:color-mix(in srgb,var(--text) 12%,transparent);color:var(--text);box-shadow:none;border:0}
 }
@@ -1479,6 +1484,11 @@ html.th-cosmic .btn{font-weight:700;letter-spacing:.02em}
 html.th-cosmic .topbar{margin-bottom:0;position:relative;z-index:2}
 html.th-cosmic .topbar .me .links .donate,html.th-cosmic .topbar .tlink,html.th-cosmic .topbar .logout{height:38px;padding:0 15px;font-size:15px;font-weight:700;background:color-mix(in srgb,var(--cz-plum) 82%,transparent);border:1.5px solid var(--cz-line)}
 html.th-cosmic .topbar .me .links .donate{background:var(--accent);color:#2a0a33;border-color:transparent}
+/* build 66: with the mouse on them these stay solid — a see-through wash let the white of the milk shine through and the words vanished */
+html.th-cosmic .topbar .tlink:hover,html.th-cosmic .topbar .logout:hover{background:color-mix(in srgb,var(--cz-plum) 78%,var(--accent2) 22%);border-color:color-mix(in srgb,var(--accent2) 70%,#fff 12%);color:var(--text)}
+html.th-cosmic .topbar .me .links .donate:hover{background:color-mix(in srgb,var(--accent) 88%,#fff 12%);color:#2a0a33}
+html.th-cosmic .topbar .tmic{background:color-mix(in srgb,var(--cz-plum) 82%,transparent);border:1.5px solid var(--cz-line)}html.th-cosmic .topbar .tmic:hover{background:color-mix(in srgb,var(--cz-plum) 78%,var(--accent2) 22%)}
+html.th-cosmic #qPanel .q-head .sub .q-tail{display:none}
 /* the greeting: marker capitals on the sky */
 html.th-cosmic .hb[data-hb="greet"] .greet{min-height:0;margin:0;padding:0 4px 6px;background:none;border:0;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.th-cosmic #dateLine{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--text) 72%,transparent)}
@@ -1792,13 +1802,17 @@ html.th-blood .s-pl:hover,html.th-blood .s-song:hover{transform:none}html.th-blo
 .note-at{flex:none;height:32px;min-width:52px;padding:0 10px;display:grid;place-items:center;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);font-weight:800;font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums}
 .note-new input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--text);font:inherit;font-size:15px}
 .note-none{margin:10px 0 4px}
-#loudWarn{position:absolute;inset:0;z-index:90;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#loudWarn{position:fixed;inset:0;z-index:8000;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 #loudWarn.on{display:grid;animation:lwIn .2s ease}
 @keyframes lwIn{from{opacity:0}to{opacity:1}}
 .lw-card{width:min(420px,100%);display:grid;justify-items:center;gap:8px;text-align:center;padding:24px 22px 20px;border-radius:calc(24px*var(--rk));background:var(--panel-solid,#111);border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.95);color:var(--text)}
 .lw-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,#ffb020 20%,transparent);color:#ffb020}
 .lw-card b{font-size:19px}.lw-card p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
 .lw-row{display:flex;gap:10px;margin-top:10px;width:100%}.lw-row .btn{flex:1;justify-content:center}
+/* build 66: the second warning (past 200%) is red */
+.lw-card.lw-red{border:2px solid #e5383b}.lw-card.lw-red .lw-ic{background:color-mix(in srgb,#ff3b3b 20%,transparent);color:#ff4d4f}.lw-card.lw-red b{color:#ff5a5c}.lw-card.lw-red .btn.primary{background:#d92d30;color:#fff;border-color:transparent;box-shadow:none}.lw-card.lw-red .btn.primary:hover{background:#c22326;color:#fff}
+html.th-light .lw-card.lw-red b{color:#c01c20}html.th-light .lw-card.lw-red .lw-ic{color:#c01c20}
+.volpct.loud{color:#ff5a5c}html.th-light .volpct.loud{color:#c01c20}
 
 /* ----- resting mode ----- */
 #rest{position:fixed;inset:0;z-index:180;background:#000;display:none;cursor:none}
@@ -2119,11 +2133,14 @@ html.hud-off #app,html.hud-in #app,html.hud-off #big,html.hud-in #big{transition
 .pl-row .pin,.pl-row .plfav{width:38px;height:38px}.pl-row .plfav{margin-left:-10px}
 .pb-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;gap:6px}
 .pb-side{display:flex;align-items:center;gap:2px;min-width:0}.pb-side .iconbtn{width:32px;height:32px}
-@media (min-width:900px){.pbar{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}}.pb-side.l{justify-content:flex-end}.pb-side.r{justify-content:flex-start}
+@media (min-width:900px){html .pbar.pbar{grid-template-columns:minmax(118px,1fr) minmax(max-content,2fr) minmax(124px,1fr)}html.th-glass .pbar.pbar{grid-template-columns:minmax(118px,1fr) minmax(max-content,1.35fr) minmax(124px,.85fr)}}.pb-side.l{justify-content:flex-end}.pb-side.r{justify-content:flex-start}
 .pb-side .favb{color:var(--muted)}.pb-side .favb.on{color:#ff5c7a}
 @media (max-width:899px){.pb-ctl{display:flex}.pb-side{display:contents}}
-@media (min-width:900px) and (max-width:1339px){.pb-side .pb-opt{display:none}}
-@media (min-width:900px) and (max-width:1059px){.pb-side [data-pl-act="car"]{display:none}.pb-right .volpct{display:none}}
+/* build 66: in a smaller window every button stays on the bar — the bar tightens in three steps instead of hiding them (pbFit picks the step) */
+@media (min-width:900px){html .pbar.pbar.pb-c1{column-gap:10px}html .pbar.pbar.pb-c1 .pb-ctl{gap:3px}html .pbar.pbar.pb-c1 .pb-side{gap:0}html .pbar.pbar.pb-c1 .pb-right{gap:3px}html .pbar.pbar.pb-c1 .pb-right .volpct{display:none}
+html .pbar.pbar.pb-c2{grid-template-columns:minmax(100px,1fr) minmax(max-content,2fr) minmax(104px,1fr);column-gap:8px}html .pbar.pbar.pb-c2 .pb-side .iconbtn{width:28px;height:28px}html .pbar.pbar.pb-c2 .pb-ctl>.iconbtn{width:32px;height:32px}html .pbar.pbar.pb-c2 .pb-ctl .playbtn{width:36px;height:36px}
+html .pbar.pbar.pb-c2 .pb-opt.pb-8d{min-width:28px;padding:0 3px;font-size:11px}html .pbar.pbar.pb-c2 .pb-who{gap:8px}html .pbar.pbar.pb-c2 .pb-who .qicon{width:40px;height:40px;font-size:15px}html .pbar.pbar.pb-c2 .pb-right .volr{min-width:40px}html .pbar.pbar.pb-c2 .pb-right .iconbtn{width:30px;height:30px}
+html .pbar.pbar.pb-c3{grid-template-columns:minmax(60px,1fr) minmax(max-content,2fr) minmax(94px,1fr);column-gap:6px}html .pbar.pbar.pb-c3 .pb-who .qicon{display:none}html .pbar.pbar.pb-c3 .pb-right .volr{min-width:30px}}
 @media (max-width:899px) and (min-width:360px){.pbar .pb-ctl .pb-x.favb{display:grid}}
 @media (max-width:409px){.pbar .pb-ctl .pb-x.favb{width:28px;margin-right:-2px}}
 .ly.gap[data-ly]{height:auto;min-height:16px}.ly.gap .ly-dots{display:none}.ly.gap.on{padding:10px 0}.ly.gap.on .ly-dots{display:inline-flex}
@@ -2293,6 +2310,7 @@ html.car-on #pbar,html.car-on .nav{visibility:hidden}
 html.th-sak .pl-actions .btn:not(.primary),html.th-sak #plNow .pill{background:color-mix(in srgb,var(--bg) 80%,transparent)!important;border-color:color-mix(in srgb,var(--text) 20%,transparent)!important}
 html.th-sak .pl-hero .info h1,html.th-sak .pl-hero .info .sub,html.th-sak .pl-hero .info>small{text-shadow:0 1px 2px rgba(12,6,9,.9),0 0 14px rgba(12,6,9,.8)}
 html.th-ocean .pl-actions .btn:not(.primary),html.th-ocean #plNow .pill{background:color-mix(in srgb,var(--bg) 82%,transparent)!important;border-color:color-mix(in srgb,var(--text) 18%,transparent)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.th-ocean .pl-toolbar .seg{background:color-mix(in srgb,var(--bg) 54%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* (build 66: the grid / list and S M L switches sat bare on the pale sky and their unchosen letters could not be read) */
 html.th-ocean .oc-list,html.th-ocean .oc-picks{background:color-mix(in srgb,var(--bg) 54%,transparent);border:1px solid color-mix(in srgb,var(--text) 8%,transparent);border-radius:18px;padding:4px 12px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .avatar,.pc-av,.cm-row-p .av,.cm-mebtn .av,.rc-me .rc-av,.acct .avatar,html[class] .topbar .avatar{border:0!important;box-shadow:none!important;outline:0!important}
 .wr-head .seg,html[class] .wr-head .seg{padding:4px;gap:2px;border-radius:999px;background:color-mix(in srgb,var(--text) 7%,transparent);border:1px solid var(--line);box-shadow:none}
@@ -2468,54 +2486,66 @@ window.WaveBoot = (() => {
   const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3), easeIn = x => Math.pow(Math.min(1, Math.max(0, x)), 3);
   const skipper = () => { if (playing && !locked) stop(true); };
 
+  /* the two pictures of the disk, worked out pixel by pixel. They are plain functions of numbers, so a worker can do the work next to the page (the page stays free to draw) */
+  function ringPx(R, q, C1, C2, hot){   // the glowing ring, seen from above; it is spun and squashed when drawn
+    const S = Math.ceil(R * 3.6 * q) * 2, px = new Uint8ClampedArray(S * S * 4), m = S / 2, r0 = R * 1.4, r1 = R * 3.55, r0s = r0 * r0, r1s = r1 * r1;
+    for (let y = 0; y < S; y++) { const dy = (y - m) / q; for (let x = 0; x < S; x++) {
+      const dx = (x - m) / q, rs = dx * dx + dy * dy; if (rs < r0s || rs > r1s) continue;
+      const r = Math.sqrt(rs), k = (r - r0) / (r1 - r0), a = Math.atan2(dy, dx);
+      const edge = Math.min(1, (r - r0) / (R * .05)) * Math.pow(1 - k, 2.1);   // bright at the inside, fading out
+      const u = r * 102 / R, lane = .5 + .5 * Math.sin(u * .64 + a * 2 + 1.1 * Math.sin(a * 3 + u * .03));   // (clean lanes of dust, the same count at any screen size; wide enough not to shimmer once the ring is squashed flat)
+      const n = (.58 + .2 * Math.sin(a * 3 + u * .045) * Math.sin(a * 5 - u * .09) + .1 * Math.sin(a * 9 + u * .12)) * (.34 + .66 * Math.pow(lane, 1.9));
+      const v = Math.max(0, edge * n * 1.3), k1 = Math.min(1, k * 2.4), k2 = Math.max(0, k * 1.6 - .5), i = (y * S + x) * 4;
+      for (let c = 0; c < 3; c++) { const h = Math.round(hot[c] + (C1[c] - hot[c]) * k1); px[i + c] = Math.round(h + (C2[c] - h) * k2); }
+      px[i + 3] = Math.min(255, v * 300);
+    } }
+    return { S, px };
+  }
+  function capPx(R, q, C1, hot){   // the far side of the disk, bent up over the top of the hole by gravity: thin clean lanes that fade out towards the sides
+    const S = Math.ceil(R * 1.56 * q) * 2, px = new Uint8ClampedArray(S * S * 4), m = S / 2;
+    const LN = [[1.072, 1, .0115], [1.118, .62, .0115], [1.168, .42, .0125], [1.224, .27, .0135], [1.287, .17, .015], [1.36, .1, .018]];   // [how far out (in hole radii), how bright, how thick]
+    for (let y = 0; y < m; y++) for (let x = 0; x < S; x++) {
+      const dx = (x - m) / q, dy = (y - m) / q, r = Math.sqrt(dx * dx + dy * dy), pr = r / R; if (pr < 1.03 || pr > 1.52) continue;
+      const up = -dy / r, tp = up <= .05 ? 0 : Math.min(1, (up - .05) / .5), tk = tp * tp * (3 - 2 * tp);   // full over the top, gone before it reaches the sides
+      let v = .085 * Math.exp(-(pr - 1.04) / .15);   // a faint glow under the lanes
+      for (const [c0, a, w] of LN) { const z = (pr - c0) / w; v += a * Math.exp(-z * z); }
+      const kk = Math.min(1, Math.max(0, (pr - 1.06) / .22)), i = (y * S + x) * 4;
+      for (let c = 0; c < 3; c++) px[i + c] = Math.round(hot[c] + (C1[c] - hot[c]) * kk);
+      px[i + 3] = Math.min(255, v * tk * 235);
+    }
+    return { S, px };
+  }
   /* the black hole, drawn on a canvas. Times are in seconds from the start; `end` can be pushed back while it plays */
   function hole(cv, C1, C2){
     const g = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
-    let W = 0, H = 0, disk = null, cap = null, diskR = 0, diskQ = 1;
+    let W = 0, H = 0, disk = null, cap = null, diskR = 0, use = dpr, lite = false, judged = false, job = 0, wk = null; const gaps = [];
     const stars = Array.from({ length: 480 }, () => ({ r: Math.random(), a: Math.random() * Math.PI * 2, s: .5 + Math.random() * 1.6, tw: Math.random() * 6, c: Math.random() }));
     const white = [255, 255, 255], hot = [255, 236, 210];
-    function makeDisk(R){   // the glowing ring, worked out pixel by pixel once, then spun
-      const q = diskQ = Math.min(2.6, Math.max(1.6, dpr * 1.6), 1500 / (R * 3.6));   // (sharper than the screen: the ring is squashed and spun, and its ends used to look soft)
-      const S = Math.ceil(R * 3.6 * q) * 2, c = document.createElement('canvas'); c.width = c.height = S;
-      const d = c.getContext('2d'), img = d.createImageData(S, S), px = img.data, m = S / 2, r0 = R * 1.4, r1 = R * 3.55;
-      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-        const dx = (x - m) / q, dy = (y - m) / q, r = Math.sqrt(dx * dx + dy * dy); if (r < r0 || r > r1) continue;
-        const k = (r - r0) / (r1 - r0), a = Math.atan2(dy, dx);
-        const edge = Math.min(1, (r - r0) / (R * .05)) * Math.pow(1 - k, 2.1);   // bright at the inside, fading out
-        const u = r * 102 / R, lane = .5 + .5 * Math.sin(u * .64 + a * 2 + 1.1 * Math.sin(a * 3 + u * .03));   // (clean lanes of dust, the same count at any screen size; wide enough not to shimmer once the ring is squashed flat)
-        const n = (.58 + .2 * Math.sin(a * 3 + u * .045) * Math.sin(a * 5 - u * .09) + .1 * Math.sin(a * 9 + u * .12)) * (.34 + .66 * Math.pow(lane, 1.9));
-        const v = Math.max(0, edge * n * 1.3), col = mix(mix(hot, C1, Math.min(1, k * 2.4)), C2, Math.max(0, k * 1.6 - .5)), i = (y * S + x) * 4;
-        px[i] = col[0]; px[i + 1] = col[1]; px[i + 2] = col[2]; px[i + 3] = Math.min(255, v * 300);
-      }
-      d.putImageData(img, 0, 0); return c;
+    const toCanvas = (o, R, q) => { const c = document.createElement('canvas'); c.width = c.height = o.S; c.getContext('2d').putImageData(new ImageData(o.px, o.S, o.S), 0, 0); c.R0 = R; c.q0 = q; return c; };
+    function build(R){   // (the ring is made sharper than the screen: it is squashed and spun, and its ends used to look soft)
+      const q = Math.min(2.6, Math.max(1.6, dpr * 1.6), 1500 / (R * 3.6)), id = ++job; let got = false;
+      const done = (a, c) => { if (got || id !== job) return; got = true; disk = toCanvas(a, R, q); cap = toCanvas(c, R, q); };
+      const here = () => { if (!got && id === job) done(ringPx(R, q, C1, C2, hot), capPx(R, q, C1, hot)); };
+      try {
+        if (!wk) wk = new Worker(URL.createObjectURL(new Blob([`const ringPx=${ringPx};const capPx=${capPx};onmessage=e=>{const d=e.data,a=ringPx(d.R,d.q,d.C1,d.C2,d.hot),c=capPx(d.R,d.q,d.C1,d.hot);postMessage({id:d.id,a,c},[a.px.buffer,c.px.buffer])}`], { type: 'text/javascript' })));
+        wk.onmessage = e => { if (e.data && e.data.id === id) done(e.data.a, e.data.c); }; wk.onerror = () => { wk = null; here(); };
+        wk.postMessage({ id, R, q, C1, C2, hot }); setTimeout(here, 1200);   // (no answer: the page does it itself)
+      } catch (e) { wk = null; here(); }
     }
-    function makeCap(R){   // the far side of the disk, bent up over the top of the hole by gravity: thin clean lanes that fade out towards the sides (it used to be one soft glow, which looked out of focus)
-      const q = diskQ, S = Math.ceil(R * 1.56 * q) * 2, c = document.createElement('canvas'); c.width = c.height = S;
-      const d = c.getContext('2d'), img = d.createImageData(S, S), px = img.data, m = S / 2;
-      const LN = [[1.072, 1, .0115], [1.118, .62, .0115], [1.168, .42, .0125], [1.224, .27, .0135], [1.287, .17, .015], [1.36, .1, .018]];   // [how far out (in hole radii), how bright, how thick]
-      for (let y = 0; y < m; y++) for (let x = 0; x < S; x++) {
-        const dx = (x - m) / q, dy = (y - m) / q, r = Math.sqrt(dx * dx + dy * dy), pr = r / R; if (pr < 1.03 || pr > 1.52) continue;
-        const up = -dy / r, tp = up <= .05 ? 0 : Math.min(1, (up - .05) / .5), tk = tp * tp * (3 - 2 * tp);   // full over the top, gone before it reaches the sides
-        let v = .085 * Math.exp(-(pr - 1.04) / .15);   // a faint glow under the lanes
-        for (const [c0, a, w] of LN) { const z = (pr - c0) / w; v += a * Math.exp(-z * z); }
-        const col = mix(hot, C1, Math.min(1, Math.max(0, (pr - 1.06) / .22))), i = (y * S + x) * 4;
-        px[i] = col[0]; px[i + 1] = col[1]; px[i + 2] = col[2]; px[i + 3] = Math.min(255, v * tk * 235);
-      }
-      d.putImageData(img, 0, 0); return c;
-    }
-    function fit(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); const R = Math.min(W, H) * .095; if (R >= 4 && (!disk || Math.abs(R - diskR) > 4)) { diskR = R; disk = makeDisk(R); cap = makeCap(R); } }   // (R is 0 while the screen has no size yet)
+    function fit(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * use; cv.height = H * use; g.setTransform(use, 0, 0, use, 0, 0); const R = Math.min(W, H) * .095; if (R >= 4 && Math.abs(R - diskR) > 4) { diskR = R; build(R); } }   // (R is 0 while the screen has no size yet)
     fit(); addEventListener('resize', fit);
-    let last = now();
+    let last = now(), given = 0, gsum = 0;
     const frame = () => {
-      if (!b || b.hidden || kind !== 'hole') { removeEventListener('resize', fit); return; }   // (keeps drawing while it fades out)
-      const T = now(); if (last && T - last > .09 && T - t0 < end - OUT) { const lost = T - last - .016; t0 += lost; if (end > LONG) end = Math.max(LONG, end - lost); }   // (Wave was busy for a moment — the picture carries on from where it was instead of jumping ahead)
+      if (!b || b.hidden || kind !== 'hole') { removeEventListener('resize', fit); if (wk) { try { wk.terminate(); } catch (e) {} wk = null; } return; }   // (keeps drawing while it fades out)
+      const T = now(), gap = T - last; if (last && gap > .09 && T - t0 < end - OUT && given < 1.2) { const lost = Math.min(gap - .016, 1.2 - given); given += lost; t0 += lost; if (end > LONG) end = Math.max(LONG, end - lost); }   // (Wave was busy for a moment — the picture carries on from where it was instead of jumping ahead; at most 1.2 s in all, so a slow computer is not kept waiting)
       const t = T - t0, dt = Math.min(.05, T - last); last = T;
+      if (!judged && t > .45 && gap > 0) { gaps.push(gap); gsum += gap; if (gaps.length >= 22 || (gaps.length >= 6 && gsum > .9)) { judged = true; gaps.sort((x, y) => x - y); const gn = gaps.length, slow = gn >= 8 ? gaps.slice(0, gn - 2).reduce((x, y) => x + y, 0) / (gn - 2) > .028 : gaps[gn >> 1] > .028; if (slow) { lite = true; use = 1; b.classList.add('lite'); fit(); } } }   // (fewer than about 35 pictures a second: the lighter start-up — plain sharpness, half the stars, no soft blur)
       const inK = ease(t / 1.5), outK = easeIn((t - (end - OUT)) / (OUT * .8)), R = diskR * inK * (1 - outK);
       const cx = W / 2, cy = H * .43, far = Math.hypot(W, H) * .55, spin = t * .55 + outK * 3;
       g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
       // stars spiralling in (faster near the hole, all of them at the end)
       g.globalCompositeOperation = 'lighter';
-      for (const s of stars) {
+      for (let si = 0; si < stars.length; si++) { const s = stars[si]; if (lite && (si & 1)) continue;
         const pull = .035 + .16 * (1 - s.r) + outK * 2.4;
         s.r -= s.r * pull * dt; s.a += (.04 + .25 * Math.pow(1 - s.r, 2)) * dt * 2;
         if (s.r < .03) { s.r = .9 + Math.random() * .2; s.a = Math.random() * Math.PI * 2; }
@@ -2526,12 +2556,12 @@ window.WaveBoot = (() => {
       }
       if (R > 1 && disk) {
         // soft halo
-        let gr = g.createRadialGradient(cx, cy, R * .8, cx, cy, R * 5.5); gr.addColorStop(0, css(C1, .22 * inK)); gr.addColorStop(1, css(C1, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-        const sc = R / diskR, Sz = disk.width;
-        const drawDisk = top => { g.save(); g.beginPath(); top ? g.rect(0, 0, W, cy) : g.rect(0, cy, W, H - cy); g.clip(); g.translate(cx, cy); g.scale(sc / diskQ, sc * .27 / diskQ); g.rotate(spin); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(disk, -Sz / 2, -Sz / 2); g.restore(); };
+        let gr = g.createRadialGradient(cx, cy, R * .8, cx, cy, R * 5.5); gr.addColorStop(0, css(C1, .22 * inK)); gr.addColorStop(1, css(C1, 0)); g.fillStyle = gr; g.fillRect(cx - R * 5.5, cy - R * 5.5, R * 11, R * 11);   // (only where the glow is — not the whole screen)
+        const sc = R / disk.R0, Sz = disk.width, diskQ = disk.q0, Q = lite ? 'low' : 'high';
+        const drawDisk = top => { g.save(); g.beginPath(); top ? g.rect(0, 0, W, cy) : g.rect(0, cy, W, H - cy); g.clip(); g.translate(cx, cy); g.scale(sc / diskQ, sc * .27 / diskQ); g.rotate(spin); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = Q; g.drawImage(disk, -Sz / 2, -Sz / 2); g.restore(); };
         drawDisk(true);   // the far side of the disk, behind the hole
         // the far side bent over the top by gravity: thin lanes above the hole
-        if (cap) { const cs = cap.width * sc / diskQ; g.globalAlpha = Math.min(1, inK); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(cap, cx - cs / 2, cy - cs / 2, cs, cs); g.globalAlpha = 1; }
+        if (cap) { const cs = cap.width * (R / cap.R0) / cap.q0; g.globalAlpha = Math.min(1, inK); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = Q; g.drawImage(cap, cx - cs / 2, cy - cs / 2, cs, cs); g.globalAlpha = 1; }
         // the event horizon and its thin photon ring
         g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
         g.globalCompositeOperation = 'lighter';
@@ -2546,7 +2576,7 @@ window.WaveBoot = (() => {
       if (logo) {
         const k = ease((t - 1.1) / 1.3), o = k * (1 - easeIn((t - (end - OUT)) / (OUT * .7)));
         logo.style.top = (cy + diskR * 1.85) + 'px'; logo.style.opacity = o.toFixed(3);
-        logo.style.transform = `translateY(${(1 - k) * -diskR * 1.4}px) scale(${(.7 + .3 * k) * (1 - outK * .5)})`; logo.style.filter = `blur(${((1 - k) * 10).toFixed(1)}px)`;
+        logo.style.transform = `translateY(${(1 - k) * -diskR * 1.4}px) scale(${(.7 + .3 * k) * (1 - outK * .5)})`; logo.style.filter = lite ? '' : `blur(${((1 - k) * 10).toFixed(1)}px)`;
       }
       if (playing && t >= end - .3) stop(false);   // the fade starts as everything falls in
       raf = requestAnimationFrame(frame);
@@ -2562,7 +2592,7 @@ window.WaveBoot = (() => {
     { const c = rgb(bg), L = (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255;   // a light look: the start-up plays on a deep shade of the theme's own colour instead, so the black hole and the logo show
       if (L > .5) bg = '#' + mix(rgb(hex(st.accent, '#5ee7ff')), [0, 0, 0], .84).map(v => v.toString(16).padStart(2, '0')).join(''); }
     b.style.cssText = `--bt-bg:${bg};--a1:${hex(st.accent, '#5ee7ff')}`;
-    b.classList.remove('out'); b.hidden = false; playing = true; t0 = now(); onEnd = [];
+    b.classList.remove('out', 'lite'); b.hidden = false; playing = true; t0 = now(); onEnd = [];
     b.onclick = skipper; return true;
   }
   // kind: 'hole' or 'video'. opts.sound: seconds of start-up sound to wait for (0 = none). opts.preview: can always be clicked away
@@ -2847,6 +2877,8 @@ const $$ = s => [...document.querySelectorAll(s)];
    Icons
    ===================================================================== */
 const I = {
+  warn: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.5"/><path d="M12 17.2h.01"/>',
+  playnext: '<path d="M3 6h11"/><path d="M3 12h7"/><path d="M3 18h7"/><path d="m14.5 11.5 6.5 4.25-6.5 4.25z"/>',
   none: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
   lyr: '<path d="M4 6h11"/><path d="M4 11h8"/><path d="M4 16h5"/><path d="M18 9v8"/><circle cx="16" cy="17.5" r="2"/><path d="M18 9l3-1"/>',
   snow: '<path d="M12 2.5v19"/><path d="M3.8 7.25l16.4 9.5"/><path d="M20.2 7.25l-16.4 9.5"/><path d="M9.6 4.3L12 6.6l2.4-2.3"/><path d="M9.6 19.7l2.4-2.3 2.4 2.3"/>',
@@ -3418,6 +3450,7 @@ const BH = (() => {
     if (demoHidden) return;
     if (document.documentElement.classList.contains('recap-on')) return;   // (the Recap covers everything: the background rests under it)
     if (document.body.classList.contains('resting')) return;
+    if (drawn > 2 && window.WaveBoot && WaveBoot.playing) return;   // (build 66: the start-up animation covers everything — the background rests under it instead of being drawn unseen)
     const st = S.settings;
     if (st.fps > 0) { const gap = 1000 / st.fps; if (now < due - 2) return; due = Math.max(due + gap, now - gap); } else due = now;   // (paced by a schedule, so 60 on a 144 screen is 60 and not 48)
     const dt = Math.min(3, (now - last) / 16.67 || 1); last = now;
@@ -3634,9 +3667,11 @@ const Player = (() => {
       const dry = c.createGain(), wet = c.createGain(), conv = c.createConvolver(), master = c.createGain(), sleepGain = c.createGain(), analyser = c.createAnalyser();
       analyser.fftSize = 2048; analyser.smoothingTimeConstant = .8;
       low.connect(mid); mid.connect(high); high.connect(dry); high.connect(conv); conv.connect(wet);
-      dry.connect(master); wet.connect(master); master.connect(sleepGain); sleepGain.connect(analyser); analyser.connect(c.destination);
+      dry.connect(master); wet.connect(master); master.connect(sleepGain); analyser.connect(c.destination);
       const mono = c.createGain(); mono.channelCount = 1; mono.channelCountMode = 'explicit'; mono.channelInterpretation = 'speakers'; mono.connect(c.destination);   // Mono audio: left and right are mixed into one, and that goes to both ears
-      const lim = c.createDynamicsCompressor(); lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .003; lim.release.value = .25; lim.connect(analyser);   // past 100%: keeps the loudest bits from crackling
+      const lim = c.createDynamicsCompressor(); lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .003; lim.release.value = .25;   // past 100%: keeps the loudest bits from crackling
+      const direct = c.createGain(), limIn = c.createGain(), limOut = c.createGain(); limIn.gain.value = 0; limOut.gain.value = .93;   // (build 66: both ways to the speakers stay plugged in — up to 100% the plain one is open, past it the limiter's; they are faded over, never unplugged: that was a click each time the volume crossed 100%)
+      sleepGain.connect(direct); direct.connect(analyser); sleepGain.connect(limIn); limIn.connect(lim); lim.connect(limOut); limOut.connect(analyser);
       const pre = c.createGain(); pre.connect(low);   // (both players meet here; the pitch shifter goes between this and the EQ when a playlist asks for it)
       els.forEach((e, k) => { const s = c.createMediaElementSource(e), g = c.createGain(); s.connect(g); g.connect(pre); P.fades[k] = g; g.gain.value = P.lvl[k]; e.volume = 1; });
       // 8D: the music slowly circles around your head (one full turn every 8 seconds). Two slow waves move a 3D sound source
@@ -3653,7 +3688,7 @@ const Player = (() => {
         const t0 = c.currentTime + .05; ox.start(t0); oz.start(t0);
         pan.connect(sleepGain);
       } catch (e) { pan = null; }
-      Object.assign(P, { ctx: c, master, sleepGain, eq: [low, mid, high], dry, wet, conv, analyser, lim, mono, isMono: false, boosted: false, pan, is8d: false, pre, shift: null, shifting: false, shiftLoad: null });
+      Object.assign(P, { ctx: c, master, sleepGain, eq: [low, mid, high], dry, wet, conv, analyser, lim, direct, limIn, gainSet: false, mono, isMono: false, boosted: false, pan, is8d: false, pre, shift: null, shifting: false, shiftLoad: null });
     } catch (e) { P.failed = true; }
     applyAudio();
   }
@@ -3765,9 +3800,14 @@ const Player = (() => {
   function duck(on){ const v = on ? .22 : 1; if ((P.duckBy || 1) === v) return; P.duckBy = v;
     if (P.master && P.ctx) { try { const a = vol01(), to = a <= 1 ? a * a : 2 * a - 1, g = P.master.gain, t = P.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); P.glideEnd = t + (on ? .14 : .5); g.linearRampToValueAtTime(to, P.glideEnd); boost(a > 1.001); return; } catch (e) {} }   // (a glide, not a jump: a jump is heard as a click)
     try { applyAudio(); } catch (e) {} }   // (while Wave Assistant listens, so it hears you and not the song)
-  // up to 200% when the sound engine is on (it can make the sound louder than the file); otherwise 100%
-  const volMax = () => PHONE_VOLUME ? 100 : (!isIOS && st().fxEngine && !P.failed && !!(window.AudioContext || window.webkitAudioContext)) ? 200 : 100;
-  function boost(on){ if (!P.lim || P.boosted === on) return; try { P.sleepGain.disconnect(); P.sleepGain.connect(on ? P.lim : P.analyser); P.boosted = on; } catch (e) {} }
+  // up to 400% when the sound engine is on (it can make the sound louder than the file); otherwise 100%
+  const volMax = () => PHONE_VOLUME ? 100 : (!isIOS && st().fxEngine && !P.failed && !!(window.AudioContext || window.webkitAudioContext)) ? 400 : 100;
+  // the volume sliders: 100% sits in the middle. The left half is 0–100, the right half 100–400 (so the everyday part of the slider is not squeezed into a corner)
+  const volPosMax = () => volMax() > 100 ? 200 : 100;
+  const volToPos = v => { const M = volMax(); return M <= 100 ? Math.min(100, v) : v <= 100 ? v : 100 + (v - 100) * 100 / (M - 100); };
+  const posToVol = p => { const M = volMax(); return M <= 100 ? Math.min(100, p) : p <= 100 ? p : Math.round(100 + (p - 100) * (M - 100) / 100); };
+  const volPct = v => (volToPos(v) / volPosMax() * 100).toFixed(1);
+  function boost(on){ if (!P.limIn || P.boosted === on) return; try { const t = P.ctx.currentTime, run = P.ctx.state === 'running'; for (const [g, v] of [[P.direct.gain, on ? 0 : 1], [P.limIn.gain, on ? 1 : 0]]) { g.cancelScheduledValues(t); if (run) { g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + .04); } else g.value = v; } P.boosted = on; } catch (e) {} }
   function setMono(on){ if (!P.mono || P.isMono === on) return; try { P.analyser.disconnect(); P.analyser.connect(on ? P.mono : P.ctx.destination); P.isMono = on; } catch (e) {} }
   function applyAudio(){
     const s = st(), v = vol01();
@@ -3776,7 +3816,9 @@ const Player = (() => {
       { const g = P.master.gain, to = v <= 1 ? v * v : 2 * v - 1, t = P.ctx.currentTime;   // (past 100% it keeps getting louder at the same rate)
         try { g.cancelScheduledValues(t); } catch (e) {}
         if (P.glideEnd && t < P.glideEnd - .02) { g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(to, P.glideEnd); }   // (a glide is still on its way — it lands on the volume that is wanted NOW. Until build 62 it finished on the old volume: "mute" right after it left the music audible while the slider said 0)
-        else g.value = to; }
+        else if (!P.gainSet || P.ctx.state !== 'running') { g.value = to; P.gainSet = true; }   // (nothing is sounding yet: just set it)
+        else { try { g.setTargetAtTime(to, t, .012); } catch (e) { g.value = to; } }   // (it starts from wherever the level is at that instant — no "set it here first", which could itself be a small step)
+        P.gainTo = to; }
       boost(v > 1.001);
       P.eq[0].gain.value = s.eqBass; P.eq[1].gain.value = s.eqMid; P.eq[2].gain.value = s.eqTreble;
       const fx = fxFor(), w = fx.reverb / 100;
@@ -3812,7 +3854,7 @@ const Player = (() => {
     ids = ids.filter(id => mediaById(id)); if (!ids.length) return toast('Nothing to play here yet');
     let at = 0;   // "Resume each playlist": pressing play on a playlist goes back to the song and the spot you left it at
     if (!startId && src?.type === 'playlist' && st().plResume) { const r = PlPos.get(src.id), rm = r && mediaById(r.id); if (rm && ids.includes(r.id)) { startId = r.id; const d = rm.duration || 0; at = r.t > 4 && (!d || r.t < d - 8) ? r.t : 0; } }
-    P.ids = ids.slice(); P.src = src; if (src?.type === 'playlist') P.lastPl = src.id; applyAudio();
+    P.ids = ids.slice(); P.src = src; P.nextUp = []; P.guests = new Set(); if (src?.type === 'playlist') P.lastPl = src.id; applyAudio();
     if (st().shuffle && src?.type !== 'setlist') { P.order = shuffled(ids, startId || ids[Math.floor(Math.random() * ids.length)]); P.i = 0; }
     else { P.order = ids.slice(); P.i = Math.max(0, startId ? ids.indexOf(startId) : 0); }
     load(true, false, at);
@@ -3825,6 +3867,8 @@ const Player = (() => {
   }
   function load(play, xfade, at, quiet){
     const m = cur(); if (!m) return stop();
+    if (P.nextUp && P.nextUp.length) P.nextUp = P.nextUp.filter(id => id !== m.id);   // ("Play next": its turn has come)
+    if (P.guests && P.guests.size) { const keep = id => id === m.id || !P.guests.has(id) || (P.nextUp || []).includes(id); if (!P.order.every(keep)) { P.order = P.order.filter(keep); P.i = P.order.indexOf(m.id); } for (const g of [...P.guests]) if (!P.order.includes(g)) P.guests.delete(g); }   // (a song that was only slipped in has played: it is not part of the round)
     try { Quiet.ahead(); } catch (e) {}   // (skip silent parts: this song and the next are listened to now)
     if (!(at > 0)) at = startAt(m);   // a trimmed song starts where its kept part starts
     if (SIMPLE) return sLoad(play, at, quiet);
@@ -3909,26 +3953,41 @@ const Player = (() => {
     load(true);
   }
   function seekBy(sec){ if (!cur()) return; seekTo(curTime() + sec); }
-  function stop(){ setIntent('pause'); Keep.stop(); P.handFrom = -1; P.xfading = false; els.forEach(e => { e.muted = false; e.pause(); e.removeAttribute('src'); try { e.load(); } catch (er) {} }); setPending(null); P.want = null; P.back = false; P.holdOn = false; P.stale = false; els[0].loop = false; P.pos = 0; P.order = []; P.ids = []; P.i = -1; P.src = null; cancelSleep(true); render(); $('#big').classList.remove('open'); }
+  function stop(){ setIntent('pause'); Keep.stop(); P.handFrom = -1; P.xfading = false; els.forEach(e => { e.muted = false; e.pause(); e.removeAttribute('src'); try { e.load(); } catch (er) {} }); setPending(null); P.want = null; P.back = false; P.holdOn = false; P.stale = false; els[0].loop = false; P.pos = 0; P.order = []; P.ids = []; P.nextUp = []; P.guests = new Set(); P.i = -1; P.src = null; cancelSleep(true); render(); $('#big').classList.remove('open'); }
   function toggleShuffle(){
     // one button, three steps: off → shuffle → smart shuffle (no artist twice in a row) → off
     const s = st(); if (!s.shuffle) { s.shuffle = true; s.shuffleSmart = false; } else if (!s.shuffleSmart) s.shuffleSmart = true; else { s.shuffle = false; s.shuffleSmart = false; } saveSettings();
     const c = P.order[P.i];
-    if (c) { if (s.shuffle) { P.order = shuffled(P.ids, c); P.i = 0; } else { P.order = P.ids.slice(); P.i = Math.max(0, P.order.indexOf(c)); } }
+    if (c) { if (s.shuffle) { P.order = shuffled(P.ids, c); P.i = 0; } else { P.order = P.ids.slice(); P.i = Math.max(0, P.order.indexOf(c)); } keepNextUp(c); }
     toast(!s.shuffle ? 'Shuffle off' : s.shuffleSmart ? 'Smart shuffle on — no artist twice in a row' : 'Shuffle on — press again for smart shuffle', 2600); refresh(); try { paintShufPill(); } catch (e) {}
+  }
+  // "Play next": the song goes right after the one that is on (pressed for several songs: the last one pressed comes first). Shuffle, a new order of the playlist
+  // and the like leave that short line where it is. A song from outside what is playing has its one turn and is gone again.
+  function keepNextUp(c){ const up = (P.nextUp || []).filter(id => mediaById(id) && id !== c); P.nextUp = up; if (c == null) c = P.order[P.i]; let o = P.order.filter(id => !up.includes(id)); if (!o.includes(c) && c != null) o.splice(Math.max(0, Math.min(P.i, o.length)), 0, c); P.order = o; P.i = Math.max(0, o.indexOf(c)); if (up.length) P.order.splice(P.i + 1, 0, ...up); }
+  function playNext(id){
+    const m = mediaById(id), c = P.order[P.i]; if (!m || !cur()) return false;
+    if (c === id) return 'on';
+    if (!P.nextUp) P.nextUp = []; if (!P.guests) P.guests = new Set();
+    if (!P.ids.includes(id)) P.guests.add(id);
+    P.nextUp = [id, ...P.nextUp.filter(x => x !== id)]; keepNextUp(c);
+    try { Quiet.ahead(); } catch (e) {} saveResume(); render(true); return true;
   }
   function cycleRepeat(){
     const s = st(); s.repeat = s.repeat === 'off' ? 'all' : s.repeat === 'all' ? 'one' : 'off'; saveSettings();
-    toast({ off: 'Repeat off', all: 'Repeat all', one: 'Repeat this song' }[s.repeat]); refresh();
+    if (s.repeat === 'all' && !s.autoplay) toastMust('Repeat all — but “One song” is switched on, so the music stops when a song ends. Press “One song” to go back to “Whole playlist”', 5200);   // (a note that says why the music will stop: shown even for a press on the bar)
+    else { const t = $('#toast'); if (t && /^Repeat all — but/.test(t.textContent)) t.classList.remove('show');   // (that note is about a setting you have just left)
+      toast({ off: 'Repeat off', all: 'Repeat all', one: 'Repeat this song' }[s.repeat]); } refresh();
   }
   function setVolume(v){ if (PHONE_VOLUME) return; const was = S.settings.volume; v = clamp(Math.round(v), 0, volMax());
-    if (!Loud.seen) { Loud.seen = true; if (was > 100) Loud.okd = true; }   // (Wave opened with the volume already past 100: you chose that — it doesn't ask)
+    if (!Loud.seen) { Loud.seen = true; if (was > 100) Loud.okd = true; if (was > 200) Loud.okd2 = true; }   // (Wave opened with the volume already past 100 / 200: you chose that — it doesn't ask)
     if (Loud.hold) { syncVol(); return; }                                      // (the warning is up: nothing moves the volume until you answer it — not even a slider you are still holding)
-    if (was <= 100 && v > 100 && !Loud.okd && loudWarning()) { Loud.hold = true; Loud.want = v; v = 100; try { document.activeElement && document.activeElement.matches('input[type=range]') && document.activeElement.blur(); } catch (e) {} }
+    const stopAt = lvl => { Loud.hold = true; Loud.level = lvl; Loud.want = v; v = lvl * 100; try { document.activeElement && document.activeElement.matches('input[type=range]') && document.activeElement.blur(); } catch (e) {} };
+    if (was <= 100 && v > 100 && !Loud.okd && loudWarning(1)) stopAt(1);
+    else if (was <= 200 && v > 200 && !Loud.okd2 && loudWarning(2)) stopAt(2);   // (the second, red warning: past 200%)
     S.settings.volume = v; saveSettings(); applyAudio(); syncVol(); }
   let lastVol = 80;
   function toggleMute(){ const s = S.settings; if (s.volume) { lastVol = s.volume; setVolume(0); } else setVolume(lastVol || 80); refresh(); }
-  function syncVol(){ const v = S.settings.volume, M = volMax(), pc = Math.min(100, v / M * 100).toFixed(1) + '%'; $$('.volr').forEach(r => { if (+r.max !== M) r.max = M; if (document.activeElement !== r) r.value = v; r.style.setProperty('--p', pc); }); const sv = document.querySelector('[data-range="volume"]'); if (sv) { if (+sv.max !== M) sv.max = M; sv.value = v; sv.style.setProperty('--p', pc); const lab = document.querySelector('[data-val="volume"]'); if (lab) lab.textContent = v + '%'; } $$('[data-pl-act="mute"]').forEach(b => b.innerHTML = ic(v ? 'vol' : 'mute', 19)); $$('[data-volpct]').forEach(x => { x.textContent = v + '%'; x.classList.toggle('boost', v > 100); }); }
+  function syncVol(){ const v = S.settings.volume, M = volMax(), PM = volPosMax(), pos = volToPos(v), pc = volPct(v) + '%'; $$('.volr').forEach(r => { if (+r.max !== PM) r.max = PM; if (document.activeElement !== r || Loud.hold) r.value = pos; r.style.setProperty('--p', pc); }); const sv = document.querySelector('[data-range="volume"]'); if (sv) { if (+sv.max !== M) sv.max = M; sv.value = v; sv.style.setProperty('--p', Math.min(100, v / M * 100).toFixed(1) + '%'); const lab = document.querySelector('[data-val="volume"]'); if (lab) lab.textContent = v + '%'; } $$('[data-pl-act="mute"]').forEach(b => b.innerHTML = ic(v ? 'vol' : 'mute', 19)); $$('[data-volpct]').forEach(x => { x.textContent = v + '%'; x.classList.toggle('boost', v > 100); x.classList.toggle('loud', v > 200); }); }
 
   /* ----- sleep timer ----- */
   function setSleep(min){
@@ -4439,7 +4498,7 @@ const Player = (() => {
           <button class="iconbtn" data-pl-act="next" title="Next">${ic('next', 20)}</button>
           ${repBtn(18)}
         </div>
-        ${PHONE_VOLUME ? '' : `<div class="nc-vol"><button class="iconbtn" data-pl-act="mute" title="Mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}" data-volpct>${vol}%</span></div>`}
+        ${PHONE_VOLUME ? '' : `<div class="nc-vol"><button class="iconbtn" data-pl-act="mute" title="Mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="${volPosMax()}" value="${volToPos(vol)}" style="--p:${volPct(vol)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}${vol > 200 ? ' loud' : ''}" data-volpct>${vol}%</span></div>`}
         <div class="grp">${sleepPill()}${carPill()}${abPill()}${castPill()}</div>
       </div>`;
   }
@@ -4455,7 +4514,7 @@ const Player = (() => {
     b.innerHTML = `<div class="pb-who" data-pl-act="big" title="Open big view">${songIcon(m)}<div class="meta"><div class="t">${esc(m.title)}${P.is8d ? '<span class="chip8d">8D</span>' : ''}${(() => { const fx = plFx(), sp = fx && +fx.speed > 0 ? +fx.speed : 1; return Math.abs(sp - 1) > .001 ? `<span class="chip8d">${sp.toFixed(2).replace(/0$/, '')}×</span>` : ''; })()}</div><div class="r">${esc(m.artist)}</div></div></div>
       <div class="pb-mid"><div class="pb-ctl"><span class="pb-side l">${tl}<button class="iconbtn pb-x${s.shuffle ? ' on' : ''}" data-pl-act="shuffle" title="Shuffle">${ic('shuffle', 17)}</button></span><button class="iconbtn" data-pl-act="prev" title="Previous">${ic('prev', 19)}</button><button class="playbtn" data-pl-act="toggle" title="Play or pause">${ic(playing() ? 'pause' : 'play', 20)}</button><button class="iconbtn" data-pl-act="next" title="Next">${ic('next', 19)}</button><span class="pb-side r">${repBtn(17).replace('class="iconbtn', 'class="iconbtn pb-x')}${tr}</span></div>
         <div class="seekrow"><span data-t="cur">0:00</span><div class="seekwrap"><input type="range" class="seek" min="0" max="1000" value="0" aria-label="Seek"></div><span data-t="dur">${fmtDur(m.duration)}</span></div></div>
-      <div class="pb-right">${PHONE_VOLUME ? '' : `<button class="iconbtn" data-pl-act="mute" aria-label="Mute">${ic(vol ? 'vol' : 'mute', 18)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}" data-volpct>${vol}%</span>`}<button class="iconbtn" data-pl-act="big" aria-label="Open big view">${ic('expand', 18)}</button></div>
+      <div class="pb-right">${PHONE_VOLUME ? '' : `<button class="iconbtn" data-pl-act="mute" aria-label="Mute">${ic(vol ? 'vol' : 'mute', 18)}</button><input type="range" class="volr" min="0" max="${volPosMax()}" value="${volToPos(vol)}" style="--p:${volPct(vol)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}${vol > 200 ? ' loud' : ''}" data-volpct>${vol}%</span>`}<button class="iconbtn" data-pl-act="big" aria-label="Open big view">${ic('expand', 18)}</button></div>
       <button class="pb-close" data-pl-act="hidebar" aria-label="Hide the player bar">${ic('x', 14)}</button>`;
     tipBar(b); try { progress(); } catch (e) {}
   }
@@ -4489,7 +4548,7 @@ const Player = (() => {
             <button class="iconbtn" data-pl-act="next" title="Next">${ic('next', 28)}</button>
             ${repBtn(22)}
           </div>
-          ${PHONE_VOLUME ? '' : `<div class="nc-vol" style="max-width:none;width:100%;margin-top:12px"><button class="iconbtn" data-pl-act="mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="${volMax()}" value="${vol}" style="--p:${Math.min(100, vol / volMax() * 100)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}" data-volpct>${vol}%</span></div>`}
+          ${PHONE_VOLUME ? '' : `<div class="nc-vol" style="max-width:none;width:100%;margin-top:12px"><button class="iconbtn" data-pl-act="mute">${ic(vol ? 'vol' : 'mute', 19)}</button><input type="range" class="volr" min="0" max="${volPosMax()}" value="${volToPos(vol)}" style="--p:${volPct(vol)}%" aria-label="Volume"><span class="volpct${vol > 100 ? ' boost' : ''}${vol > 200 ? ' loud' : ''}" data-volpct>${vol}%</span></div>`}
           <div class="big-extra">${sleepPill()}${carPill()}${abPill()}${castPill()}${Lyr.pillHTML()}${PHONE_VOLUME ? `<span class="phone-vol">${ic('vol', 14)}Use your phone’s volume buttons</span>` : ''}</div>
           ${PHONE_VOLUME ? `<p class="big-hint">Swipe up or down to change song</p>` : ''}
         </div>
@@ -4585,7 +4644,7 @@ const Player = (() => {
 
   document.addEventListener('input', e => {
     if (e.target.classList.contains('seek')) { P.seeking = true; e.target.style.setProperty('--p', e.target.value / 10 + '%'); const d = el().duration || cur()?.duration || 0; $$('[data-t="cur"]').forEach(x => x.textContent = fmtTime(d * e.target.value / 1000)); }
-    if (e.target.classList.contains('volr')) setVolume(+e.target.value);
+    if (e.target.classList.contains('volr')) setVolume(posToVol(+e.target.value));
   });
   document.addEventListener('change', e => {
     if (e.target.classList.contains('seek')) { const d = (isFinite(el().duration) && el().duration) || cur()?.duration || 0; if (d) seekTo(d * e.target.value / 1000); P.seeking = false; }
@@ -4641,7 +4700,7 @@ const Player = (() => {
       <div class="newpl" style="margin-bottom:14px"><input class="field" id="slCustom" type="number" min="1" max="600" placeholder="Custom minutes"><button class="btn primary sm" id="slSet">Set</button></div>
       <div class="m-row">${P.sleep ? '<button class="btn ghost" id="slOff">Turn off</button>' : ''}<button class="btn ghost" data-m="close">Close</button></div>`);
     $$('[data-sl]').forEach(x => x.onclick = () => { closeModal(); setSleep(x.dataset.sl === 'song' ? 'song' : +x.dataset.sl); });
-    $('#slSet').onclick = () => { const v = +$('#slCustom').value; if (v > 0) { closeModal(); setSleep(v); } };
+    $('#slSet').onclick = () => { const v = +$('#slCustom').value; if (v > 0) { closeModal(); setSleep(v); } else { try { $('#slCustom').focus(); } catch (e) {} toast('Type the minutes first, like 45'); } };
     if ($('#slOff')) $('#slOff').onclick = () => { closeModal(); cancelSleep(); };
   }
   function gotoSource(){
@@ -4735,15 +4794,16 @@ const Player = (() => {
 
   return { get sleeping(){ return !!P.sleep; }, peekNext, start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop, remote, androidState, setSleep, duck, get ducked(){ return (P.duckBy || 1) < 1; }, barOn, songVol, get monoOn(){ return !!P.isMono; }, get monoNode(){ return P.mono || null; },
     upNext(){ if (!P.order.length || P.i < 0) return null; const k = P.i < P.order.length - 1 ? P.i + 1 : 0; return P.order.length > 1 || st().repeat === 'all' ? mediaById(P.order[k]) : null; }, get sleepLeft(){ return !P.sleep ? 0 : P.sleep.end === 'song' ? -1 : Math.max(0, P.sleep.end - Date.now()); }, abPress, abSet, abClear(){ P.ab = null; paintAB(); }, get ab(){ return abOf() ? { ...P.ab } : null; },
-    pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, is8D: () => !!P.is8d, soundState: () => ({ rate: els[P.active].playbackRate, keep: els[P.active].preservesPitch, shifting: !!P.shifting, ratio: P.shift ? P.shift.parameters.get('ratio').value : 1, reverb: P.wet ? Math.round(P.wet.gain.value / 1.1 * 100) : 0 }), audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, boosted: !!P.boosted, sleepFading: !!(P.sleep && P.sleep.fading), sleepGain: P.sleepGain ? +P.sleepGain.gain.value.toFixed(3) : null }), eqState: () => (P.eq ? P.eq.map(f => +f.gain.value.toFixed(2)) : null), xfading: () => !!P.xfading, toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
+    pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, is8D: () => !!P.is8d, soundState: () => ({ rate: els[P.active].playbackRate, keep: els[P.active].preservesPitch, shifting: !!P.shifting, ratio: P.shift ? P.shift.parameters.get('ratio').value : 1, reverb: P.wet ? Math.round(P.wet.gain.value / 1.1 * 100) : 0 }), audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, gainTo: P.master ? P.gainTo ?? null : null, limiter: P.limIn ? +P.limIn.gain.value.toFixed(3) : null, boosted: !!P.boosted, sleepFading: !!(P.sleep && P.sleep.fading), sleepGain: P.sleepGain ? +P.sleepGain.gain.value.toFixed(3) : null }), eqState: () => (P.eq ? P.eq.map(f => +f.gain.value.toFixed(2)) : null), xfading: () => !!P.xfading, toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
     get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, uses: u => els.some(e => e.getAttribute('src') === u), get latency(){ try { const c = P.ctx; return c && c.state === 'running' ? Math.min(.4, (c.outputLatency || 0) + (c.baseLatency || 0)) : 0; } catch (e) { return 0; } }, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
     syncSet(ids){   // the setlist was reordered or changed while it is playing
       if (P.src?.type !== 'setlist' || !P.order.length) return; const c = P.order[P.i], was = P.i;
       const next = ids.filter(id => mediaById(id)); if (!next.includes(c)) next.splice(Math.min(was, next.length), 0, c);   // the song that is on stays on
       P.ids = next.slice(); P.order = next; P.i = next.indexOf(c);
     },
-    removeIds(ids){ if (!P.order.length) return; const c = P.order[P.i]; if (ids.includes(c)) { stop(); return; } P.order = P.order.filter(x => !ids.includes(x)); P.ids = P.ids.filter(x => !ids.includes(x)); P.i = P.order.indexOf(c); },
-    syncOrder(plId, songs){ if (P.src?.type !== 'playlist' || P.src.id !== plId || !P.order.length) return; const c = P.order[P.i]; P.ids = songs.filter(id => mediaById(id)); if (!st().shuffle) { P.order = P.ids.slice(); P.i = Math.max(0, P.order.indexOf(c)); } } };
+    removeIds(ids){ if (!P.order.length) return; const c = P.order[P.i]; if (ids.includes(c)) { stop(); return; } P.order = P.order.filter(x => !ids.includes(x)); P.ids = P.ids.filter(x => !ids.includes(x)); P.nextUp = (P.nextUp || []).filter(x => !ids.includes(x)); P.i = P.order.indexOf(c); },
+    syncOrder(plId, songs){ if (P.src?.type !== 'playlist' || P.src.id !== plId || !P.order.length) return; const c = P.order[P.i]; P.ids = songs.filter(id => mediaById(id)); if (!st().shuffle) { P.order = P.ids.slice(); P.i = Math.max(0, P.order.indexOf(c)); keepNextUp(c); } },
+    playNext, get nextUp(){ return (P.nextUp || []).slice(); } };
 })();
 
 /* =====================================================================
@@ -4933,7 +4993,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version ("Release 1.0") until the owner says otherwise. BUILD is never shown anywhere: it only tells Wave whether a newer upload is out. */
-const APP_VERSION = 1, BUILD = 65;
+const APP_VERSION = 1, BUILD = 66;
 const PC_VERSION = '1.0';   // what Wave calls the computer app. It stays 1.0 until it is deliberately changed here (the number the updater compares is separate and never shown)
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
@@ -5101,7 +5161,7 @@ const FEATURES = [
   'A falling effect over the background: snow, rain, stars, hearts or your own picture (Settings → Falling effect)',
   'Add 8D audio, Speed & pitch and Whole playlist / One song buttons to the player bar (Settings → Player bar)',
   'Hide a paused player bar with its X; turn notifications off in Settings → Notifications',
-  'Music volume up to 200% for quiet songs',
+  'Music volume up to 400% for quiet songs',
   'Wave accounts: sign in with a username and password, an optional recovery email, and “Forgot password?”',
   'Community: everyone on Wave, profiles, friends and friend requests',
   '8D audio for any playlist',
@@ -5476,8 +5536,8 @@ function songRow(m, ctx){
   const playable = canPlay(m.type, m.ext), isCur = Player.cur()?.id === m.id, on = isCur && Player.isPlaying();
   const badge = ctx === 'queue' ? (playable ? `<span class="badge">${esc((m.ext || 'file').toUpperCase())}${m.kind === 'video' ? ' · audio only' : ''}</span>` : `<span class="badge warn" title="This device's browser may not support ${esc((m.ext || '').toUpperCase())} files">May not play here</span>`) : '';
   const btns = ctx === 'queue'
-    ? `${playable ? `<button class="iconbtn pv" data-s="pv" title="Hear 30 seconds" aria-label="Hear 30 seconds of ${esc(m.title)}">${ic('play', 15)}</button>` : ''}${Fav.btn(m)}<button class="iconbtn" data-s="edit" title="Edit">${ic('edit', 18)}</button><button class="iconbtn" data-s="addpl" title="Add to playlist">${ic('plus', 19)}</button><button class="iconbtn del" data-s="del" title="Remove from queue">${ic('x', 18)}</button>`
-    : `${Fav.btn(m)}<button class="iconbtn" data-s="edit" title="Edit">${ic('edit', 18)}</button><button class="iconbtn" data-s="addpl" title="Add to another playlist">${ic('plus', 19)}</button><button class="iconbtn del" data-s="rmpl" title="Remove from playlist">${ic('x', 18)}</button>`;
+    ? `${Fav.btn(m)}<button class="iconbtn" data-s="edit" title="Edit">${ic('edit', 18)}</button><button class="iconbtn" data-s="addpl" title="Add to playlist">${ic('plus', 19)}</button><button class="iconbtn del" data-s="del" title="Remove from queue">${ic('x', 18)}</button>`
+    : `<button class="iconbtn pnx" data-s="next" title="Play next" aria-label="Play ${esc(m.title)} next">${ic('playnext', 18)}</button>${Fav.btn(m)}<button class="iconbtn" data-s="edit" title="Edit">${ic('edit', 18)}</button><button class="iconbtn" data-s="addpl" title="Add to another playlist">${ic('plus', 19)}</button><button class="iconbtn del" data-s="rmpl" title="Remove from playlist">${ic('x', 18)}</button>`;
   return `<div class="song${isCur ? ' playing' : ''}" data-mid="${m.id}" data-ctx="${ctx}">
     ${ctx === 'pl' ? `<span class="grip" data-drag title="Drag to reorder">${ic('grip', 16)}</span><button class="rowplay" data-s="play" data-icon="${on ? 'pause' : 'play'}" title="${on ? 'Pause' : 'Play'}">${ic(on ? 'pause' : 'play', 15)}</button>` : ''}
     ${songIcon(m)}
@@ -5495,11 +5555,12 @@ function effLen(m){
 function cutsOf(t){ return !t ? [] : Array.isArray(t.x) ? t.x : t.c ? [t.c] : []; }
 document.addEventListener('click', e => {
   const row = e.target.closest('.song[data-mid]'); if (!row || !$('#app').contains(row)) return;
-  if (e.target.closest('[data-drag]')) return;
+  if (e.target.closest('[data-drag]') || performance.now() - (window.__rowDragAt || -1e9) < 500) return;
   const id = row.dataset.mid, ctx = row.dataset.ctx, m = mediaById(id); if (!m) return;
   if (ctx === 'set' || ctx === 'pick') return;   // Setlist mode handles its own rows
   const b = e.target.closest('[data-s]');
   const isCur = Player.cur()?.id === id;
+  if (ctx === 'pl' && b && b.dataset.s === 'next') { playNextFrom(m, S.openPl); return; }
   if (ctx === 'pl' && (!b || b.dataset.s === 'play')) {
     const p = plById(S.openPl); if (!p) return;
     if (isCur && Player.src?.id === p.id) { if (b) Player.toggle(); else Player.openBig(); }
@@ -5509,7 +5570,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   const a = b.dataset.s;
   if (a === 'pv') Preview.toggle(id);
-  else if (a === 'edit') openEditSong(m);
+  else if (a === 'edit') openEditSong(m, ctx === 'pl' ? S.openPl : null);
   else if (a === 'addpl') choosePlaylist([id], ctx === 'queue');
   else if (a === 'del') removeFromQueue([id]);
   else if (a === 'rmpl') removeFromPlaylist(S.openPl, id);
@@ -5630,14 +5691,16 @@ const Quiet = (() => {
     const d = n / sr;
     return out.filter(([a, b]) => (a < .05 ? b - a >= .6 : b >= d - .05 ? b - a >= 1 : b - a >= MIN)).map(([a, b]) => [+a.toFixed(2), +b.toFixed(2)]);
   }
-  async function scan(m){
-    if (!m || busy.has(m.id) || (m.sil && m.silV === VER)) return; if (!m.blob || m.blob.size > 140e6 || (m.duration || 0) > 2400) { m.sil = []; m.silV = VER; return; }
-    busy.add(m.id);
+  let line = Promise.resolve();   // (one file at a time: listening through a big video needs room)
+  function scan(m){
+    if (!m || busy.has(m.id) || (m.sil && m.silV === VER)) return; if (!m.blob || m.blob.size > 400e6 || (m.duration || 0) > 2400) { m.sil = []; m.silV = VER; return; }   // (build 66: up to 400 MB — big music videos were never listened through, so nothing in them was skipped)
+    busy.add(m.id); line = line.then(() => scan1(m)).catch(() => {}).then(() => { busy.delete(m.id); }); return line;
+  }
+  async function scan1(m){
     try { const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext; const ctx = new AC(1, 2, 11025); const ab = await m.blob.arrayBuffer();
       const buf = await new Promise((ok, no) => { const p = ctx.decodeAudioData(ab, ok, no); if (p && p.catch) p.catch(no); });
       m.sil = ranges(buf); m.silV = VER; m.silD = +buf.duration.toFixed(2); if (!DEMO) { try { await DB.put('media', m); } catch (e) {} } }
     catch (e) { m.sil = []; m.silV = VER; }
-    busy.delete(m.id);
   }
   // where to jump to from time t (a number), 'next' when only silence is left, or 0 to keep playing
   function jump(m, t, d){
@@ -5806,7 +5869,7 @@ async function addFiles(fileList){
 }
 function updateQueueTotals(){
   const q = queue(), n = q.length, total = q.reduce((a, x) => a + (x.duration || 0), 0), size = q.reduce((a, x) => a + (x.size || 0), 0);
-  $('#qCount').textContent = n ? `${plural(n, 'song')} waiting · add them to a playlist to play` : 'Nothing here yet';
+  $('#qCount').innerHTML = n ? `${plural(n, 'song')} waiting<span class="q-tail"> · add them to a playlist to play</span>` : 'Nothing here yet';
   $('#qTotal').textContent = n ? `${total ? fmtLong(total) + ' · ' : ''}${fmtBytes(size)}` : '';
 }
 function renderQueue(){
@@ -6004,8 +6067,10 @@ const SOUND_PRESETS = { normal: { speed: 1, pitch: 0, link: false, reverb: 0 }, 
 const semiOf = sp => Math.round(12 * Math.log2(sp) * 10) / 10;
 // Speed, pitch, reverb and 8D for everything that isn't played from a playlist (the queue, smart playlists, Wave picks, one song)
 function anyPl(){ if (!S.settings.anyFx || typeof S.settings.anyFx !== 'object') S.settings.anyFx = { reverb: 0, room: 'hall' }; return { id: '*any', any: true, name: 'Everything outside playlists', fx: S.settings.anyFx }; }
-function fxOwner(){ const s = Player.src; return s && s.type === 'playlist' ? plById(s.id) : s ? anyPl() : null; }
-const fxLive = p => !!p && !!Player.src && (p.any ? Player.src.type !== 'playlist' : Player.src.type === 'playlist' && Player.src.id === p.id);
+function fxOwner(){ const s = Player.src; return s ? ((s.type === 'playlist' && plById(s.id)) || anyPl()) : null; }   // (a playlist that was deleted while it plays: the settings for "everything else" apply — the buttons are never dead)
+const fxLive = p => !!p && !!Player.src && (p.any ? !(Player.src.type === 'playlist' && plById(Player.src.id)) : Player.src.type === 'playlist' && Player.src.id === p.id);
+// a playlist's own sound settings are only heard while THAT playlist plays: say so when something else is on
+const fxElsewhere = p => !!p && !p.any && !fxLive(p) && !!Player.cur();
 async function saveFx(p){ if (p.any) { S.settings.anyFx = p.fx; saveSettings(); } else await savePl(p); }
 // the Shuffle pill of the open playlist: Shuffle → Smart shuffle → off (it only counts while that playlist is what is playing)
 const shufOn = p => !!(S.settings.shuffle && Player.cur() && Player.src?.type === 'playlist' && Player.src.id === p.id);
@@ -6035,7 +6100,7 @@ function openSound(p){
   const f = p.fx, engine = S.settings.fxEngine && !isIOS;
   f.speed = +f.speed > 0 ? +f.speed : 1; f.pitch = +f.pitch || 0; f.link = !!f.link;
   const sl = (id, min, max, step, v, pct) => `<input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}" style="--p:${pct}%">`;
-  openModal(`<h3>Speed &amp; pitch${p.any ? '' : ' · ' + esc(p.name)}</h3><p class="sub">${p.any ? 'Used for everything you play outside a playlist — the queue, smart playlists, Wave picks, a single song. (A playlist keeps its own.)' : 'Used whenever you play this playlist.'}${engine ? '' : ' Pitch and reverb need “Sound effects engine” (Settings → Playback).'}</p>
+  openModal(`<h3>Speed &amp; pitch${p.any ? '' : ' · ' + esc(p.name)}</h3><p class="sub">${p.any ? 'Used for everything you play outside a playlist — the queue, smart playlists, Wave picks, a single song. (A playlist keeps its own.)' : 'Used whenever you play this playlist.'}${engine ? '' : ' Pitch and reverb need “Sound effects engine” (Settings → Playback).'}</p>${fxElsewhere(p) ? `<p class="m-note snd-else">${ic('info', 16)}<span>What is playing right now isn’t from this playlist, so you won’t hear these changes until you play “${esc(p.name)}”.</span></p>` : ''}
     <div class="seg snd-pre" id="sndPre">${[['normal', 'Normal'], ['slowed', 'Slowed + reverb'], ['nightcore', 'Nightcore']].map(([k, l]) => `<button data-pre="${k}">${l}</button>`).join('')}</div>
     <div class="snd-row"><div class="top"><span>Speed</span><b id="sndSpV"></b></div>${sl('sndSp', .5, 1.5, .05, f.speed, (f.speed - .5) * 100)}</div>
     <label class="snd-tog"><span><b>Pitch follows speed</b><small>Slower sounds deeper, faster sounds higher — like slowed and nightcore songs</small></span><input type="checkbox" id="sndLink"${f.link ? ' checked' : ''}><span class="sw"></span></label>
@@ -6076,7 +6141,7 @@ async function toggle8D(p){
   if (!S.settings.fxEngine || isIOS) return toastMust('8D needs “Sound effects engine” — turn it on in Settings → Playback');
   p.fx = { ...(p.fx || { reverb: 0, room: 'hall' }), e8d: !(p.fx && p.fx.e8d) }; await saveFx(p);
   if (fxLive(p)) { Player.applyAudio(); Player.render(true); }
-  if (!p.any) renderPlaylistsPage(); toast(p.fx.e8d ? (p.any ? '8D audio on — use headphones' : '8D audio on for this playlist — use headphones') : '8D audio off');
+  if (!p.any) renderPlaylistsPage(); toast(p.fx.e8d ? (p.any ? '8D audio on — use headphones' : fxElsewhere(p) ? `8D audio is on for “${p.name}” — you’ll hear it when you play this playlist (something else is playing now)` : '8D audio on for this playlist — use headphones') : '8D audio off', p.fx.e8d && fxElsewhere(p) ? 5200 : undefined);
 }
 async function deletePlaylist(p){
   if (!await confirmBox(`Delete “${p.name}”?`, `The playlist goes to the trash, with its songs that aren’t in your queue or another playlist. You can restore it from Settings → Library → Trash for ${Trash.DAYS} days.`, 'Delete playlist', true)) return;
@@ -6182,7 +6247,7 @@ $('#page-playlists').addEventListener('click', e => {
   const o = e.target.closest('[data-open]'); if (o) { S.openPl = o.dataset.open; S.songSearch = ''; renderPlaylistsPage(); $('#content').scrollTop = 0; return; }
   const l = e.target.closest('[data-layout]'); if (l) { S.settings.plLayout = l.dataset.layout; saveSettings(); renderPlaylistsPage(); return; }
   const gs = e.target.closest('[data-gsize]'); if (gs) { S.settings.plGridSize = gs.dataset.gsize; saveSettings(); renderPlaylistsPage(); return; }
-  if (S.setView) { const sl = e.target.closest('[data-sl]'), srow = e.target.closest('.song[data-ctx="set"], .song[data-ctx="pick"]'); if (sl || srow) { if (!e.target.closest('[data-drag]')) setlistClick(sl?.dataset.sl, srow?.dataset.mid, srow?.dataset.ctx); return; } }
+  if (S.setView) { const sl = e.target.closest('[data-sl]'), srow = e.target.closest('.song[data-ctx="set"], .song[data-ctx="pick"]'); if (sl || srow) { if (!e.target.closest('[data-drag]') && !(performance.now() - (window.__rowDragAt || -1e9) < 500)) setlistClick(sl?.dataset.sl, srow?.dataset.mid, srow?.dataset.ctx); return; } }
   const b = e.target.closest('[data-pp]'); if (!b) return;
   const p = plById(S.openPl);
   switch (b.dataset.pp) {
@@ -6224,7 +6289,7 @@ $('#page-playlists').addEventListener('pointerdown', e => {
   e.preventDefault();
   const box = row.parentElement, p = isSet ? null : plById(S.openPl), content = $('#content');
   row.classList.add('dragging'); document.body.classList.add('dragging-rows');
-  let startY = e.clientY, lastY = e.clientY, raf = 0, ended = false;
+  let startY = e.clientY, lastY = e.clientY, raf = 0, ended = false, moved = false; const y0 = e.clientY, x0 = e.clientX;
   const step = () => {
     raf = 0; if (ended) return;
     const cr = content.getBoundingClientRect(); let sc = 0;
@@ -6241,9 +6306,9 @@ $('#page-playlists').addEventListener('pointerdown', e => {
     row.style.transform = `translateY(${dy}px)`;
     if (sc) raf = requestAnimationFrame(step);
   };
-  const move = ev => { lastY = ev.clientY; if (!raf) raf = requestAnimationFrame(step); };
+  const move = ev => { lastY = ev.clientY; if (Math.abs(ev.clientY - y0) > 3 || Math.abs(ev.clientX - x0) > 3) moved = true; if (!raf) raf = requestAnimationFrame(step); };
   const up = async () => {
-    if (ended) return; ended = true;
+    if (ended) return; ended = true; if (moved) window.__rowDragAt = performance.now();   // (the click that follows a drag — wherever the mouse was let go — is not a press on the song)
     removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('blur', up);
     cancelAnimationFrame(raf);
     row.style.transform = ''; row.classList.remove('dragging'); document.body.classList.remove('dragging-rows');
@@ -6662,7 +6727,13 @@ function confirmBox(title, text, okLabel, danger){ return new Promise(res => {
   $('#mNo').onclick = () => { closeModal(); res(false); }; $('#mYes').onclick = () => { closeModal(); res(true); };
   $('.m-bg').onclick = () => { closeModal(); res(false); };
 }); }
-function openEditSong(m){
+// "Play next": after the song that is on. With nothing on, it simply plays (the playlist, starting at that song)
+function playNextFrom(m, plId){
+  const p = plById(plId);
+  if (!Player.cur()) { if (p) Player.start(p.songs, { type: 'playlist', id: p.id }, m.id); return; }
+  const r = Player.playNext(m.id); toast(r === 'on' ? 'That song is on right now' : r ? `Plays next: ${m.title}` : 'Couldn’t line that song up', 2600);
+}
+function openEditSong(m, plId){
   let icon = m.icon;
   openModal(`<h3>Edit song</h3>
     <div class="edit-top"><div id="eIconWrap"></div><div class="links"><button class="linkbtn" id="eIconChange">Change picture</button><button class="linkbtn muted" id="eIconReset">Remove picture</button></div></div>
@@ -6676,7 +6747,8 @@ function openEditSong(m){
       <p class="note">Slide the white line to a spot (or play and pause there) and press <b>Split</b>. Put the line on a part and press <b>Cut out</b>. Drag the blue ends to trim the start and end.</p>
     </details>
     <p class="filemeta">${esc(m.fileName)} · ${fmtBytes(m.size)}${m.kind === 'video' ? ' · video file, plays as audio' : ''}</p>
-    <div class="m-row"><button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="eSave">Save</button></div>`);
+    <div class="m-row">${plId ? `<button class="btn ghost e-next" id="eNext">${ic('playnext', 16)}Play next</button>` : ''}<button class="btn ghost" data-m="close">Cancel</button><button class="btn primary" id="eSave">Save</button></div>`);
+  if ($('#eNext')) $('#eNext').onclick = () => { closeModal(); playNextFrom(m, plId); };   // (phones only — see .e-next: on a computer the button is on the row itself)
   /* ----- trim, the way video editors do it: slide the white line, Split there, then Cut out the part the line is on.
      The song between the two blue ends is a row of parts [a, …splits, b]; each part is either kept or cut out. Parts cannot overlap, by construction. ----- */
   const pv = new Audio(); pv.preload = 'metadata'; pv.src = mediaURL(m); $('#eTrim').appendChild(pv); pv.hidden = true;
@@ -6920,7 +6992,7 @@ const UI = [
     { t: 'libtools' }] },
   { id: 'playback', g: 'Playback', icon: 'sliders', items: [
     { t: 'sub', l: 'Volume & flow' },
-    Object.defineProperties(R('volume', 'Volume', 0, 100, '%'), { max: { get: () => Player.volMax(), enumerable: true }, s: { get: () => Player.volMax() > 100 ? 'Past 100% turns quiet songs up — all the way to 200%' : '', enumerable: true }, when: { value: () => !PHONE_VOLUME, enumerable: true } }),
+    Object.defineProperties(R('volume', 'Volume', 0, 100, '%'), { max: { get: () => Player.volMax(), enumerable: true }, s: { get: () => Player.volMax() > 100 ? 'Past 100% turns quiet songs up — all the way to 400%. Wave warns you at 100% and again at 200%' : '', enumerable: true }, when: { value: () => !PHONE_VOLUME, enumerable: true } }),
     { t: 'info', l: 'Volume follows your phone’s volume buttons and slider.', when: () => PHONE_VOLUME },
     T('autoplay', 'Play the next song automatically'),
     { t: 'sub', l: 'Alarm' },
@@ -7081,7 +7153,7 @@ function ctrlHTML(o){
     case 'admin': return Mod.panelHTML();
     case 'themereset': return `<div class="stack"><div class="top"><span>Colours<small>Picking a theme sets its colours. Change any of them in Appearance — they're kept for this theme</small></span><button class="btn sm ghost" data-act="themeReset">${ic('reset', 15)}Use the theme's colours again</button></div></div>`;
     case 'usage': return `${Recap.entryHTML()}<div class="usage-in" id="usageBox"></div>`;
-    case 'libtools': return `<div class="stack"><div class="top lt eq"><span>Duplicates<small>Finds the same file added more than once, and different files that share a name. Nothing is removed until you say so</small></span><button class="btn sm ghost" data-act="dupes">${ic('search', 15)}Find duplicates</button></div></div><div class="stack"><div class="top lt eq"><span>Cover pictures<small>Many song files carry their own cover picture. Wave can use it as the song’s picture — songs that already have a picture are left alone</small></span><button class="btn sm ghost" data-act="covers">${ic('image', 15)}Look inside my songs</button></div></div><div class="stack"><div class="top lt eq"><span>Trash<small>Songs and playlists you delete wait here for ${Trash.DAYS} days, then they are removed for good</small></span><button class="btn sm ghost" data-act="trash" id="trashBtn">${ic('trash', 15)}Open the trash${Trash.count() ? ' (' + Trash.count() + ')' : ''}</button></div></div>`;
+    case 'libtools': return `<div class="stack"><div class="top lt eq"><span>Duplicates<small>Finds the same file added more than once, and different files that share a name. Nothing is removed until you say so</small></span><button class="btn sm ghost" data-act="dupes">${ic('search', 15)}Find duplicates</button></div></div><div class="stack"><div class="top lt eq"><span>Trash<small>Songs and playlists you delete wait here for ${Trash.DAYS} days, then they are removed for good</small></span><button class="btn sm ghost" data-act="trash" id="trashBtn">${ic('trash', 15)}Open the trash${Trash.count() ? ' (' + Trash.count() + ')' : ''}</button></div></div>`;
     case 'restgo': return `<div class="stack"><div class="btnrow"><button class="btn sm primary" data-act="restGo">${ic('moon', 16)}Start resting mode</button></div></div>`;
     case 'assistvoice': { const k = Assist.voiceKind(); return `<div class="stack"><div class="top"><span>Speaking to Wave<small>${k === 'android' ? 'Uses your phone’s own speech — it asks for the microphone itself.' : k === 'desktop' ? 'Uses Windows’ own speech recognizer, right on your computer. Windows may ask to let desktop apps use the microphone.' : k === 'browser' ? 'Uses your browser’s speech recognition.' : DESKTOP ? 'Voice needs the newest computer app (Windows): Settings → About → Check for updates. Typing works now.' : 'Voice isn’t available on this device — typing works.'}</small></span><button class="btn sm ghost" data-act="assist">${ic('mic', 15)}Try it</button></div></div>`; }
     case 'wakeold': return `<div class="stack"><div class="deskcard upd"><span class="dc-ic">${ic('download', 22)}</span><span style="flex:1"><b>“Hey Wave” needs the newest computer app</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">The older app reacted to ordinary talking, so listening is switched off until you update: Settings → About → Check for updates.</small></span></div></div>`;
@@ -8830,7 +8902,7 @@ const InkPal = (() => {
   let on = null, x = 0, y = 0, dir = 1, mode = 'off', tm = 0, goal = 0, speed = 0, ph = 0, sitK = 0, sq = 1, air = 0, lean = 0, tuft = 0, front = 0, look = 0, blink = 0, nextBlink = 2, think = 1, jump = null, spl = [], gone = 0, flee = 0, shown = false, hops = 0;
   const mouse = { x: -9999, y: -9999, at: 0 };
   const tall = () => 46 * K;
-  const active = () => { try { return isInk() && !!S.user && !document.hidden && $('#app').classList.contains('on') && $('#page-home').classList.contains('on') && !document.documentElement.classList.contains('hud-off') && !document.documentElement.classList.contains('recap-on') && !document.body.classList.contains('resting'); } catch (e) { return false; } };
+  const active = () => { try { return isInk() && !!S.user && !document.hidden && $('#app').classList.contains('on') && $('#page-home').classList.contains('on') && !document.documentElement.classList.contains('hud-off') && !document.documentElement.classList.contains('recap-on') && !document.body.classList.contains('resting') && !(window.WaveBoot && WaveBoot.playing); } catch (e) { return false; } };
   function make(){ if (cv && cv.isConnected) return; cv = document.createElement('canvas'); cv.id = 'inkPal'; cv.setAttribute('aria-hidden', 'true'); cv.style.display = 'none'; ($('#app') || document.body).appendChild(cv); g = cv.getContext('2d'); size(); }
   function size(){ dpr = Math.min(3, window.devicePixelRatio || 1); K = innerWidth < 900 ? 1.08 : 1.36; cv.width = cv.height = Math.round(SIZE * dpr); cv.style.width = cv.style.height = SIZE + 'px'; }
   /* the places to stand: the top edge of each picture and box on Home, minus wherever a heading or a button sits right above it */
@@ -9048,11 +9120,11 @@ function paintBgPreview(){
 }
 function updateUndo(){ const b = $('#undoBtn'); if (b) b.disabled = JSON.stringify(S.settings) === S.snapshot; }
 function setSetting(k, v){
+  if (k === 'volume') { Player.setVolume(v); try { updateUndo(); } catch (e) {} return; }
   S.settings[k] = v;
   if (k === 'eqPreset' && EQ_PRESETS[v]) [S.settings.eqBass, S.settings.eqMid, S.settings.eqTreble] = EQ_PRESETS[v];
   if (['eqBass', 'eqMid', 'eqTreble'].includes(k)) { const cur = [S.settings.eqBass, S.settings.eqMid, S.settings.eqTreble].join(); const match = Object.entries(EQ_PRESETS).find(([, a]) => a.join() === cur); S.settings.eqPreset = match ? match[0] : 'custom'; $$('[data-seg="eqPreset"]').forEach(b => b.classList.toggle('on', b.dataset.v === S.settings.eqPreset)); }
   saveSettings(); applySettings(); updateUndo();
-  if (k === 'volume') Player.setVolume(v);
   if (['songDensity', 'nowPlayingBanner'].includes(k)) renderPlaylistsPage();
   if (k === 'playerBar' || /^pb(8d|Flow|Sound|AB)$/.test(k)) { Player.render(true); if (k === 'playerBar') { try { renderGHero(); } catch (e) {} } }
   if (k === 'mono') Player.applyAudio();
@@ -9517,10 +9589,10 @@ const Widget = (() => {
   const order = () => (Player.order || []).slice(0, 400);
   function full(){
     const m = Player.cur(), p = Player.pos();
-    return { kind: 'full', theme: theme(), shuffle: !!S.settings.shuffle, repeat: S.settings.repeat, has: !!m, title: m ? m.title : '', artist: m ? m.artist : '', art: m && m.icon || null, initial: m ? initial(m.title) : '', playing: Player.isPlaying(), t: p.t, d: p.d, vol: S.settings.volume, volMax: Player.volMax(), cur: m ? m.id : null,
+    return { kind: 'full', theme: theme(), shuffle: !!S.settings.shuffle, repeat: S.settings.repeat, has: !!m, title: m ? m.title : '', artist: m ? m.artist : '', art: m && m.icon || null, initial: m ? initial(m.title) : '', playing: Player.isPlaying(), t: p.t, d: p.d, vol: S.settings.volume, volMax: Math.min(Player.volMax(), Math.max(S.settings.volume, Loud.cap(), 100)), cur: m ? m.id : null,
       list: order().map(mediaById).filter(Boolean).map(x => ({ id: x.id, t: x.title, a: x.artist })), playlists: sortedPls().map(pl => ({ id: pl.id, n: pl.name, c: pl.songs.length })) };
   }
-  const keyOf = () => { const m = Player.cur(), o = order(), st = S.settings; return [m && m.id, o.length, o[0], o[o.length - 1], S.playlists.map(p => p.id + p.songs.length + p.name).join(), st.accent, st.accent2, st.btnColor, st.bgColor, st.oled, Player.volMax(), st.widgetAlpha, st.font, st.shuffle, st.repeat, st.myFont && st.myFont.name, curCss && curCss.url.length, curCss && curCss.x, m && m.title, m && m.artist, m && m.icon && m.icon.length].join('|'); };
+  const keyOf = () => { const m = Player.cur(), o = order(), st = S.settings; return [m && m.id, o.length, o[0], o[o.length - 1], S.playlists.map(p => p.id + p.songs.length + p.name).join(), st.accent, st.accent2, st.btnColor, st.bgColor, st.oled, Player.volMax(), Loud.cap(), st.widgetAlpha, st.font, st.shuffle, st.repeat, st.myFont && st.myFont.name, curCss && curCss.url.length, curCss && curCss.x, m && m.title, m && m.artist, m && m.icon && m.icon.length].join('|'); };
   function send(){ if (!on) return; const k = keyOf(); if (k !== lastKey) { lastKey = k; W.state(full()); } else { const p = Player.pos(); W.state({ kind: 'tick', playing: Player.isPlaying(), t: p.t, d: p.d, vol: S.settings.volume, shuffle: !!S.settings.shuffle, repeat: S.settings.repeat }); } }
   W.onMode(v => { on = !!v; lastKey = ''; clearInterval(iv); if (on) { send(); iv = setInterval(send, 500); } paintWidgetBtns(); });
   W.onCmd(c => {
@@ -9533,8 +9605,8 @@ const Widget = (() => {
       case 'seek': { const p = Player.pos(); if (p.d && isFinite(+c.v)) Player.seekTo(clamp(+c.v, 0, 1) * p.d); break; }
       case 'play': { const src = Player.src; if (!src) break; const ids = src.type === 'setlist' ? Setlist.ids() : (plById(src.id)?.songs || []); if (Player.cur()?.id === c.v) Player.toggle(); else if (ids.includes(c.v)) Player.start(ids, src, c.v); break; }
       case 'playPl': { const pl = plById(c.v); if (pl && pl.songs.length) Player.start(pl.songs, { type: 'playlist', id: pl.id }); else toast('That playlist is empty'); break; }
-      case 'vol': Player.setVolume(S.settings.volume + (+c.v || 0)); break;
-      case 'volSet': if (isFinite(+c.v)) Player.setVolume(Math.round(+c.v)); break;
+      case 'vol': Player.setVolume(Math.min(S.settings.volume + (+c.v || 0), Math.max(S.settings.volume, Loud.cap()))); break;
+      case 'volSet': if (isFinite(+c.v)) Player.setVolume(Math.min(Math.round(+c.v), Math.max(S.settings.volume, Loud.cap()))); break;
       case 'shuffle': Player.toggleShuffle(); break;
       case 'repeat': Player.cycleRepeat(); break;
       case 'key': handleCombo(String(c.v || '')); break;
@@ -10571,7 +10643,20 @@ if (at >= 0) hud.innerHTML = '<div class="lh-in">' + row(-2, 'far') + row(-1, ''
 (() => { const d = document.createElement('div'); d.id = 'lyrHud'; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d); })();
 
 /* ----- the player bar: the buttons on the right (whole playlist, speed, 8D, A-B, volume, big view) sit on the same line as Play and Next — not halfway down ----- */
+// build 66: does everything fit on the bar? If not, it is tightened one step at a time (smaller gaps, then smaller buttons, then without the picture) — no button is hidden
+function pbFit(){
+  const pb = $('#pbar'); if (!pb || pb.hidden || !pb.firstElementChild) return;
+  const key = [innerWidth, pb.clientWidth, pb.querySelectorAll('button').length, document.documentElement.className].join('|'); if (pb.dataset.fit === key) return; pb.dataset.fit = key;
+  const T = ['pb-c1', 'pb-c2', 'pb-c3']; pb.classList.remove(...T); if (innerWidth < 900) return;
+  const tight = () => { const R = x => x.getBoundingClientRect(), pr = R(pb), cs = getComputedStyle(pb), inL = pr.left + (parseFloat(cs.paddingLeft) || 0) - 1, inR = pr.right - (parseFloat(cs.paddingRight) || 0) + 1;   // (measured on the buttons themselves: the hover labels are part of the bar too, and would count as "sticking out")
+    const who = pb.querySelector('.pb-who .meta'); if (who && who.clientWidth < 56) return true;
+    for (const box of pb.querySelectorAll('.pb-side, .pb-right, .pb-ctl')) { const b = R(box); if (b.left < inL || b.right > inR) return true; for (const k of box.children) { const r = R(k); if (r.width && (r.left < b.left - 1 || r.right > b.right + 1)) return true; } }
+    const cols = [...pb.children].filter(k => !k.classList.contains('pb-close')).map(R).filter(r => r.width); for (let i = 1; i < cols.length; i++) if (cols[i].left < cols[i - 1].right - 1) return true;
+    return false; };
+  for (const c of T) { if (!tight()) break; pb.classList.add(c); }
+}
 function pbLevel(){   // (the shift is kept on the bar itself, so buttons drawn again — after a click on A-B, or when the assistant does something — are already in place: no jump)
+  try { pbFit(); } catch (e) {}
   const pb = $('#pbar') || $('.pbar'); if (!pb) return; const r = pb.querySelector('.pb-right'), c = pb.querySelector('.pb-ctl'); if (!r || !c) return;
   const cur = pb.style.getPropertyValue('--pb-lift') || '';
   if (innerWidth < 900 || !r.offsetWidth || !c.offsetWidth) { if (cur && innerWidth < 900) pb.style.removeProperty('--pb-lift'); return; }
@@ -10584,15 +10669,19 @@ function pbLevel(){   // (the shift is kept on the bar itself, so buttons drawn 
 
 /* ----- going past 100%: a warning in the middle of the screen (Settings → Notifications can turn it off) ----- */
 let loudT = 0;
-const Loud = { hold: false, want: 0, okd: false };   // okd: you said “OK, keep it” — Wave doesn't ask again until it is opened again
-function loudWarning(){
-  if (S.settings.notify === false || (S.settings.notifyOff || {}).volume) return false;
-  let el = $('#loudWarn'); if (!el) { el = document.createElement('div'); el.id = 'loudWarn'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Volume warning'); $('#app').appendChild(el); }
-  el.innerHTML = `<div class="lw-card"><span class="lw-ic">${ic('vol', 26)}</span><b>You’re past 100% volume</b><p>This boosts the sound beyond its normal level. It can crackle, and it can hurt your ears — be careful with headphones.</p><div class="lw-row"><button class="btn ghost" data-loud="back">Back to 100%</button><button class="btn primary" data-loud="ok">OK, keep it</button></div></div>`;
+const Loud = { hold: false, want: 0, level: 1, okd: false, okd2: false,   // okd / okd2: you said “OK, keep it” to the first / the second warning — Wave doesn't ask again until it is opened again
+  asks(){ return !(S.settings.notify === false || (S.settings.notifyOff || {}).volume); },
+  cap(){ return !this.asks() ? 400 : !this.okd ? 100 : !this.okd2 ? 200 : 400; } };   // (how far the volume may go without a warning that has not been answered — for the widget, which cannot show one)
+function loudWarning(level){
+  if (!Loud.asks()) return false;
+  let el = $('#loudWarn'); if (!el) { el = document.createElement('div'); el.id = 'loudWarn'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Volume warning'); document.body.appendChild(el); }   // (on the page itself, above the big view, car mode and every window: wherever the volume was turned up, the warning can be seen and answered)
+  el.innerHTML = level === 2
+    ? `<div class="lw-card lw-red"><span class="lw-ic">${ic('warn', 30)}</span><b>You’re past 200% volume</b><p>This is very loud. The sound will distort, and it can damage your hearing and your speakers — above all with headphones.</p><div class="lw-row"><button class="btn ghost" data-loud="back">Back to 200%</button><button class="btn primary" data-loud="ok">OK, keep it</button></div></div>`
+    : `<div class="lw-card"><span class="lw-ic">${ic('vol', 26)}</span><b>You’re past 100% volume</b><p>This boosts the sound beyond its normal level. It can crackle, and it can hurt your ears — be careful with headphones.</p><div class="lw-row"><button class="btn ghost" data-loud="back">Back to 100%</button><button class="btn primary" data-loud="ok">OK, keep it</button></div></div>`;
   el.classList.add('on'); clearTimeout(loudT);   // (stays until one of the two buttons is picked)
   return true;
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-loud]'), el = $('#loudWarn'); if (!el || !el.classList.contains('on')) return; if (b) { Loud.hold = false; if (b.dataset.loud === 'back') Player.setVolume(100); else { Loud.okd = true; Player.setVolume(100); }   /* (it stays at 100 — nothing jumps — and from here you can turn it up as far as you like) */ el.classList.remove('on'); clearTimeout(loudT); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-loud]'), el = $('#loudWarn'); if (!el || !el.classList.contains('on')) return; if (b) { const base = Loud.level === 2 ? 200 : 100; Loud.hold = false; if (b.dataset.loud === 'ok') { if (Loud.level === 2) Loud.okd2 = true; else Loud.okd = true; } Player.setVolume(base);   /* (it stays at 100 / 200 — nothing jumps — and from there you can turn it up) */ el.classList.remove('on'); clearTimeout(loudT); } });
 // (while it is up, the wheel and the keys can't change anything behind it either)
 ['wheel', 'keydown'].forEach(ev => addEventListener(ev, e => { const el = $('#loudWarn'); if (!el || !el.classList.contains('on')) return; if (ev === 'keydown' && (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#loudWarn')) return; e.stopPropagation(); if (ev === 'keydown' || e.cancelable) e.preventDefault(); }, { capture: true, passive: false }));
 
@@ -11845,20 +11934,27 @@ const AutoImport = (() => {
   async function load(){ if (loaded === S.user) return st8; loaded = S.user; st8 = null; try { st8 = (await DB.get('kv', key())) || null; } catch (e) {} if (st8 && !st8.seen) st8.seen = {}; if (st8 && !st8.seenN) st8.seenN = {}; return st8; }
   async function save(){ try { await DB.put('kv', st8, key()); } catch (e) {} }
   async function allowed(ask){ if (!st8 || !st8.handle) return false; try { const h = st8.handle; if (!h.queryPermission) return true; let p = await h.queryPermission({ mode: 'read' }); if (p !== 'granted' && ask) p = await h.requestPermission({ mode: 'read' }); return p === 'granted'; } catch (e) { return false; } }
+  const pend = new Map(); let round = 0, told = false;   // (pend: a file that may still be on its way in — its size the last time Wave looked)
   async function scan(quiet){
     if (busy || !S.user) return 0; await load(); if (!st8 || !st8.on || !st8.handle) return 0;
-    if (!await allowed(false)) { waiting = true; pill(); return -1; }
+    // After Wave was closed and opened again the system wants a fresh OK for the folder. The computer app gives it by itself (nothing to press);
+    // in a browser it has to come from a click, so there the note with "Allow" shows.
+    if (!await allowed(false) && !(DESKTOP && await allowed(true))) { waiting = true; pill(); if (!told) { told = true; toast(`Auto-import is paused — Wave needs your OK to read “${st8.name}” again. Open Tools in your queue to allow it`, 6500); } return -1; }
     waiting = false; busy = true; const fresh = []; let dirty = false;
     try {
-      const walk = async (dir, depth) => { for await (const [name, h] of dir.entries()) {
-        if (h.kind === 'file') { if (name.startsWith('.') || !AUDIO_EXT.includes(String(name).split('.').pop().toLowerCase())) continue; if (st8.seenN[name]) continue;   // (songs only; one already looked at is not opened again — a big folder stays cheap to watch)
-          let f; try { f = await h.getFile(); } catch (e) { continue; }
-          const k = name + '|' + f.size; if (st8.seen[k]) continue;
-          if (Date.now() - f.lastModified < 2500 || !f.size) continue;   // (still being copied in: next time round)
-          st8.seen[k] = 1; st8.seenN[name] = 1; dirty = true; if (S.media.some(m => m.fileName === name && m.size === f.size)) continue;   // (already in Wave)
-          fresh.push(f); if (fresh.length >= 200) return;
-        } } };   // (folders inside it are left alone: only what you put straight into the folder comes in)
-      await walk(st8.handle, 0);
+      const now = Date.now(), deep = !quiet || round++ % 6 === 0;   // (every sixth look — and every look you ask for — checks the files it already knows too: a new file that took an old file's name is found)
+      for await (const [name, h] of st8.handle.entries()) {
+        if (h.kind !== 'file' || name.startsWith('.')) continue;   // (folders inside it are left alone: only what you put straight into the folder comes in)
+        const ext = String(name).split('.').pop().toLowerCase(); if (!AUDIO_EXT.includes(ext) && !VIDEO_EXT.includes(ext)) continue;   // songs — and music videos (until build 66 video files were passed over)
+        if (!deep && st8.seenN[name] && !pend.has(name)) continue;   // (one already looked at is not opened every time — a big folder stays cheap to watch)
+        let f; try { f = await h.getFile(); } catch (e) { continue; }
+        if (!f.size) continue;
+        const k = name + '|' + f.size; if (st8.seen[k]) { pend.delete(name); continue; }
+        const age = now - f.lastModified, steady = pend.get(name) === f.size;
+        if ((age >= 0 && age < 2500) || (age < 0 && !steady)) { pend.set(name, f.size); continue; }   // (still being copied in — or dated in the future: it comes in once its size has stopped changing)
+        pend.delete(name); st8.seen[k] = 1; st8.seenN[name] = 1; dirty = true; if (S.media.some(m => m.fileName === name && m.size === f.size)) continue;   // (already in Wave)
+        fresh.push(f); if (fresh.length >= 200) break;
+      }
       if (fresh.length) { await addFiles(fresh); toast(`Auto-import: ${plural(fresh.length, 'new song')} from “${st8.name}” ${fresh.length === 1 ? 'is' : 'are'} in your queue`, 4200); }
       else if (!quiet) toast(`Nothing new in “${st8.name}”`);
       if (dirty) await save();
@@ -11882,8 +11978,8 @@ const AutoImport = (() => {
     await load(); const on = !!(st8 && st8.on && st8.handle);
     if (!can()) return openModal(`<h3>Auto-import from a folder</h3><p class="m-note">This needs the <b>Wave computer app</b> (or Wave opened in Chrome or Edge on a computer). Phones, tablets and other browsers don’t let an app look inside a folder again later, so there Wave can’t watch one.</p><p class="m-note">On this device, use <b>Add files</b>${$('#addFolder') && !$('#addFolder').hidden ? ' or <b>Add folder</b>' : ''} in your queue instead.</p><div class="m-row"><button class="btn primary" data-m="close">OK</button></div>`);
     openModal(`<h3>Auto-import from a folder</h3>
-      <ol class="ai-steps"><li>Make a folder on this computer — call it anything, like <b>Wave songs</b>.</li><li>Choose that folder here, once.</li><li>From then on, every song you put straight into that folder shows up in your <b>queue</b> by itself, within a few seconds, while Wave is open. (Folders inside it are not looked into.)</li></ol>
-      <p class="m-note">Wave only <b>reads</b> the folder — it never changes, moves or deletes anything in it. Songs you already have are skipped. After Wave is closed and opened again it may ask once for your OK to read the folder.</p>
+      <ol class="ai-steps"><li>Make a folder on this computer — call it anything, like <b>Wave songs</b>.</li><li>Choose that folder here, once.</li><li>From then on, every song or music video you put straight into that folder shows up in your <b>queue</b> by itself, within a few seconds, while Wave is open. (Folders inside it are not looked into.)</li></ol>
+      <p class="m-note">Wave only <b>reads</b> the folder — it never changes, moves or deletes anything in it. Songs you already have are skipped. ${DESKTOP ? '' : 'After Wave is closed and opened again it may ask once for your OK to read the folder.'}</p>
       <div class="ai-state${on ? ' on' : ''}">${ic('folder', 20)}<span><b>${on ? `Watching “${esc(st8.name)}”` : 'Off'}</b><small>${on ? (waiting ? 'Paused until you allow it again' : 'New songs go to your queue') : 'No folder chosen'}</small></span></div>
       <div class="m-row">${on ? `<button class="btn ghost" id="aiOff">Turn off</button>${waiting ? '<button class="btn ghost" id="aiResume">Allow again</button>' : '<button class="btn ghost" id="aiNow">Check now</button>'}` : '<button class="btn ghost" data-m="close">Not now</button>'}<button class="btn primary" id="aiPick">${on ? 'Choose another folder' : 'Choose the folder'}</button></div>`);
     $('#aiPick').onclick = async () => { if (await choose()) open(); };
@@ -12086,11 +12182,12 @@ const Tools = (() => {
     openModal(`<h3>Tools</h3><p class="m-note">${p ? `For “${esc(p.name)}”.` : 'For your queue.'}</p><div class="tl-list">
       <button class="tl-item" data-tool="names">${ic('wand', 22)}<span><b>Fix song names and artists</b><small>Takes out “(Official Video)”, track numbers and the like, and puts artist and title the right way round. You see every change first</small></span></button>
       <button class="tl-item" data-tool="dupes">${ic('search', 22)}<span><b>Find duplicates</b><small>The same song more than once in ${where}</small></span></button>
+      <button class="tl-item" data-tool="covers">${ic('image', 22)}<span><b>Cover pictures</b><small>Many song files carry their own cover picture. Wave uses it as the song’s picture — songs that already have a picture are left alone</small></span></button>
       <button class="tl-item" data-tool="folder">${ic('folder', 22)}<span><b>Auto-import from a folder</b><small>${esc(AutoImport.line())}</small></span></button>
       ${FixNames.canUndo ? `<button class="tl-item" data-tool="undo">${ic('undo', 22)}<span><b>Undo the last name fix</b><small>Puts back the names from before</small></span></button>` : ''}</div>
       <div class="m-row"><button class="btn ghost" data-m="close">Close</button></div>`);
     $('#modal').querySelectorAll('[data-tool]').forEach(b => b.onclick = async () => { const t = b.dataset.tool, list = songsOf(p);
-      if (t === 'names') FixNames.open(list, p); else if (t === 'dupes') Dupes.open(list.map(m => m.id), p ? `“${p.name}”` : 'your queue'); else if (t === 'folder') AutoImport.open();
+      if (t === 'names') FixNames.open(list, p); else if (t === 'dupes') Dupes.open(list.map(m => m.id), p ? `“${p.name}”` : 'your queue'); else if (t === 'folder') AutoImport.open(); else if (t === 'covers') { closeModal(); coverSweep(); }
       else if (t === 'undo') { const n = await FixNames.undoLast(); closeModal(); toast(n ? `Put back ${plural(n, 'name')}` : 'Nothing to undo'); } });
   }
   return { open, songsOf };

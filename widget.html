@@ -125,14 +125,16 @@ body.tall .more{display:flex}
   }
   const bar = slider($('bar'), f => { S.dragT = f * S.d; paintTime(); }, f => { S.t = f * S.d; S.dragT = null; paintTime(); if (S.d) send('seek', f); });
   let volSent = 0;
-  const vol = slider($('vol'), f => { S.vol = Math.round(f * S.volMax); paintVol(); if (Date.now() - volSent > 80) { volSent = Date.now(); send('volSet', S.vol); } }, f => { S.vol = Math.round(f * S.volMax); paintVol(); send('volSet', S.vol); });   // (up to 200% when Wave can go that loud)
+  // 100% sits in the middle of the slider once the volume may go past it
+  const fToVol = f => S.volMax <= 100 ? Math.round(f * S.volMax) : f <= .5 ? Math.round(f * 200) : Math.round(100 + (f - .5) * 2 * (S.volMax - 100)), volToF = v => S.volMax <= 100 ? v / S.volMax : v <= 100 ? v / 200 : .5 + (v - 100) / (S.volMax - 100) / 2;
+  const vol = slider($('vol'), f => { S.vol = fToVol(f); paintVol(); if (Date.now() - volSent > 80) { volSent = Date.now(); send('volSet', S.vol); } }, f => { S.vol = fToVol(f); paintVol(); send('volSet', S.vol); });   // (up to 200% when Wave can go that loud)
   function paintTime(){
     const t = S.dragT != null ? S.dragT : S.t;
     bar.show(S.d > 0 ? t / S.d : 0); if (S.d > 0) delete $('bar').dataset.off; else $('bar').dataset.off = '1';
     $('tCur').textContent = fmt(t); $('tDur').textContent = fmt(S.d);
   }
   function paintVol(){
-    vol.show(S.vol / S.volMax);
+    vol.show(Math.max(0, Math.min(1, volToF(S.vol))));
     $('volIc').setAttribute('d', S.vol === 0 ? 'M4 9v6h4l5 4V5L8 9zm12.6 3l2.2 2.2-1.4 1.4-2.2-2.2-2.2 2.2-1.4-1.4 2.2-2.2-2.2-2.2 1.4-1.4 2.2 2.2 2.2-2.2 1.4 1.4z' : 'M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z');
     $('mute').setAttribute('aria-label', S.vol === 0 ? 'Unmute' : 'Mute'); $('mute').title = $('mute').getAttribute('aria-label');
   }
