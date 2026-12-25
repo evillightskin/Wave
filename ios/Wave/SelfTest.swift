@@ -21,6 +21,7 @@ enum SelfTest {
       await sleep(1200);
       R.screen = [].map.call(document.querySelectorAll('.screen.on'), function(e){ return e.id; });
       R.vw = innerWidth; R.vh = innerHeight;
+      R.before = { user: !!(R.steps.api && WaveAPI.S.user), songs: R.steps.api && WaveAPI.S.media ? WaveAPI.S.media.length : 0 };   // (a second start: still signed in, the songs still there?)
       if (R.steps.api && !WaveAPI.S.user) {
         var g = document.querySelector('#guestBtn');
         if (g && g.offsetWidth) { g.click(); await sleep(900); if (document.querySelector('#tos.on')) { document.querySelector('#tosChk').click(); document.querySelector('#tosAgree').click(); } }

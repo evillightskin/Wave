@@ -55,6 +55,7 @@ jobs:
             echo "== $name"; cat "selftest/$name.json"; echo
           }
           run local -WaveURL "http://localhost:8123/index.html"
+          run again -WaveURL "http://localhost:8123/index.html"
           run live
           xcrun simctl terminate "$UDID" com.nightmare.wave 2>/dev/null || true
       - uses: actions/upload-artifact@v4
@@ -63,6 +64,17 @@ jobs:
           name: Wave-iPhone-selftest
           path: selftest
           if-no-files-found: warn
+      - name: Keep the pictures of that try-out (test branch only)
+        if: always() && github.ref != 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd selftest
+          for f in *.png; do sips -s format jpeg -s formatOptions 55 -Z 1100 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done
+          git init -q && git checkout -q -b ios-selftest && git add -A
+          git -c user.name="Wave" -c user.email="wave@users.noreply.github.com" commit -q -m "self-test"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ios-selftest
       - name: Build the app for iPhone and make Wave.ipa
         run: |
           set -o pipefail
