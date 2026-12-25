@@ -1,0 +1,84 @@
+/* ---------- Phantom: black and white over slow smoke. Bold lettering, bare icons, no boxes around the rows.
+   Home: the greeting with the queue as a small card beside it; playlists as a two-column list next to big covers; Wave picks as wide pictures. ---------- */
+html.th-phantom{--ph-card:color-mix(in srgb,var(--bg) 62%,#3a3a3a 38%);--ph-line:color-mix(in srgb,var(--text) 14%,transparent)}
+html.th-phantom .glass{background:color-mix(in srgb,var(--ph-card) 82%,transparent);border-color:var(--ph-line);box-shadow:0 26px 60px -34px #000}
+html.th-phantom h1,html.th-phantom h2,html.th-phantom .page-title{font-weight:700;letter-spacing:-.02em}
+@media (min-width:900px){
+  html.th-phantom .nav{background:none;border-right:0}
+  html.th-phantom .nav button{background:none;border:0;box-shadow:none;color:color-mix(in srgb,var(--text) 78%,transparent);border-radius:14px}
+  html.th-phantom .nav button svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.9)) drop-shadow(0 0 5px rgba(0,0,0,.6))}   /* (build 66: the smoke drifts behind the side icons, and a pale wisp left a white icon on light grey — a dark edge keeps it readable) */
+  html.th-phantom .nav button:hover{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}
+  html.th-phantom .nav button.on{background:color-mix(in srgb,var(--text) 12%,transparent);color:var(--text);box-shadow:none;border:0}
+}
+html.th-phantom .topbar{margin-bottom:10px}
+html.th-phantom .topbar .me .links .donate,html.th-phantom .topbar .tlink,html.th-phantom .topbar .logout{height:38px;padding:0 16px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--bg) 70%,transparent);border-color:var(--ph-line)}
+html.th-phantom .topbar .me .links .donate{background:var(--btn);color:var(--on-btn);border-color:transparent}
+/* the greeting: on the smoke itself */
+html.th-phantom .hb[data-hb="greet"] .greet{min-height:0;margin:0;padding:6px 4px 2px;background:none;border:0;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.th-phantom #greetH{margin-top:6px;font-size:clamp(34px,3.8vw,54px);line-height:1.08;font-weight:700;letter-spacing:-.025em}
+html.th-phantom #greetWord,html.th-phantom #greetSep{color:var(--text);-webkit-text-fill-color:var(--text);background:none}
+html.th-phantom #greetName{display:inline}
+html.th-phantom .gh-sub{margin-top:10px;font-size:19px;font-weight:400;color:color-mix(in srgb,var(--text) 86%,transparent)}
+html.th-phantom .gh-btns,html.th-phantom .gh-np{display:none}
+/* the queue: a small card to the right of the greeting (the full width again once it is opened) */
+html.th-phantom #qPanel{padding:16px 18px;border-radius:calc(18px*var(--rk))}
+html.th-phantom #qPanel .q-head h2{font-size:19px;font-weight:700}
+@media (min-width:1100px){
+  html.th-phantom #homeBoxes{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,372px);gap:20px 28px;align-items:start}
+  html.th-phantom #homeBoxes>.hb,html.th-phantom #gRows{grid-column:1/-1}
+  html.th-phantom .hb[data-hb="greet"] .greet{grid-column:1;grid-row:1;align-self:center}
+  html.th-phantom #homeBoxes>.hb[data-hb="queue"]{grid-column:2;grid-row:1}
+  html.th-phantom #gRows{grid-row:2}
+  html.th-phantom #homeBoxes>.hb[data-hb="queue"]:has(#qPanel.q-open){grid-column:1/-1;grid-row:2}
+  html.th-phantom #homeBoxes:has(#qPanel.q-open) #gRows{grid-row:3}
+  html.th-phantom #qPanel:not(.q-open) .q-head{position:relative;display:grid;grid-template-columns:1fr;gap:12px}
+  html.th-phantom #qPanel:not(.q-open) .q-ico{display:none}
+  html.th-phantom #qPanel:not(.q-open) .q-head>div:not(.q-actions){border-right:0;padding-right:44px;min-width:0}
+  html.th-phantom #qPanel:not(.q-open) .q-head .sub{max-width:none;font-size:14.5px;color:color-mix(in srgb,var(--text) 80%,transparent)}
+  html.th-phantom #qPanel:not(.q-open) .q-drop{flex-direction:column;gap:6px;height:auto;min-width:0;padding:14px 12px;border-color:color-mix(in srgb,var(--text) 55%,transparent)}
+  html.th-phantom #qPanel:not(.q-open) .q-drop span:last-child{text-align:center}
+  html.th-phantom #qPanel:not(.q-open) .q-drop small{display:none}
+  html.th-phantom #qPanel:not(.q-open) .q-drop b{font-size:14px;font-weight:500}
+  html.th-phantom #qPanel:not(.q-open) .q-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  html.th-phantom #qPanel:not(.q-open) .q-actions .btn{height:40px;padding:0 6px;justify-content:center;border-radius:calc(9px*var(--rk));font-size:13.5px;gap:6px;min-width:0}
+  html.th-phantom #qPanel:not(.q-open) .q-actions .q-more{position:absolute;right:-6px;top:-4px}
+  html.th-phantom #qPanel:not(.q-open) #addAllPl{grid-column:1/-1}
+}
+html.th-phantom #qPanel .q-actions .btn{background:var(--btn);color:var(--on-btn);border-color:transparent;font-weight:600}
+html.th-phantom #qPanel .q-actions .btn:hover{filter:brightness(.9);background:var(--btn)}
+/* rows */
+html.th-phantom #gRows{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;min-width:0}
+html.th-phantom #gRows .g-row{min-width:0}
+html.th-phantom .g-row-h{margin-bottom:16px}
+html.th-phantom .g-row-h h2{font-size:clamp(24px,2.2vw,32px);font-weight:700}
+.ph-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+.ph-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 26px}
+.ph-pl{display:flex;align-items:center;gap:20px;min-width:0;cursor:pointer;color:var(--text);border-radius:calc(12px*var(--rk));transition:background .15s}
+.ph-pl:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}
+.ph-pl .ph-img{flex:none;width:clamp(72px,7vw,102px);aspect-ratio:1;border-radius:calc(8px*var(--rk));overflow:hidden;display:grid;place-items:center;color:#fff;border:1px solid var(--ph-line)}
+.ph-pl .ph-img img,.ph-pl .ph-img video{width:100%;height:100%;object-fit:cover}
+.ph-pl .meta{display:grid;min-width:0;gap:4px}
+.ph-pl b{font-size:clamp(17px,1.45vw,22px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-pl small{font-size:clamp(14px,1.15vw,17.5px);color:color-mix(in srgb,var(--text) 70%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-pl.ph-new .ph-img{border:1px dashed color-mix(in srgb,var(--text) 40%,transparent);background:none;color:var(--text)}
+.ph-covers{grid-auto-columns:minmax(150px,calc((100% - 44px)/3));gap:22px}
+.ph-wide{grid-auto-columns:minmax(210px,calc((100% - 96px)/5));gap:24px}
+.ph-song,.ph-card{display:grid;gap:2px;min-width:0;cursor:pointer;color:var(--text);transition:transform .2s}
+
+.ph-song .t-cov,.ph-card .t-cov{position:relative;width:100%;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:700;font-size:44px;margin-bottom:9px;border-radius:calc(6px*var(--rk));border:1px solid var(--ph-line)}
+.ph-song .t-cov{aspect-ratio:1}.ph-card .t-cov{aspect-ratio:1.92}
+.ph-song .t-cov img,.ph-card .t-cov img{width:100%;height:100%;object-fit:cover}
+.ph-song b,.ph-card b{font-size:17.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-song small,.ph-card small{font-size:15px;color:color-mix(in srgb,var(--text) 68%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1099px){.ph-top{grid-template-columns:1fr;gap:28px}}
+@media (max-width:899px){.ph-grid{grid-template-columns:1fr;gap:12px}.ph-pl .ph-img{width:64px}.ph-covers{grid-auto-columns:132px;gap:14px}.ph-wide{grid-auto-columns:190px;gap:14px}html.th-phantom #greetH{font-size:32px}html.th-phantom .gh-sub{font-size:16px}}
+@media (max-width:899px){html.th-phantom .topbar .me .links .donate,html.th-phantom .topbar .tlink,html.th-phantom .topbar .logout{padding:0 11px;font-size:13px;height:36px}}
+.th-prev.phantom{background:radial-gradient(60% 70% at 92% 8%,rgba(255,255,255,.34),transparent 70%),radial-gradient(55% 60% at 4% 96%,rgba(255,255,255,.2),transparent 70%),#060607}
+.th-prev.phantom i{background:rgba(255,255,255,.16)}
+.th-prev.phantom .a{left:5%;top:30%;width:3.5%;height:40%;border-radius:2px;background:rgba(255,255,255,.5)}
+.th-prev.phantom .b{left:14%;top:12%;width:40%;height:10%;border-radius:3px;background:#fff}
+.th-prev.phantom .c{right:5%;top:8%;width:24%;height:30%;border-radius:6px;background:rgba(60,60,60,.9);border:1px solid rgba(255,255,255,.2)}
+.th-prev.phantom .d{left:14%;top:44%;width:11%;height:18%;border-radius:3px;background:rgba(255,255,255,.34)}
+.th-prev.phantom .e{left:30%;top:44%;width:11%;height:18%;border-radius:3px;background:rgba(255,255,255,.22)}
+.th-prev.phantom .f{left:50%;top:40%;width:45%;height:26%;border-radius:3px}
+.th-prev.phantom .g{left:10%;right:5%;bottom:5%;height:11%;border-radius:6px;background:rgba(40,40,40,.95);border:1px solid rgba(255,255,255,.16)}

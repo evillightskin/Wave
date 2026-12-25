@@ -1,0 +1,77 @@
+/* ---------- Cosmic: breakfast in space. Marker capitals for the headings, a hand-written text face, yellow for what you can press.
+   Home: the greeting under the picture, the queue as one long pill, your playlists, then Jump back in and Wave picks side by side; the player floats as a pill. ---------- */
+html.th-cosmic{--cz-plum:color-mix(in srgb,var(--bg) 78%,#5a2a6a 22%);--cz-line:color-mix(in srgb,var(--accent2) 30%,rgba(255,255,255,.16));--cz-head:"Wave Cosmic","Wave Cosmic Text","Comic Sans MS",sans-serif}
+html.th-cosmic body{font-size:16.5px}
+html.th-cosmic .glass{background:color-mix(in srgb,var(--cz-plum) 86%,transparent);border-color:var(--cz-line);box-shadow:0 22px 50px -30px #000}
+html.th-cosmic h1,html.th-cosmic h2,html.th-cosmic .page-title,html.th-cosmic #qPanel .q-head h2{font-family:var(--cz-head);font-weight:400;font-style:italic;text-transform:uppercase;letter-spacing:.12em}
+@media (min-width:900px){html.th-cosmic .pbar{width:min(1200px,calc(100% - 28px));border-radius:999px;padding:8px 28px 8px 12px;background:color-mix(in srgb,var(--cz-plum) 94%,transparent);border:1.5px solid var(--cz-line)}html.th-cosmic .pbar .pb-art,html.th-cosmic .pbar .qicon{border-radius:50%}}
+html.th-cosmic .btn{font-weight:700;letter-spacing:.02em}
+@media (min-width:900px){
+  html.th-cosmic .nav{background:none;border-right:0}
+  html.th-cosmic .nav button{background:var(--cz-plum);border:1.5px solid var(--cz-line);box-shadow:none;border-radius:calc(16px*var(--rk));color:var(--text)}
+  html.th-cosmic .nav button:hover{background:color-mix(in srgb,var(--cz-plum) 80%,var(--accent2) 20%)}
+  html.th-cosmic .nav button.on{background:color-mix(in srgb,var(--cz-plum) 62%,var(--accent2) 38%);border-color:color-mix(in srgb,var(--accent2) 60%,#fff 10%);color:#fff;box-shadow:none}
+}
+html.th-cosmic .topbar{margin-bottom:0;position:relative;z-index:2}
+html.th-cosmic .topbar .me .links .donate,html.th-cosmic .topbar .tlink,html.th-cosmic .topbar .logout{height:38px;padding:0 15px;font-size:15px;font-weight:700;background:color-mix(in srgb,var(--cz-plum) 82%,transparent);border:1.5px solid var(--cz-line)}
+html.th-cosmic .topbar .me .links .donate{background:var(--accent);color:#2a0a33;border-color:transparent}
+/* build 66: with the mouse on them these stay solid — a see-through wash let the white of the milk shine through and the words vanished */
+html.th-cosmic .topbar .tlink:hover,html.th-cosmic .topbar .logout:hover{background:color-mix(in srgb,var(--cz-plum) 78%,var(--accent2) 22%);border-color:color-mix(in srgb,var(--accent2) 70%,#fff 12%);color:var(--text)}
+html.th-cosmic .topbar .me .links .donate:hover{background:color-mix(in srgb,var(--accent) 88%,#fff 12%);color:#2a0a33}
+html.th-cosmic .topbar .tmic{background:color-mix(in srgb,var(--cz-plum) 82%,transparent);border:1.5px solid var(--cz-line)}html.th-cosmic .topbar .tmic:hover{background:color-mix(in srgb,var(--cz-plum) 78%,var(--accent2) 22%)}
+html.th-cosmic #qPanel .q-head .sub .q-tail{display:none}
+/* the greeting: marker capitals on the sky */
+html.th-cosmic .hb[data-hb="greet"] .greet{min-height:0;margin:0;padding:0 4px 6px;background:none;border:0;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.th-cosmic #dateLine{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--text) 72%,transparent)}
+html.th-cosmic #greetH{margin-top:6px;font-size:clamp(30px,3.3vw,50px);line-height:1.22;letter-spacing:.13em;text-shadow:0 3px 0 rgba(38,9,46,.9),0 0 22px rgba(18,5,31,.8)}
+html.th-cosmic #greetWord,html.th-cosmic #greetSep{color:var(--text);-webkit-text-fill-color:var(--text);background:none}
+html.th-cosmic #greetName{display:block;color:var(--text);-webkit-text-fill-color:var(--text)}
+html.th-cosmic .gh-sub{margin-top:10px;font-size:19px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);text-shadow:0 2px 0 rgba(38,9,46,.85)}
+html.th-cosmic .gh-btns,html.th-cosmic .gh-np{display:none}
+/* the queue: one long pill */
+html.th-cosmic #qPanel{padding:9px 22px;border-radius:calc(30px*var(--rk));border-width:1.5px}
+html.th-cosmic #qPanel.q-open{border-radius:calc(26px*var(--rk));padding:12px 22px 16px}
+html.th-cosmic .q-ico{display:none}
+html.th-cosmic #qPanel .q-head h2{font-size:23px;letter-spacing:.16em}
+html.th-cosmic #qPanel .q-head>div:not(.q-actions){display:flex;align-items:baseline;gap:22px;border-right:0;min-width:0}
+html.th-cosmic #qPanel .q-head .sub{margin:0;font-size:15.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text);max-width:200px}
+html.th-cosmic .q-drop{height:44px;border-radius:999px;border:1.5px dashed color-mix(in srgb,var(--accent) 70%,transparent);min-width:200px;max-width:520px;margin:0 auto}
+html.th-cosmic .q-drop small{display:none}html.th-cosmic .q-drop b{font-size:16px;font-weight:700}
+html.th-cosmic #qPanel .q-actions .btn{background:none;border:0;box-shadow:none;color:var(--accent);text-transform:uppercase;font-size:16px;letter-spacing:.04em;padding:0 10px}
+html.th-cosmic #qPanel .q-actions .btn:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+html.th-cosmic #qPanel .q-more{color:var(--accent)}
+/* rows */
+html.th-cosmic #gRows{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0}
+html.th-cosmic #gRows .g-row{min-width:0}
+html.th-cosmic .g-row-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+html.th-cosmic .g-row-h h2{font-size:clamp(22px,2vw,29px);letter-spacing:.15em;text-shadow:0 2px 0 rgba(38,9,46,.9)}
+html.th-cosmic .cz-new{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);padding:7px 16px 7px 12px;border-radius:999px;background:rgba(34,10,48,.78);border:1px solid rgba(255,255,255,.12)}   /* (a dark pill: on wide screens this button stands on the planet and the milk) */
+html.th-cosmic .cz-new:hover{filter:brightness(1.15)}
+.cz-pls{grid-auto-columns:clamp(150px,calc((100% - 150px)/6),206px);gap:30px;padding-left:22px;padding-right:22px}
+.cz-pl,.cz-song{display:grid;justify-items:center;text-align:center;gap:1px;min-width:0;cursor:pointer;color:var(--text)}   /* (nothing moves when the pointer is over a playlist or a song) */
+.cz-pl .cz-img,.cz-song .t-cov{position:relative;width:100%;overflow:hidden;display:grid;place-items:center;color:#fff;border-radius:calc(15px*var(--rk));border:2px solid rgba(38,9,46,.95);box-shadow:0 8px 0 -3px rgba(38,9,46,.55);margin-bottom:8px;font-size:40px;font-weight:700}
+.cz-pl .cz-img{aspect-ratio:1.17}.cz-song .t-cov{aspect-ratio:1.32}
+.cz-pl .cz-img img,.cz-pl .cz-img video,.cz-song .t-cov img{width:100%;height:100%;object-fit:cover}
+.cz-pl b{max-width:100%;font-family:var(--cz-head);font-style:italic;font-weight:400;font-size:17px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz-pl b,.cz-song b,.cz-pl small,.cz-song small{text-shadow:0 2px 0 rgba(38,9,46,.9),0 0 8px rgba(18,5,31,.9)}
+.cz-pl small,.cz-song small{max-width:100%;font-size:17px;color:color-mix(in srgb,var(--text) 84%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz-song b{max-width:100%;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.cz-songs{grid-auto-columns:minmax(140px,calc((100% - 72px)/3));gap:28px;padding-left:22px;padding-right:22px}
+@media (max-width:1050px){.cz-two{grid-template-columns:1fr;gap:22px}}
+@media (max-width:899px){html.th-cosmic #greetH{font-size:27px;letter-spacing:.1em}html.th-cosmic .gh-sub{font-size:15.5px}.cz-pls{grid-auto-columns:132px;gap:16px;padding-left:4px;padding-right:4px}.cz-songs{grid-auto-columns:150px;gap:16px;padding-left:4px;padding-right:4px}.cz-pl b{font-size:14px;letter-spacing:.08em}.cz-song b{font-size:17px}.cz-pl small,.cz-song small{font-size:15px}html.th-cosmic .g-row-h h2{letter-spacing:.07em;font-size:19px;white-space:nowrap}html.th-cosmic .cz-new{font-size:15px;white-space:nowrap;gap:5px;flex:none}html.th-cosmic #qPanel .q-head h2{font-size:20px;letter-spacing:.1em}html.th-cosmic #dateLine,html.th-cosmic .topbar .brand{text-shadow:0 2px 0 rgba(38,9,46,.9)}}
+/* build 61: nothing dims the picture any more (not on other pages, not when Home is scrolled), so lettering that sits straight on the sky carries its own dark comic outline and see-through buttons get a dark plate */
+html.th-cosmic{--cz-ink:#1d0a2e;--cz-out:0 3px 0 var(--cz-ink),2px 0 0 var(--cz-ink),-2px 0 0 var(--cz-ink),0 -2px 0 var(--cz-ink),2px 2px 0 var(--cz-ink),-2px 2px 0 var(--cz-ink),2px -2px 0 var(--cz-ink),-2px -2px 0 var(--cz-ink),0 0 18px rgba(29,10,46,.85);--cz-out2:0 1px 0 var(--cz-ink),1px 0 0 var(--cz-ink),-1px 0 0 var(--cz-ink),0 -1px 0 var(--cz-ink),0 0 5px var(--cz-ink),0 0 12px rgba(29,10,46,.95)}
+html.th-cosmic .page-title,html.th-cosmic .page>h1,html.th-cosmic .pl-hero .info h1,html.th-cosmic #greetH,html.th-cosmic .g-row-h h2{text-shadow:var(--cz-out)}
+html.th-cosmic #dateLine,html.th-cosmic .gh-sub,html.th-cosmic .wr-period,html.th-cosmic .empty,html.th-cosmic .s-empty,html.th-cosmic .back,html.th-cosmic .pl-hero .info>small,html.th-cosmic .pl-hero .info>.sub,html.th-cosmic .smart-h,html.th-cosmic .brand,html.th-cosmic .cz-pl b,html.th-cosmic .cz-song b,html.th-cosmic .cz-pl small,html.th-cosmic .cz-song small{text-shadow:var(--cz-out2)}
+html.th-cosmic #dateLine,html.th-cosmic .wr-period,html.th-cosmic .empty,html.th-cosmic .s-empty,html.th-cosmic .back,html.th-cosmic .pl-hero .info>.sub,html.th-cosmic .smart-h small{color:color-mix(in srgb,var(--text) 90%,transparent)}
+html.th-cosmic .btn.ghost,html.th-cosmic .wg-add,html.th-cosmic .pl-actions .btn:not(.primary){background:rgba(34,10,48,.84);border-color:rgba(255,255,255,.16);box-shadow:none;color:var(--text)}
+html.th-cosmic .btn.ghost:hover,html.th-cosmic .wg-add:hover,html.th-cosmic .pl-actions .btn:not(.primary):hover{background:rgba(58,22,76,.92)}
+.th-prev.cosmic{background:radial-gradient(34% 44% at 86% 26%,#f0a23c 0 34%,#26092e 35% 39%,transparent 40%),radial-gradient(30% 40% at 4% 96%,rgba(214,45,128,.75),transparent 72%),radial-gradient(40% 50% at 100% 100%,rgba(214,45,128,.6),transparent 72%),#15062a}
+.th-prev.cosmic i{background:rgba(255,255,255,.16)}
+.th-prev.cosmic .a{left:30%;top:-12%;width:46%;height:34%;border-radius:50%;background:none;border:5px solid #fff3e6;border-color:transparent transparent #fff3e6 #fff3e6;transform:rotate(-24deg)}
+.th-prev.cosmic .b{left:8%;top:20%;width:30%;height:9%;border-radius:2px;background:#fff;transform:skewX(-12deg)}
+.th-prev.cosmic .c{left:8%;top:35%;width:20%;height:5%;background:#ffd64a}
+.th-prev.cosmic .d,.th-prev.cosmic .e,.th-prev.cosmic .f{top:54%;width:16%;height:22%;border-radius:5px;border:1.5px solid #26092e}
+.th-prev.cosmic .d{left:8%;background:#ff7db8}.th-prev.cosmic .e{left:29%;background:#6fb6ff}.th-prev.cosmic .f{left:50%;background:#ffb24a}
+.th-prev.cosmic .g{left:24%;right:24%;bottom:5%;height:11%;border-radius:999px;background:rgba(60,24,74,.95);border:1px solid rgba(255,120,190,.4)}

@@ -1,0 +1,82 @@
+/* ===== build 49: account standing and the admin's page ===== */
+.mod-why{margin:2px 0 14px;padding:12px 14px;border-radius:calc(14px*var(--rk));background:var(--field);border:1px solid var(--line);font-size:14.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.mod-why small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.mod-foot{margin-top:0}
+.adm{padding:4px 18px 18px}
+.adm-note{font-size:13px;line-height:1.45;color:var(--muted);margin-bottom:12px}
+.adm-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.adm-top .search{flex:1;min-width:180px}.adm-top .sp{flex:1}
+.adm-err{padding:10px 12px;border-radius:calc(12px*var(--rk));background:color-mix(in srgb,#ff5c5c 16%,transparent);color:var(--text);font-size:13.5px;margin-bottom:10px}
+.adm-list{display:grid;gap:8px}
+.adm-user{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:calc(14px*var(--rk));border:1px solid var(--line);min-width:0}
+.adm-user .meta{flex:1;min-width:0}.adm-user .meta b,.adm-user .meta small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-user .meta b i{font-style:normal;font-weight:500;color:var(--muted);margin-left:8px}.adm-user .meta small{font-size:12.5px;color:var(--muted);margin-top:2px}
+.adm-st{flex:none;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--field);color:var(--muted);white-space:nowrap}
+.adm-st.bad{background:color-mix(in srgb,#ff4d4d 22%,transparent);color:#ff8d8d}.adm-st.warn{background:color-mix(in srgb,#ffb020 22%,transparent);color:#ffc45c}.adm-st.ok{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent)}
+@media (max-width:620px){.adm-user{flex-wrap:wrap}.adm-user .meta{flex-basis:100%}}
+.adm-log{padding:10px 12px;border-radius:calc(14px*var(--rk));border:1px solid var(--line)}.adm-log b{display:block;font-size:14px}
+.adm-log small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}.adm-log p{font-size:13.5px;line-height:1.4;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.adm-setup{padding:16px;border-radius:calc(14px*var(--rk));border:1px dashed var(--line)}.adm-setup b{display:block;margin-bottom:4px}.adm-setup p{font-size:13.5px;line-height:1.5;color:var(--muted)}
+.adm-opt{font-weight:400}
+textarea.adm-why{height:74px;padding:10px 14px;line-height:1.4;resize:none;margin-top:6px;font-weight:400}
+.adm-acts{display:grid;gap:8px;margin-top:12px;max-height:min(46vh,420px);overflow-y:auto}
+.adm-act{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:calc(12px*var(--rk));border:1px solid var(--line);color:var(--text);transition:background .15s,border-color .15s}
+button.adm-act{cursor:pointer}button.adm-act:hover{background:var(--hover)}
+.adm-act b{display:block;font-size:14.5px}.adm-act small{display:block;font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:2px}
+.adm-act.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.adm-act.row>span{flex:1;min-width:150px}.adm-act.row select.field{width:auto;height:38px;font-size:14px;padding:0 10px;flex:none}
+.adm-act.danger b{color:#ff7b7b}.adm-act.danger[data-sure],.adm-act[data-sure]{border-color:#ff6b6b;background:color-mix(in srgb,#ff4d4d 14%,transparent)}
+.adm-act.good b{color:var(--accent)}
+html.th-ocean .glass{background:color-mix(in srgb,var(--bg) 58%,transparent);border-color:color-mix(in srgb,var(--text) 9%,transparent);box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.th-ocean .hb[data-hb="greet"] .greet{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-height:0;padding:clamp(14px,5vh,58px) clamp(18px,2.4vw,32px) clamp(14px,2.6vh,28px) 2px}
+html.th-ocean .gh-np,html.th-ocean .gh-stack{display:none}
+html.th-ocean #dateLine{font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--text) 62%,transparent)}
+html.th-ocean #dateLine::before{content:"";display:block;width:40px;height:2px;margin-bottom:18px;border-radius:2px;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+html.th-ocean #greetH{margin-top:14px;font-size:clamp(34px,4.3vw,62px);font-weight:300;letter-spacing:-.012em;line-height:1.1}
+html.th-ocean #greetWord,html.th-ocean #greetSep{font-weight:300;-webkit-text-fill-color:color-mix(in srgb,var(--text) 66%,transparent);color:color-mix(in srgb,var(--text) 66%,transparent)}
+html.th-ocean #greetName{font-weight:600}
+html.th-ocean .gh-sub{margin-top:14px;font-size:14px;font-weight:500;letter-spacing:.06em;color:color-mix(in srgb,var(--text) 60%,transparent)}
+html.th-ocean #greetH,html.th-ocean .gh-sub,html.th-ocean #dateLine,html.th-ocean .g-row-h h2{text-shadow:0 2px 18px rgba(0,0,0,.7)}
+html.th-ocean .empty{color:color-mix(in srgb,var(--text) 92%,transparent);text-shadow:0 1px 10px rgba(2,18,34,.85),0 0 3px rgba(2,18,34,.6)}html.th-ocean .wr-period{color:color-mix(in srgb,var(--text) 86%,transparent);text-shadow:0 1px 10px rgba(2,18,34,.85)}html.th-ocean .page-title{text-shadow:0 2px 16px rgba(2,18,34,.6)}   /* (words that stand straight on the bright sky) */
+html.th-ocean .gh-btns{margin-top:22px}
+html.th-ocean .gh-btns .btn.primary{height:42px;min-width:118px;padding:0 22px;border-radius:21px;justify-content:center;background:color-mix(in srgb,var(--bg) 40%,transparent);border:1px solid color-mix(in srgb,var(--text) 30%,transparent);color:var(--text);font-size:14.5px;font-weight:600;letter-spacing:.02em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.th-ocean #qPanel{background:color-mix(in srgb,var(--bg) 46%,transparent);border-color:color-mix(in srgb,var(--text) 8%,transparent)}
+html.th-ocean #qPanel .q-ico{background:transparent;border-color:color-mix(in srgb,var(--text) 14%,transparent);color:var(--accent)}
+html.th-ocean #qPanel .q-drop{border-color:color-mix(in srgb,var(--text) 14%,transparent);background:transparent}
+html.th-ocean #qPanel .q-actions .btn{height:40px;border-radius:20px;padding:0 18px;background:transparent;border:1px solid color-mix(in srgb,var(--text) 22%,transparent);color:var(--text);font-weight:600}
+html.th-ocean #qPanel .q-actions .btn:hover{border-color:var(--accent);filter:none}
+html.th-ocean .topbar{margin-top:clamp(10px,2.4vh,26px)}
+html.th-ocean .gh-btns .btn.primary:hover{border-color:var(--accent);filter:none}
+html.th-ocean .topbar .tlink,html.th-ocean .topbar .logout{height:40px;padding:0 13px;font-size:14px;font-weight:500;letter-spacing:.02em;background:transparent;border-color:transparent;color:color-mix(in srgb,var(--text) 74%,transparent);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+html.th-ocean .topbar .tlink:hover,html.th-ocean .topbar .logout:hover{background:transparent;color:var(--text)}
+html.th-ocean .topbar .me .links .donate{height:40px;padding:0 18px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--bg) 45%,transparent);border:1px solid color-mix(in srgb,var(--accent) 75%,transparent);color:var(--text);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.th-ocean .topbar .avatar{width:42px;height:42px}
+html.th-ocean .g-row-h h2{display:flex;align-items:center;gap:16px;width:100%;font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--text) 66%,transparent)}
+html.th-ocean .g-row-h h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--text) 18%,transparent),transparent)}
+html.th-ocean .s-scroll.pls{grid-auto-columns:150px}
+html.th-ocean .s-pl{height:198px;border-radius:10px;border-color:color-mix(in srgb,var(--text) 10%,transparent);box-shadow:none;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+html.th-ocean .s-pl .s-cap{padding:40px 13px 12px}html.th-ocean .s-pl .s-cap b{font-size:15px;font-weight:600}html.th-ocean .s-pl .s-cap small{font-size:12.5px}
+html.th-ocean .s-pl.s-new .s-img{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+html.th-ocean .s-scroll.songs{grid-auto-columns:132px}
+html.th-ocean .s-song .s-cov{width:132px;height:132px;border-radius:8px;border-color:color-mix(in srgb,var(--text) 10%,transparent)}
+html.th-ocean .s-song b{font-weight:600}
+html.th-ocean .s-pl:hover,html.th-ocean .s-song:hover{transform:none}html.th-ocean .s-pl:hover,html.th-ocean .s-song:hover .s-cov{border-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+@media (min-width:900px){
+  html.th-ocean .nav{width:calc(78px + var(--sal));background:transparent;border-right-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  html.th-ocean .nav button{width:46px;height:46px;border-radius:50%;background:transparent;border-color:transparent;box-shadow:none;color:color-mix(in srgb,var(--text) 58%,transparent)}
+  html.th-ocean .nav button:hover{background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);transform:none}
+  html.th-ocean .nav button.on{background:transparent;border-color:transparent;box-shadow:none;color:var(--accent)}
+  html.th-ocean .nav button.on::before{content:"";position:absolute;left:-16px;top:50%;width:3px;height:22px;margin-top:-11px;border-radius:3px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  html.th-ocean .pbar{width:min(1000px,calc(100% - 28px));border-radius:20px;background:color-mix(in srgb,var(--bg) 70%,transparent);border-color:color-mix(in srgb,var(--text) 10%,transparent)}
+  html.th-ocean .pb-who .qicon{width:50px;height:50px;border-radius:10px}
+  html.th-ocean .pb-ctl .playbtn{width:44px;height:44px}
+}
+@media (max-width:899px){html.th-ocean .nav{background:color-mix(in srgb,var(--bg) 82%,transparent)}html.th-ocean .pbar{background:color-mix(in srgb,var(--bg) 80%,transparent)}}
+@media (max-width:600px){html.th-ocean #greetH{font-size:clamp(30px,9vw,40px)}html.th-ocean .s-scroll.pls{grid-auto-columns:128px}html.th-ocean .s-pl{height:170px}html.th-ocean .s-scroll.songs{grid-auto-columns:118px}html.th-ocean .s-song .s-cov{width:118px;height:118px}html.th-ocean .topbar .me .links .donate,html.th-ocean .topbar .tlink,html.th-ocean .topbar .logout{height:36px;padding:0 10px;font-size:13.5px}}
+@media (max-width:420px){html.th-ocean .topbar .me .links .donate,html.th-ocean .topbar .tlink{padding:0 7px;font-size:13px}}
+.th-prev.ocean{background:radial-gradient(circle at 66% 36%,#e0503c 0 13%,rgba(160,20,24,.5) 14% 19%,transparent 34%),linear-gradient(180deg,#0a0203,#2a070a 74%,#060102)}
+.th-prev.ocean i{background:rgba(255,255,255,.12)}
+.th-prev.ocean .a{left:5%;top:30%;width:2%;height:14%;border-radius:2px;background:#d8333b}
+.th-prev.ocean .g{left:10%;top:20%;width:9%;height:2.5%;background:#d8333b}
+.th-prev.ocean .b{left:10%;top:29%;width:30%;height:6%;background:rgba(247,235,232,.85)}
+.th-prev.ocean .c,.th-prev.ocean .d,.th-prev.ocean .e{top:52%;width:11%;height:26%;border-radius:4px;background:linear-gradient(180deg,rgba(120,20,24,.6),rgba(10,2,3,.8));border:1px solid rgba(255,255,255,.12)}
+.th-prev.ocean .c{left:10%}.th-prev.ocean .d{left:24%}.th-prev.ocean .e{left:38%}
+.th-prev.ocean .f{left:22%;right:22%;bottom:5%;height:8%;border-radius:6px;background:rgba(10,2,3,.75);border:1px solid rgba(255,255,255,.14)}

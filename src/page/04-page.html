@@ -1,0 +1,203 @@
+</script>
+<div id="panicCover" hidden></div>
+<div id="bgImg"></div>
+<canvas id="bh" aria-hidden="true"></canvas>
+<div id="fps" hidden></div>
+
+<!-- ============ INSTALL (required before using the app) ============ -->
+<section class="screen launch site" id="install">
+  <div class="hole s-hole" id="holeSpotI"></div>
+</section>
+
+<!-- ============ LAUNCH: log in / sign up / profile picture ============ -->
+<section class="screen launch" id="auth">
+  <div class="auth-wrap">
+    <div class="hero">
+      <div class="hole" id="holeSpot"></div>
+      <div class="brand">Wave<b>.mp4</b></div>
+    </div>
+
+    <form class="card glass view" id="loginForm" novalidate>
+      <h2>Sign in</h2>
+      <p class="sub">Your music stays on this device. Your Wave account is for friends and profiles.</p>
+      <div class="err" id="loginErr"></div>
+      <label class="f"><span>Username</span>
+        <div class="inp" id="userBox"><input id="lUser" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="yourname"></div>
+        <div class="hint" id="userHint"></div>
+      </label>
+      <label class="f"><span>Password</span>
+        <div class="inp" id="passBox"><input id="lPass" type="password" autocomplete="current-password" maxlength="72" placeholder="Your password"></div>
+      </label>
+      <button class="btn primary full" id="loginBtn" type="submit">Sign in</button>
+      <div class="auth-links"><button class="linkbtn" id="forgotBtn" type="button">Forgot password?</button><button class="linkbtn" id="restoreBtn" type="button">Restore a backup</button></div>
+      <div class="auth-alt"><span>New to Wave?</span><button class="btn ghost full" id="toSignUp" type="button">Sign Up</button><button class="linkbtn guest" id="guestBtn" type="button">Continue as a guest</button></div>
+    </form>
+
+    <form class="card glass view" id="signupForm" hidden novalidate>
+      <h2>Make your account</h2>
+      <p class="sub">Pick a username and a password. No email needed.</p>
+      <div class="err" id="suErr"></div>
+      <label class="f"><span>Username</span>
+        <div class="inp" id="suUserBox"><input id="suUser" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="yourname"></div>
+        <div class="hint" id="suUserHint"></div>
+      </label>
+      <label class="f"><span>Password</span>
+        <div class="inp" id="suPassBox"><input id="suPass" type="password" autocomplete="new-password" maxlength="72" placeholder="At least 8 characters"></div>
+        <div class="hint" id="suPassHint"></div>
+      </label>
+      <label class="f"><span>Password again</span>
+        <div class="inp" id="suPass2Box"><input id="suPass2" type="password" autocomplete="new-password" maxlength="72" placeholder="The same password"></div>
+        <div class="hint" id="suPass2Hint"></div>
+      </label>
+      <button class="btn primary full" id="suBtn" type="submit">Make account</button>
+      <div class="auth-alt"><span>Already have an account?</span><button class="btn ghost full" id="toSignIn" type="button">Sign in</button></div>
+    </form>
+
+    <form class="card glass view" id="recoverForm" hidden novalidate>
+      <h2>Add a recovery email?</h2>
+      <p class="sub">If you ever forget your password, Wave sends a reset link to this email. <b>Without one, a lost account can't be recovered.</b> You can add it later in Settings → Account.</p>
+      <div class="err" id="rcErr"></div>
+      <label class="f"><span>Email</span><div class="inp"><input id="rcEmail" type="email" autocomplete="email" placeholder="you@example.com"></div></label>
+      <div class="ok-box" id="rcOut" hidden></div>
+      <button class="btn primary full" id="rcSave" type="submit">Save email</button>
+      <button class="btn ghost full" id="rcSkip" type="button" style="margin-top:8px">Skip for now</button>
+      <button class="btn primary full" id="rcDone" type="button" hidden>Continue to sign in</button>
+    </form>
+
+    <form class="card glass view" id="forgotForm" hidden novalidate>
+      <h2>Forgot your password?</h2>
+      <p class="sub">Type your username. If your account has a recovery email, Wave sends a reset link to it.</p>
+      <label class="f"><span>Username</span><div class="inp"><input id="fgUser" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="yourname"></div></label>
+      <div class="ok-box" id="fgOut" hidden></div>
+      <button class="btn primary full" id="fgBtn" type="submit">Send reset link</button>
+      <button class="btn ghost full" id="fgBack" type="button" style="margin-top:8px">Back to sign in</button>
+    </form>
+
+    <div class="card glass view" id="avatarCard" hidden>
+      <h2>Add a profile picture</h2>
+      <p class="sub">This shows on your account. You need one to continue.</p>
+      <div class="err" id="avatarErr"></div>
+      <button type="button" class="pick" id="pickAvatar" aria-label="Choose a profile picture"></button>
+      <button class="btn ghost full" type="button" id="changeAvatar" hidden>Choose a different photo</button>
+      <button class="btn primary full" type="button" id="avatarNext" disabled>Next</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen launch" id="linkPage">
+  <div class="auth-wrap"><div class="hero"><div class="brand">Wave<b>.mp4</b></div></div><div class="card glass view" id="linkCard"></div></div>
+</section>
+
+
+<!-- ============ TERMS OF SERVICE ============ -->
+<section class="screen" id="tos">
+  <div class="tos-card glass">
+    <div class="tos-head">
+      <div class="brand">Wave<b>.mp4</b></div>
+      <div class="step">Step 3 of 3</div>
+      <h2>Terms of Service</h2>
+      <p>Please read and agree before using Wave.mp4.</p>
+    </div>
+    <div class="tos-body" id="tosBody"></div>
+    <div class="tos-foot">
+      <label class="chk" style="margin:0"><input type="checkbox" id="tosChk"> I have read and agree to the Wave.mp4 Terms of Service</label>
+      <div class="row">
+        <button class="btn ghost" id="tosDecline" type="button">Decline</button>
+        <button class="btn primary" id="tosAgree" type="button" disabled>Agree &amp; continue</button>
+      </div>
+      <p class="scrollnote">If you decline, your new profile is removed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section class="screen" id="app">
+  <nav class="nav">
+    <div class="side-brand brand">Wave<b>.mp4</b></div>
+    <img class="g-logo" src="icon-192.png" alt="Wave">
+    <button data-page="home" class="on"><span data-ic="home"></span><span class="tl">Home</span></button>
+    <button data-page="playlists"><span data-ic="list"></span><span class="tl">Playlists</span></button>
+    <button data-page="studio"><span data-ic="studio"></span><span class="tl">Studio</span></button>
+    <button data-page="cinema" hidden><span data-ic="film"></span><span class="tl">Cinema</span></button>
+    <button data-page="community" hidden><span data-ic="people"></span><span class="tl">Community</span></button>
+    <button data-page="settings"><span data-ic="gear"></span><span class="tl">Settings</span></button>
+    <button class="navw" data-act="widgetOn" hidden><span data-ic="mini"></span>Widget mode</button>
+  </nav>
+  <div class="main-col">
+    <main class="content" id="content">
+      <div class="page on" id="page-home">
+        <div class="topbar">
+          <div class="brand mob">Wave<b>.mp4</b></div>
+          <div class="me">
+            <div class="links">
+              <a class="donate" href="https://cash.app/$pcxclipz" target="_blank" rel="noopener noreferrer">Donate</a>
+              <button class="tlink" data-act="how">How it works</button>
+              <button class="tlink" data-act="terms">Terms</button>
+              <button class="tlink" data-act="credits">Credits</button>
+            </div>
+            <button class="logout" data-act="logout">Log out</button>
+            <button class="tmic" data-act="assist" aria-label="Wave Assistant"><span data-ic="spark" data-s="20"></span></button>
+            <button class="avatar" data-gopage="settings" aria-label="Your account"></button>
+          </div>
+        </div>
+        <div id="homeBoxes">
+        <div class="hb" data-hb="greet"><div class="greet">
+          <small id="dateLine"><span id="dateText"></span><span class="dot" id="dateDot">·</span><span id="timeText"></span></small>
+          <h1 id="greetH"><span id="greetWord">Good morning</span><span id="greetSep">, </span><bdi id="greetName"></bdi></h1>
+          <div class="g-hero" id="gHero"></div>
+        </div><div class="g-rows" id="gRows"></div></div>
+        <div class="hb" data-hb="queue"><section class="panel glass" id="qPanel">
+          <div class="q-head">
+            <span class="q-ico" aria-hidden="true"><span data-ic="list" data-s="24"></span></span>
+            <div><h2>Queue</h2><p class="sub" id="qCount">Nothing here yet</p></div>
+            <button class="q-drop" id="qDrop" type="button"><span data-ic="upload" data-s="22"></span><span><b>Drop songs or folders here</b><small>or add files / a folder</small></span></button>
+            <div class="q-actions">
+              <button class="btn sm primary" id="addFiles"><span data-ic="plus" data-s="16"></span>Add files</button>
+              <button class="btn sm ghost" id="addFolder"><span data-ic="folder" data-s="16"></span>Add folder</button>
+              <button class="btn sm ghost" id="qTools"><span data-ic="wand" data-s="16"></span>Tools</button>
+              <button class="btn sm ghost" id="addAllPl" hidden><span data-ic="list" data-s="16"></span>Add all to playlist</button>
+              <button class="btn sm ghost" id="selBtn" hidden><span data-ic="check" data-s="16"></span>Select</button>
+              <button class="iconbtn q-more" id="qMore" type="button" aria-label="Show the queue" aria-expanded="false"><span data-ic="down" data-s="20"></span></button>
+            </div>
+          </div>
+          <div id="qList" class="songs"></div>
+          <div class="q-foot" id="qFoot" hidden><span id="qTotal"></span><button class="linkbtn" id="clearQ">Clear queue</button></div>
+        </section></div>
+        <div class="hb" data-hb="widgets"><div class="wg-free" id="wgBox"></div></div>
+        <div class="hb" data-hb="miles"><section class="panel glass" id="mileBox"></section></div>
+        <div class="hb" data-hb="ver"><section class="panel glass" id="verBox"></section></div>
+        </div>
+      </div>
+
+      <div class="page" id="page-playlists"></div>
+      <div class="page" id="page-studio"></div>
+      <div class="page" id="page-cinema"></div>
+      <div class="page" id="page-community"></div>
+
+      <div class="page" id="page-settings">
+        <button class="gs-close" data-act="setClose" aria-label="Close settings" title="Close"><span data-ic="x"></span></button>
+        <h1 class="page-title" id="setTitle">Settings</h1>
+        <p class="sub" style="margin-top:6px">Changes save automatically.</p>
+        <div class="demo-note" id="demoNote" hidden>Settings are locked in this preview. Download Wave to change everything.</div>
+        <button class="set-back" data-act="setBack" aria-label="Back to all settings"><span data-ic="back" data-s="17"></span>Settings</button>
+        <div class="set-nav" id="setNav"></div>
+        <div class="set-list" id="setList"></div>
+      </div>
+    </main>
+    <div class="selbar glass" id="selBar" hidden><span id="selCount"></span><button class="linkbtn" id="selAll">Select all</button><span class="sp"></span><button class="btn sm primary" data-sel="artist" data-selneed><span data-ic="edit" data-s="15"></span>Change artist</button><button class="btn sm ghost" data-sel="pl" data-selneed><span data-ic="plus" data-s="15"></span>Add to playlist</button><button class="btn sm ghost" data-sel="del" data-selneed><span data-ic="trash" data-s="15"></span>Delete</button><button class="btn sm ghost" data-sel="done">Done</button></div>
+    <div class="pbar glass" id="pbar" hidden></div>
+  </div>
+</section>
+
+<section id="big" aria-label="Now playing"></section>
+<div id="modal"></div>
+<div id="toast"></div>
+<div id="hudHint">Press Esc or click anywhere to bring Wave back</div>
+<div id="dropAll">Drop songs or folders to add them to your queue</div>
+<input type="file" id="fileIn" multiple hidden accept="audio/*,video/*,.mp3,.m4a,.m4b,.aac,.wav,.wave,.flac,.ogg,.oga,.opus,.spx,.wma,.aif,.aiff,.aifc,.alac,.amr,.awb,.ape,.wv,.tta,.ac3,.eac3,.dts,.mp2,.mpa,.caf,.au,.snd,.ra,.mka,.weba,.dsf,.mp4,.m4v,.mov,.qt,.webm,.mkv,.avi,.divx,.wmv,.asf,.3gp,.3g2,.flv,.f4v,.ts,.mts,.m2ts,.mpg,.mpeg,.mpe,.vob,.ogv,.rm,.rmvb,.dv,.mxf">
+<input type="file" id="folderIn" multiple hidden webkitdirectory>
+<input type="file" id="imgIn" hidden>
+<input type="file" id="importIn" hidden accept=".wave,application/octet-stream">
+<input type="file" id="restoreIn" hidden accept=".wave,application/octet-stream">
+
+<script>

@@ -1,0 +1,85 @@
+name: Build Wave for iPhone
+
+# Runs by itself when anything in the ios folder changes, or by hand: Actions tab -> "Build Wave for iPhone" -> Run workflow.
+# It builds the app, tries it out in an iPhone simulator (the app opens Wave, signs in as a guest, plays a song),
+# makes Wave.ipa (unsigned, for sideloading with AltStore or Sideloadly) and puts it on the Releases page (release "ios"),
+# where the website's iPhone box finds it.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, ios-test]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the Xcode project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+          xcodebuild -version
+      - name: Build it for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/Wave.xcodeproj -scheme Wave -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO build | tail -40
+          ls ios/build/Build/Products/Debug-iphonesimulator/
+      - name: Try it out in an iPhone simulator
+        continue-on-error: true
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE" > /dev/null 2>&1 &
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[x for k in sorted(d, reverse=True) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']]; print(c[0]['udid'] if c else '')")
+          echo "simulator: $UDID"; xcrun simctl list devices available | grep -m3 iPhone || true
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          APP=ios/build/Build/Products/Debug-iphonesimulator/Wave.app
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p selftest
+          run() {   # run <name> [extra launch arguments]: starts the app, waits for its report, takes a picture
+            name=$1; shift
+            DATA=$(xcrun simctl get_app_container "$UDID" com.nightmare.wave data)
+            rm -f "$DATA/Documents/selftest.json" "$DATA/Documents/selftest-load.json"
+            xcrun simctl terminate "$UDID" com.nightmare.wave 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.nightmare.wave -WaveSelfTest YES "$@"
+            for i in $(seq 1 75); do [ -f "$DATA/Documents/selftest.json" ] && break; sleep 2; done
+            sleep 2
+            xcrun simctl io "$UDID" screenshot "selftest/$name.png" || true
+            cp "$DATA/Documents/selftest.json" "selftest/$name.json" 2>/dev/null || echo '{"missing": true}' > "selftest/$name.json"
+            cp "$DATA/Documents/selftest-load.json" "selftest/$name-load.json" 2>/dev/null || true
+            echo "== $name"; cat "selftest/$name.json"; echo
+          }
+          run local -WaveURL "http://localhost:8123/index.html"
+          run live
+          xcrun simctl terminate "$UDID" com.nightmare.wave 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Wave-iPhone-selftest
+          path: selftest
+          if-no-files-found: warn
+      - name: Build the app for iPhone and make Wave.ipa
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/Wave.xcodeproj -scheme Wave -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -30
+          rm -rf Payload Wave.ipa && mkdir Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/Wave.app Payload/
+          zip -qry Wave.ipa Payload
+          ls -la Wave.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Wave-iPhone
+          path: Wave.ipa
+          if-no-files-found: error
+      - name: Publish it for the website
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view ios --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ios --repo "$GITHUB_REPOSITORY" --title "Wave for iPhone" --notes "Wave for iPhone and iPad, to sideload. Download Wave.ipa and install it with AltStore or Sideloadly. The easy way needs no file: open the Wave website in Safari and add it to your Home Screen."
+          gh release upload ios Wave.ipa --clobber --repo "$GITHUB_REPOSITORY"

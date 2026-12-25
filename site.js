@@ -83,6 +83,11 @@ html.siteon #big{display:none}
 .n-hbox .n-cmd{margin-top:10px}
 .n-alt{margin:10px 0 0;font-size:13px;color:var(--nm)}
 .n-alt a{color:var(--nt);font-weight:700}
+.n-ios .n-share{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin:0 2px}
+.n-ios .n-warn{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,196,87,.08);border:1px solid rgba(255,196,87,.3);color:var(--nt)}
+.n-ios .n-side{margin:10px 0 0}
+.n-ios a{color:var(--sa);font-weight:700;text-decoration:underline}
+.n-phone svg{flex:none}
 .n-phone{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--nb);border:1px solid var(--nl);color:var(--nt);font-size:14px;font-weight:600}
 /* how it works, in a panel, in front of the black hole */
 .n-shot{position:relative;padding:170px clamp(14px,4vw,48px) 10px;display:grid;justify-items:center}
@@ -349,6 +354,7 @@ const SVG = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" st
 const OS_ICON = {
   win: () => ic('pc', 20), mac: () => ic('pc', 20),
   android: () => SVG('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>'),
+  ios: () => SVG('<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4"/>'),
   appimage: () => SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/>'),
   deb: () => SVG('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>'),
   chromeos: () => SVG('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>'),
@@ -381,10 +387,11 @@ const OPTS = [
   { id: 'tar', name: 'Linux (.tar.gz)', sub: 'Any Linux — unpack and run, no installing', file: 'tar', btn: 'Download the .tar.gz' },
   { id: 'chromeos', name: 'ChromeOS', sub: 'Chromebooks, installed with one Terminal command', file: 'deb', btn: 'Download for ChromeOS' },
   { id: 'android', name: 'Android', sub: 'Phones and tablets — Wave.apk', file: 'apk', btn: 'Download for Android' },
+  { id: 'ios', name: 'iPhone and iPad', sub: 'Add to Home Screen — or sideload Wave.ipa', file: 'ios', btn: 'Get Wave on iPhone' },
   { id: 'mac', name: 'Mac', sub: 'Coming soon', file: null, btn: 'Coming soon for Mac' }
 ];
 const PLAT = A.platform ? A.platform() : '', IPHONE = PLAT === 'ios', ANDROID = PLAT === 'android';
-const MINE = ANDROID ? 'android' : { windows: 'win', linux: 'appimage', chromeos: 'chromeos', mac: 'mac' }[PL.os] || 'win';
+const MINE = IPHONE ? 'ios' : ANDROID ? 'android' : { windows: 'win', linux: 'appimage', chromeos: 'chromeos', mac: 'mac' }[PL.os] || 'win';
 const optOf = id => OPTS.find(o => o.id === id);
 // the file for an option: null = still asking GitHub · '' = not there (yet)
 // the real file for an option on this kind of PC (no fallback): '' when the release has no such file
@@ -393,7 +400,7 @@ function fileUrl(id, arm = PL.arm){
   return ({ exe: d.exe, apk: d.apk, appimage: arm ? d.appimageArm : d.appimage, deb: arm ? d.debArm : d.deb, rpm: arm ? d.rpmArm : d.rpm, tar: arm ? d.tarArm : d.tar })[o.file] || '';
 }
 // does the release have this download at all? Only those are shown. (While GitHub hasn't answered, or can't be reached, everything stays listed.)
-const exists = id => { const d = A.desktop(), o = optOf(id); if (!d || !o || !o.file) return true; return !!(fileUrl(id, false) || fileUrl(id, true)); };
+const exists = id => { const d = A.desktop(), o = optOf(id); if (id === 'ios' || !d || !o || !o.file) return true; /* (iPhone: adding Wave to the Home Screen needs no file) */ return !!(fileUrl(id, false) || fileUrl(id, true)); };
 // the file for an option: null = still asking GitHub · '' = not there
 function urlOf(id, arm = PL.arm){
   const d = A.desktop(), o = optOf(id); if (d === null) return null; if (id === 'android') return d && d.apk || '';   // (the Android app has its own release)
@@ -426,6 +433,17 @@ const STEPS = {
   android: ['Download <b>Wave.apk</b> on your phone or tablet and open it.', 'The first time, Android asks to allow installing apps from your browser: tap <b>Settings</b>, allow it, go back and tap <b>Install</b>.', 'Open Wave. It plays with the screen off and has its player on the lock screen. Updating: download the new APK and open it — everything stays.'],
   mac: ['Wave for Mac is on the way.', 'Join the Discord to hear the moment it’s out.']
 };
+/* iPhone and iPad: Wave is added to the Home Screen from Safari (nothing to download), or sideloaded as Wave.ipa.
+   The note says plainly what iPhone does not let a Home Screen app do — those bugs can't be fixed from Wave's side. */
+const SHARE_ICON = '<svg class="n-share" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+const IOS_NOTE = 'iPhone limits what a Home Screen app may do, so a few bugs there can’t be avoided. After a call or another app’s sound, the lock-screen buttons can fall out of step with the music — open Wave and press Play. The volume is your phone’s buttons only. And the sound effects (8D, pitch, equalizer, crossfade) aren’t available.';
+const iosHTML = () => {
+  const d = A.desktop(), ipa = d && d.ipa || '';
+  return `<div class="n-hbox n-ios"><b class="n-htitle">Wave on iPhone and iPad</b>
+    <ol><li>Open this page in <b>Safari</b> on your iPhone or iPad.</li><li>Tap the <b>Share</b> button ${SHARE_ICON} at the bottom of the screen.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>Wave</b> from your Home Screen. Your music is kept in that app.</li></ol>
+    <p class="n-warn"><b>Good to know.</b> ${IOS_NOTE}</p>
+    <p class="n-side"><b>Or sideload it.</b> ${ipa ? `<a href="${esc(ipa)}">Download Wave.ipa</a> and put it on your iPhone with AltStore or Sideloadly from a computer. With a free Apple ID it has to be refreshed every 7 days.` : 'A file to sideload (Wave.ipa, for AltStore or Sideloadly) is on its way.'} It runs as a real app, so it may not have the bugs above.</p></div>`;
+};
 let PICK = '';   // the download someone chose from the list — the big button follows it, so it never says one thing while the steps under it say another
 const btnText = id => optOf(id).btn.replace('the .deb', 'for Linux (.deb)').replace('the .tar.gz', 'for Linux (.tar.gz)').replace('the .rpm', 'for Linux (.rpm)').replace('the AppImage', 'for Linux (AppImage)');
 const splitHTML = n => {
@@ -437,7 +455,7 @@ const DONATE = 'https://cash.app/$pcxclipz';   // (the same place as the Donate 
 /* reviews: only real ones, word for word, from people who use Wave */
 /* how it works, and the questions people ask first (kept short on purpose) */
 const HOW_STEPS = [
-  ['Download Wave', 'For Windows, Linux, Chromebook and Android. It’s free and you don’t need an account.'],
+  ['Download Wave', 'For Windows, Linux, Chromebook, Android and iPhone. It’s free and you don’t need an account.'],
   ['Add your own files', 'Drop in the songs, edits and videos you already have. Almost any file type plays.'],
   ['Press play, anywhere', 'Everything stays on your device and plays with no internet.']
 ];
@@ -445,7 +463,8 @@ const SITE_FAQ = [
   ['Is Wave really free?', 'Yes. There is no subscription, no paid version and no ads. Donating is optional.'],
   ['Where does the music come from?', 'From you. Wave plays the files you already have. It doesn’t come with songs and it doesn’t download them from anywhere.'],
   ['Do I need an account or the internet?', 'No. Continue as a guest and everything in the player works. The internet is only needed to download Wave, to get updates and to look up lyrics.'],
-  ['What can I use it on?', 'Windows, Linux, Chromebook and Android. There is no iPhone or Mac version right now.'],
+  ['What can I use it on?', 'Windows, Linux, Chromebook, Android, and iPhone or iPad (added to the Home Screen from Safari, or sideloaded). There is no Mac version right now.'],
+  ['Why does the iPhone version have a few bugs?', IOS_NOTE + ' The sideloaded app runs as a real app, so it may not have them.'],
   ['Windows or Android warns me when I install it. Is that normal?', 'Yes. Wave isn’t in a store and isn’t signed with a paid certificate, so the system asks first. Download it only from this page. The code is public on GitHub for anyone who wants to look.'],
   ['Can I move my music to another device?', 'Yes. In Wave, Settings → Backup &amp; sharing saves your library to one file that you open in Wave on the other device.']
 ];
@@ -509,13 +528,13 @@ function markup(){
   </header>
   <section class="n-hero" id="s-top">
     <h1>Your music. Your files.<br><em>One player.</em></h1>
-    <p>Wave plays the songs, edits and videos you already have, on your computer or Android phone. No subscription, no ads, no account needed, and it works with no internet.</p>
-    <div class="n-cta">${IPHONE ? `<span class="n-phone" id="sPhonePill">${ic('pc', 16)}Not on iPhone yet — Wave is for computers and Android</span>` : splitHTML(1)}
+    <p>Wave plays the songs, edits and videos you already have, on your computer, iPhone or Android phone. No subscription, no ads, no account needed, and it works with no internet.</p>
+    <div class="n-cta">${IPHONE ? `<span class="n-phone" id="sPhonePill">${OS_ICON.ios()}Add Wave to your Home Screen</span>` : splitHTML(1)}
       <a class="n-chip n-donate" href="${DONATE}" target="_blank" rel="noopener noreferrer">${ic('heart', 18)}Donate</a>
       <a class="n-chip" href="${GH}" target="_blank" rel="noopener noreferrer">${CODE_ICON}GitHub</a>
       <a class="n-chip" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}Discord</a></div>
-    <div class="n-hint" id="nHint" aria-live="polite"></div>
-    <p class="n-small">Free · Release ${esc(A.RELEASE)} · Windows, Linux, ChromeOS and Android</p>
+    <div class="n-hint" id="nHint" aria-live="polite">${IPHONE ? iosHTML() : ''}</div>
+    <p class="n-small">Free · Release ${esc(A.RELEASE)} · Windows, Linux, ChromeOS, Android and iPhone</p>
   </section>
   <section class="n-shot" id="s-how">
     <div class="n-glow" aria-hidden="true"></div><div id="sHoleSlot"></div>
@@ -531,7 +550,7 @@ function markup(){
       <div class="n-card w4 rv"><span class="tg">Fully customisable</span><h3>Make it look the way you want</h3><p>Ten themes, each with its own layout. Or build your own in the theme maker: colours, shapes, your own background, the font, the order of the tabs, even the start-up animation.</p><div class="vis">${THEMES_VIS}</div></div>
       <div class="n-card w2 rv"><span class="tg">Any file</span><h3>Plays the files other players won’t</h3><p>MP3 and MP4 are only the start. FLAC, WAV, M4A and OGG play straight away, and WMA, AIFF, AVI, MKV and more are converted for you.</p><div class="vis">${FILES_VIS}</div></div>
       <div class="n-card w2 rv"><span class="tg">Panic keys</span><h3>Someone walks in? One key.</h3><p>You’re watching something in Cinema and someone walks in: Ctrl + Alt + P pauses it and hides Wave at once, even from inside a game. Press it again and it’s back. You can change the keys to any you want.</p>${ph ? '' : '<p style="margin-top:2px">Try it: press Ctrl + Alt + P.</p>'}<div class="vis">${KEYS_VIS}</div></div>
-      <div class="n-card w4 rv"><span class="tg">200% volume</span><h3>Turn it up past 100%</h3><p>Quiet song or quiet movie? Wave goes all the way to 200%, in your playlists and in Cinema, where you watch your own videos.</p><div class="vis">${CINE_VIS}</div></div>
+      <div class="n-card w4 rv"><span class="tg">300% volume</span><h3>Turn it up past 100%</h3><p>Quiet song or quiet movie? Wave goes all the way to 300%, in your playlists and in Cinema, where you watch your own videos.</p><div class="vis">${CINE_VIS}</div></div>
       <div class="n-card full row2 rv"><span class="tg">Widget mode</span><h3>A player that floats over everything</h3><p>One key and Wave shrinks into a small player that stays on top of your game or your work.</p><div class="vis">${widgetHTML('ftWg', SONGS[0], true)}</div></div>
     </div>
   </section>
@@ -559,7 +578,7 @@ function markup(){
     <div class="about"><span class="brand">Wave<i>.mp4</i></span><p>Your music and videos, offline, in one player. Made by lightskinsuicide.</p></div>
     <div class="col"><h4>Wave</h4><button data-sgo="s-how">How it works</button><button data-sgo="s-features">Features</button><button data-sgo="s-faq">Questions</button><button data-sgo="s-reviews">Reviews</button><button data-sgo="s-top">Download</button></div>
     <div class="col"><h4>Community</h4><a href="${DISCORD}" target="_blank" rel="noopener noreferrer">Discord</a><a href="${GH}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${DONATE}" target="_blank" rel="noopener noreferrer">Donate</a></div>
-    <div class="col"><h4>Get it for</h4><button data-get="win">Windows</button><button data-get="appimage">Linux</button><button data-get="chromeos">ChromeOS</button><button data-get="android">Android</button></div>
+    <div class="col"><h4>Get it for</h4><button data-get="win">Windows</button><button data-get="appimage">Linux</button><button data-get="chromeos">ChromeOS</button><button data-get="android">Android</button><button data-get="ios">iPhone</button></div>
     <p class="n-copy"><span>© 2026 lightskinsuicide</span><span>Release ${esc(A.RELEASE)}</span></p>
   </footer>
   </div>`;
@@ -619,9 +638,13 @@ function onClick(e){
   const g = e.target.closest('[data-get]');
   if (g) {
     const id = g.dataset.get, u = urlOf(id, g.dataset.arch ? g.dataset.arch === 'arm64' : PL.arm); closeMenus();
-    if (!u || id === 'mac' || (A.phone() && id !== 'android')) {   // nothing to download here (yet): say why
+    if (id === 'ios') {   // nothing to download for the Home Screen way: show the steps (and the sideload file, if it is out)
+      e.preventDefault(); goTo('s-top'); const h = $('#nHint'); if (h) h.innerHTML = iosHTML();
+      if (PICK !== id) { PICK = id; paintDL(); } return;
+    }
+    if (!u || id === 'mac' || (A.phone() && id !== 'android') || (IPHONE && id === 'android')) {   // nothing to download here (yet): say why
       e.preventDefault(); goTo('s-top');
-      const why = id === 'mac' ? 'Wave for Mac is on the way — join the Discord to hear when it’s out.' : A.phone() && id !== 'android' ? 'That one is for computers — open this page on a computer to download it.' : u === null ? 'Still asking GitHub where the file is — try again in a moment.' : 'That download isn’t ready yet — join the Discord to hear when it is.';
+      const why = id === 'mac' ? 'Wave for Mac is on the way — join the Discord to hear when it’s out.' : IPHONE && id === 'android' ? 'That one is for Android phones.' : A.phone() && id !== 'android' ? 'That one is for computers — open this page on a computer to download it.' : u === null ? 'Still asking GitHub where the file is — try again in a moment.' : 'That download isn’t ready yet — join the Discord to hear when it is.';
       const h = $('#nHint'); if (h) h.innerHTML = why; return;
     }
     if (g.tagName !== 'A' || g.getAttribute('href') !== u) { e.preventDefault(); location.href = u; }   // (lets the browser download it)
@@ -645,7 +668,7 @@ const flash = id => { const c = $(`[data-plat="${id}"]`); if (!c) return; c.clas
 // #download (the Discord button links here) goes straight to the downloads
 function route(){ if (root.classList.contains('on') && location.hash === '#download') setTimeout(() => goTo('s-top', false), 30); }
 // the download buttons, once GitHub says where the files are
-const FALLBACK = { appimage: ['appimage', 'deb', 'tar', 'rpm'], chromeos: ['chromeos', 'tar'], win: ['win'], mac: ['mac'], android: ['android'] };
+const FALLBACK = { appimage: ['appimage', 'deb', 'tar', 'rpm'], chromeos: ['chromeos', 'tar'], win: ['win'], mac: ['mac'], android: ['android'], ios: ['ios'] };
 function paintDL(){
   const ph = A.phone(), d = A.desktop();
   $$('[data-plat]', root).forEach(c => { c.hidden = !exists(c.dataset.plat); });
@@ -654,7 +677,8 @@ function paintDL(){
   const want = PICK && exists(PICK) ? PICK : (FALLBACK[MINE] || [MINE]).find(exists) || MINE;   // what you picked — or your computer's file (if that isn't there: the next one that works on it)
   $$('.n-split .n-dl', root).forEach(a => { if (a.dataset.get !== want) a.dataset.get = want; const sp = a.querySelector('span'), t = btnText(want); if (sp.textContent !== t) sp.textContent = t; });
   $$('.n-menu .mi', root).forEach(m => m.classList.toggle('sel', m.dataset.get === want));
-  $$('[data-get]', root).forEach(a => { if (a.tagName !== 'A') return; const u = urlOf(a.dataset.get, a.dataset.arch ? a.dataset.arch === 'arm64' : PL.arm); a.setAttribute('href', u ? u : '#download'); a.classList.toggle('na', u === ''); });
+  { const box = $('#nHint .n-ios'); if (box) box.outerHTML = iosHTML(); }   // (the sideload link appears once GitHub has said where the file is)
+  $$('[data-get]', root).forEach(a => { if (a.tagName !== 'A') return; if (a.dataset.get === 'ios') { a.setAttribute('href', '#download'); a.classList.remove('na'); return; } const u = urlOf(a.dataset.get, a.dataset.arch ? a.dataset.arch === 'arm64' : PL.arm); a.setAttribute('href', u ? u : '#download'); a.classList.toggle('na', u === ''); });
   $$('[data-btns]', root).forEach(box => {
     const id = box.dataset.btns, o = optOf(id);
     if (!o.file) { box.innerHTML = `<span class="n-go" aria-disabled="true">Coming soon</span><a class="n-go alt" href="${DISCORD}" target="_blank" rel="noopener noreferrer">${DC_ICON}Get told on Discord</a>`; return; }

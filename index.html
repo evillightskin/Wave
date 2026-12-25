@@ -3021,6 +3021,32 @@ function toast(msg, ms = 2400, kind){
   const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
 
 /* =====================================================================
+   iPhone and iPad
+   Wave is a Home Screen app there (added from Safari), or the sideloaded app (Wave.ipa), which sets window.WaveIOSApp.
+   What iPhone does not let a Home Screen app do is said once, plainly — and stays readable in Settings → Playback.
+   ===================================================================== */
+const IOS_APP = !!window.WaveIOSApp;
+const IOS_LIMITS = 'iPhone limits what a Home Screen app may do, so a few bugs can’t be avoided. After a call or another app’s sound, the lock-screen buttons can fall out of step with the music — open Wave and press Play. The volume is your phone’s buttons only, and the sound effects (8D, pitch, equalizer, crossfade) aren’t available.';
+const IosNote = {
+  // once per device, when nothing else is in the way (the start-up animation, the app lock, another window)
+  boot(){
+    if (!isIOS || IOS_APP || store.get('iosNote')) return;
+    let n = 0; const iv = setInterval(() => {
+      if (++n > 120 || !S.user) return clearInterval(iv);
+      const boot = document.getElementById('boot'), app = document.getElementById('app');
+      if ((boot && !boot.hidden) || !app || !app.classList.contains('on') || document.querySelector('#modal.on')) return;
+      clearInterval(iv); store.set('iosNote', 1); this.open();
+    }, 1000);
+  },
+  open(){
+    openModal(`<h3>Wave on iPhone</h3>
+      <p class="sub">${IOS_LIMITS}</p>
+      <p class="sub">Keep a backup of your music (Settings → Backup &amp; sharing): taking Wave off the Home Screen also removes the songs kept in it.</p>
+      <div class="m-row"><button class="btn primary" data-m="close">OK</button></div>`);
+  }
+};
+
+/* =====================================================================
    Storage: small things in localStorage, files in IndexedDB
    ===================================================================== */
 // The website shows the real Wave in a frame as a live preview ("demo"). It never touches anyone's saved Wave:
@@ -3157,6 +3183,7 @@ function loadSettings(){
   }
   if (st && (st.v || 0) < 7) { if (!st.repeat || st.repeat === 'off') st.repeat = 'all'; st.keepReady = -1; st.v = 7; }   // music keeps going like other music apps
   if (st && (st.v || 0) < 8) { if (st.volume === 80) st.volume = 100; st.v = 8; }   // (the volume starts at 100 now; 80 was the old starting point)
+  if (st && st.volume > 300) st.volume = 300;   // (build 67: the top is 300% — a volume saved higher, from build 66, comes down to it)
   if (st && st.v === 8) {   // build 43: the player bar has every button by default; themes set colours you can change (Obsidian used to lock them)
     st.pb8d = st.pbFlow = st.pbSound = true;
     if (st.theme === 'obsidian' || st.theme === 'snow') { const mine = Object.fromEntries(['accent', 'accent2', 'btnColor', 'bgColor', 'autoText', 'textColor'].filter(k => k in st).map(k => [k, st[k]])); st.looks = { og: mine, glass: mine }; Object.assign(st, { accent: '#ececec', accent2: '#9a9a9a', btnColor: '#e6e6e6', bgColor: '#000000', autoText: false, textColor: '#f4f4f4', grayCovers: true }); }
@@ -3800,9 +3827,9 @@ const Player = (() => {
   function duck(on){ const v = on ? .22 : 1; if ((P.duckBy || 1) === v) return; P.duckBy = v;
     if (P.master && P.ctx) { try { const a = vol01(), to = a <= 1 ? a * a : 2 * a - 1, g = P.master.gain, t = P.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); P.glideEnd = t + (on ? .14 : .5); g.linearRampToValueAtTime(to, P.glideEnd); boost(a > 1.001); return; } catch (e) {} }   // (a glide, not a jump: a jump is heard as a click)
     try { applyAudio(); } catch (e) {} }   // (while Wave Assistant listens, so it hears you and not the song)
-  // up to 400% when the sound engine is on (it can make the sound louder than the file); otherwise 100%
-  const volMax = () => PHONE_VOLUME ? 100 : (!isIOS && st().fxEngine && !P.failed && !!(window.AudioContext || window.webkitAudioContext)) ? 400 : 100;
-  // the volume sliders: 100% sits in the middle. The left half is 0–100, the right half 100–400 (so the everyday part of the slider is not squeezed into a corner)
+  // up to 300% when the sound engine is on (it can make the sound louder than the file); otherwise 100%
+  const volMax = () => PHONE_VOLUME ? 100 : (!isIOS && st().fxEngine && !P.failed && !!(window.AudioContext || window.webkitAudioContext)) ? 300 : 100;
+  // the volume sliders: 100% sits in the middle. The left half is 0–100, the right half 100–300 (so the everyday part of the slider is not squeezed into a corner)
   const volPosMax = () => volMax() > 100 ? 200 : 100;
   const volToPos = v => { const M = volMax(); return M <= 100 ? Math.min(100, v) : v <= 100 ? v : 100 + (v - 100) * 100 / (M - 100); };
   const posToVol = p => { const M = volMax(); return M <= 100 ? Math.min(100, p) : p <= 100 ? p : Math.round(100 + (p - 100) * (M - 100) / 100); };
@@ -4811,7 +4838,7 @@ const Player = (() => {
    ===================================================================== */
 let deferredPrompt = null;
 const DESKTOP = window.waveDesktop || null;   // set only inside the Wave desktop app
-const isInstalled = () => !!window.waveDesktop || !!window.WaveAndroid || ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true;
+const isInstalled = () => !!window.waveDesktop || !!window.WaveAndroid || !!window.WaveIOSApp || ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true;
 const isPreview = (() => { try { return !!window.waveDesktop || !!window.WaveAndroid || location.protocol === 'file:' || window.top !== window.self || !('serviceWorker' in navigator); } catch (e) { return true; } })();
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); if (PHONE_BLOCK) return; deferredPrompt = e; });
 addEventListener('appinstalled', () => { deferredPrompt = null; renderInstall(true); });
@@ -4834,11 +4861,15 @@ async function findDesktop(){
     // the Android app is in its own release, "android"
     const ra = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/android`, { headers: { Accept: 'application/vnd.github+json' } }).catch(() => null);
     if (ra && ra.ok) { const j = await ra.json(), apk = ((j.assets || []).find(a => /\.apk$/i.test(String(a.name))) || {}).browser_download_url || ''; if (found) found.apk = apk; else if (apk) found = { apk }; }
+    // the iPhone app to sideload is in its own release too, "ios"
+    const ri = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/ios`, { headers: { Accept: 'application/vnd.github+json' } }).catch(() => null);
+    if (ri && ri.ok) { const j = await ri.json(), ipa = ((j.assets || []).find(a => /\.ipa$/i.test(String(a.name))) || {}).browser_download_url || ''; if (found) found.ipa = ipa; else if (ipa) found = { ipa }; }
   } catch (e) {}
   desktopDL = found; dlBusy = false;
   const w = siteWait; siteWait = []; w.forEach(f => { try { f(); } catch (e) {} });
 }
-/* Phones and tablets get the "PC only" page — also when Wave was added to the home screen, and also with "Request Desktop Website".
+/* Android phones and tablets in a browser get the website only (Wave for Android is the app, Wave.apk) — also with "Request Desktop Website".
+   iPhone and iPad (build 67): from Safari, Wave is added to the Home Screen and used from there; in a browser tab they see the website, which says how.
    An iPhone asking for the desktop site calls itself a Mac but still has a touch screen (isIOS already catches that); an Android phone
    doing the same drops the word "Android" but is still a touch-only device that is neither Windows nor a Mac. */
 const isPhoneDevice = (() => {
@@ -4848,7 +4879,7 @@ const isPhoneDevice = (() => {
   if (/CrOS/.test(ua)) return false;   // a Chromebook folded into a tablet is still a computer: Wave installs on it
   try { return !/Win|Mac/i.test(pf) && navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches; } catch (e) { return false; }
 })();
-const PHONE_BLOCK = isPhoneDevice && !window.__WAVE_TEST_PHONE;   // (__WAVE_TEST_PHONE exists only for the automated tests of the phone player; nothing on a phone can set it)
+const PHONE_BLOCK = isPhoneDevice && !isIOS && !window.__WAVE_TEST_PHONE;   // (__WAVE_TEST_PHONE exists only for the automated tests of the phone player; nothing on a phone can set it)
 const detectPlat = () => isIOS ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : /Mac/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'windows';
 /* The website (what people see in a browser) is in site.js, which is only loaded then — never inside the app. */
 let siteWait = [], siteLoading = false;
@@ -4993,7 +5024,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version ("Release 1.0") until the owner says otherwise. BUILD is never shown anywhere: it only tells Wave whether a newer upload is out. */
-const APP_VERSION = 1, BUILD = 66;
+const APP_VERSION = 1, BUILD = 67;
 const PC_VERSION = '1.0';   // what Wave calls the computer app. It stays 1.0 until it is deliberately changed here (the number the updater compares is separate and never shown)
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
@@ -5161,7 +5192,7 @@ const FEATURES = [
   'A falling effect over the background: snow, rain, stars, hearts or your own picture (Settings → Falling effect)',
   'Add 8D audio, Speed & pitch and Whole playlist / One song buttons to the player bar (Settings → Player bar)',
   'Hide a paused player bar with its X; turn notifications off in Settings → Notifications',
-  'Music volume up to 400% for quiet songs',
+  'Music volume up to 300% for quiet songs',
   'Wave accounts: sign in with a username and password, an optional recovery email, and “Forgot password?”',
   'Community: everyone on Wave, profiles, friends and friend requests',
   '8D audio for any playlist',
@@ -5274,6 +5305,7 @@ async function enterApp(id){
   try { AutoImport.boot(); Ambient.boot(); PlPos.boot(); } catch (e) {}
   try { Clockwork.start(); FullScreen.boot(); } catch (e) {}
   if (S.welcome && S.welcome === S.user) { S.welcome = null; setTimeout(openInvite, 700); }   // a brand-new profile gets an invitation to the Discord server
+  try { IosNote.boot(); } catch (e) {}
 }
 function openInvite(){
   openModal(`<h2>Welcome to Wave.mp4</h2>
@@ -6992,7 +7024,7 @@ const UI = [
     { t: 'libtools' }] },
   { id: 'playback', g: 'Playback', icon: 'sliders', items: [
     { t: 'sub', l: 'Volume & flow' },
-    Object.defineProperties(R('volume', 'Volume', 0, 100, '%'), { max: { get: () => Player.volMax(), enumerable: true }, s: { get: () => Player.volMax() > 100 ? 'Past 100% turns quiet songs up — all the way to 400%. Wave warns you at 100% and again at 200%' : '', enumerable: true }, when: { value: () => !PHONE_VOLUME, enumerable: true } }),
+    Object.defineProperties(R('volume', 'Volume', 0, 100, '%'), { max: { get: () => Player.volMax(), enumerable: true }, s: { get: () => Player.volMax() > 100 ? 'Past 100% turns quiet songs up — all the way to 300%. Wave warns you first' : '', enumerable: true }, when: { value: () => !PHONE_VOLUME, enumerable: true } }),
     { t: 'info', l: 'Volume follows your phone’s volume buttons and slider.', when: () => PHONE_VOLUME },
     T('autoplay', 'Play the next song automatically'),
     { t: 'sub', l: 'Alarm' },
@@ -7017,6 +7049,7 @@ const UI = [
     T('keepPitch', 'Keep pitch when speed changes'),
     { t: 'sub', l: 'Sound effects' },
     { t: 'info', l: 'On iPhone and iPad, the equalizer is turned off so your music keeps playing when you leave the app or lock the screen.', when: () => isIOS },
+    { t: 'info', l: IOS_LIMITS, when: () => isIOS && !IOS_APP },
     { ...T('fxEngine', 'Sound effects engine', 'Needed for the equalizer and mono audio', { reload: true, rerender: true }), when: () => !isIOS },
     { k: 'eqPreset', t: 'seg', l: 'Equalizer preset', opts: [['flat', 'Flat'], ['bass', 'Bass'], ['vocal', 'Vocal'], ['treble', 'Treble']], rerender: true, when: st => !isIOS && st.fxEngine !== false },
     { ...R('eqBass', 'Bass', -12, 12, ' dB'), when: st => !isIOS && st.fxEngine !== false }, { ...R('eqMid', 'Mids', -12, 12, ' dB'), when: st => !isIOS && st.fxEngine !== false }, { ...R('eqTreble', 'Treble', -12, 12, ' dB'), when: st => !isIOS && st.fxEngine !== false }]},
@@ -10669,9 +10702,10 @@ function pbLevel(){   // (the shift is kept on the bar itself, so buttons drawn 
 
 /* ----- going past 100%: a warning in the middle of the screen (Settings → Notifications can turn it off) ----- */
 let loudT = 0;
-const Loud = { hold: false, want: 0, level: 1, okd: false, okd2: false,   // okd / okd2: you said “OK, keep it” to the first / the second warning — Wave doesn't ask again until it is opened again
+const Loud = { hold: false, want: 0, level: 1, okd: false, okd2: false,   // okd / okd2: the 100% / the 200% warning will not be shown (again). One “OK, keep it” sets both — Wave doesn't ask again until it is opened again.
+  // (The red 200% one is still seen when Wave opens with the volume already between 100 and 200 and is then turned past 200.)
   asks(){ return !(S.settings.notify === false || (S.settings.notifyOff || {}).volume); },
-  cap(){ return !this.asks() ? 400 : !this.okd ? 100 : !this.okd2 ? 200 : 400; } };   // (how far the volume may go without a warning that has not been answered — for the widget, which cannot show one)
+  cap(){ return !this.asks() ? 300 : !this.okd ? 100 : !this.okd2 ? 200 : 300; } };   // (how far the volume may go without a warning that has not been answered — for the widget, which cannot show one)
 function loudWarning(level){
   if (!Loud.asks()) return false;
   let el = $('#loudWarn'); if (!el) { el = document.createElement('div'); el.id = 'loudWarn'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Volume warning'); document.body.appendChild(el); }   // (on the page itself, above the big view, car mode and every window: wherever the volume was turned up, the warning can be seen and answered)
@@ -10681,7 +10715,7 @@ function loudWarning(level){
   el.classList.add('on'); clearTimeout(loudT);   // (stays until one of the two buttons is picked)
   return true;
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-loud]'), el = $('#loudWarn'); if (!el || !el.classList.contains('on')) return; if (b) { const base = Loud.level === 2 ? 200 : 100; Loud.hold = false; if (b.dataset.loud === 'ok') { if (Loud.level === 2) Loud.okd2 = true; else Loud.okd = true; } Player.setVolume(base);   /* (it stays at 100 / 200 — nothing jumps — and from there you can turn it up) */ el.classList.remove('on'); clearTimeout(loudT); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-loud]'), el = $('#loudWarn'); if (!el || !el.classList.contains('on')) return; if (b) { const base = Loud.level === 2 ? 200 : 100; Loud.hold = false; if (b.dataset.loud === 'ok') Loud.okd = Loud.okd2 = true;   /* (build 67: one “OK, keep it” is enough — no volume warning comes back until Wave is opened again) */ Player.setVolume(base);   /* (it stays at 100 / 200 — nothing jumps — and from there you can turn it up) */ el.classList.remove('on'); clearTimeout(loudT); } });
 // (while it is up, the wheel and the keys can't change anything behind it either)
 ['wheel', 'keydown'].forEach(ev => addEventListener(ev, e => { const el = $('#loudWarn'); if (!el || !el.classList.contains('on')) return; if (ev === 'keydown' && (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#loudWarn')) return; e.stopPropagation(); if (ev === 'keydown' || e.cancelable) e.preventDefault(); }, { capture: true, passive: false }));
 
@@ -13071,7 +13105,7 @@ function startAuth(){
   }
   if (!DEMO && isAuthLink()) openAuthLink();   // a link from a Wave email (reset password / recovery email)
   else if (DEMO) startDemo();   // the live preview on the website
-  else if (PHONE_BLOCK) { renderInstall(); show('install'); }   // phones: nothing but the "PC only" page, however Wave was opened
+  else if (PHONE_BLOCK) { renderInstall(); show('install'); }   // Android in a browser: the website only, however Wave was opened (the Android app is the way in)
   else if (isInstalled()) startAuth();
   else { renderInstall(); show('install'); }
 })();

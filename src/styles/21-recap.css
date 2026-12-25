@@ -1,0 +1,44 @@
+/* ===== Recap: a background of its own for every page, songs you can tap ===== */
+.rc-bg{transition:opacity .7s ease}.rc-bg.out{opacity:0}
+/* (soft blobs drawn as gradients: the same look as a 60px blur over half the screen, without the graphics memory that needed) */
+.rc-bg::before,.rc-bg::after{content:"";position:absolute;border-radius:50%;opacity:.55;animation:rcblob 14s ease-in-out infinite alternate}
+.rc-bg::before{width:72vmax;height:72vmax;left:-24vmax;top:-22vmax;background:radial-gradient(closest-side,var(--b1,#5ee7ff) 18%,transparent 100%)}
+.rc-bg::after{inset:auto;width:66vmax;height:66vmax;right:-22vmax;bottom:-24vmax;left:auto;top:auto;background:radial-gradient(closest-side,var(--b2,#7b5cff) 18%,transparent 100%);animation-duration:18s;animation-direction:alternate-reverse}
+.rc-bg>.rc-shade{position:absolute;inset:0;background:rgba(0,0,0,.3)}
+.rc-cols ol{list-style:decimal}.rc-cols li{display:list-item}.rc-c p.rc-tip{font-size:12.5px;line-height:1.45}
+@keyframes rcblob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.12)}100%{transform:translate(-3vmax,8vmax) scale(.94)}}
+.rc-pat{position:absolute;inset:0;opacity:.5;pointer-events:none;mix-blend-mode:screen}
+.rc-pat.rings{background:repeating-radial-gradient(circle at 78% 18%,transparent 0 34px,rgba(255,255,255,.07) 34px 36px)}
+.rc-pat.grid{background:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/44px 44px;mask-image:radial-gradient(90% 80% at 50% 40%,#000,transparent);-webkit-mask-image:radial-gradient(90% 80% at 50% 40%,#000,transparent)}
+.rc-pat.rays{background:repeating-conic-gradient(from 0deg at 50% 118%,rgba(255,255,255,.08) 0 5deg,transparent 5deg 14deg)}
+.rc-pat.dots{background:radial-gradient(rgba(255,255,255,.16) 1.6px,transparent 2px) 0 0/26px 26px;mask-image:linear-gradient(160deg,#000,transparent 75%);-webkit-mask-image:linear-gradient(160deg,#000,transparent 75%)}
+.rc-pat.waves{background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.055) 46px 48px)}
+.rc-pat.bars{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 10px,transparent 10px 34px);mask-image:linear-gradient(0deg,#000,transparent 62%);-webkit-mask-image:linear-gradient(0deg,#000,transparent 62%)}
+.rc-pat.disc{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 9px,rgba(255,255,255,.05) 9px 10px);mask-image:radial-gradient(circle at 50% 50%,#000 0 38%,transparent 60%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0 38%,transparent 60%);animation:rcspin 40s linear infinite}
+@keyframes rcspin{to{transform:rotate(360deg)}}
+.rc-stage [data-rc-song]{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;margin:0 -10px;border-radius:14px;transition:background .15s}
+.rc-stage [data-rc-song]:hover{background:rgba(255,255,255,.1)}.rc-stage [data-rc-song].on{background:rgba(255,255,255,.18)}
+.rc-stage [data-rc-song] .rc-pl{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);position:relative}
+.rc-stage [data-rc-song].on .rc-pl{background:#fff;color:#000}
+.rc-stage [data-rc-song] .rc-pl::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(#fff calc(var(--pp,0)*1%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));opacity:0}
+.rc-stage [data-rc-song].on .rc-pl::after{opacity:1}
+.rc-stage button.rc-hero{flex-direction:column;align-items:flex-start;gap:0;margin:0;padding:0;width:auto;max-width:100%}
+.rc-c.rc-mid{text-align:center}.rc-c.rc-mid .rc-cover{margin-left:auto;margin-right:auto}.rc-stage .rc-c.rc-mid button.rc-hero{align-items:center;margin:0 auto;width:max-content}.rc-c.rc-mid .rc-list{width:max-content;max-width:100%;margin-left:auto;margin-right:auto;text-align:left}
+.rc-gone{display:inline-block;font-size:13px!important;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.32);opacity:1!important;margin-top:6px!important}.rc-row em.gone{font-style:normal}.rc-stage button.rc-hero:hover,.rc-stage button.rc-hero.on{background:none}
+.rc-hero .rc-cover{position:relative}.rc-stage button.rc-hero .rc-cover .rc-pl{position:absolute;right:12px;bottom:12px;margin:0;width:48px;height:48px;background:rgba(0,0,0,.6);color:#fff}.rc-stage button.rc-hero.on .rc-cover .rc-pl{background:#fff;color:#000}
+.rc-tip{font-size:12.5px;opacity:.7;margin:10px 0 0}
+.rc-me{display:flex;align-items:center;gap:14px;margin:4px 0 14px}.rc-me .rc-av{width:72px;height:72px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:30px;font-weight:800;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.7);flex:none}.rc-me .rc-av img{width:100%;height:100%;object-fit:cover}
+.rc-me b{display:block;font-size:24px;line-height:1.15}.rc-me span{opacity:.75;font-size:14px}
+.rc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.rc-stats div{padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.1);text-align:center;min-width:0}.rc-stats b{display:block;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc-stats span{font-size:11px;opacity:.75;display:block;line-height:1.25}
+.rc-hours{display:flex;align-items:flex-end;gap:2px;height:52px;margin:0 0 4px}.rc-hours i{flex:1;background:rgba(255,255,255,.3);border-radius:2px 2px 0 0;min-height:2px}.rc-hours i.pk{background:#fff}
+.rc-hl{display:flex;justify-content:space-between;font-size:10.5px;opacity:.6;margin:0 0 12px}
+.rc-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 12px}.rc-cols h5{margin:0 0 6px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.rc-cols ol{margin:0;padding:0 0 0 18px;font-size:13.5px;display:grid;gap:3px}.rc-cols li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-final{max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;pointer-events:auto;scrollbar-width:none;overscroll-behavior:contain}.rc-final::-webkit-scrollbar{display:none}
+.rc-pick{display:grid;gap:8px;margin:4px 0 16px}
+.rc-opt{display:flex;align-items:center;gap:12px;padding:14px;border-radius:calc(14px*var(--rk));background:var(--hover);border:1px solid var(--line);text-align:left;color:var(--text);cursor:pointer;width:100%}
+.rc-opt:disabled{opacity:.5;cursor:default}.rc-opt span{display:grid;gap:2px}.rc-opt small{font-size:12.5px;color:var(--muted)}.rc-opt>svg{color:var(--accent);flex:none}
+@media (prefers-reduced-motion:reduce){.rc-bg::before,.rc-bg::after,.rc-pat.disc{animation:none}}
+@media (max-width:520px){.rc-stats b{font-size:17px}.rc-cols{grid-template-columns:1fr}}
+#recap.hold .rc-bars i.on u{animation-play-state:paused}
+#plNow .grp{flex-wrap:wrap;row-gap:6px;min-width:0}
+@media (max-width:560px){#plNow .pill[data-pl-act="car"] span{display:none}#plNow .pill[data-pl-act="car"]{padding:0 10px}}
