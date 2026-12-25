@@ -75,6 +75,21 @@ jobs:
           git init -q && git checkout -q -b ios-selftest && git add -A
           git -c user.name="Wave" -c user.email="wave@users.noreply.github.com" commit -q -m "self-test"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ios-selftest
+      - name: Check that try-out
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          r = json.load(open('selftest/local.json'))
+          play, nxt = r.get('play') or {}, r.get('next') or {}
+          bad = []
+          if not r.get('done'): bad.append('the try-out did not finish')
+          if r.get('errs'): bad.append('errors on the page: %s' % r['errs'])
+          if not play.get('playing'): bad.append('the song did not play')
+          if not nxt.get('playing'): bad.append('the next song did not play')
+          if not (r.get('sw') or {}).get('ctl'): bad.append('Wave was not kept for offline use')
+          if bad: sys.exit('Wave did not work in the iPhone simulator: ' + '; '.join(bad))
+          print('Wave worked in the iPhone simulator: build', r.get('build'))
+          PY
       - name: Build the app for iPhone and make Wave.ipa
         run: |
           set -o pipefail
@@ -93,5 +108,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view ios --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ios --repo "$GITHUB_REPOSITORY" --title "Wave for iPhone" --notes "Wave for iPhone and iPad, to sideload. Download Wave.ipa and install it with AltStore or Sideloadly. The easy way needs no file: open the Wave website in Safari and add it to your Home Screen."
+          gh release view ios --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ios --repo "$GITHUB_REPOSITORY" --latest=false --title "Wave for iPhone" --notes "Wave for iPhone and iPad, to sideload. Download Wave.ipa and install it with AltStore or Sideloadly. The easy way needs no file: open the Wave website in Safari and add it to your Home Screen."
           gh release upload ios Wave.ipa --clobber --repo "$GITHUB_REPOSITORY"

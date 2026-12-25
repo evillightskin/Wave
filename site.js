@@ -442,7 +442,7 @@ const iosHTML = () => {
   return `<div class="n-hbox n-ios"><b class="n-htitle">Wave on iPhone and iPad</b>
     <ol><li>Open this page in <b>Safari</b> on your iPhone or iPad.</li><li>Tap the <b>Share</b> button ${SHARE_ICON} at the bottom of the screen.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>Wave</b> from your Home Screen. Your music is kept in that app.</li></ol>
     <p class="n-warn"><b>Good to know.</b> ${IOS_NOTE}</p>
-    <p class="n-side"><b>Or sideload it.</b> ${ipa ? `<a href="${esc(ipa)}">Download Wave.ipa</a> and put it on your iPhone with AltStore or Sideloadly from a computer. With a free Apple ID it has to be refreshed every 7 days.` : 'A file to sideload (Wave.ipa, for AltStore or Sideloadly) is on its way.'} It runs as a real app, so it may not have the bugs above.</p></div>`;
+    <p class="n-side"><b>Or sideload it.</b> ${ipa ? `<a href="${esc(ipa)}">Download Wave.ipa</a> and put it on your iPhone with AltStore or Sideloadly from a computer. With a free Apple ID it has to be refreshed every 7 days.` : 'A file to sideload (Wave.ipa, for AltStore or Sideloadly) is on its way.'} It runs as a real app, so it may not have the lock-screen bug above (the volume and the sound effects are the same there).</p></div>`;
 };
 let PICK = '';   // the download someone chose from the list — the big button follows it, so it never says one thing while the steps under it say another
 const btnText = id => optOf(id).btn.replace('the .deb', 'for Linux (.deb)').replace('the .tar.gz', 'for Linux (.tar.gz)').replace('the .rpm', 'for Linux (.rpm)').replace('the AppImage', 'for Linux (AppImage)');
@@ -464,7 +464,7 @@ const SITE_FAQ = [
   ['Where does the music come from?', 'From you. Wave plays the files you already have. It doesn’t come with songs and it doesn’t download them from anywhere.'],
   ['Do I need an account or the internet?', 'No. Continue as a guest and everything in the player works. The internet is only needed to download Wave, to get updates and to look up lyrics.'],
   ['What can I use it on?', 'Windows, Linux, Chromebook, Android, and iPhone or iPad (added to the Home Screen from Safari, or sideloaded). There is no Mac version right now.'],
-  ['Why does the iPhone version have a few bugs?', IOS_NOTE + ' The sideloaded app runs as a real app, so it may not have them.'],
+  ['Why does the iPhone version have a few bugs?', IOS_NOTE + ' The sideloaded app runs as a real app, so it may not have the lock-screen bug.'],
   ['Windows or Android warns me when I install it. Is that normal?', 'Yes. Wave isn’t in a store and isn’t signed with a paid certificate, so the system asks first. Download it only from this page. The code is public on GitHub for anyone who wants to look.'],
   ['Can I move my music to another device?', 'Yes. In Wave, Settings → Backup &amp; sharing saves your library to one file that you open in Wave on the other device.']
 ];
