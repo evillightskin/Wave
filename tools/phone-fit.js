@@ -228,6 +228,7 @@
     o = o || {}; var A = window.WaveAPI, R = { vw: innerWidth, vh: innerHeight, ua: navigator.userAgent.slice(0, 120), themes: {}, notes: [], t0: Date.now() };
     var slim = function(r){ return { n: r.info.checked, in: r.info.scope, p: r.problems.slice(0, 8).map(function(q){ return [q.kind, q.where, (q.text || '').slice(0, 30), q.by, q.box, q.box2 || q.other || '']; }), more: Math.max(0, r.problems.length - 8) }; };
     var places, look = async function(name){
+      window.__fitAt = name + ' @' + Math.round((Date.now() - R.t0) / 1000) + 's';   // (how far the check has come, for whoever is watching from outside)
       await settle(); var r;
       for (var i = 0; i < 4; i++) { try { r = fitAudit({}); } catch (e) { r = { problems: [{ kind: 'AUDIT FAILED', where: String(e).slice(0, 160) }], info: { checked: 0, scope: '?' } }; } if (r.info.checked > 0 || i === 3) break; await sleep(800); }
       if (!R.insets) R.insets = r.info.insets;

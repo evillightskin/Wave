@@ -33,7 +33,9 @@ def webview_box():
 def socket_name():
     for _ in range(60):
         m = re.findall(r'@(webview_devtools_remote_\d+)', adb('shell', 'cat', '/proc/net/unix'))
-        if m: return m[-1]
+        pid = adb('shell', 'pidof', PKG).strip().split(' ')[0]
+        mine = [x for x in m if pid and x.endswith('_' + pid)]      # (Wave's own, not one left behind by an app that was just removed)
+        if mine: return mine[-1]
         time.sleep(1)
 
 class Page:
@@ -78,9 +80,23 @@ class Page:
 
 def fit(page, themes, groups=None):
     page.js(open('tools/phone-fit.js', encoding='utf8').read(), wait=False)
-    r = page.js('__waveFitRun(%s).then(function(r){ return JSON.stringify(r) })' % json.dumps({'themes': themes, **({'groups': groups} if groups else {})}))
-    try: return json.loads(r)
-    except Exception: return {'crash': str(r)[:500]}
+    page.js('window.__fitDone = null; window.__fitAt = "start"; __waveFitRun(%s).then(function(r){ window.__fitDone = JSON.stringify(r) }, function(e){ window.__fitDone = JSON.stringify({ crash: String(e) }) }); 1' % json.dumps({'themes': themes, **({'groups': groups} if groups else {})}), wait=False)
+    at = 'start'; t0 = time.time()
+    while time.time() - t0 < 1500:
+        time.sleep(4)
+        try: v = json.loads(page.js('JSON.stringify([window.__fitAt || "", window.__fitDone])', again=False))
+        except Exception as e:
+            alive = adb('shell', 'pidof', PKG).strip(); up = adb('shell', 'getprop', 'sys.boot_completed').strip(); dev = adb('devices').strip().replace('\n', ' ')
+            print(f'LOST THE PAGE during the fit check, last seen at: {at} | Wave still running: {alive or "no"} | Android up: {up} | {dev} | {str(e)[:80]}')
+            print('   crash log:', ' ¦ '.join(l[-200:] for l in adb('logcat', '-d', '-b', 'crash', '-t', '60').splitlines())[-2500:])
+            print('   Android said:', ' ¦ '.join(l[-190:] for l in adb('logcat', '-d', '-t', '2500').splitlines() if re.search(r'FATAL|chromium|cr_|lightskinsuicide|lmkd|lowmemory|has died|Killing|ANR in|OutOfMemory|Low on memory|renderer|Scheduling restart', l, re.I))[-3500:])
+            shot('lost-fit'); R['notes'].append('fit lost at ' + at)
+            return {'crash': 'the page went away at ' + at, 'themes': {}}
+        at = v[0] or at
+        if v[1]:
+            try: return json.loads(v[1])
+            except Exception: return {'crash': str(v[1])[:500]}
+    return {'crash': 'the fit check did not finish in 25 minutes; last at ' + at}
 def tell(name, r):
     print(f'== fit {name}: {r.get("vw")}x{r.get("vh")} insets {r.get("insets")} | problems {r.get("total")} | page can move: {r.get("root", {}).get("moved")} | scroll bars: {r.get("bars")} | done {r.get("done")} {r.get("crash") or ""} {r.get("notes") or ""}')
     for sec in ['start'] + list(r.get('themes', {})):
