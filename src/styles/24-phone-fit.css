@@ -1,0 +1,161 @@
+
+/* ============ Phones: everything fits the screen (build 67) ============
+   Small phones (320 wide), big ones, phones turned on their side, the notch and the home bar.
+   Kept in one place so the rules for phone screens are easy to find. */
+
+/* The page itself never moves: only the lists inside it scroll, and none of them shows a scrollbar.
+   (html takes the "hidden" itself, so the body is a plain box that only clips: nothing parked off-screen,
+   like the big player before it slides up, can give the page anything to scroll.) */
+html{overflow:hidden;overscroll-behavior:none}
+body{overflow:clip}
+
+/* A phone turned on its side: the whole app keeps clear of the notch on either side, once, here —
+   so no part inside has to remember to (the parts that already did now add nothing). */
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){
+  #app{padding-left:var(--sal);padding-right:var(--sar)}
+  #app > :not(.nav){--sal:0px;--sar:0px}
+}
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
+  #app{padding-right:var(--sar)}
+  #app > *{--sar:0px}
+}
+
+/* Windows (pop-ups) on a phone: the card never climbs under the status bar / notch, also while the keyboard is up
+   (a later rule sized every card by the screen alone and forgot the notch) */
+@media (max-width:560px){
+  #modal .m-card{max-height:calc(100% - var(--sat) - var(--topx,0px) - 12px)}
+  #modal.kb .m-card{max-height:calc(100% - var(--sat) - 6px)}
+}
+@media (min-width:561px){
+  #modal{padding:max(16px,var(--sat)) max(16px,var(--sar)) max(16px,var(--sab)) max(16px,var(--sal))}
+  #modal .m-card{max-height:100%}
+}
+
+/* The picture links in "Edit song" and "New playlist": the phone rule for the links at the top of Home caught these too,
+   so their note could not wrap and pushed the window sideways */
+@media (max-width:640px){
+  .edit-top .links{order:0;flex:1 1 0;min-width:0}
+  .edit-top .links>*{flex:none;max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;text-align:left;justify-content:flex-start}
+}
+
+/* Choosing songs (Select): the bar is two tidy columns instead of four wrapped rows, so the songs stay in view */
+@media (max-width:560px){
+  :root:root .selbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px 8px;padding:10px 12px}
+  .selbar .sp{display:none}
+  .selbar #selCount{grid-column:1;grid-row:1;min-width:0;font-size:14px;line-height:1.2}
+  .selbar [data-sel="done"]{grid-column:2;grid-row:1;justify-self:end}
+  :root:root .selbar #selAll,:root:root .selbar [data-selneed]{width:100%;min-width:0;height:36px;padding:0 8px;justify-content:center;font-size:13px}
+  :root:root .selbar [data-sel="done"]{height:34px;min-width:0;padding:0 16px;font-size:13px}
+}
+
+/* The Terms window on a narrow phone: both buttons inside the card */
+@media (max-width:380px){
+  .tos-foot{padding:14px 16px 16px}
+  .tos-foot .row{flex-wrap:wrap}
+  .tos-foot .row .btn{flex:1 1 auto;min-width:0;padding:0 14px;font-size:15px}
+}
+
+/* Settings on a narrow phone: the "Home page parts" rows and the three-way choices stay inside their box */
+@media (max-width:380px){
+  .tabsort div{flex-wrap:wrap;gap:6px;padding:8px 8px 8px 12px}
+  .tabsort div span{flex:1 0 100%;margin:0 0 2px}
+  .tabsort button.txt{flex:1 1 auto;min-width:52px}
+  :root:root .seg button{min-width:0;padding-left:6px;padding-right:6px;font-size:13px;line-height:1.12;white-space:normal;text-align:center}
+}
+
+/* The four links at the top of Home on the narrowest phones: every word in full (they were a hair too wide and lost their last letters) */
+@media (max-width:340px){
+  .topbar .links{gap:5px}
+  :root:root .topbar .links .donate,:root:root .topbar .links .tlink{padding:0 7px;font-size:12px}
+}
+
+/* Song rows on narrow phones: the name keeps room to be read (it was down to a letter or two on the narrowest) */
+@media (max-width:400px){
+  .song{gap:6px}
+  .song .qbtns .iconbtn{width:28px}
+  .song .grip{width:18px}
+}
+@media (max-width:350px){
+  /* the narrowest phones: the name has the first line to itself, the row's buttons sit under it */
+  .songs:not(.selecting) .song{flex-wrap:wrap;row-gap:0}
+  .songs:not(.selecting) .song .meta{flex:1 1 120px}
+  .songs:not(.selecting) .song .qbtns{margin-left:auto}
+}
+
+/* Song rows between 481 and 600 wide (a small Android phone on its side, two apps side by side on a tablet): with five
+   buttons in the row the name was down to a few letters at 481. The row tightens the way it already does on narrower
+   phones: slimmer buttons, a smaller picture, and up to 560 the length gives its place to the name. */
+@media (min-width:481px) and (max-width:600px){
+  .song{gap:8px}
+  .song .qbtns .iconbtn{width:32px}
+  .song .qicon{width:40px;height:40px}
+}
+@media (min-width:481px) and (max-width:560px){
+  .song .dur{display:none}
+}
+
+/* Choosing songs in the themes whose bars float over the page: room at the end of the page,
+   so the last songs can be brought out from under the selection bar */
+html.th-glass .main-col:has(>.selbar:not([hidden])) .page{padding-bottom:calc(var(--pbh,0px) + 110px)}
+@media (max-width:560px){html.th-glass .main-col:has(>.selbar:not([hidden])) .page{padding-bottom:calc(var(--pbh,0px) + 190px)}}
+
+/* Theme cards two to a row on a narrow phone: "In use" goes under the name instead of out of the card */
+@media (max-width:380px){
+  .th-card b{flex-wrap:wrap;gap:4px 8px}
+}
+
+/* A phone turned on its side: a slimmer selection bar, so the songs keep their strip of the screen
+   (one line where the screen is wide enough for it, two short lines on the smaller phones) */
+@media (max-height:480px) and (orientation:landscape) and (min-width:561px){
+  :root:root .selbar{gap:8px;padding:8px 12px}
+  :root:root .selbar .btn,:root:root .selbar #selAll{flex:none;height:34px;min-width:0;padding:0 12px;font-size:13px}
+  .selbar #selCount{font-size:14px}
+}
+@media (max-height:480px) and (orientation:landscape) and (min-width:760px){
+  :root:root .selbar{flex-wrap:nowrap}
+  .selbar #selCount{flex:0 1 auto;min-width:96px;line-height:1.15;font-size:13px}
+}
+
+/* …and on a phone on its side (any size) the player bar steps aside while you choose songs,
+   so there is a list left to choose from; it is back the moment you press Done */
+@media (max-height:420px) and (orientation:landscape),(max-height:500px) and (orientation:landscape) and (hover:none){
+  .main-col:has(>.selbar:not([hidden]))>.pbar{display:none}
+}
+
+/* Trim (in Edit song) on a narrow phone: the time stays on one line; what is kept goes on a line of its own */
+#trTime{white-space:nowrap}
+@media (max-width:380px){
+  .tr-top{flex-wrap:wrap;gap:6px 8px}
+  .tr-top .tr-keep{flex:1 0 100%;margin-left:0;text-align:left}
+}
+
+/* Settings rows on a narrow phone: the words give way before a row grows wider than its box */
+.item .lbl{min-width:0}
+@media (max-width:380px){
+  .item .lbl{overflow-wrap:anywhere}
+  .colorpick{gap:8px}
+  .colorpick .hex{min-width:0}
+}
+
+/* The Queue's line under its name, in the themes that kept it to one line: on a phone it may take a second line instead of losing its end */
+@media (max-width:640px){
+  html.th-rows #qPanel .q-head .sub{white-space:normal}
+}
+
+/* A big phone turned on its side is 900 or more wide but only about 430 tall: it gets the phone layout (tabs along the bottom),
+   not the computer one with the side panel, which has no room there. That is what the long form of the two layout rules
+   throughout these files says:   phone layout = narrower than 900, OR a touch screen on its side no taller than 500;
+   computer layout = 900 or wider AND (a mouse, OR taller than 500, OR upright). On a computer nothing changes. */
+
+/* Car mode on a short screen (iPhone SE, small Androids, a phone on its side): the picture gives way first,
+   so the song name and "Playing from…" never run over the Exit button or the line that shows where the song is.
+   With room to spare the picture is the size it always was. */
+.car-main{overflow:hidden}
+.car-art{flex:1 1 0;width:auto;height:auto;min-width:0;min-height:0;max-width:min(52vw,32vh);max-height:min(52vw,32vh)}
+.car-meta{flex:none}
+@media (orientation:landscape) and (max-height:620px){
+  .car-art{width:auto;max-width:min(30vw,44vh);max-height:min(30vw,44vh)}
+}
+@media (max-height:600px){
+  .car-art{font-size:clamp(28px,7vh,96px);border-radius:16px}
+}

@@ -1,0 +1,75 @@
+/* ============ Blood Moon: a quiet layout over a painted red night — no boxes around things, thin type, the picture left to breathe ============ */
+html.th-blood .glass{background:color-mix(in srgb,var(--bg) 58%,transparent);border-color:color-mix(in srgb,var(--text) 9%,transparent);box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.th-blood .hb[data-hb="greet"] .greet{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-height:0;padding:clamp(14px,5vh,58px) clamp(18px,2.4vw,32px) clamp(14px,2.6vh,28px) 2px}
+html.th-blood .gh-np,html.th-blood .gh-stack{display:none}
+html.th-blood #dateLine{font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--text) 62%,transparent)}
+html.th-blood #dateLine::before{content:"";display:block;width:40px;height:2px;margin-bottom:18px;border-radius:2px;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+html.th-blood #greetH{margin-top:14px;font-size:clamp(34px,4.3vw,62px);font-weight:300;letter-spacing:-.012em;line-height:1.1}
+html.th-blood #greetWord,html.th-blood #greetSep{font-weight:300;-webkit-text-fill-color:color-mix(in srgb,var(--text) 66%,transparent);color:color-mix(in srgb,var(--text) 66%,transparent)}
+html.th-blood #greetName{font-weight:600}
+html.th-blood .gh-sub{margin-top:14px;font-size:14px;font-weight:500;letter-spacing:.06em;color:color-mix(in srgb,var(--text) 60%,transparent)}
+html.th-blood #greetH,html.th-blood .gh-sub,html.th-blood #dateLine,html.th-blood .g-row-h h2{text-shadow:0 2px 18px rgba(0,0,0,.7)}
+html.th-blood .gh-btns{margin-top:22px}
+html.th-blood .gh-btns .btn.primary{height:42px;min-width:118px;padding:0 22px;border-radius:21px;justify-content:center;background:color-mix(in srgb,var(--bg) 40%,transparent);border:1px solid color-mix(in srgb,var(--text) 30%,transparent);color:var(--text);font-size:14.5px;font-weight:600;letter-spacing:.02em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* the queue strip: one quiet line, the same buttons as everywhere else in this theme */
+html.th-blood #qPanel{background:color-mix(in srgb,var(--bg) 46%,transparent);border-color:color-mix(in srgb,var(--text) 8%,transparent)}
+html.th-blood #qPanel .q-ico{background:transparent;border-color:color-mix(in srgb,var(--text) 14%,transparent);color:var(--accent)}
+html.th-blood #qPanel .q-drop{border-color:color-mix(in srgb,var(--text) 14%,transparent);background:transparent}
+html.th-blood #qPanel .q-actions .btn{height:40px;border-radius:20px;padding:0 18px;background:transparent;border:1px solid color-mix(in srgb,var(--text) 22%,transparent);color:var(--text);font-weight:600}
+html.th-blood #qPanel .q-actions .btn:hover{border-color:var(--accent);filter:none}
+html.th-blood .topbar{margin-top:clamp(10px,2.4vh,26px)}
+html.th-blood .gh-btns .btn.primary:hover{border-color:var(--accent);filter:none}
+/* the top links: words, not buttons */
+html.th-blood .topbar .tlink,html.th-blood .topbar .logout{height:40px;padding:0 13px;font-size:14px;font-weight:500;letter-spacing:.02em;background:transparent;border-color:transparent;color:color-mix(in srgb,var(--text) 74%,transparent);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+html.th-blood .topbar .tlink:hover,html.th-blood .topbar .logout:hover{background:transparent;color:var(--text)}
+html.th-blood .topbar .me .links .donate{height:40px;padding:0 18px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--bg) 45%,transparent);border:1px solid color-mix(in srgb,var(--accent) 75%,transparent);color:var(--text);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.th-blood .topbar .avatar{width:42px;height:42px}
+/* the rows: quiet headings with a line running off, tall cards for playlists */
+html.th-blood .g-row-h h2{display:flex;align-items:center;gap:16px;width:100%;font-size:12.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--text) 66%,transparent)}
+html.th-blood .g-row-h h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--text) 18%,transparent),transparent)}
+html.th-blood .s-scroll.pls{grid-auto-columns:150px}
+html.th-blood .s-pl{height:198px;border-radius:10px;border-color:color-mix(in srgb,var(--text) 10%,transparent);box-shadow:none;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+html.th-blood .s-pl .s-cap{padding:40px 13px 12px}html.th-blood .s-pl .s-cap b{font-size:15px;font-weight:600}html.th-blood .s-pl .s-cap small{font-size:12.5px}
+html.th-blood .s-pl.s-new .s-img{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+html.th-blood .s-scroll.songs{grid-auto-columns:132px}
+html.th-blood .s-song .s-cov{width:132px;height:132px;border-radius:8px;border-color:color-mix(in srgb,var(--text) 10%,transparent)}
+html.th-blood .s-song b{font-weight:600}
+html.th-blood .s-pl:hover,html.th-blood .s-song:hover{transform:none}html.th-blood .s-pl:hover,html.th-blood .s-song:hover .s-cov{border-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
+  /* the rail: bare icons, a red mark beside the page you're on */
+  html.th-blood .nav{width:calc(78px + var(--sal));background:transparent;border-right-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  html.th-blood .nav button{width:46px;height:46px;border-radius:50%;background:transparent;border-color:transparent;box-shadow:none;color:color-mix(in srgb,var(--text) 58%,transparent)}
+  html.th-blood .nav button:hover{background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);transform:none}
+  html.th-blood .nav button.on{background:transparent;border-color:transparent;box-shadow:none;color:var(--accent)}
+  html.th-blood .nav button.on::before{content:"";position:absolute;left:-16px;top:50%;width:3px;height:22px;margin-top:-11px;border-radius:3px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  /* the player: a slim bar in the middle */
+  html.th-blood .pbar{width:min(1000px,calc(100% - 28px));border-radius:20px;background:color-mix(in srgb,var(--bg) 70%,transparent);border-color:color-mix(in srgb,var(--text) 10%,transparent)}
+  html.th-blood .pb-who .qicon{width:50px;height:50px;border-radius:10px}
+  html.th-blood .pb-ctl .playbtn{width:44px;height:44px}
+}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-blood .nav{background:color-mix(in srgb,var(--bg) 82%,transparent)}html.th-blood .pbar{background:color-mix(in srgb,var(--bg) 80%,transparent)}}
+@media (max-width:600px){html.th-blood #greetH{font-size:clamp(30px,9vw,40px)}html.th-blood .s-scroll.pls{grid-auto-columns:128px}html.th-blood .s-pl{height:170px}html.th-blood .s-scroll.songs{grid-auto-columns:118px}html.th-blood .s-song .s-cov{width:118px;height:118px}html.th-blood .topbar .me .links .donate,html.th-blood .topbar .tlink,html.th-blood .topbar .logout{height:36px;padding:0 10px;font-size:13.5px}}
+@media (max-width:420px){html.th-blood .topbar .me .links .donate,html.th-blood .topbar .tlink{padding:0 7px;font-size:13px}}
+.th-prev.blood{background:radial-gradient(circle at 66% 36%,#e0503c 0 13%,rgba(160,20,24,.5) 14% 19%,transparent 34%),linear-gradient(180deg,#0a0203,#2a070a 74%,#060102)}
+.th-prev.blood i{background:rgba(255,255,255,.12)}
+.th-prev.blood .a{left:5%;top:30%;width:2%;height:14%;border-radius:2px;background:#d8333b}
+.th-prev.blood .g{left:10%;top:20%;width:9%;height:2.5%;background:#d8333b}
+.th-prev.blood .b{left:10%;top:29%;width:30%;height:6%;background:rgba(247,235,232,.85)}
+.th-prev.blood .c,.th-prev.blood .d,.th-prev.blood .e{top:52%;width:11%;height:26%;border-radius:4px;background:linear-gradient(180deg,rgba(120,20,24,.6),rgba(10,2,3,.8));border:1px solid rgba(255,255,255,.12)}
+.th-prev.blood .c{left:10%}.th-prev.blood .d{left:24%}.th-prev.blood .e{left:38%}
+.th-prev.blood .f{left:22%;right:22%;bottom:5%;height:8%;border-radius:6px;background:rgba(10,2,3,.75);border:1px solid rgba(255,255,255,.14)}
+.th-prev.sakura{background:radial-gradient(circle at 70% 26%,#f3e4ea 0 6%,transparent 7%),radial-gradient(ellipse at 18% 4%,#e69ab8 0 18%,transparent 19%),linear-gradient(180deg,#140a10,#25131d 70%,#0b0609)}
+.th-prev.sakura .a{left:3%;top:8%;bottom:8%;width:8%;border-radius:6px;background:rgba(20,10,16,.85);border:1px solid rgba(244,169,196,.45)}
+.th-prev.sakura .g{left:16%;top:16%;width:26%;height:8%;background:#fbeff4}
+.th-prev.sakura .b{left:15%;top:30%;right:22%;height:12%;border-radius:999px;background:rgba(20,10,16,.7);border:1px solid rgba(255,255,255,.14)}
+.th-prev.sakura .c,.th-prev.sakura .d,.th-prev.sakura .e{top:52%;width:21%;height:22%;border-radius:6px;background:linear-gradient(180deg,#4a2636,#170c12);border:1px solid rgba(244,169,196,.3)}
+.th-prev.sakura .c{left:15%}.th-prev.sakura .d{left:38.5%}.th-prev.sakura .e{left:62%}
+.th-prev.sakura .f{left:15%;right:4%;bottom:5%;height:9%;border-radius:999px;background:rgba(20,10,16,.8);border:1px solid rgba(244,169,196,.35)}
+/* the theme picker card */
+.th-prev.obsidian{background:#000}
+.th-prev.obsidian .a{left:3%;top:8%;bottom:8%;width:8%;border-radius:6px;background:#161616;border:1px solid rgba(255,255,255,.14)}
+.th-prev.obsidian .b{left:15%;top:9%;right:4%;height:36%;border-radius:9px;background:#0f0f0f;border:1px solid rgba(255,255,255,.2)}
+.th-prev.obsidian .g{left:20%;top:18%;width:24%;height:8%;background:#e9e9e9}
+.th-prev.obsidian .c,.th-prev.obsidian .d,.th-prev.obsidian .e{top:52%;width:21%;height:24%;border-radius:6px;background:linear-gradient(180deg,#5a5a5a,#141414);border:1px solid rgba(255,255,255,.18)}
+.th-prev.obsidian .c{left:15%}.th-prev.obsidian .d{left:38.5%}.th-prev.obsidian .e{left:62%}
+.th-prev.obsidian .f{left:15%;right:4%;bottom:5%;height:9%;border-radius:999px;background:#151515;border:1px solid rgba(255,255,255,.2)}

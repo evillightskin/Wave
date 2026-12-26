@@ -1,0 +1,94 @@
+/* ---------- Opal: mother-of-pearl. A light theme — the greeting on the bare background, white frosted tiles, serif lettering.
+   Home: greeting, the queue strip, your playlists as square covers, then Jump back in (a list) beside Wave picks (wide cards). ---------- */
+html.th-opal{--o-line:color-mix(in srgb,var(--text) 9%,transparent);--o-line2:color-mix(in srgb,var(--text) 15%,transparent);--o-hover:color-mix(in srgb,var(--text) 5%,transparent);--op-card:rgba(255,255,255,.6);--op-card2:rgba(255,255,255,.84);--op-sh:0 16px 36px -20px rgba(72,60,128,.42);--op-sh2:0 8px 18px -10px rgba(72,60,128,.34)}
+html.th-opal body{background:var(--bg)}
+html.th-opal .glass{background:var(--op-card);border-color:rgba(255,255,255,.8);box-shadow:var(--op-sh),inset 0 1px 0 rgba(255,255,255,.95)}
+html.th-opal h1,html.th-opal h2,html.th-opal h3,html.th-opal .page-title{font-weight:500;letter-spacing:-.012em}
+html.th-opal b,html.th-opal strong{font-weight:600}
+html.th-opal .btn{font-weight:600}
+html.th-opal .btn.ghost{background:var(--op-card2);border-color:var(--o-line2);color:var(--text)}
+html.th-opal .btn.ghost:hover{background:#fff}
+html.th-opal .playbtn{box-shadow:0 10px 22px -10px color-mix(in srgb,var(--btn) 70%,transparent)}
+/* the rail: white rounded squares, the open one tinted */
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
+  html.th-opal .nav{background:none;border-right:0}
+  html.th-opal .nav button{background:var(--op-card2);border:1px solid rgba(255,255,255,.95);border-radius:calc(17px*var(--rk));box-shadow:var(--op-sh2);color:color-mix(in srgb,var(--text) 82%,transparent)}
+  html.th-opal .nav button:hover{background:#fff;color:var(--text)}
+  html.th-opal .nav button.on{background:color-mix(in srgb,var(--accent) 17%,#fff);border-color:color-mix(in srgb,var(--accent) 26%,#fff);color:var(--btn);box-shadow:var(--op-sh2),inset 0 1px 0 #fff}
+}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-opal .nav{background:rgba(255,255,255,.86);border-top:1px solid var(--o-line)}html.th-opal .nav button.on{color:var(--btn)}}
+/* the top buttons: quiet white pills */
+html.th-opal .topbar{margin-bottom:6px}
+html.th-opal .topbar .me .links .donate,html.th-opal .topbar .tlink,html.th-opal .topbar .logout{height:38px;padding:0 16px;font-size:14.5px;font-weight:500;background:var(--op-card);border:1px solid rgba(255,255,255,.9);box-shadow:var(--op-sh2)}
+html.th-opal .topbar .me .links .donate{background:var(--btn);color:var(--on-btn);border-color:transparent;font-weight:600}
+html.th-opal .topbar .avatar{width:44px;height:44px;border:2px solid #fff;box-shadow:var(--op-sh2)}
+html.th-opal .topbar .tmic{background:var(--op-card2);border:1px solid rgba(255,255,255,.9)}
+/* the greeting: on the background itself, one calm line */
+html.th-opal .hb[data-hb="greet"] .greet{min-height:0;margin:0;padding:0 4px 4px;background:none;border:0;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.th-opal #dateLine{font-size:14.5px;letter-spacing:.01em;color:var(--muted)}
+html.th-opal #greetH{margin-top:4px;font-size:clamp(30px,3.25vw,46px);line-height:1.12;font-weight:500;letter-spacing:-.015em}
+html.th-opal #greetWord,html.th-opal #greetSep{color:var(--text);-webkit-text-fill-color:var(--text);background:none}
+html.th-opal #greetName{display:inline;color:var(--text);-webkit-text-fill-color:var(--text)}
+html.th-opal .gh-sub{margin-top:7px;font-size:18px;font-weight:400;color:color-mix(in srgb,var(--text) 72%,transparent)}
+html.th-opal .gh-btns,html.th-opal .gh-np{display:none}
+/* the queue strip */
+html.th-opal #qPanel{padding:13px 16px;border-radius:calc(22px*var(--rk))}
+html.th-opal #qPanel .q-head h2{font-size:22px;font-weight:500}
+html.th-opal .q-ico{display:none}
+html.th-opal #qPanel .q-head>div:not(.q-actions){padding-left:8px}
+html.th-opal .q-drop{height:58px;border-color:color-mix(in srgb,var(--text) 26%,transparent);background:rgba(255,255,255,.3)}
+html.th-opal .q-drop:hover{background:rgba(255,255,255,.7);border-color:color-mix(in srgb,var(--text) 42%,transparent)}
+html.th-opal .q-drop b{font-weight:500;font-size:16px}
+html.th-opal #qPanel .q-actions .btn{background:var(--op-card2);border-color:var(--o-line2);font-weight:500}
+html.th-opal #qPanel .q-actions .btn.primary{background:var(--op-card2);color:var(--text)}
+html.th-opal #qPanel .q-actions .btn:hover{background:#fff}
+/* rows */
+html.th-opal #gRows{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;min-width:0}html.th-opal #gRows .g-row{min-width:0}
+html.th-opal .g-row-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+html.th-opal .g-row-h h2{font-size:clamp(23px,2.05vw,29px);font-weight:500}
+html.th-opal .op-new{display:inline-flex;align-items:center;gap:7px;font-size:17px;font-weight:500;color:var(--text);padding:6px 4px}
+html.th-opal .op-new:hover{color:var(--btn)}
+.op-pls{grid-auto-columns:clamp(146px,calc((100% - 120px)/6),224px);gap:24px}
+.op-pl{display:grid;gap:2px;min-width:0;cursor:pointer;color:var(--text);transition:transform .2s}
+.op-pl:hover{transform:translateY(-4px)}
+.op-pl .op-img{width:100%;aspect-ratio:1;border-radius:calc(15px*var(--rk));overflow:hidden;display:grid;place-items:center;margin-bottom:9px;box-shadow:var(--op-sh);color:#fff}
+.op-pl .op-img img,.op-pl .op-img video{width:100%;height:100%;object-fit:cover}
+.op-pl b{font-size:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.op-pl small{font-size:14.5px;color:var(--muted)}
+.op-two{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.5fr);gap:38px;align-items:start}
+.op-list{display:grid;gap:2px}
+.op-line{display:flex;align-items:center;gap:18px;padding:7px 12px 7px 8px;border-radius:calc(14px*var(--rk));cursor:pointer;color:var(--text)}
+.op-line:hover{background:rgba(255,255,255,.6)}
+.op-line .t-cov,.op-card .t-cov{position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:600}
+.op-line .t-cov{flex:none;width:64px;height:64px;border-radius:calc(10px*var(--rk));font-size:24px;box-shadow:var(--op-sh2)}
+.op-line .t-cov img,.op-card .t-cov img{width:100%;height:100%;object-fit:cover}
+.op-line .meta{display:grid;flex:1;min-width:0;gap:1px}
+.op-line b{font-size:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.op-line small{font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.op-line time{flex:none;font-size:16px;color:color-mix(in srgb,var(--text) 70%,transparent);font-variant-numeric:tabular-nums}
+.op-cards{grid-auto-columns:minmax(230px,calc((100% - 44px)/3));gap:22px}
+.op-card{display:grid;gap:2px;min-width:0;cursor:pointer;color:var(--text);transition:transform .2s}
+.op-card .t-cov{width:100%;aspect-ratio:16/9;border-radius:calc(15px*var(--rk));font-size:44px;margin-bottom:9px;box-shadow:var(--op-sh)}
+.op-card b{font-size:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.op-card small{font-size:14.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1050px){.op-two{grid-template-columns:1fr;gap:26px}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){.op-pls{grid-auto-columns:136px;gap:16px}.op-cards{grid-auto-columns:200px;gap:16px}html.th-opal #greetH{font-size:30px}html.th-opal .gh-sub{font-size:16px}.op-line .t-cov{width:54px;height:54px}.op-line b,.op-pl b,.op-card b{font-size:16.5px}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-opal .topbar .me .links .donate,html.th-opal .topbar .tlink,html.th-opal .topbar .logout{padding:0 11px;font-size:13.5px;height:36px}}
+/* a light theme: the places that were written for light words on a dark screen */
+html.th-light #big{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.84)),var(--panel)}
+html.th-light .m-card .seg button.on{background:var(--btn);color:var(--on-btn);box-shadow:none}html.th-light .m-card .seg .seg-th{background:var(--btn);box-shadow:none}
+html.th-light .ly.on{text-shadow:none}
+html.th-light .ly.on.wd .w,html.th-light #lyrHud p.cur.wd .w{background-image:linear-gradient(90deg,var(--lyr,var(--btn)) var(--p,0%),color-mix(in srgb,var(--text) 38%,transparent) var(--p,0%))}
+html.th-light #lyrHud p{color:color-mix(in srgb,var(--text) 50%,transparent);text-shadow:0 1px 16px rgba(255,255,255,.95)}
+html.th-light #lyrHud p.far{color:color-mix(in srgb,var(--text) 30%,transparent)}html.th-light #lyrHud p.far2{color:color-mix(in srgb,var(--text) 17%,transparent)}
+html.th-light #lyrHud p.cur{color:var(--lyr,var(--btn));text-shadow:0 1px 20px rgba(255,255,255,.98)}
+html.th-light #lyrHud p.cur.wd{color:color-mix(in srgb,var(--text) 46%,transparent)}
+html.th-light .ly.on{color:var(--lyr,var(--btn))}
+/* its small picture on the Themes page */
+.th-prev.opal{background:linear-gradient(128deg,#e9defa 0%,#fbe6f0 26%,#dbe9fb 52%,#ffffff 66%,#e8dcfa 100%)}
+.th-prev.opal i{background:rgba(255,255,255,.85);box-shadow:0 2px 5px -2px rgba(72,60,128,.4)}
+.th-prev.opal .a{left:4%;top:30%;width:8%;height:13%;border-radius:4px;background:#d9d0f6}.th-prev.opal .b{left:17%;top:10%;width:38%;height:8%;border-radius:3px;background:#2a2b52;box-shadow:none}
+.th-prev.opal .c{left:17%;top:26%;right:5%;height:13%;border-radius:6px}
+.th-prev.opal .d,.th-prev.opal .e,.th-prev.opal .f{top:47%;width:15%;height:25%;border-radius:5px}
+.th-prev.opal .d{left:17%;background:#f3b6d2}.th-prev.opal .e{left:36%;background:#b9d2f6}.th-prev.opal .f{left:55%;background:#cdbff2}
+.th-prev.opal .g{left:10%;right:5%;bottom:5%;height:12%;border-radius:6px}

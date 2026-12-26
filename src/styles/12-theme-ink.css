@@ -1,0 +1,128 @@
+/* ---------- I.N.K: brush and paper, in two versions — black ink on white paper by day, white ink on black paper at night (html.th-light is on for the white one).
+   Serif lettering, bare icons down the side, nothing boxed: the rows sit straight on the paper.
+   Home: your playlists across the top; under them Recently played down the left, a hairline, and on the right the queue with Wave picks below it. ---------- */
+html.th-ink{--ik-line:color-mix(in srgb,var(--text) 15%,transparent);--ik-line2:color-mix(in srgb,var(--text) 34%,transparent);--ik-hover:color-mix(in srgb,var(--text) 7%,transparent);--ik-card:rgba(255,255,255,.05);--ik-card2:rgba(255,255,255,.09);--ik-sh:0 12px 26px -16px rgba(0,0,0,.9);--ik-pill:color-mix(in srgb,var(--bg) 82%,transparent)}
+html.th-ink.th-light{--ik-card:rgba(255,255,255,.5);--ik-card2:rgba(255,255,255,.78);--ik-sh:0 12px 24px -16px rgba(30,26,20,.5);--ik-pill:rgba(255,255,255,.62)}
+html.th-ink body{background:var(--bg)}
+html.th-ink .glass{background:var(--ik-card);border-color:var(--ik-line);box-shadow:none}
+html.th-ink h1,html.th-ink h2,html.th-ink h3,html.th-ink .page-title{font-weight:600;letter-spacing:-.012em}
+html.th-ink b,html.th-ink strong{font-weight:600}
+html.th-ink .btn{font-weight:600}
+html.th-ink .btn.ghost{background:var(--ik-card2);border-color:var(--ik-line2);color:var(--text)}
+html.th-ink .btn.ghost:hover{background:var(--ik-hover)}
+html.th-ink .playbtn{box-shadow:none}
+/* the little ink person's own small canvas: only a picture, never in the way of a click */
+#inkPal{position:fixed;left:0;top:0;z-index:35;pointer-events:none;will-change:transform}
+/* the side: bare icons, the open page marked by a short brush mark */
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
+  html.th-ink .nav{background:none;border-right:0}
+  html.th-ink .nav button{background:none;border:0;box-shadow:none;border-radius:14px;color:color-mix(in srgb,var(--text) 58%,transparent)}
+  html.th-ink .nav button:hover{background:var(--ik-hover);color:var(--text)}
+  html.th-ink .nav button.on{background:none;border:0;box-shadow:none;color:var(--text)}
+  html.th-ink .nav button.on::before{content:"";position:absolute;left:-13px;top:50%;width:5px;height:26px;margin-top:-13px;border-radius:3px 6px 5px 2px;background:var(--text);transform:rotate(-5deg)}
+  html.th-ink .nav button svg{width:27px;height:27px}
+}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-ink .nav{background:color-mix(in srgb,var(--bg) 94%,transparent);border:1px solid var(--ik-line)}html.th-ink .nav button.on{color:var(--text)}}
+/* the top buttons: plain words, one outlined */
+html.th-ink .topbar{margin-bottom:4px}
+html.th-ink .topbar .me .links .donate,html.th-ink .topbar .tlink,html.th-ink .topbar .logout{height:36px;padding:0 13px;font-size:14.5px;font-weight:500;background:none;border:1px solid transparent;color:var(--text)}
+html.th-ink .topbar .tlink:hover,html.th-ink .topbar .logout:hover{background:none;border-color:var(--ik-line2)}
+html.th-ink .topbar .me .links .donate{background:var(--ik-pill);border-color:var(--ik-line2);color:var(--text);font-weight:600}
+html.th-ink .topbar .avatar{width:42px;height:42px;border:1.5px solid var(--text)}
+html.th-ink .topbar .tmic{background:var(--ik-pill);border:1px solid var(--ik-line2)}
+/* no greeting here: Home starts with your playlists, as on a page of a notebook */
+html.th-ink .hb[data-hb="greet"] .greet{display:none}
+/* rows: straight on the paper */
+html.th-ink #homeBoxes{gap:28px}
+html.th-ink #gRows{display:contents}
+html.th-ink #gRows .g-row{min-width:0;margin-top:0}
+html.th-ink .ik-top{order:1}html.th-ink .ik-recent{order:3}html.th-ink .ik-picks{order:4}
+html.th-ink .g-row-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 24px}
+html.th-ink .g-row-h h2{font-size:clamp(26px,2.5vw,37px);font-weight:700;letter-spacing:-.018em;line-height:1.1}
+.ik-pls{grid-auto-columns:clamp(150px,calc((100% - 156px)/7),214px);gap:26px;padding-bottom:10px}
+.ik-pl{display:grid;gap:1px;min-width:0;cursor:pointer;color:var(--text);text-align:center}
+.ik-pl .ik-img{width:100%;aspect-ratio:7/5;border-radius:calc(14px*var(--rk));overflow:hidden;display:grid;place-items:center;margin-bottom:10px;box-shadow:var(--ik-sh);color:#fff;border:1px solid var(--ik-line)}
+.ik-pl .ik-img img,.ik-pl .ik-img video{width:100%;height:100%;object-fit:cover}
+.ik-pl b{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ik-pl small{font-size:16.5px;color:color-mix(in srgb,var(--text) 72%,transparent)}
+.ik-list{display:grid;gap:4px}
+.ik-line{display:flex;align-items:center;gap:22px;padding:7px 10px 7px 0;border-radius:calc(12px*var(--rk));cursor:pointer;color:var(--text)}
+.ik-line:hover,.ik-pl:hover b,.ik-card:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.ik-line:hover{text-decoration:none;background:var(--ik-hover)}
+.ik-line .t-cov,.ik-card .t-cov{position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:700;border:1px solid var(--ik-line)}
+.ik-line .t-cov{flex:none;width:98px;height:63px;border-radius:calc(10px*var(--rk));font-size:24px;box-shadow:var(--ik-sh)}
+.ik-line .t-cov img,.ik-card .t-cov img{width:100%;height:100%;object-fit:cover}
+.ik-line .meta{display:grid;flex:1;min-width:0;gap:2px}
+.ik-line b{font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ik-line small{font-size:17px;color:color-mix(in srgb,var(--text) 72%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ik-cards{grid-auto-columns:clamp(160px,calc((100% - 102px)/4),236px);gap:34px;padding-bottom:10px}
+.ik-card{display:grid;gap:2px;min-width:0;cursor:pointer;color:var(--text);text-align:center}
+.ik-card .t-cov{width:100%;aspect-ratio:20/9;border-radius:calc(14px*var(--rk));font-size:38px;margin-bottom:10px;box-shadow:var(--ik-sh)}
+.ik-card b{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the queue: a heading, two pills, and a dashed box to drop into — nothing around it */
+html.th-ink #qPanel{padding:0;background:none;border:0;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.th-ink .q-ico{display:none}
+html.th-ink #qPanel .q-head>div:not(.q-actions){border-right:0;padding-right:0;min-width:0}
+html.th-ink #qPanel .q-head h2{font-size:clamp(26px,2.5vw,37px);font-weight:700;letter-spacing:-.018em;line-height:1.1}
+html.th-ink #qPanel .q-head .sub{font-size:15px;color:color-mix(in srgb,var(--text) 70%,transparent);max-width:none;white-space:normal;margin-top:4px}
+html.th-ink .q-drop{height:68px;border-radius:calc(13px*var(--rk));border:1.5px dashed color-mix(in srgb,var(--text) 72%,transparent);background:none}
+html.th-ink .q-drop:hover{background:var(--ik-hover);border-color:var(--text)}
+html.th-ink .q-drop b{font-weight:500;font-size:20px}
+html.th-ink .q-drop small{display:none}
+html.th-ink #qPanel .q-actions .btn{height:36px;padding:0 17px;border-radius:999px;background:var(--ik-pill);border:1px solid var(--ik-line2);color:var(--text);font-weight:500;font-size:16.5px}
+html.th-ink #qPanel .q-actions .btn.primary{background:var(--ik-pill);color:var(--text)}
+html.th-ink #qPanel .q-actions .btn:hover{background:var(--ik-hover);border-color:var(--text)}
+html.th-ink #qPanel .q-actions .q-more{border:1px solid var(--ik-line2);background:var(--ik-pill)}
+@media (min-width:1101px){
+  html.th-ink #qPanel .q-head{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t a" "s s" "d d";align-items:end;gap:6px 16px}
+  html.th-ink #qPanel .q-head>div:not(.q-actions){display:contents}
+  html.th-ink #qPanel .q-head h2{grid-area:t}
+  html.th-ink #qPanel .q-head .sub{grid-area:s;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.th-ink #qPanel .q-head .q-actions{grid-area:a;flex-wrap:wrap;justify-content:flex-end;row-gap:8px}
+  html.th-ink #qPanel .q-head .q-drop{grid-area:d;width:100%;min-width:0;margin-top:10px}
+  /* the page of the notebook: one column on the left, a hairline, two things on the right */
+  html.th-ink #homeBoxes{display:grid;grid-template-columns:minmax(260px,.6fr) minmax(0,1.62fr);gap:30px 0;align-items:start}
+  html.th-ink #homeBoxes>.hb{grid-column:1/-1}
+  html.th-ink .ik-top{grid-column:1/-1;grid-row:1;padding-top:18px}
+  html.th-ink .ik-recent{grid-column:1;grid-row:2/span 2;align-self:stretch;padding-right:40px;border-right:1px solid var(--ik-line2)}
+  html.th-ink #homeBoxes>.hb[data-hb="queue"]{grid-column:2;grid-row:2;padding-left:50px}
+  html.th-ink .ik-picks{grid-column:2;grid-row:3;padding-left:50px}
+  html.th-ink .topbar{margin-bottom:-38px;position:relative;z-index:2;pointer-events:none}html.th-ink .topbar .me{pointer-events:auto}   /* (the top buttons share a line with the first heading: the page starts with “Your playlists”) */
+}
+@media (max-width:1100px){html.th-ink #qPanel .q-head{flex-wrap:wrap;row-gap:12px}html.th-ink #qPanel .q-head .q-actions{flex-wrap:wrap}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){.ik-pls{grid-auto-columns:138px;gap:16px}.ik-cards{grid-auto-columns:172px;gap:18px}.ik-line .t-cov{width:78px;height:50px}.ik-line{gap:16px}.ik-line b,.ik-pl b,.ik-card b{font-size:17px}.ik-line small,.ik-pl small{font-size:15px}html.th-ink .g-row-h h2,html.th-ink #qPanel .q-head h2{font-size:25px}html.th-ink .q-drop b{font-size:17px}html.th-ink #qPanel .q-actions .btn{font-size:15px;padding:0 13px}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-ink .topbar .me .links .donate,html.th-ink .topbar .tlink,html.th-ink .topbar .logout{padding:0 10px;font-size:13.5px;height:34px}}
+/* the player bar: a dark bar on the white paper; an outlined one on the black */
+html.th-ink .pbar{border-radius:calc(18px*var(--rk));-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html.th-ink:not(.th-light) .pbar{background:color-mix(in srgb,var(--bg) 92%,transparent);border:1.5px solid color-mix(in srgb,var(--text) 62%,transparent)}
+/* The white version's bar is a dark island on the paper. EVERY colour the bar and its children use is set again in here — the page's light set must not leak in:
+   that was why the X at its corner and the small labels over its buttons were light on light (build 65). The --o-* ones are written out again because they are worked out from --bg and --text where they are declared. */
+html.th-ink.th-light .pbar{--bg:#161616;--text:#f5f4f1;--muted:rgba(245,244,241,.68);--accent:#f5f4f1;--accent2:#bdbdbd;--on-accent:#141414;--btn:#f5f4f1;--btn-a:1;--on-btn:#141414;--field:rgba(0,0,0,.38);--panel:rgba(40,40,40,.6);--panel2:rgba(54,54,54,.7);--panel-solid:#202020;--tipbg:#262626;
+  --o-line:color-mix(in srgb,var(--text) 14%,transparent);--o-line2:color-mix(in srgb,var(--text) 26%,transparent);--o-hover:color-mix(in srgb,var(--text) 9%,transparent);--o-tile:color-mix(in srgb,var(--bg) 93%,var(--text) 7%);--o-tile2:color-mix(in srgb,var(--bg) 88%,var(--text) 12%);--o-tile3:color-mix(in srgb,var(--bg) 82%,var(--text) 18%);--o-solid:color-mix(in srgb,var(--bg) 94%,var(--text) 6%);--o-sheen:linear-gradient(160deg,color-mix(in srgb,var(--text) 5%,transparent),color-mix(in srgb,var(--text) 1.2%,transparent));--gedge:var(--o-line);--line:var(--o-line);--hover:var(--o-hover);
+  background:#161616;border:1px solid #161616;color:#f5f4f1;box-shadow:0 18px 36px -22px rgba(20,16,10,.7)}
+/* the X at the bar's corner (it shows while a song is paused), and the small labels that come up over the bar's buttons: always clear of what is behind them, in both versions */
+html.th-ink .pb-close{background:var(--o-solid);color:var(--text);border:1.5px solid color-mix(in srgb,var(--text) 62%,transparent)}
+html.th-ink .pb-close:hover{background:var(--text);color:var(--bg)}
+html.th-ink.th-light .pb-close{box-shadow:0 0 0 2px #f3f2ef}
+html.th-ink .pbar [data-tip]::after{background:var(--tipbg);color:var(--text);border:1px solid color-mix(in srgb,var(--text) 30%,transparent)}
+html.th-ink .pbar .pb-art,html.th-ink .pbar .qicon{border-radius:calc(9px*var(--rk))}
+html.th-ink.th-light .pbar .plain{background:linear-gradient(155deg,#3b3b3b,#262626)!important;color:#f5f4f1!important}
+/* switches: a switch that is ON is filled with the ink colour — near white in the black version, where the usual white knob vanished into it. The knob of an ON switch takes the colour made to sit on the ink. */
+html.th-ink .tog.on::after,html.th-ink .st-tg.on .tog::after,html.th-ink .snd-tog input:checked+.sw::after,html.th-ink .mk-tg input:checked+.sw::after{background:var(--on-accent);box-shadow:none}
+html.th-ink.th-light .tog:not(.on),html.th-ink.th-light .snd-tog input:not(:checked)+.sw,html.th-ink.th-light .mk-tg input:not(:checked)+.sw{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 34%,transparent)}
+/* numbers and tags that sit on the accent colour: in I.N.K the accent is the ink itself (near black by day, near white at night), so their words take the colour made for it */
+html.th-ink .how i,html.th-ink #verBox .v-tag{background:var(--btn);color:var(--on-btn)}
+html.th-ink.th-light .iconbtn.del:hover,html.th-ink.th-light .iconbtn.del:hover svg{color:#b3161b}
+/* the white version is a light look: the same care as Opal where a place was written for light words on a dark screen (html.th-light covers the lyrics and the big player) */
+html.th-ink.th-light .btn.ghost:hover{background:#fff}
+/* its small picture on the Themes page: half paper, half night, a sweep of the brush on each */
+.th-prev.ink{background:linear-gradient(112deg,#f3f2ef 0 50%,#0c0c0c 50% 100%)}
+.th-prev.ink i{box-shadow:none}
+.th-prev.ink .a{left:-12%;top:-30%;width:58%;height:52%;border-radius:50%;background:none;border:6px solid transparent;border-bottom-color:#141414;transform:rotate(-16deg)}
+.th-prev.ink .b{right:-12%;bottom:-30%;left:auto;top:auto;width:58%;height:52%;border-radius:50%;background:none;border:6px solid transparent;border-top-color:#f4f4f2;transform:rotate(-16deg)}
+.th-prev.ink .c{left:10%;top:40%;width:13%;height:20%;border-radius:3px;background:#1b1b1b}
+.th-prev.ink .d{left:27%;top:40%;width:13%;height:20%;border-radius:3px;background:#4a4a4a}
+.th-prev.ink .e{left:58%;top:26%;width:13%;height:20%;border-radius:3px;background:#ededed}
+.th-prev.ink .f{left:75%;top:26%;width:13%;height:20%;border-radius:3px;background:#a9a9a9}
+.th-prev.ink .g{left:8%;right:8%;bottom:9%;height:11%;border-radius:5px;background:#161616;border:1px solid rgba(255,255,255,.55)}
+/*END-THEMES58-CSS*/

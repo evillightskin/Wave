@@ -1,0 +1,133 @@
+/* ============ Obsidian and Sakura: Glass's layout with the picture rows on Home.
+   Every colour comes from Settings → Appearance — picking a theme just sets those colours, and you can change any of them. ============ */
+html.th-rows{--o-line:color-mix(in srgb,var(--text) 12%,transparent);--o-line2:color-mix(in srgb,var(--text) 20%,transparent);--o-hover:color-mix(in srgb,var(--text) 8%,transparent);--o-tile:color-mix(in srgb,var(--bg) 93%,var(--text) 7%);--o-tile2:color-mix(in srgb,var(--bg) 88%,var(--text) 12%);--o-tile3:color-mix(in srgb,var(--bg) 82%,var(--text) 18%);--o-solid:color-mix(in srgb,var(--bg) 94%,var(--text) 6%);--o-sheen:linear-gradient(160deg,color-mix(in srgb,var(--text) 5%,transparent),color-mix(in srgb,var(--text) 1.2%,transparent));--gedge:var(--o-line);--line:var(--o-line);--hover:var(--o-hover)}
+html.th-rows body{background:var(--bg)}
+html.th-rows .glass{background:var(--o-sheen),var(--panel);border-color:var(--o-line);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text) 7%,transparent),0 24px 60px -34px rgba(0,0,0,.95)}
+html.th-rows .btn.primary{background:var(--btn);color:var(--on-btn);box-shadow:none;border-color:transparent}
+html.th-rows .btn.primary:hover{filter:brightness(1.08)}
+html.th-rows .btn.ghost{background:color-mix(in srgb,var(--text) 3%,transparent);border-color:var(--o-line2);color:var(--text)}
+html.th-rows .btn.ghost:hover{background:var(--o-hover)}
+html.th-rows .playbtn{background:var(--btn);color:var(--on-btn);box-shadow:none}
+html.th-rows input[type=range]{--fill:var(--accent);--track:color-mix(in srgb,var(--text) 16%,transparent)}
+/* the icon rail: rounded tiles, the open one lighter */
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
+  html.th-rows .nav{background:color-mix(in srgb,var(--bg) 96%,var(--text) 4%);border-right:1px solid var(--o-line);-webkit-backdrop-filter:none;backdrop-filter:none}
+  html.th-rows .nav button{background:var(--o-tile);border:1px solid var(--o-line);box-shadow:none;color:color-mix(in srgb,var(--text) 85%,transparent)}
+  html.th-rows .nav button:hover{background:var(--o-tile2);color:var(--text)}
+  html.th-rows .nav button.on{background:var(--o-tile3);color:var(--text);border-color:var(--o-line2);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text) 12%,transparent)}
+  html.th-rows .nav button::after{background:var(--o-solid);border-color:var(--o-line2);color:var(--text)}
+}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-rows .nav{background:color-mix(in srgb,var(--bg) 90%,transparent);border-top:1px solid var(--o-line)}html.th-rows .nav button.on{color:var(--accent)}}
+/* the top buttons: pills, the first one filled */
+html.th-rows .topbar{margin-bottom:22px}
+html.th-rows .topbar .me .links .donate,html.th-rows .topbar .tlink,html.th-rows .topbar .logout{height:44px;padding:0 20px;font-size:15px;font-weight:600;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--o-line2);color:var(--text)}
+html.th-rows .topbar .me .links .donate{background:var(--btn);color:var(--on-btn);border-color:transparent;font-weight:700}
+html.th-rows .topbar .tlink:hover,html.th-rows .topbar .logout:hover{background:var(--o-hover)}
+html.th-rows .topbar .avatar{width:48px;height:48px;border:1px solid color-mix(in srgb,var(--text) 40%,transparent)}
+/* Home: the welcome box, then the queue strip, then the rows */
+html.th-rows #homeBoxes{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:18px}
+html.th-rows #homeBoxes>.hb{width:auto!important;flex:none;order:9!important}
+html.th-rows .hb[data-hb="greet"]:not([hidden]){display:contents}
+html.th-rows .hb[data-hb="greet"] .greet{order:1;min-height:250px;margin:0;background:var(--o-sheen),var(--panel);border:1px solid var(--o-line);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text) 7%,transparent),0 30px 70px -40px rgba(0,0,0,.95);padding-right:clamp(26px,30%,320px);border-radius:calc(28px*var(--rk))}
+html.th-rows #homeBoxes>.hb[data-hb="queue"]{order:2!important}
+html.th-rows #gRows{order:3}
+html.th-rows #homeBoxes>.hb[data-hb="widgets"]{order:4!important}
+html.th-rows #greetH{font-size:clamp(40px,5vw,70px);line-height:1.02;letter-spacing:-.03em;font-weight:800}
+html.th-rows #greetWord,html.th-rows #greetSep{background:none;-webkit-text-fill-color:var(--muted);color:var(--muted)}
+html.th-rows #greetName{display:block;color:var(--text);-webkit-text-fill-color:var(--text);background:none}
+html.th-rows #dateLine{color:var(--muted)}
+html.th-rows .gh-sub{font-size:17px;color:var(--muted);font-weight:600}
+html.th-rows .gh-btns .btn{height:50px;padding:0 24px;font-size:16px;border-radius:999px}
+html.th-rows .gh-np{width:min(26%,260px);padding:12px;border-radius:22px;background:color-mix(in srgb,var(--bg) 86%,transparent);border:1px solid var(--o-line);box-shadow:0 24px 50px -24px rgba(0,0,0,.95)}
+html.th-rows .gh-np .qicon{border-radius:14px}
+html.th-rows .gh-np small{color:var(--muted);letter-spacing:.06em}
+html.th-rows .gh-np span{color:var(--muted)}
+html.th-rows .gh-stack>div{border-color:var(--o-line2)}
+/* the queue strip (opens to show the queue) */
+.q-ico,.q-drop,.q-more{display:none}
+html.th-rows #qPanel{padding:14px 16px;border-radius:calc(22px*var(--rk))}
+html.th-rows #qPanel .q-head{display:flex;align-items:center;gap:16px;flex-wrap:nowrap;margin:0}
+html.th-rows #qPanel .q-head>div:not(.q-actions){min-width:120px;padding-right:18px;border-right:1px solid var(--o-line)}
+html.th-rows #qPanel .q-head h2{font-size:17px}
+html.th-rows #qPanel .q-head .sub{margin:2px 0 0;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+html.th-rows .q-ico{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:15px;background:var(--o-tile);border:1px solid var(--o-line);color:var(--text)}
+html.th-rows .q-drop{display:flex;align-items:center;justify-content:center;gap:14px;flex:1;min-width:240px;height:64px;padding:0 16px;border-radius:14px;border:1.5px dashed var(--o-line2);background:transparent;color:var(--text);font:inherit;cursor:pointer}
+html.th-rows .q-drop:hover{background:color-mix(in srgb,var(--text) 4%,transparent);border-color:color-mix(in srgb,var(--text) 32%,transparent)}
+html.th-rows .q-drop span:last-child{display:grid;text-align:left}html.th-rows .q-drop b{font-size:15px;font-weight:700}html.th-rows .q-drop small{font-size:13px;color:var(--muted)}
+html.th-rows #qPanel .q-actions{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+html.th-rows #qPanel .q-actions .btn{height:44px;padding:0 18px;border-radius:999px;background:color-mix(in srgb,var(--text) 3%,transparent);border:1px solid var(--o-line2);color:var(--text)}
+html.th-rows #qPanel .q-actions .btn:hover{background:var(--o-hover)}
+html.th-rows .q-more{display:grid;width:44px;height:44px;color:var(--text);transition:transform .25s}
+html.th-rows #qPanel.q-open .q-more{transform:rotate(180deg)}
+html.th-rows #qPanel:not(.q-open) #qList,html.th-rows #qPanel:not(.q-open) .q-foot{display:none}
+html.th-rows #qPanel.q-open #qList{margin-top:14px}
+html.th-rows #qPanel:not(.q-open) #selBtn{display:none}
+@media (min-width:641px) and (max-width:1099px){html.th-rows #qPanel:not(.q-open) #addAllPl{display:none}}
+@media (min-width:641px) and (max-width:729px){html.th-rows #qPanel:not(.q-open) .q-ico{display:none}html.th-rows #qPanel:not(.q-open) .q-actions{gap:6px}html.th-rows #qPanel:not(.q-open) .q-actions .btn{padding:0 11px}}
+@media (max-width:1100px){html.th-rows .q-drop{display:none}}
+@media (min-width:1101px){html.th-rows #qPanel.q-empty #qList,html.th-rows #qPanel.q-empty .q-more{display:none}}   /* (an empty queue on a wide screen: the drop strip in its bar is the one place to drop — not a second box under it) */
+@media (max-width:640px){html.th-rows .q-ico{display:none}html.th-rows #qPanel .q-head{flex-wrap:wrap;row-gap:10px}html.th-rows #qPanel .q-head>div:not(.q-actions){border-right:0;padding-right:0;flex:1 1 100%;min-width:0}html.th-rows #qPanel .q-head .sub{max-width:none}html.th-rows #qPanel .q-actions{width:100%;flex-wrap:wrap}html.th-rows #qPanel .q-actions .btn{padding:0 14px;height:40px}html.th-rows #qPanel .q-head{position:relative}html.th-rows #qPanel .q-head>div:not(.q-actions){padding-right:46px}html.th-rows #qPanel .q-more{position:absolute;right:-6px;top:-6px;margin:0}}
+html.th-rows #page-home.page{max-width:1600px}
+/* songs and playlists without a picture: a plain tile in the theme's colours (no made-up pictures) */
+html.th-rows .plain{background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 26%,var(--bg)),color-mix(in srgb,var(--accent2) 14%,var(--bg)) 60%,color-mix(in srgb,var(--bg) 85%,#000))!important;color:color-mix(in srgb,var(--text) 88%,transparent)!important}
+/* black-and-white covers (Settings → Appearance; on in Obsidian) */
+html.gray-covers .qicon,html.gray-covers .s-pl .s-img,html.gray-covers .s-song .s-cov,html.gray-covers .gh-stack>div,html.gray-covers .picon,html.gray-covers .gpc{filter:grayscale(1) contrast(1.05)}
+/* the rows: your playlists, the songs you come back to, Wave picks — drag them sideways */
+html.th-rows .g-row-h h2{font-size:24px;font-weight:800;color:var(--text)}
+html.th-rows .g-row-h button{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:600;color:var(--text)}
+.s-note{font-size:13px;font-weight:700;color:var(--muted)}
+.s-empty{margin:0 4px;color:var(--muted);font-size:14px}
+.s-scroll{display:grid;grid-auto-flow:column;gap:18px;overflow-x:auto;padding:4px 4px 18px;scrollbar-width:none;cursor:grab}
+.s-scroll::-webkit-scrollbar,.g-scroll::-webkit-scrollbar{display:none}
+[data-drag]{-webkit-mask-image:none;mask-image:none}
+[data-drag].fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
+[data-drag].fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px);mask-image:linear-gradient(90deg,transparent,#000 48px)}
+[data-drag].fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 64px),transparent)}
+[data-drag].dragging{cursor:grabbing;scroll-behavior:auto}[data-drag].dragging *{pointer-events:none}
+.s-scroll.pls{grid-auto-columns:minmax(230px,262px)}
+.s-scroll.songs{grid-auto-columns:150px}
+.s-pl{position:relative;height:150px;border-radius:16px;overflow:hidden;border:1px solid var(--o-line2,rgba(255,255,255,.14));box-shadow:0 18px 40px -24px rgba(0,0,0,.9);transition:transform .2s;cursor:pointer;color:#fff;background:var(--o-tile,#0c0c0c)}
+.s-pl:hover{transform:translateY(-4px)}   /* (song tiles stay still under the pointer; playlists lift) */
+.s-pl .s-img{position:absolute;inset:0;background-size:cover;background-position:center;display:grid;place-items:center;color:#fff;border-radius:0}
+.s-pl .s-img img,.s-pl .s-img video{width:100%;height:100%;object-fit:cover}
+.s-pl .s-img svg{opacity:.7}
+.s-pl .s-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 13px;background:linear-gradient(transparent,rgba(0,0,0,.82));display:grid}
+.s-pl .s-cap b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-pl .s-cap small{font-size:13.5px;color:rgba(255,255,255,.78)}
+.s-pl.s-new .s-img{background:var(--o-tile,#0e0e0e);border:1px dashed var(--o-line2,rgba(255,255,255,.24));color:var(--text)}
+.s-song{display:grid;gap:2px;min-width:0;cursor:pointer;transition:transform .2s;color:var(--text)}
+.s-song .s-cov{width:150px;height:150px;border-radius:12px;overflow:hidden;display:grid;place-items:center;font-size:46px;font-weight:800;color:#fff;margin-bottom:8px;border:1px solid var(--o-line,rgba(255,255,255,.12))}
+.s-song .s-cov img{width:100%;height:100%;object-fit:cover}.s-song .s-cov .eqm{display:none}
+.s-song b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-song small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the player bar: the full width at the bottom */
+html.th-rows .pbar{width:calc(100% - 28px);bottom:14px;padding:10px 22px 10px 10px;border-radius:24px;background:var(--o-sheen),color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--o-line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html.th-rows .pb-who .qicon{width:58px;height:58px;border-radius:12px}
+html.th-rows .pb-ctl .playbtn{width:48px;height:48px}
+html.th-rows .pb-ctl .iconbtn,html.th-rows .pb-right .iconbtn{color:color-mix(in srgb,var(--text) 92%,transparent)}
+html.th-rows .iconbtn.on{color:var(--accent)}
+html.th-rows .pb-close{background:var(--o-solid);border-color:var(--o-line2)}
+html.th-rows .selbar{width:calc(100% - 28px);background:var(--o-sheen),color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--o-line)}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-rows .pbar{width:calc(100% - 24px);bottom:calc(var(--navh) + var(--sab) + 30px);padding:8px 12px 8px 8px}}
+/* Settings, pop-ups */
+html.th-rows #page-settings.on{background:var(--o-sheen),color-mix(in srgb,var(--bg) 86%,transparent)}
+html.th-rows #setNav .gs-item.on{background:var(--o-tile3);color:var(--text)}html.th-rows #setNav .gs-item.on svg{color:var(--accent)}
+html.th-rows .m-card{background:var(--o-solid);border-color:var(--o-line)}
+html.th-rows .tog input:checked+span,html.th-rows .seg button.on{background:var(--accent);color:var(--on-accent)}
+@media (max-width:600px){html.th-rows #greetH{font-size:clamp(34px,10.5vw,46px)}html.th-rows .hb[data-hb="greet"] .greet{min-height:0}.s-scroll.songs{grid-auto-columns:128px}.s-song .s-cov{width:128px;height:128px}.s-pl{height:136px}html.th-rows .topbar .me .links .donate,html.th-rows .topbar .tlink,html.th-rows .topbar .logout{height:38px;padding:0 14px;font-size:14px}}
+@media (max-width:420px){html.th-rows .topbar .me .links .donate,html.th-rows .topbar .tlink{padding:0 9px;font-size:13px}.links .donate,.links .tlink{padding:0 8px}}
+/* ============ Sakura: the rows layout over a painted night garden ============ */
+html.th-sak .glass{background:linear-gradient(160deg,color-mix(in srgb,var(--text) 6%,transparent),color-mix(in srgb,var(--text) 1.5%,transparent)),var(--panel)}
+html.th-sak .hb[data-hb="greet"] .greet{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-height:0;padding:clamp(8px,1.6vw,20px) clamp(18px,2.4vw,32px) 6px}
+html.th-sak .gh-np,html.th-sak .gh-stack{display:none}
+html.th-sak #greetH,html.th-sak .gh-sub,html.th-sak #dateLine{text-shadow:0 2px 18px rgba(0,0,0,.65)}
+html.th-sak #greetWord,html.th-sak #greetSep{-webkit-text-fill-color:color-mix(in srgb,var(--text) 72%,var(--accent) 28%);color:color-mix(in srgb,var(--text) 72%,var(--accent) 28%);opacity:.85}
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
+  html.th-sak .nav{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  html.th-sak .nav button{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+  html.th-sak .nav button.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 75%,transparent);background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+}
+html.th-sak .topbar .me .links .donate,html.th-sak .topbar .tlink,html.th-sak .topbar .logout{background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.th-sak .topbar .me .links .donate{background:var(--btn)}
+html.th-sak .s-pl,html.th-sak .s-song .s-cov{border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+html.th-sak .pbar{background:linear-gradient(160deg,color-mix(in srgb,var(--text) 5%,transparent),transparent),color-mix(in srgb,var(--bg) 72%,transparent)}
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){.pbar .pb-right{transform:translateY(var(--pb-lift,0px))}}

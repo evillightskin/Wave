@@ -1,0 +1,37 @@
+/* ===== Studio, remade (build 51): a timeline with clips ===== */
+.st2{display:grid;gap:12px;padding:16px 18px 20px;max-width:1280px;margin:0 auto;min-width:0}
+.st2.lock .st2-body{pointer-events:none;opacity:.6}
+.st2-top{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:calc(16px*var(--rk));min-width:0}
+.st2-name{flex:1;min-width:0;height:38px;background:none;border:1px solid transparent;border-radius:calc(10px*var(--rk));padding:0 10px;font:inherit;font-size:16px;font-weight:700;color:var(--text);outline:0;text-overflow:ellipsis}
+.st2-name:hover,.st2-name:focus{border-color:var(--line);background:var(--field)}
+.st2-body{display:grid;gap:10px;padding:14px;border-radius:calc(18px*var(--rk));min-width:0}
+.st2-trans{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;min-width:0}
+.st2-time{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;white-space:nowrap}.st2-time i{font-style:normal;font-weight:500;color:var(--muted);font-size:13.5px}
+.st2-pp{display:flex;align-items:center;gap:8px}
+.st2-play{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);border:0;cursor:pointer;flex:none}
+.st2-play:active{transform:scale(.96)}
+.st2-zoom{display:flex;align-items:center;gap:6px;justify-content:flex-end;min-width:0}
+.st2-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);font:inherit;font-size:13px;font-weight:650;cursor:pointer;white-space:nowrap}
+.st2-chip.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.st2-scroll{overflow-x:auto;overflow-y:hidden;border-radius:calc(14px*var(--rk));background:color-mix(in srgb,#000 24%,transparent);border:1px solid var(--line);scrollbar-width:thin;outline:0;-webkit-overflow-scrolling:touch;min-width:0}
+.st2-scroll:focus-visible{border-color:var(--accent)}
+.st2-space{position:relative;min-width:100%}
+.st2-cv{position:sticky;left:0;display:block;touch-action:pan-x;-webkit-user-select:none;user-select:none}
+.st2-panel{padding:12px 14px;border-radius:calc(14px*var(--rk));background:color-mix(in srgb,var(--text) 5%,transparent);border:1px solid var(--line);display:grid;gap:12px}
+.st2-panel[hidden]{display:none}
+.st2-ph{display:flex;align-items:center;gap:8px}.st2-ph b{flex:1;font-size:14.5px}
+.st2-sl{display:grid;gap:8px;font-size:13.5px}.st2-sl span{display:flex;justify-content:space-between;color:var(--muted)}.st2-sl b{color:var(--text);font-variant-numeric:tabular-nums}
+.st2-chips{display:flex;flex-wrap:wrap;gap:6px}.st2-chips button{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:13px;cursor:pointer}.st2-chips button.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.st2-note{margin:0;font-size:12.5px;color:var(--muted)}
+.st2-bar{display:flex;align-items:stretch;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;min-width:0}
+.st2-bar::-webkit-scrollbar{display:none}
+.st2-tool{flex:0 0 auto;min-width:78px;height:60px;display:grid;place-items:center;align-content:center;gap:5px;padding:0 10px;border-radius:calc(12px*var(--rk));border:1px solid transparent;background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);font:inherit;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
+.st2-tool:hover:not(:disabled){background:color-mix(in srgb,var(--text) 12%,transparent)}
+.st2-tool:disabled{opacity:.36;cursor:default}
+.st2-tool.on{border-color:var(--accent);color:var(--accent)}
+.st2-tool.rec{background:#ff4d5e;color:#fff}
+.st2-sep{flex:0 0 1px;background:var(--line);margin:8px 4px}
+.st2-hint{margin:0;text-align:center;font-size:13px;color:var(--muted);min-height:18px}
+.st2-mq{margin:4px 0 10px}.st2-mlist{max-height:46vh;overflow-y:auto}
+@media (max-width:700px){.st2{padding:4px 0 12px;gap:10px}.st2-tool{min-width:62px!important;padding:0 6px}.st2-save span{display:none}.st2-trans{grid-template-columns:1fr auto;grid-template-areas:"time zoom" "pp pp"}.st2-time{grid-area:time;font-size:15px}.st2-zoom{grid-area:zoom}.st2-pp{grid-area:pp;justify-content:center}.st2-chip span{display:none}.st2-chip{padding:0 10px}.st2-tool{min-width:68px;height:56px}.st2-body{padding:10px}.st2-name{font-size:15px}}
+
