@@ -332,6 +332,13 @@ html.siteon #big{display:none}
 @keyframes nFlash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 2px var(--sa)}}
 .ft-ownbox{position:relative}
 .n-dl span{white-space:nowrap}
+/* phones: the list of downloads is never wider than the screen; a phone turned on its side keeps the page clear of the notch */
+@media (max-width:420px){.n-menu{min-width:0;width:min(350px,calc(100vw - 24px));left:50%;margin-left:calc(min(350px,100vw - 24px)/-2)}}
+#install.site{padding-left:var(--sal,0px);padding-right:var(--sar,0px)}
+.n-nav{padding-top:max(14px,var(--sat,0px))}
+.cine-ui{grid-template-columns:minmax(0,1fr)}
+.cine-row{min-width:0}.cine-row button{flex:none}.cine-vol{min-width:0}
+@media (max-width:360px){.cine-tl{gap:6px;font-size:10.5px}}
 `;
 
 /* =========================== page =========================== */

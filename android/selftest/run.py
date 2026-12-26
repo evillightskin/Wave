@@ -24,7 +24,7 @@ def bars():
     for kind in ('statusBars', 'navigationBars', 'ime'):
         m = re.findall(r'type=' + kind + r'\s+frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]\s+visible=(\w+)', d)
         if m: out[kind] = [list(map(int, x[:4])) + [x[4]] for x in m][-1]
-    m = re.search(r'cur=(\d+)x(\d+)', d); out['screen'] = [int(m.group(1)), int(m.group(2))] if m else None
+    m = re.search(r'cur=(\d+)x(\d+)', adb('shell', 'dumpsys', 'display')) or re.search(r'cur=(\d+)x(\d+)', d); out['screen'] = [int(m.group(1)), int(m.group(2))] if m else None
     return out
 def webview_box():
     adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml'); x = adb('shell', 'cat', '/sdcard/ui.xml')
@@ -38,8 +38,13 @@ def socket_name():
 
 class Page:
     def __init__(s, port=9222):
+        s.port = port; s.connect()
+    def connect(s):
         import websocket
-        pg = None
+        port = s.port; pg = None
+        name = socket_name()
+        if not name: raise RuntimeError('no inspection door')
+        adb('forward', '--remove', f'tcp:{port}'); adb('forward', f'tcp:{port}', 'localabstract:' + name)
         for _ in range(60):
             try:
                 pages = json.load(urllib.request.urlopen(f'http://127.0.0.1:{port}/json', timeout=5))
@@ -49,11 +54,19 @@ class Page:
             time.sleep(1)
         if not pg: raise RuntimeError('no page to look at')
         s.url = pg[0].get('url'); s.ws = websocket.create_connection(pg[0]['webSocketDebuggerUrl'], timeout=2400, suppress_origin=True); s.i = 0
-    def js(s, expr, wait=True):
-        s.i += 1; s.ws.send(json.dumps({'id': s.i, 'method': 'Runtime.evaluate', 'params': {'expression': expr, 'awaitPromise': wait, 'returnByValue': True}}))
-        while True:
-            m = json.loads(s.ws.recv())
-            if m.get('id') == s.i: break
+    def js(s, expr, wait=True, again=True):
+        try:
+            s.i += 1; s.ws.send(json.dumps({'id': s.i, 'method': 'Runtime.evaluate', 'params': {'expression': expr, 'awaitPromise': wait, 'returnByValue': True}}))
+            while True:
+                m = json.loads(s.ws.recv())
+                if m.get('id') == s.i: break
+        except Exception as e:
+            # the page went away under us (Android restarted the app's window, or the page was reloaded): say what Android logged, look at the page again, once
+            R['notes'].append('lost the page: ' + str(e)[:80]); print('LOST THE PAGE:', e)
+            print('   Android said:', ' ¦ '.join(l[-170:] for l in adb('logcat', '-d', '-t', '400').splitlines() if re.search(r'AndroidRuntime|FATAL|chromium.*(crash|kill|Rendere)|ActivityManager.*(Kill|died|crash|ANR)|lowmemory|WaveSelf|Force stop', l, re.I))[:2400])
+            if not again: raise
+            time.sleep(4); adb('shell', 'am', 'start', '-n', f'{PKG}/.MainActivity'); time.sleep(8); s.connect(); time.sleep(2)
+            return s.js(expr, wait, again=False)
         res = m.get('result', {})
         if 'exceptionDetails' in res: return {'__error': json.dumps(res['exceptionDetails'])[:500]}
         return res.get('result', {}).get('value')
@@ -89,7 +102,6 @@ def main():
     adb('shell', 'am', 'start', '-n', f'{PKG}/.MainActivity'); time.sleep(14)
     name = socket_name(); R['steps']['door'] = bool(name)
     if not name: print('The page could not be looked at (no inspection door).'); shot('start'); return
-    adb('forward', 'tcp:9222', 'localabstract:' + name)
     page = Page(); R['url'] = page.url
     R['page'] = json.loads(page.js("JSON.stringify({w:innerWidth,h:innerHeight,dpr:devicePixelRatio,sw:screen.width,sh:screen.height,app:!!window.WaveAndroid,build:(window.WaveAPI||{}).build,ua:navigator.userAgent.slice(0,150)})") or '{}')
     shot('start'); b = bars(); wb = webview_box(); R['upright'] = {'bars': b, 'page': wb}
@@ -121,17 +133,22 @@ def main():
     # the other way of getting around (three buttons <-> gestures)
     try:
         other = 'com.android.internal.systemui.navbar.threebutton' if R['nav'] == '2' else 'com.android.internal.systemui.navbar.gestural'
-        adb('shell', 'cmd', 'overlay', 'enable-exclusive', '--category', other); time.sleep(5)
+        adb('shell', 'cmd', 'overlay', 'enable-exclusive', '--category', other); time.sleep(6)
+        adb('shell', 'am', 'start', '-n', f'{PKG}/.MainActivity'); time.sleep(6)
+        try: page.connect(); time.sleep(1)     # (Android rebuilds the app's window for this, so look at the page afresh)
+        except Exception as e: R['notes'].append('nav reconnect: ' + str(e)[:80])
         b2 = bars(); wb2 = webview_box(); shot('other-nav'); R['otherNav'] = {'bars': b2, 'page': wb2, 'mode': adb('shell', 'settings', 'get', 'secure', 'navigation_mode').strip()}
         R['steps']['clearOtherNav'] = clear(b2, wb2); print('other way of getting around:', R['otherNav'])
         r2 = fit(page, ['og'], ['account']); R['fitOtherNav'] = {k: r2.get(k) for k in ('vw', 'vh', 'insets', 'total', 'root', 'done')}; tell('other nav', r2)
     except Exception as e: R['notes'].append('nav: ' + str(e)[:160])
     # on its side
     try:
-        adb('shell', 'settings', 'put', 'system', 'user_rotation', '1'); time.sleep(5)
+        adb('shell', 'settings', 'put', 'system', 'user_rotation', '1'); adb('shell', 'wm', 'user-rotation', 'lock', '1'); time.sleep(6)
+        try: page.js('1')
+        except Exception: pass
         b3 = bars(); wb3 = webview_box(); shot('side'); R['side'] = {'bars': b3, 'page': wb3}; R['steps']['clearSide'] = clear(b3, wb3); print('on its side: bars', b3, '| page box', wb3)
         r3 = fit(page, ['og'], ['account', 'appearance']); R['fitSide'] = r3; tell('on its side', r3); shot('side-home')
-        adb('shell', 'settings', 'put', 'system', 'user_rotation', '0'); time.sleep(3)
+        adb('shell', 'settings', 'put', 'system', 'user_rotation', '0'); adb('shell', 'wm', 'user-rotation', 'lock', '0'); time.sleep(3)
     except Exception as e: R['notes'].append('side: ' + str(e)[:160])
     errs = page.js("JSON.stringify((window.__errs||[]).slice(0,8))")
     R['steps']['done'] = True

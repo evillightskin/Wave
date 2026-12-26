@@ -68,3 +68,26 @@ body{overflow:clip}
   .topbar .links{gap:5px}
   :root:root .topbar .links .donate,:root:root .topbar .links .tlink{padding:0 7px;font-size:12px}
 }
+
+/* Song rows on narrow phones: the name keeps room to be read (it was down to a letter or two on the narrowest) */
+@media (max-width:400px){
+  .song{gap:6px}
+  .song .qbtns .iconbtn{width:28px}
+  .song .grip{width:18px}
+}
+@media (max-width:350px){
+  /* the narrowest phones: the name has the first line to itself, the row's buttons sit under it */
+  .songs:not(.selecting) .song{flex-wrap:wrap;row-gap:0}
+  .songs:not(.selecting) .song .meta{flex:1 1 120px}
+  .songs:not(.selecting) .song .qbtns{margin-left:auto}
+}
+
+/* Choosing songs in the themes whose bars float over the page: room at the end of the page,
+   so the last songs can be brought out from under the selection bar */
+html.th-glass .main-col:has(>.selbar:not([hidden])) .page{padding-bottom:calc(var(--pbh,0px) + 110px)}
+@media (max-width:560px){html.th-glass .main-col:has(>.selbar:not([hidden])) .page{padding-bottom:calc(var(--pbh,0px) + 190px)}}
+
+/* Theme cards two to a row on a narrow phone: "In use" goes under the name instead of out of the card */
+@media (max-width:380px){
+  .th-card b{flex-wrap:wrap;gap:4px 8px}
+}

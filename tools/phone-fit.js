@@ -113,7 +113,7 @@
       if (h1 !== true) {
         var q = [[r.left + Math.min(8, r.width / 4), cy], [r.right - Math.min(8, r.width / 4), cy]], ok = false;
         for (var qi = 0; qi < q.length; qi++) if (hit(b, q[qi][0], q[qi][1]) === true) ok = true;
-        add(ok ? 'partly covered' : 'covered', b, { by: h1 ? path(h1) : 'nothing there' });
+        if (!(h1 && h1.closest && h1.closest('.n-menu, .fd-list, .menu.on, .pop.on'))) add(ok ? 'partly covered' : 'covered', b, { by: h1 ? path(h1) : 'nothing there' });   // (an open drop-down list lying over what is under it is how a list works)
       }
     }
     // cut off by the box it sits in
@@ -139,7 +139,11 @@
   while ((tn = tw.nextNode())) { if (tn.textContent.trim().length < 2) continue; var pe = tn.parentElement; if (!pe || pe.closest('script, style, [hidden], #bh, #inkPal, svg')) continue; texts.push(tn); }
   for (var ti2 = 0; ti2 < texts.length; ti2++) {
     var te = texts[ti2].parentElement; if (!shown(te)) continue;
-    var cst = css(te); if (cst.textOverflow === 'ellipsis') continue; var anc = te.closest('.song, .pl-card');
+    var cst = css(te);
+    if (cst.textOverflow === 'ellipsis') {   // shortened with "…" on purpose (a long song name): fine, unless almost nothing of it is left
+      if (te.clientWidth > 0 && te.clientWidth < 64 && te.scrollWidth - te.clientWidth > 8) add('name squeezed to almost nothing', te, { by: te.clientWidth });
+      continue;
+    } var anc = te.closest('.song, .pl-card');
     reveal(te);
     var rg = document.createRange(); rg.selectNodeContents(texts[ti2]); var rr = rg.getBoundingClientRect(); if (rr.width < 2 || rr.height < 2) continue;
     if (inH(te)) continue;
@@ -277,7 +281,7 @@
         for (var gi = 0; gi < groups.length; gi++) { if (want.indexOf(groups[gi]) < 0) continue; await go('settings'); A.openSetAt(groups[gi]); await sleep(450); await look('settings:' + groups[gi]); }
         await go('home');
       }
-      try { if (first) { A.pickTheme(first); if (tone0) A.setSetting('inkTone', tone0); } } catch (e) {}
+      try { A.pickTheme(first || 'og'); if (tone0) A.setSetting('inkTone', tone0); await sleep(600); await go('home'); } catch (e) {}
       // the page itself must have nothing to scroll, and no list may show a scrollbar
       var de = document.documentElement, b = document.body; window.scrollTo(0, 240); b.scrollTop = 240; de.scrollTop = 240;
       R.root = { moved: [window.scrollY, b.scrollTop, de.scrollTop], doc: [de.scrollHeight, de.clientHeight, innerHeight], overflow: [getComputedStyle(de).overflowY, getComputedStyle(b).overflowY] };
