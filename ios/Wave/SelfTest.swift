@@ -51,11 +51,15 @@ enum SelfTest {
       try { R.sw.regs = (await navigator.serviceWorker.getRegistrations()).length; } catch (e) { R.sw.err = String(e).slice(0, 120); }
       R.idb = !!window.indexedDB; R.share = typeof navigator.share; R.audioSession = navigator.audioSession ? String(navigator.audioSession.type) + '/' + String(navigator.audioSession.state) : 'none';
       R.sat = getComputedStyle(document.documentElement).getPropertyValue('--sat');
+      if (window.__waveFitThemes && R.steps.inApp) {   // does every screen fit this phone? (tools/phone-fit.js)
+        try { var src = await (await fetch(new URL('tools/phone-fit.js', location.href))).text(); (0, eval)(src); R.fit = await window.__waveFitRun({ themes: window.__waveFitThemes }); }
+        catch (e) { R.fitError = String(e && e.message || e).slice(0, 200); }
+      }
       R.done = true;
     } catch (e) { R.crash = String(e && e.stack || e).slice(0, 500); }
     send();
   })();
-  setTimeout(function(){ if (!R.done) { R.timeout = true; send(); } }, 110000);
+  setTimeout(function(){ if (!R.done) { R.timeout = true; send(); } }, window.__waveFitThemes ? 1500000 : 110000);
 })();
 """#
 }

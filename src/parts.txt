@@ -22,6 +22,7 @@ styles/20-studio.css
 styles/21-recap.css
 styles/22-later-additions.css
 styles/23-studio-timeline.css
+styles/24-phone-fit.css
 page/02-after-styles.html
 scripts/ios-gap.js
 page/03-body-start.html

@@ -1,0 +1,70 @@
+
+/* ============ Phones: everything fits the screen (build 67) ============
+   Small phones (320 wide), big ones, phones turned on their side, the notch and the home bar.
+   Kept in one place so the rules for phone screens are easy to find. */
+
+/* The page itself never moves: only the lists inside it scroll, and none of them shows a scrollbar.
+   (html takes the "hidden" itself, so the body is a plain box that only clips: nothing parked off-screen,
+   like the big player before it slides up, can give the page anything to scroll.) */
+html{overflow:hidden;overscroll-behavior:none}
+body{overflow:clip}
+
+/* A phone turned on its side: the whole app keeps clear of the notch on either side, once, here —
+   so no part inside has to remember to (the parts that already did now add nothing). */
+@media (max-width:899px){
+  #app{padding-left:var(--sal);padding-right:var(--sar)}
+  #app > :not(.nav){--sal:0px;--sar:0px}
+}
+@media (min-width:900px){
+  #app{padding-right:var(--sar)}
+  #app > *{--sar:0px}
+}
+
+/* Windows (pop-ups) on a phone: the card never climbs under the status bar / notch, also while the keyboard is up
+   (a later rule sized every card by the screen alone and forgot the notch) */
+@media (max-width:560px){
+  #modal .m-card{max-height:calc(100% - var(--sat) - var(--topx,0px) - 12px)}
+  #modal.kb .m-card{max-height:calc(100% - var(--sat) - 6px)}
+}
+@media (min-width:561px){
+  #modal{padding:max(16px,var(--sat)) max(16px,var(--sar)) max(16px,var(--sab)) max(16px,var(--sal))}
+  #modal .m-card{max-height:100%}
+}
+
+/* The picture links in "Edit song" and "New playlist": the phone rule for the links at the top of Home caught these too,
+   so their note could not wrap and pushed the window sideways */
+@media (max-width:640px){
+  .edit-top .links{order:0;flex:1 1 0;min-width:0}
+  .edit-top .links>*{flex:none;max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;text-align:left;justify-content:flex-start}
+}
+
+/* Choosing songs (Select): the bar is two tidy columns instead of four wrapped rows, so the songs stay in view */
+@media (max-width:560px){
+  :root:root .selbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px 8px;padding:10px 12px}
+  .selbar .sp{display:none}
+  .selbar #selCount{grid-column:1;grid-row:1;min-width:0;font-size:14px;line-height:1.2}
+  .selbar [data-sel="done"]{grid-column:2;grid-row:1;justify-self:end}
+  :root:root .selbar #selAll,:root:root .selbar [data-selneed]{width:100%;min-width:0;height:36px;padding:0 8px;justify-content:center;font-size:13px}
+  :root:root .selbar [data-sel="done"]{height:34px;min-width:0;padding:0 16px;font-size:13px}
+}
+
+/* The Terms window on a narrow phone: both buttons inside the card */
+@media (max-width:380px){
+  .tos-foot{padding:14px 16px 16px}
+  .tos-foot .row{flex-wrap:wrap}
+  .tos-foot .row .btn{flex:1 1 auto;min-width:0;padding:0 14px;font-size:15px}
+}
+
+/* Settings on a narrow phone: the "Home page parts" rows and the three-way choices stay inside their box */
+@media (max-width:380px){
+  .tabsort div{flex-wrap:wrap;gap:6px;padding:8px 8px 8px 12px}
+  .tabsort div span{flex:1 0 100%;margin:0 0 2px}
+  .tabsort button.txt{flex:1 1 auto;min-width:52px}
+  :root:root .seg button{min-width:0;padding-left:6px;padding-right:6px;font-size:13px;line-height:1.12;white-space:normal;text-align:center}
+}
+
+/* The four links at the top of Home on the narrowest phones: every word in full (they were a hair too wide and lost their last letters) */
+@media (max-width:340px){
+  .topbar .links{gap:5px}
+  :root:root .topbar .links .donate,:root:root .topbar .links .tlink{padding:0 7px;font-size:12px}
+}

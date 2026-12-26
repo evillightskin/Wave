@@ -32,6 +32,10 @@ final class WaveViewController: UIViewController, WKNavigationDelegate, WKUIDele
         uc.addUserScript(WKUserScript(source: "window.WaveIOSApp = true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         uc.add(self, name: "wave")
         if selfTest {
+            // -WaveFit og,cosmic…: also check that every screen fits this phone, in those themes (tools/phone-fit.js, served next to the page)
+            if let f = d.string(forKey: "WaveFit"), !f.isEmpty, let data = try? JSONSerialization.data(withJSONObject: f.split(separator: ",").map(String.init), options: []), let list = String(data: data, encoding: .utf8) {
+                uc.addUserScript(WKUserScript(source: "window.__waveFitThemes = \(list);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+            }
             uc.addUserScript(WKUserScript(source: SelfTest.script, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         }
 
@@ -44,12 +48,23 @@ final class WaveViewController: UIViewController, WKNavigationDelegate, WKUIDele
         web.scrollView.backgroundColor = .black
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.scrollView.bounces = false
+        web.scrollView.showsVerticalScrollIndicator = false     // the page itself never scrolls (only the lists inside it), so no scroll bar at the side
+        web.scrollView.showsHorizontalScrollIndicator = false
         web.allowsBackForwardNavigationGestures = false
         web.allowsLinkPreview = false
         view.addSubview(web)
 
         buildOffline()
         load()
+    }
+
+    // (only for the automatic check: -WaveSide YES turns the phone on its side first)
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if selfTest, UserDefaults.standard.bool(forKey: "WaveSide"), #available(iOS 16.0, *) {
+            view.window?.windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight)) { _ in }
+            setNeedsUpdateOfSupportedInterfaceOrientations()
+        }
     }
 
     private func load() {

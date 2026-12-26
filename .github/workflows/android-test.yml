@@ -1,0 +1,83 @@
+name: Android try-out (test branch)
+
+# Only on the test branch: builds a test copy of the Android app and tries it in Android emulators
+# (a current Android, an older one, and a small phone): is anything under the status bar or the bottom buttons,
+# does every screen fit, upright and on its side, with the keyboard up. Nothing is published from here.
+on:
+  push:
+    branches: [fit-test]
+
+permissions:
+  contents: write
+
+jobs:
+  emu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: a15, api: 35, profile: pixel_6, themes: "og,cosmic,opal,glass" }
+          - { name: a15-small, api: 35, profile: "Nexus One", themes: "og,phantom,white" }
+          - { name: a13, api: 33, profile: pixel_6, themes: "og" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Use the Android SDK that is already there
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Put Wave's files in the app
+        run: |
+          mkdir -p android/app/src/main/assets/web
+          for f in index.html cinema.js lang.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png; do
+            if [ -f "$f" ]; then cp "$f" android/app/src/main/assets/web/; fi
+          done
+          test -f android/app/src/main/assets/web/index.html
+      - name: Build the test copy of the app
+        run: |
+          gradle -p android assembleDebug --no-daemon --stacktrace
+          ls -la android/app/build/outputs/apk/debug/
+      - name: The Wave people have now, to compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p old && gh release download android -p Wave.apk -D old --repo "$GITHUB_REPOSITORY" || echo "(none to compare with)"
+          ls -la old || true
+      - name: Let the emulator run fast
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - run: pip install websocket-client
+      - name: Try it out in an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          ram-size: 3072M
+          disk-size: 4096M
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: OUT=selftest python3 android/selftest/run.py android/app/build/outputs/apk/debug/app-debug.apk "${{ matrix.themes }}" old/Wave.apk
+      - name: Keep the pictures
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd selftest
+          sudo apt-get install -y -qq imagemagick > /dev/null 2>&1 || true
+          for f in *.png; do convert "$f" -resize 540x -quality 60 "${f%.png}.jpg" 2>/dev/null && rm "$f"; done
+          git init -q && git checkout -q -b "android-selftest-${{ matrix.name }}" && git add -A
+          git -c user.name="Wave" -c user.email="wave@users.noreply.github.com" commit -q -m "self-test"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "android-selftest-${{ matrix.name }}"

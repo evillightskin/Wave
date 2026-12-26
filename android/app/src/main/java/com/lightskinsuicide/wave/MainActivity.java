@@ -16,7 +16,10 @@ import android.os.Looper;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.view.WindowManager;
+import android.widget.FrameLayout;
 import android.speech.RecognizerIntent;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
@@ -85,7 +88,26 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(1, 2, 10));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        setContentView(web);
+        web.setVerticalScrollBarEnabled(false);     // the page itself never scrolls (only the lists inside it): no scroll bar at the side
+        web.setHorizontalScrollBarEnabled(false);
+        // Android 15 and newer draw every app underneath the status bar and the buttons at the bottom (older ones keep apps
+        // clear of them by themselves, and still do). So from Android 15 on, Wave keeps clear of both here — and of the camera
+        // cut-out and the keyboard — and its page always has an area of its own: nothing of it ends up under a bar,
+        // whatever the phone's WebView does by itself.
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.rgb(1, 2, 10));
+        root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+        if (Build.VERSION.SDK_INT >= 35) {
+            root.setOnApplyWindowInsetsListener((v, insets) -> {
+                int types = WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime();
+                android.graphics.Insets in = insets.getInsets(types);
+                v.setPadding(in.left, in.top, in.right, in.bottom);
+                return new WindowInsets.Builder(insets).setInsets(types, android.graphics.Insets.NONE).build();   // (the page is told these edges are already taken care of)
+            });
+        }
+        // (test builds only — never the app people install: lets the automatic try-out in an emulator look at the page)
+        if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);

@@ -464,7 +464,7 @@ const SITE_FAQ = [
   ['Where does the music come from?', 'From you. Wave plays the files you already have. It doesn’t come with songs and it doesn’t download them from anywhere.'],
   ['Do I need an account or the internet?', 'No. Continue as a guest and everything in the player works. The internet is only needed to download Wave, to get updates and to look up lyrics.'],
   ['What can I use it on?', 'Windows, Linux, Chromebook, Android, and iPhone or iPad (added to the Home Screen from Safari, or sideloaded). There is no Mac version right now.'],
-  ['Why does the iPhone version have a few bugs?', IOS_NOTE + ' The sideloaded app runs as a real app, so it may not have the lock-screen bug.'],
+  ['Why does the iPhone version have a few bugs?', 'iPhone limits what a Home Screen app may do, so a few bugs can’t be avoided: after a call or another app’s sound, the lock-screen buttons can fall out of step (open Wave and press Play), the volume is your phone’s buttons only, and the sound effects aren’t available. The sideloaded app may not have the lock-screen bug.'],
   ['Windows or Android warns me when I install it. Is that normal?', 'Yes. Wave isn’t in a store and isn’t signed with a paid certificate, so the system asks first. Download it only from this page. The code is public on GitHub for anyone who wants to look.'],
   ['Can I move my music to another device?', 'Yes. In Wave, Settings → Backup &amp; sharing saves your library to one file that you open in Wave on the other device.']
 ];
