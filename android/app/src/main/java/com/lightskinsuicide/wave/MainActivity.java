@@ -198,7 +198,7 @@ public class MainActivity extends Activity {
     private void lookForNewer() {
         lookSoon = false;
         files.check((updated, build) -> main.post(() -> {
-            android.util.Log.i("WaveUpdate", "looked: reached the website " + files.reached() + ", newer downloaded " + updated + ", build " + build);
+            android.util.Log.i("WaveUpdate", "looked: reached the website " + files.reached() + ", newer downloaded " + updated + ", newest here " + build + ", the page has " + files.served());
             if (web == null) return;
             if (files.reached()) { lookedAt = SystemClock.elapsedRealtime(); missed = 0; }
             else if (!lookSoon) {   // opened with no internet yet (a phone just unlocked, Wi-Fi still joining): it used to give up until Wave was opened again
@@ -206,7 +206,8 @@ public class MainActivity extends Activity {
                 main.postDelayed(() -> { if (web != null && lookSoon) lookForNewer(); }, TRY_AGAIN_MS[Math.min(missed, TRY_AGAIN_MS.length - 1)]);
                 missed++;
             }
-            if (updated) gotNewer(build);
+            // newer than what the page was given: just downloaded — or downloaded a moment ago by a Wave screen that Android has since replaced
+            if (updated || build > files.served()) gotNewer(build);
         }));
     }
 
