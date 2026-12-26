@@ -2534,6 +2534,18 @@ body{overflow:clip}
   .songs:not(.selecting) .song .qbtns{margin-left:auto}
 }
 
+/* Song rows between 481 and 600 wide (a small Android phone on its side, two apps side by side on a tablet): with five
+   buttons in the row the name was down to a few letters at 481. The row tightens the way it already does on narrower
+   phones: slimmer buttons, a smaller picture, and up to 560 the length gives its place to the name. */
+@media (min-width:481px) and (max-width:600px){
+  .song{gap:8px}
+  .song .qbtns .iconbtn{width:32px}
+  .song .qicon{width:40px;height:40px}
+}
+@media (min-width:481px) and (max-width:560px){
+  .song .dur{display:none}
+}
+
 /* Choosing songs in the themes whose bars float over the page: room at the end of the page,
    so the last songs can be brought out from under the selection bar */
 html.th-glass .main-col:has(>.selbar:not([hidden])) .page{padding-bottom:calc(var(--pbh,0px) + 110px)}

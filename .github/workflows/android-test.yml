@@ -18,9 +18,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: a15, api: 35, profile: pixel_6, themes: "og", gpu: swangle_indirect }
+          - { name: a15, api: 35, profile: pixel_6, themes: "og,cosmic,opal,glass", gpu: swangle_indirect }
           - { name: a15-small, api: 35, profile: pixel_6, themes: "og,phantom,white", small: "1", gpu: swangle_indirect }
-          - { name: a15-ram, api: 35, profile: pixel_6, themes: "og", gpu: swiftshader_indirect, ram: 4096M }
+          - { name: a13, api: 33, profile: pixel_6, themes: "og" }
+          - { name: a15-360, api: 35, profile: "Nexus 5", themes: "og,glass" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
