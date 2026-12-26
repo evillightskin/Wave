@@ -1,0 +1,895 @@
+{
+ "steps": {
+  "door": true,
+  "clearUpright": true,
+  "typingBoxInView": true,
+  "clearOtherNav": true,
+  "clearSide": true,
+  "done": true
+ },
+ "notes": [],
+ "android": "15",
+ "api": "35",
+ "webview": "124.0.6367.219",
+ "nav": "2",
+ "older": {
+  "bars": {
+   "statusBars": [
+    0,
+    0,
+    720,
+    54,
+    "true"
+   ],
+   "navigationBars": [
+    0,
+    1226,
+    720,
+    1280,
+    "true"
+   ],
+   "ime": [
+    0,
+    0,
+    0,
+    0,
+    "false"
+   ],
+   "screen": [
+    720,
+    1280
+   ]
+  },
+  "page": [
+   0,
+   0,
+   720,
+   1280
+  ]
+ },
+ "url": "https://evillightskin.github.io/Wave/",
+ "page": {
+  "w": 320,
+  "h": 521,
+  "dpr": 2.25,
+  "sw": 320,
+  "sh": 569,
+  "app": true,
+  "build": 67,
+  "ua": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.21"
+ },
+ "upright": {
+  "bars": {
+   "statusBars": [
+    0,
+    0,
+    720,
+    54,
+    "true"
+   ],
+   "navigationBars": [
+    0,
+    1226,
+    720,
+    1280,
+    "true"
+   ],
+   "ime": [
+    0,
+    0,
+    0,
+    0,
+    "false"
+   ],
+   "screen": [
+    720,
+    1280
+   ]
+  },
+  "page": [
+   0,
+   54,
+   720,
+   1226
+  ]
+ },
+ "fit": {
+  "vw": 320,
+  "vh": 521,
+  "ua": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Ve",
+  "themes": {
+   "og": {
+    "home": {
+     "n": 39,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "home:tools": {
+     "n": 5,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "home:edit-song": {
+     "n": 9,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "home:select": {
+     "n": 29,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "playlists": {
+     "n": 31,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "playlists:new": {
+     "n": 5,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "playlist": {
+     "n": 49,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "playlist:more": {
+     "n": 14,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "big": {
+     "n": 19,
+     "in": "section#big.open",
+     "p": [],
+     "more": 0
+    },
+    "big:lyrics": {
+     "n": 19,
+     "in": "section#big.open",
+     "p": [],
+     "more": 0
+    },
+    "big:sleep": {
+     "n": 12,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "cinema": {
+     "n": 11,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "community": {
+     "n": 8,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings": {
+     "n": 35,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:account": {
+     "n": 19,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:lock": {
+     "n": 12,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:usage": {
+     "n": 15,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:playback": {
+     "n": 35,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:library": {
+     "n": 14,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:pbar": {
+     "n": 15,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:notes": {
+     "n": 12,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:rest": {
+     "n": 13,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:keys": {
+     "n": 61,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:themes": {
+     "n": 25,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:appearance": {
+     "n": 89,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:fall": {
+     "n": 18,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:background": {
+     "n": 18,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:blackhole": {
+     "n": 22,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:startup": {
+     "n": 16,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:notify": {
+     "n": 19,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:assistant": {
+     "n": 12,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:lyrics": {
+     "n": 17,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:about": {
+     "n": 18,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:performance": {
+     "n": 27,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:backup": {
+     "n": 19,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:reset": {
+     "n": 13,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    }
+   },
+   "phantom": {
+    "home": {
+     "n": 30,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "home:tools": {
+     "n": 5,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "playlists": {
+     "n": 31,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "playlists:new": {
+     "n": 5,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "playlist": {
+     "n": 49,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "playlist:more": {
+     "n": 14,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "big": {
+     "n": 19,
+     "in": "section#big.open",
+     "p": [],
+     "more": 0
+    },
+    "big:lyrics": {
+     "n": 19,
+     "in": "section#big.open",
+     "p": [],
+     "more": 0
+    },
+    "big:sleep": {
+     "n": 12,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "cinema": {
+     "n": 11,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "community": {
+     "n": 8,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings": {
+     "n": 35,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:account": {
+     "n": 20,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:playback": {
+     "n": 36,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:themes": {
+     "n": 26,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:appearance": {
+     "n": 92,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:about": {
+     "n": 19,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:backup": {
+     "n": 20,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    }
+   },
+   "white": {
+    "home": {
+     "n": 29,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "home:tools": {
+     "n": 5,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "playlists": {
+     "n": 31,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "playlists:new": {
+     "n": 5,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "playlist": {
+     "n": 49,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "playlist:more": {
+     "n": 14,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "big": {
+     "n": 19,
+     "in": "section#big.open",
+     "p": [],
+     "more": 0
+    },
+    "big:lyrics": {
+     "n": 19,
+     "in": "section#big.open",
+     "p": [],
+     "more": 0
+    },
+    "big:sleep": {
+     "n": 12,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "cinema": {
+     "n": 11,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "community": {
+     "n": 8,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings": {
+     "n": 35,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:account": {
+     "n": 20,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:playback": {
+     "n": 36,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:themes": {
+     "n": 26,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:appearance": {
+     "n": 91,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:about": {
+     "n": 19,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:backup": {
+     "n": 20,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    }
+   }
+  },
+  "notes": [],
+  "t0": 1798260875925,
+  "start": {
+   "sign-in": {
+    "n": 9,
+    "in": "section#auth.screen.launch.on",
+    "p": [],
+    "more": 0
+   },
+   "terms": {
+    "n": 3,
+    "in": "section#tos.screen.on",
+    "p": [],
+    "more": 0
+   },
+   "welcome": {
+    "n": 2,
+    "in": "div#modal.on",
+    "p": [],
+    "more": 0
+   }
+  },
+  "insets": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "root": {
+   "moved": [
+    0,
+    0,
+    0
+   ],
+   "atOnce": [
+    0,
+    0,
+    0
+   ],
+   "appTopAtOnce": 0,
+   "appTop": 0,
+   "doc": [
+    521,
+    521,
+    521
+   ],
+   "overflow": [
+    "hidden",
+    "clip"
+   ]
+  },
+  "layout": {
+   "phone": true,
+   "hoverNone": true,
+   "navAlongBottom": true
+  },
+  "bars": {
+   "webkit": "none",
+   "taken": 0
+  },
+  "done": true,
+  "ms": 154327,
+  "total": 0
+ },
+ "keyboard": {
+  "typing": true,
+  "inner": 262,
+  "vv": 262,
+  "box": [
+   73,
+   89
+  ],
+  "scrollY": 0,
+  "bodyTop": 0,
+  "bars": {
+   "statusBars": [
+    0,
+    0,
+    720,
+    54,
+    "true"
+   ],
+   "navigationBars": [
+    0,
+    1226,
+    720,
+    1280,
+    "true"
+   ],
+   "screen": [
+    720,
+    1280
+   ]
+  },
+  "page": [
+   0,
+   54,
+   720,
+   1226
+  ]
+ },
+ "otherNav": {
+  "bars": {
+   "statusBars": [
+    0,
+    0,
+    720,
+    54,
+    "true"
+   ],
+   "navigationBars": [
+    0,
+    1172,
+    720,
+    1280,
+    "true"
+   ],
+   "ime": [
+    0,
+    0,
+    0,
+    0,
+    "false"
+   ],
+   "screen": [
+    720,
+    1280
+   ]
+  },
+  "page": [
+   0,
+   54,
+   720,
+   1172
+  ],
+  "mode": "0"
+ },
+ "fitOtherNav": {
+  "vw": 320,
+  "vh": 497,
+  "insets": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "total": 0,
+  "root": {
+   "moved": [
+    0,
+    0,
+    0
+   ],
+   "atOnce": [
+    0,
+    0,
+    0
+   ],
+   "appTopAtOnce": 0,
+   "appTop": 0,
+   "doc": [
+    497,
+    497,
+    497
+   ],
+   "overflow": [
+    "hidden",
+    "clip"
+   ]
+  },
+  "done": true
+ },
+ "side": {
+  "bars": {
+   "statusBars": [
+    0,
+    0,
+    1280,
+    54,
+    "true"
+   ],
+   "navigationBars": [
+    1172,
+    0,
+    1280,
+    720,
+    "true"
+   ],
+   "ime": [
+    0,
+    0,
+    0,
+    0,
+    "false"
+   ],
+   "screen": [
+    1280,
+    720
+   ]
+  },
+  "page": [
+   0,
+   54,
+   1172,
+   720
+  ]
+ },
+ "fitSide": {
+  "vw": 521,
+  "vh": 296,
+  "ua": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Ve",
+  "themes": {
+   "og": {
+    "home": {
+     "n": 42,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "home:tools": {
+     "n": 5,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "home:edit-song": {
+     "n": 9,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "home:select": {
+     "n": 25,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "playlists": {
+     "n": 33,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "playlists:new": {
+     "n": 5,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "playlist": {
+     "n": 54,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "playlist:more": {
+     "n": 14,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "big": {
+     "n": 19,
+     "in": "section#big.open",
+     "p": [],
+     "more": 0
+    },
+    "big:lyrics": {
+     "n": 19,
+     "in": "section#big.open",
+     "p": [],
+     "more": 0
+    },
+    "big:sleep": {
+     "n": 12,
+     "in": "div#modal.on",
+     "p": [],
+     "more": 0
+    },
+    "cinema": {
+     "n": 13,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "community": {
+     "n": 8,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings": {
+     "n": 37,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:account": {
+     "n": 21,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    },
+    "settings:appearance": {
+     "n": 91,
+     "in": "section#app.screen.on",
+     "p": [],
+     "more": 0
+    }
+   }
+  },
+  "notes": [],
+  "t0": 1798261157551,
+  "insets": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "root": {
+   "moved": [
+    0,
+    0,
+    0
+   ],
+   "atOnce": [
+    0,
+    0,
+    0
+   ],
+   "appTopAtOnce": 0,
+   "appTop": 0,
+   "doc": [
+    296,
+    296,
+    296
+   ],
+   "overflow": [
+    "hidden",
+    "clip"
+   ]
+  },
+  "layout": {
+   "phone": true,
+   "hoverNone": true,
+   "navAlongBottom": true
+  },
+  "bars": {
+   "webkit": "none",
+   "taken": 0
+  },
+  "done": true,
+  "ms": 36241,
+  "total": 0
+ }
+}
