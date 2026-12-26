@@ -1,6 +1,7 @@
 name: Build Wave for Android
 
-# Runs by itself when anything in the android folder changes, or by hand: Actions tab -> "Build Wave for Android" -> Run workflow.
+# Runs by itself when anything in the android folder changes and with every new build of Wave (index.html), so the app you
+# download always has the newest Wave inside it. Or by hand: Actions tab -> "Build Wave for Android" -> Run workflow.
 # It makes Wave.apk and puts it on the repository's Releases page (release "android"), where the website's
 # "Download for Android" button finds it. Publishing needs two repository secrets (see android/README.md):
 #   ANDROID_KEYSTORE           — the signing key, as text (base64)
@@ -13,6 +14,9 @@ on:
     paths:
       - "android/**"
       - ".github/workflows/android.yml"
+      - "index.html"
+      - "cinema.js"
+      - "lang.js"
 
 permissions:
   contents: write

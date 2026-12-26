@@ -13,6 +13,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.View;
@@ -170,8 +171,35 @@ public class MainActivity extends Activity {
 
         if (state != null) web.restoreState(state);
         if (web.getUrl() == null) web.loadUrl(WebFiles.SITE);
-        // a newer Wave is looked for quietly; it's used the next time Wave opens
-        main.postDelayed(() -> files.check((updated, build) -> { if (updated) command("updated", String.valueOf(build)); }), 8000);
+        // a newer Wave is looked for quietly, soon after Wave opens (and again when Wave comes back after a while: onStart)
+        main.postDelayed(this::lookForNewer, 1500);
+    }
+
+    // ---- a newer Wave ----
+    private long lookedAt = 0;
+    private static final long LOOK_AGAIN_MS = 3 * 60 * 60 * 1000L;   // coming back to a Wave that was never closed: at most every 3 hours
+
+    private void lookForNewer() {
+        lookedAt = SystemClock.elapsedRealtime();
+        files.check((updated, build) -> { if (updated) main.post(() -> gotNewer(build)); });
+    }
+
+    /** A newer Wave was downloaded. The page decides when it is used (at once if nothing is going on, never over playing music);
+     *  if the page isn't up yet there is nothing to interrupt, so it is simply loaded again. */
+    private void gotNewer(int build) {
+        if (web == null) return;
+        web.evaluateJavascript("window.__waveNative ? (window.__waveNative('updated', '" + build + "'), true) : false", v -> {
+            if (!"true".equals(v)) useNewer();
+        });
+    }
+    private void useNewer() {
+        files.refresh();
+        if (web != null) web.reload();
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        if (lookedAt != 0 && SystemClock.elapsedRealtime() - lookedAt > LOOK_AGAIN_MS) lookForNewer();
     }
 
     /** Is Wave's page there to take a command? (the home-screen widget asks) */
@@ -250,6 +278,7 @@ public class MainActivity extends Activity {
             return true;
         }
         @JavascriptInterface public void state(String json) { PlaybackService.update(MainActivity.this, json); }
+        @JavascriptInterface public void apply() { main.post(MainActivity.this::useNewer); }   // the newer Wave that was already downloaded: use it now
         @JavascriptInterface public void update() {   // Settings → About → Update now
             files.check((updated, build) -> main.post(() -> {
                 files.refresh();

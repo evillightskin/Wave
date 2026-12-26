@@ -37,6 +37,7 @@ final class WebFiles {
     private static final String[] FILES = { "index.html", "cinema.js", "lang.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png" };
     private static final Pattern BUILD = Pattern.compile("const APP_VERSION = \\d+, BUILD = (\\d+);");
     private static final Pattern SAFE = Pattern.compile("^[A-Za-z0-9][\\w.-]{0,80}$");
+    private static final Pattern MARK = Pattern.compile("wave-mp4-v(\\d{1,6})\\b");
 
     private final Context ctx;
     private final File store;
@@ -124,6 +125,11 @@ final class WebFiles {
         new Thread(() -> {
             boolean ok = false; int have = build(), got = have;
             try {
+                // a quick look first: the website's small sw.js names its build ("wave-mp4-v68"). Nothing newer there: done, with a
+                // kilobyte used instead of the whole page. (If that file can't be read or understood, the page itself is checked as before.)
+                int there = 0;
+                try { byte[] sw = get(SITE + "sw.js?t=" + System.currentTimeMillis()); if (sw != null) { Matcher m = MARK.matcher(new String(sw, StandardCharsets.UTF_8)); if (m.find()) there = Integer.parseInt(m.group(1)); } } catch (Exception e) { there = 0; }
+                if (there > 0 && there <= have) { busy = false; if (cb != null) cb.done(false, have); return; }
                 byte[] html = get(SITE + "index.html?t=" + System.currentTimeMillis());
                 String text = html == null ? null : new String(html, StandardCharsets.UTF_8);
                 int b = buildOf(text);

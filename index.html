@@ -5188,7 +5188,7 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version ("Release 1.0") until the owner says otherwise. BUILD is never shown anywhere: it only tells Wave whether a newer upload is out. */
-const APP_VERSION = 1, BUILD = 67;
+const APP_VERSION = 1, BUILD = 68;
 const PC_VERSION = '1.0';   // what Wave calls the computer app. It stays 1.0 until it is deliberately changed here (the number the updater compares is separate and never shown)
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)
 /* ---------- Language: Wave's own words (buttons, tabs, menus, settings) in another language. The words are in lang.js,
@@ -13359,11 +13359,47 @@ if (DEMO) {
     if (d.wave === 'demo-visible') demoHidden = !d.v;
   });
 }
+/* The Android app has downloaded a newer Wave while this (older) one is on the screen. It used to wait for the next time
+   Wave was opened from nothing — so opening Wave after a week away showed last week's Wave, and a Wave that was never
+   closed stayed old. Now it is used (the page loads again, about a second) as soon as that costs nothing:
+     · nothing touched yet and no song loaded (Wave has only just opened): at once;
+     · otherwise when you leave Wave with nothing going on, or when you come back to it and no music is playing
+       (your song and your spot come back, as they do whenever Wave opens — so only with "Resume where you left off" on);
+     · and failing all that, the next time Wave opens, as before. Music that is playing is never interrupted. */
+const AndUp = (() => {
+  let touched = false, waiting = false, done = false;
+  for (const ev of ['pointerdown', 'keydown', 'touchstart']) addEventListener(ev, () => { touched = true; }, { capture: true, passive: true });
+  const has = () => { try { return !!Player.cur(); } catch (e) { return true; } };
+  const playing = () => { try { return !!Player.isPlaying(); } catch (e) { return true; } };
+  const busy = () => { try {   // something is open or half typed: not now
+    if (document.querySelector('#modal.on,#big.open,#car.on,#rest.on,#assist.on') || Studio.open) return true;
+    return $$('input,textarea').some(i => i.offsetWidth > 0 && !/^(checkbox|radio|range|file|button|submit|color)$/.test(i.type) && i.value);
+  } catch (e) { return true; } };
+  const untouched = () => !touched && !has();
+  const calm = () => !has() && !busy();                                                          // leaving Wave: nothing to lose
+  const back = () => !playing() && !busy() && (!has() || S.settings.resume !== false);          // coming back: the song and the spot return
+  function use(){
+    if (done || !window.WaveAndroid) return false; done = true;
+    try { if (typeof window.WaveAndroid.apply === 'function') window.WaveAndroid.apply(); else window.WaveAndroid.update(); return true; } catch (e) { done = false; return false; }
+  }
+  function later(){ if (!waiting) toast('A newer Wave is ready — it’s used the next time you open Wave', 5200, 'update'); waiting = true; }
+  function got(){
+    if (done) return;
+    if (!untouched()) return later();
+    toast('Updating Wave…', 2400, 'update'); setTimeout(() => { if (!untouched() || !use()) later(); }, 350);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!waiting || done) return;
+    if (document.hidden) { if (calm()) use(); }
+    else if (back()) { toast('Updating Wave…', 2400, 'update'); setTimeout(() => { if (back()) use(); }, 350); }
+  });
+  return { got, untouched, calm, back, get waiting(){ return waiting; } };
+})();
 /* The Android app talks to Wave through these two: its media buttons (notification, lock screen, headphones), "a newer Wave
    was downloaded", and the phone's Back button (closes what's open, then goes Home; on Home the app goes to the background). */
 window.__waveNative = (cmd, arg) => {
   try { if (ApkUp.native(cmd, arg)) return; } catch (e) {}
-  if (cmd === 'updated') { toast('A newer Wave is ready — it’s used the next time you open Wave', 5200, 'update'); return; }
+  if (cmd === 'updated') { AndUp.got(); return; }
   if (cmd === 'noisy') { if (Player.isPlaying()) Player.pause(); return; }   // (headphones unplugged)
   if (cmd === 'voice') { Assist.heard(String(arg || '')); return; }   // (Wave Assistant: the phone's speech prompt)
   if (cmd === 'voice-error') { Assist.missed(arg); return; }
@@ -13418,7 +13454,7 @@ const Seg = (() => {
   scan();
   return { scan, sync };
 })();
-window.WaveAPI = { Own, readable, plIconURL, plTouch, bulkDelete, removeManyFromPlaylist, renderPlaylistsPage, renderQueue, Mp3Fix, ApkUp, Preview, launchLook, launchBack, Snd, Opal, Phantom, Cosmic, Ink, InkPal, isInk, isLight, lightLook, inkFlip, inkWatch, resetThemeLook, oledOn, DeskIcon, isOpal, isPhantom, isCosmic, canCosmic, themesNow, guardTheme, SetFind, ProfPop, themeSwap, hasHole, Seg, Sched, Alarm, Clockwork, FullScreen, AutoTune, hmOf, pickTheme, Trash, PlBg, PlExport, loadLibrary, savePl, removeFromQueue, removeFromPlaylist, deletePlaylist, curAcc, plById, BH, DEMO, Lock, Preview, Quiet, PlPos, plMore, openPlOpts, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Blood, Ocean, Obs, Notes, Rest, Lyr, Lyrics, Fav, Smart, Cover, Dupes, MyThemes, Recap, Mod, OcViz, Car, Tools, FixNames, AutoImport, Ambient, Studio, parseName, queue, addFiles, mediaById, coverSweep, logout, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
+window.WaveAPI = { AndUp, Own, readable, plIconURL, plTouch, bulkDelete, removeManyFromPlaylist, renderPlaylistsPage, renderQueue, Mp3Fix, ApkUp, Preview, launchLook, launchBack, Snd, Opal, Phantom, Cosmic, Ink, InkPal, isInk, isLight, lightLook, inkFlip, inkWatch, resetThemeLook, oledOn, DeskIcon, isOpal, isPhantom, isCosmic, canCosmic, themesNow, guardTheme, SetFind, ProfPop, themeSwap, hasHole, Seg, Sched, Alarm, Clockwork, FullScreen, AutoTune, hmOf, pickTheme, Trash, PlBg, PlExport, loadLibrary, savePl, removeFromQueue, removeFromPlaylist, deletePlaylist, curAcc, plById, BH, DEMO, Lock, Preview, Quiet, PlPos, plMore, openPlOpts, get demoHidden(){ return demoHidden; }, Net, CM, Online, Fall, Wg, Sak, Blood, Ocean, Obs, Notes, Rest, Lyr, Lyrics, Fav, Smart, Cover, Dupes, MyThemes, Recap, Mod, OcViz, Car, Tools, FixNames, AutoImport, Ambient, Studio, parseName, queue, addFiles, mediaById, coverSweep, logout, Assist, Talk, openSetAt, applyNavIcons, setSetting, applySettings, get Stats(){ return Stats; }, openEditSong, Lang, LANGS, jumpBack, wavePicks, renderGHome, setPage, $, $$, esc, ic, toast, openModal, closeModal, confirmBox, S, DB, uid, store, isIOS, fmtTime, fmtBytes, plural, grad, Player, Bus, Log, version: APP_VERSION, release: RELEASE, build: BUILD, prepareFiles, AUDIO_EXT, VIDEO_EXT, tabName };
 })();
 </script>
 <script src="cinema.js" defer></script>

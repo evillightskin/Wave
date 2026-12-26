@@ -17,6 +17,7 @@ permissions:
 
 jobs:
   ipa:
+    # GitHub's Intel Macs: its Apple-chip Macs (macos-15) were too busy to pick this job up. If this name is ever retired, put macos-15 back.
     runs-on: macos-15-intel
     timeout-minutes: 60
     steps:

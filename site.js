@@ -243,6 +243,7 @@ html.siteon #big{display:none}
 .wg .vol{display:flex;align-items:center;gap:4px;flex:1;margin-left:6px}
 .wg .seek{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:rgba(238,242,255,.6);font-variant-numeric:tabular-nums}
 .wg .corner{position:absolute;top:8px;right:8px;display:flex;gap:2px}.wg .corner .wm-ib{width:26px;height:26px}.wg .corner svg{width:15px;height:15px}
+.wg,.wg *{pointer-events:none!important;cursor:default!important;-webkit-user-select:none;user-select:none}   /* it only shows what the widget looks like */
 
 /* ---------- the live preview: the real Wave in a frame ---------- */
 .dm-wrap{position:relative;max-width:1180px;margin:0 auto;border-radius:20px;overflow:hidden;background:#01020a;border:1px solid rgba(255,255,255,.12);box-shadow:0 50px 100px -40px #000}
@@ -346,11 +347,12 @@ const DC_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.3
 const PTR = '<svg viewBox="0 0 24 24"><path d="M4 2l15 10-7 1.5L8.5 21z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const tabIcons = [['home', 'Home'], ['list', 'Playlists'], ['film', 'Cinema'], ['chart', 'Usage'], ['gear', 'Settings']];
 const sideTabs = on => tabIcons.map(([i, n]) => `<span class="wm-tab${n === on ? ' on' : ''}">${ic(i, 17)}${n}</span>`).join('');
-const widgetHTML = (id, s, playing) => `<div class="wg" ${id ? `id="${id}"` : ''}>
+// (a picture of the widget, not a working one: nothing in it can be pressed, tabbed to or hovered)
+const widgetHTML = (id, s, playing) => `<div class="wg" ${id ? `id="${id}"` : ''} inert aria-hidden="true">
   <div class="top">${art(s, 62)}<div class="m"><b data-w="t">${esc(s.t)}</b><small data-w="a">by ${esc(s.a)}</small>
-    <div class="ctl"><button class="wm-ib" data-w="shuf">${ic('shuffle', 16)}</button><button class="wm-ib" data-w="prev">${ic('prev', 16)}</button><button class="wm-ib big" data-w="play">${ic(playing ? 'pause' : 'play', 16)}</button><button class="wm-ib" data-w="next">${ic('next', 16)}</button><button class="wm-ib on" data-w="rep">${ic('repeat', 16)}</button>
+    <div class="ctl"><button type="button" tabindex="-1" class="wm-ib" data-w="shuf">${ic('shuffle', 16)}</button><button type="button" tabindex="-1" class="wm-ib" data-w="prev">${ic('prev', 16)}</button><button type="button" tabindex="-1" class="wm-ib big" data-w="play">${ic(playing ? 'pause' : 'play', 16)}</button><button type="button" tabindex="-1" class="wm-ib" data-w="next">${ic('next', 16)}</button><button type="button" tabindex="-1" class="wm-ib on" data-w="rep">${ic('repeat', 16)}</button>
     <span class="vol"><span style="display:flex;opacity:.8">${ic('vol', 15)}</span><span class="wm-sl" data-w="vol"><i class="f" style="width:70%"></i><i class="k" style="left:70%"></i></span></span></div></div></div>
-  <div class="corner"><button class="wm-ib" data-w="list">${ic('rows', 15)}</button><button class="wm-ib" data-w="full">${ic('expand', 15)}</button></div>
+  <div class="corner"><button type="button" tabindex="-1" class="wm-ib" data-w="list">${ic('rows', 15)}</button><button type="button" tabindex="-1" class="wm-ib" data-w="full">${ic('expand', 15)}</button></div>
   <div class="seek"><span data-w="tc">1:14</span><span class="wm-sl" data-w="seek"><i class="f" style="width:37%"></i><i class="k" style="left:37%"></i></span><span data-w="td">${fmt(s.d)}</span></div></div>`;
 
 /* =========================== page =========================== */
