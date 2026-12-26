@@ -10,14 +10,14 @@ html.th-rows .btn.ghost:hover{background:var(--o-hover)}
 html.th-rows .playbtn{background:var(--btn);color:var(--on-btn);box-shadow:none}
 html.th-rows input[type=range]{--fill:var(--accent);--track:color-mix(in srgb,var(--text) 16%,transparent)}
 /* the icon rail: rounded tiles, the open one lighter */
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
   html.th-rows .nav{background:color-mix(in srgb,var(--bg) 96%,var(--text) 4%);border-right:1px solid var(--o-line);-webkit-backdrop-filter:none;backdrop-filter:none}
   html.th-rows .nav button{background:var(--o-tile);border:1px solid var(--o-line);box-shadow:none;color:color-mix(in srgb,var(--text) 85%,transparent)}
   html.th-rows .nav button:hover{background:var(--o-tile2);color:var(--text)}
   html.th-rows .nav button.on{background:var(--o-tile3);color:var(--text);border-color:var(--o-line2);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text) 12%,transparent)}
   html.th-rows .nav button::after{background:var(--o-solid);border-color:var(--o-line2);color:var(--text)}
 }
-@media (max-width:899px){html.th-rows .nav{background:color-mix(in srgb,var(--bg) 90%,transparent);border-top:1px solid var(--o-line)}html.th-rows .nav button.on{color:var(--accent)}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-rows .nav{background:color-mix(in srgb,var(--bg) 90%,transparent);border-top:1px solid var(--o-line)}html.th-rows .nav button.on{color:var(--accent)}}
 /* the top buttons: pills, the first one filled */
 html.th-rows .topbar{margin-bottom:22px}
 html.th-rows .topbar .me .links .donate,html.th-rows .topbar .tlink,html.th-rows .topbar .logout{height:44px;padding:0 20px;font-size:15px;font-weight:600;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--o-line2);color:var(--text)}
@@ -107,7 +107,7 @@ html.th-rows .pb-ctl .iconbtn,html.th-rows .pb-right .iconbtn{color:color-mix(in
 html.th-rows .iconbtn.on{color:var(--accent)}
 html.th-rows .pb-close{background:var(--o-solid);border-color:var(--o-line2)}
 html.th-rows .selbar{width:calc(100% - 28px);background:var(--o-sheen),color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--o-line)}
-@media (max-width:899px){html.th-rows .pbar{width:calc(100% - 24px);bottom:calc(var(--navh) + var(--sab) + 30px);padding:8px 12px 8px 8px}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-rows .pbar{width:calc(100% - 24px);bottom:calc(var(--navh) + var(--sab) + 30px);padding:8px 12px 8px 8px}}
 /* Settings, pop-ups */
 html.th-rows #page-settings.on{background:var(--o-sheen),color-mix(in srgb,var(--bg) 86%,transparent)}
 html.th-rows #setNav .gs-item.on{background:var(--o-tile3);color:var(--text)}html.th-rows #setNav .gs-item.on svg{color:var(--accent)}
@@ -121,7 +121,7 @@ html.th-sak .hb[data-hb="greet"] .greet{background:none;border-color:transparent
 html.th-sak .gh-np,html.th-sak .gh-stack{display:none}
 html.th-sak #greetH,html.th-sak .gh-sub,html.th-sak #dateLine{text-shadow:0 2px 18px rgba(0,0,0,.65)}
 html.th-sak #greetWord,html.th-sak #greetSep{-webkit-text-fill-color:color-mix(in srgb,var(--text) 72%,var(--accent) 28%);color:color-mix(in srgb,var(--text) 72%,var(--accent) 28%);opacity:.85}
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
   html.th-sak .nav{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   html.th-sak .nav button{background:color-mix(in srgb,var(--bg) 70%,transparent)}
   html.th-sak .nav button.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 75%,transparent);background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
@@ -130,4 +130,4 @@ html.th-sak .topbar .me .links .donate,html.th-sak .topbar .tlink,html.th-sak .t
 html.th-sak .topbar .me .links .donate{background:var(--btn)}
 html.th-sak .s-pl,html.th-sak .s-song .s-cov{border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
 html.th-sak .pbar{background:linear-gradient(160deg,color-mix(in srgb,var(--text) 5%,transparent),transparent),color-mix(in srgb,var(--bg) 72%,transparent)}
-@media (min-width:900px){.pbar .pb-right{transform:translateY(var(--pb-lift,0px))}}
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){.pbar .pb-right{transform:translateY(var(--pb-lift,0px))}}

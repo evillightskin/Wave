@@ -233,7 +233,7 @@ window.__waveBack = () => {
     if (!$('#app')?.classList.contains('on')) return false;
     const cur = ($('.page.on')?.id || '').slice(5);
     if (cur === 'community' && S.cmView && S.cmView !== 'home') { S.cmView = 'home'; setPage('community', true); return true; }
-    if (cur === 'settings' && S.setOpen && setPanes() && innerWidth < 900) { S.setOpen = false; $('#page-settings').classList.remove('sec-open'); return true; }   // (Android's Back: from a section to the list of sections)
+    if (cur === 'settings' && S.setOpen && setPanes() && phoneLayout()) { S.setOpen = false; $('#page-settings').classList.remove('sec-open'); return true; }   // (Android's Back: from a section to the list of sections)
     if (cur && cur !== 'home') { setPage('home'); return true; }
   } catch (e) {}
   return false;

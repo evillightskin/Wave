@@ -291,6 +291,7 @@
       // "moved" = where the page is a moment after being pushed (it must be back at 0); "atOnce" = straight after the push
       R.root = { moved: [window.scrollY, b.scrollTop, de.scrollTop], atOnce: atOnce, appTopAtOnce: appAt, appTop: Math.round(($('#app') || b).getBoundingClientRect().top), doc: [de.scrollHeight, de.clientHeight, innerHeight], overflow: [getComputedStyle(de).overflowY, getComputedStyle(b).overflowY] };
       window.scrollTo(0, 0); b.scrollTop = 0; de.scrollTop = 0;
+      R.layout = { phone: matchMedia('(max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none)').matches, hoverNone: matchMedia('(hover:none)').matches, navAlongBottom: (function(){ var n = $('.nav'); if (!n) return null; var r = n.getBoundingClientRect(); return r.width > r.height; })() };
       var c = $('#content'); R.bars = c ? { scrollbarWidth: getComputedStyle(c).scrollbarWidth, webkit: (function(){ try { return getComputedStyle(c, '::-webkit-scrollbar').display; } catch (e) { return 'n/a'; } })(), taken: c.offsetWidth - c.clientWidth } : null;
       R.done = true;
     } catch (e) { R.crash = String(e && e.stack || e).slice(0, 400); }

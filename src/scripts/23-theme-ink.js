@@ -151,7 +151,7 @@ const InkPal = (() => {
   const tall = () => 46 * K;
   const active = () => { try { return isInk() && !!S.user && !document.hidden && $('#app').classList.contains('on') && $('#page-home').classList.contains('on') && !document.documentElement.classList.contains('hud-off') && !document.documentElement.classList.contains('recap-on') && !document.body.classList.contains('resting') && !(window.WaveBoot && WaveBoot.playing); } catch (e) { return false; } };
   function make(){ if (cv && cv.isConnected) return; cv = document.createElement('canvas'); cv.id = 'inkPal'; cv.setAttribute('aria-hidden', 'true'); cv.style.display = 'none'; ($('#app') || document.body).appendChild(cv); g = cv.getContext('2d'); size(); }
-  function size(){ dpr = Math.min(3, window.devicePixelRatio || 1); K = innerWidth < 900 ? 1.08 : 1.36; cv.width = cv.height = Math.round(SIZE * dpr); cv.style.width = cv.style.height = SIZE + 'px'; }
+  function size(){ dpr = Math.min(3, window.devicePixelRatio || 1); K = phoneLayout() ? 1.08 : 1.36; cv.width = cv.height = Math.round(SIZE * dpr); cv.style.width = cv.style.height = SIZE + 'px'; }
   /* the places to stand: the top edge of each picture and box on Home, minus wherever a heading or a button sits right above it */
   function scan(){
     const out = [], H = tall(), page = $('#page-home'), cont = $('#content').getBoundingClientRect(), pb = $('#pbar'), pbr = pb && !pb.hidden ? pb.getBoundingClientRect() : null;

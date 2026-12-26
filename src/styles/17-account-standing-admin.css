@@ -59,7 +59,7 @@ html.th-ocean .s-scroll.songs{grid-auto-columns:132px}
 html.th-ocean .s-song .s-cov{width:132px;height:132px;border-radius:8px;border-color:color-mix(in srgb,var(--text) 10%,transparent)}
 html.th-ocean .s-song b{font-weight:600}
 html.th-ocean .s-pl:hover,html.th-ocean .s-song:hover{transform:none}html.th-ocean .s-pl:hover,html.th-ocean .s-song:hover .s-cov{border-color:color-mix(in srgb,var(--accent) 70%,transparent)}
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
   html.th-ocean .nav{width:calc(78px + var(--sal));background:transparent;border-right-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
   html.th-ocean .nav button{width:46px;height:46px;border-radius:50%;background:transparent;border-color:transparent;box-shadow:none;color:color-mix(in srgb,var(--text) 58%,transparent)}
   html.th-ocean .nav button:hover{background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);transform:none}
@@ -69,7 +69,7 @@ html.th-ocean .s-pl:hover,html.th-ocean .s-song:hover{transform:none}html.th-oce
   html.th-ocean .pb-who .qicon{width:50px;height:50px;border-radius:10px}
   html.th-ocean .pb-ctl .playbtn{width:44px;height:44px}
 }
-@media (max-width:899px){html.th-ocean .nav{background:color-mix(in srgb,var(--bg) 82%,transparent)}html.th-ocean .pbar{background:color-mix(in srgb,var(--bg) 80%,transparent)}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-ocean .nav{background:color-mix(in srgb,var(--bg) 82%,transparent)}html.th-ocean .pbar{background:color-mix(in srgb,var(--bg) 80%,transparent)}}
 @media (max-width:600px){html.th-ocean #greetH{font-size:clamp(30px,9vw,40px)}html.th-ocean .s-scroll.pls{grid-auto-columns:128px}html.th-ocean .s-pl{height:170px}html.th-ocean .s-scroll.songs{grid-auto-columns:118px}html.th-ocean .s-song .s-cov{width:118px;height:118px}html.th-ocean .topbar .me .links .donate,html.th-ocean .topbar .tlink,html.th-ocean .topbar .logout{height:36px;padding:0 10px;font-size:13.5px}}
 @media (max-width:420px){html.th-ocean .topbar .me .links .donate,html.th-ocean .topbar .tlink{padding:0 7px;font-size:13px}}
 .th-prev.ocean{background:radial-gradient(circle at 66% 36%,#e0503c 0 13%,rgba(160,20,24,.5) 14% 19%,transparent 34%),linear-gradient(180deg,#0a0203,#2a070a 74%,#060102)}

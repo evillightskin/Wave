@@ -20,6 +20,6 @@ const TH58 = (() => {
   // how much a painted scene steps back (0…1) on a narrow screen, where words sit right on it. It is the same on every page and however far the page is scrolled:
   // the background never changes brightness as you move about (until build 60 it went darker when Home was scrolled and on the other pages). Not at all on the cleared screen.
   let veilNow = 0;
-  const veil = narrow => { let want = 0; try { if (!document.documentElement.classList.contains('hud-off') && innerWidth < 900) want = narrow; } catch (e) {} veilNow += (want - veilNow) * .14; return veilNow < .004 ? 0 : veilNow; };
+  const veil = narrow => { let want = 0; try { if (!document.documentElement.classList.contains('hud-off') && phoneLayout()) want = narrow; } catch (e) {} veilNow += (want - veilNow) * .14; return veilNow < .004 ? 0 : veilNow; };
   return { hex, mix, css, can, rng, noise, fbm, secs, count, songTile, veil };
 })();

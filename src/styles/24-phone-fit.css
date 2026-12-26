@@ -11,11 +11,11 @@ body{overflow:clip}
 
 /* A phone turned on its side: the whole app keeps clear of the notch on either side, once, here —
    so no part inside has to remember to (the parts that already did now add nothing). */
-@media (max-width:899px){
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){
   #app{padding-left:var(--sal);padding-right:var(--sar)}
   #app > :not(.nav){--sal:0px;--sar:0px}
 }
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
   #app{padding-right:var(--sar)}
   #app > *{--sar:0px}
 }
@@ -92,11 +92,22 @@ html.th-glass .main-col:has(>.selbar:not([hidden])) .page{padding-bottom:calc(va
   .th-card b{flex-wrap:wrap;gap:4px 8px}
 }
 
-/* A phone turned on its side: the selection bar keeps to one line, so the songs keep their strip of the screen */
+/* A phone turned on its side: a slimmer selection bar, so the songs keep their strip of the screen
+   (one line where the screen is wide enough for it, two short lines on the smaller phones) */
 @media (max-height:480px) and (orientation:landscape) and (min-width:561px){
-  :root:root .selbar{gap:8px;padding:8px 12px;flex-wrap:nowrap}
+  :root:root .selbar{gap:8px;padding:8px 12px}
   :root:root .selbar .btn,:root:root .selbar #selAll{flex:none;height:34px;min-width:0;padding:0 12px;font-size:13px}
-  .selbar #selCount{flex:0 1 auto;min-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+  .selbar #selCount{font-size:14px}
+}
+@media (max-height:480px) and (orientation:landscape) and (min-width:760px){
+  :root:root .selbar{flex-wrap:nowrap}
+  .selbar #selCount{flex:0 1 auto;min-width:96px;line-height:1.15;font-size:13px}
+}
+
+/* …and on the shortest screens (a small phone on its side) the player bar steps aside while you choose songs,
+   so there is a list left to choose from; it is back the moment you press Done */
+@media (max-height:420px) and (orientation:landscape){
+  .main-col:has(>.selbar:not([hidden]))>.pbar{display:none}
 }
 
 /* Trim (in Edit song) on a narrow phone: the time stays on one line; what is kept goes on a line of its own */
@@ -118,3 +129,8 @@ html.th-glass .main-col:has(>.selbar:not([hidden])) .page{padding-bottom:calc(va
 @media (max-width:640px){
   html.th-rows #qPanel .q-head .sub{white-space:normal}
 }
+
+/* A big phone turned on its side is 900 or more wide but only about 430 tall: it gets the phone layout (tabs along the bottom),
+   not the computer one with the side panel, which has no room there. That is what the long form of the two layout rules
+   throughout these files says:   phone layout = narrower than 900, OR a touch screen on its side no taller than 500;
+   computer layout = 900 or wider AND (a mouse, OR taller than 500, OR upright). On a computer nothing changes. */

@@ -164,14 +164,14 @@ html.demo #setList{opacity:.6;filter:saturate(.7)}
 .demo-note{margin-top:14px;padding:12px 14px;border-radius:calc(14px*var(--rk));background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:700;font-size:14px}
 
 /* phones & tablets: bottom bar */
-@media (max-width:899px){
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){
   #app{flex-direction:column}
   .main-col{padding-bottom:calc(var(--navh) + var(--sab))}
   .nav{left:0;right:0;bottom:0;height:calc(var(--navh) + var(--sab));padding:0 var(--sar) var(--sab) var(--sal);border-top:1px solid var(--line)}
   .nav button{flex:1;flex-direction:column;gap:4px;font-size:11px}
 }
 /* computers: sidebar */
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
   #app{flex-direction:row}
   .nav{position:static;flex-direction:column;width:calc(232px + var(--sal));flex:none;padding:calc(28px + var(--sat)) 16px 28px calc(16px + var(--sal));gap:6px;border-right:1px solid var(--line)}
   .nav .side-brand{display:block;font-size:24px;padding:4px 12px 26px}
@@ -215,8 +215,8 @@ button::-moz-focus-inner{border:0}
 .namerow{display:flex;gap:8px}
 .namerow input{flex:1;min-width:0;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:15px}
 
-@media (max-width:899px){.nav .navw{display:none!important}}
-@media (min-width:900px){
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){.nav .navw{display:none!important}}
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
   .nav .side-brand,.nav .g-logo{order:-1}
   .nav::before,.nav::after{content:"";flex:1 1 0;min-height:0;pointer-events:none}
   .nav::before{order:0}.nav::after{order:98}
@@ -232,7 +232,7 @@ button::-moz-focus-inner{border:0}
   .pbar .pb-who[data-tip]::after{left:0;transform:translate(0,4px)}.pbar .pb-who[data-tip]:hover::after{transform:none}
   .nav .navw[data-tip]:hover::after{opacity:1}
 }
-@media (min-width:900px){.nav .navw{margin-top:auto}}
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){.nav .navw{margin-top:auto}}
 body.pmuted .side-brand::after{content:"muted";font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-left:10px;padding:2px 8px;border-radius:8px;background:var(--accent);color:var(--on-accent);vertical-align:middle}
 /* ---------- start-up animation: the black hole, or your own video (Settings → Start-up). Plays once each time Wave opens ---------- */
 #boot{position:fixed;inset:0;z-index:2147483000;background:var(--bt-bg,#01020a);color:#fff;overflow:hidden;opacity:1;transition:opacity .95s ease,filter .95s ease,transform .95s cubic-bezier(.4,0,.2,1);cursor:default;font-family:var(--font,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif)}

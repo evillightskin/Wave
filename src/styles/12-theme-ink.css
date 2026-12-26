@@ -14,7 +14,7 @@ html.th-ink .playbtn{box-shadow:none}
 /* the little ink person's own small canvas: only a picture, never in the way of a click */
 #inkPal{position:fixed;left:0;top:0;z-index:35;pointer-events:none;will-change:transform}
 /* the side: bare icons, the open page marked by a short brush mark */
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
   html.th-ink .nav{background:none;border-right:0}
   html.th-ink .nav button{background:none;border:0;box-shadow:none;border-radius:14px;color:color-mix(in srgb,var(--text) 58%,transparent)}
   html.th-ink .nav button:hover{background:var(--ik-hover);color:var(--text)}
@@ -22,7 +22,7 @@ html.th-ink .playbtn{box-shadow:none}
   html.th-ink .nav button.on::before{content:"";position:absolute;left:-13px;top:50%;width:5px;height:26px;margin-top:-13px;border-radius:3px 6px 5px 2px;background:var(--text);transform:rotate(-5deg)}
   html.th-ink .nav button svg{width:27px;height:27px}
 }
-@media (max-width:899px){html.th-ink .nav{background:color-mix(in srgb,var(--bg) 94%,transparent);border:1px solid var(--ik-line)}html.th-ink .nav button.on{color:var(--text)}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-ink .nav{background:color-mix(in srgb,var(--bg) 94%,transparent);border:1px solid var(--ik-line)}html.th-ink .nav button.on{color:var(--text)}}
 /* the top buttons: plain words, one outlined */
 html.th-ink .topbar{margin-bottom:4px}
 html.th-ink .topbar .me .links .donate,html.th-ink .topbar .tlink,html.th-ink .topbar .logout{height:36px;padding:0 13px;font-size:14.5px;font-weight:500;background:none;border:1px solid transparent;color:var(--text)}
@@ -90,8 +90,8 @@ html.th-ink #qPanel .q-actions .q-more{border:1px solid var(--ik-line2);backgrou
   html.th-ink .topbar{margin-bottom:-38px;position:relative;z-index:2;pointer-events:none}html.th-ink .topbar .me{pointer-events:auto}   /* (the top buttons share a line with the first heading: the page starts with “Your playlists”) */
 }
 @media (max-width:1100px){html.th-ink #qPanel .q-head{flex-wrap:wrap;row-gap:12px}html.th-ink #qPanel .q-head .q-actions{flex-wrap:wrap}}
-@media (max-width:899px){.ik-pls{grid-auto-columns:138px;gap:16px}.ik-cards{grid-auto-columns:172px;gap:18px}.ik-line .t-cov{width:78px;height:50px}.ik-line{gap:16px}.ik-line b,.ik-pl b,.ik-card b{font-size:17px}.ik-line small,.ik-pl small{font-size:15px}html.th-ink .g-row-h h2,html.th-ink #qPanel .q-head h2{font-size:25px}html.th-ink .q-drop b{font-size:17px}html.th-ink #qPanel .q-actions .btn{font-size:15px;padding:0 13px}}
-@media (max-width:899px){html.th-ink .topbar .me .links .donate,html.th-ink .topbar .tlink,html.th-ink .topbar .logout{padding:0 10px;font-size:13.5px;height:34px}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){.ik-pls{grid-auto-columns:138px;gap:16px}.ik-cards{grid-auto-columns:172px;gap:18px}.ik-line .t-cov{width:78px;height:50px}.ik-line{gap:16px}.ik-line b,.ik-pl b,.ik-card b{font-size:17px}.ik-line small,.ik-pl small{font-size:15px}html.th-ink .g-row-h h2,html.th-ink #qPanel .q-head h2{font-size:25px}html.th-ink .q-drop b{font-size:17px}html.th-ink #qPanel .q-actions .btn{font-size:15px;padding:0 13px}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-ink .topbar .me .links .donate,html.th-ink .topbar .tlink,html.th-ink .topbar .logout{padding:0 10px;font-size:13.5px;height:34px}}
 /* the player bar: a dark bar on the white paper; an outlined one on the black */
 html.th-ink .pbar{border-radius:calc(18px*var(--rk));-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 html.th-ink:not(.th-light) .pbar{background:color-mix(in srgb,var(--bg) 92%,transparent);border:1.5px solid color-mix(in srgb,var(--text) 62%,transparent)}

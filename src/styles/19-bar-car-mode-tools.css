@@ -9,15 +9,15 @@ html.hud-off #app,html.hud-in #app,html.hud-off #big,html.hud-in #big{transition
 .pl-row .pin,.pl-row .plfav{width:38px;height:38px}.pl-row .plfav{margin-left:-10px}
 .pb-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;gap:6px}
 .pb-side{display:flex;align-items:center;gap:2px;min-width:0}.pb-side .iconbtn{width:32px;height:32px}
-@media (min-width:900px){html .pbar.pbar{grid-template-columns:minmax(118px,1fr) minmax(max-content,2fr) minmax(124px,1fr)}html.th-glass .pbar.pbar{grid-template-columns:minmax(118px,1fr) minmax(max-content,1.35fr) minmax(124px,.85fr)}}.pb-side.l{justify-content:flex-end}.pb-side.r{justify-content:flex-start}
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){html .pbar.pbar{grid-template-columns:minmax(118px,1fr) minmax(max-content,2fr) minmax(124px,1fr)}html.th-glass .pbar.pbar{grid-template-columns:minmax(118px,1fr) minmax(max-content,1.35fr) minmax(124px,.85fr)}}.pb-side.l{justify-content:flex-end}.pb-side.r{justify-content:flex-start}
 .pb-side .favb{color:var(--muted)}.pb-side .favb.on{color:#ff5c7a}
-@media (max-width:899px){.pb-ctl{display:flex}.pb-side{display:contents}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){.pb-ctl{display:flex}.pb-side{display:contents}}
 /* build 66: in a smaller window every button stays on the bar — the bar tightens in three steps instead of hiding them (pbFit picks the step) */
-@media (min-width:900px){html .pbar.pbar.pb-c1{column-gap:10px}html .pbar.pbar.pb-c1 .pb-ctl{gap:3px}html .pbar.pbar.pb-c1 .pb-side{gap:0}html .pbar.pbar.pb-c1 .pb-right{gap:3px}html .pbar.pbar.pb-c1 .pb-right .volpct{display:none}
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){html .pbar.pbar.pb-c1{column-gap:10px}html .pbar.pbar.pb-c1 .pb-ctl{gap:3px}html .pbar.pbar.pb-c1 .pb-side{gap:0}html .pbar.pbar.pb-c1 .pb-right{gap:3px}html .pbar.pbar.pb-c1 .pb-right .volpct{display:none}
 html .pbar.pbar.pb-c2{grid-template-columns:minmax(100px,1fr) minmax(max-content,2fr) minmax(104px,1fr);column-gap:8px}html .pbar.pbar.pb-c2 .pb-side .iconbtn{width:28px;height:28px}html .pbar.pbar.pb-c2 .pb-ctl>.iconbtn{width:32px;height:32px}html .pbar.pbar.pb-c2 .pb-ctl .playbtn{width:36px;height:36px}
 html .pbar.pbar.pb-c2 .pb-opt.pb-8d{min-width:28px;padding:0 3px;font-size:11px}html .pbar.pbar.pb-c2 .pb-who{gap:8px}html .pbar.pbar.pb-c2 .pb-who .qicon{width:40px;height:40px;font-size:15px}html .pbar.pbar.pb-c2 .pb-right .volr{min-width:40px}html .pbar.pbar.pb-c2 .pb-right .iconbtn{width:30px;height:30px}
 html .pbar.pbar.pb-c3{grid-template-columns:minmax(60px,1fr) minmax(max-content,2fr) minmax(94px,1fr);column-gap:6px}html .pbar.pbar.pb-c3 .pb-who .qicon{display:none}html .pbar.pbar.pb-c3 .pb-right .volr{min-width:30px}}
-@media (max-width:899px) and (min-width:360px){.pbar .pb-ctl .pb-x.favb{display:grid}}
+@media (max-width:899px) and (min-width:360px),(max-height:500px) and (orientation:landscape) and (hover:none){.pbar .pb-ctl .pb-x.favb{display:grid}}
 @media (max-width:409px){.pbar .pb-ctl .pb-x.favb{width:28px;margin-right:-2px}}
 .ly.gap[data-ly]{height:auto;min-height:16px}.ly.gap .ly-dots{display:none}.ly.gap.on{padding:10px 0}.ly.gap.on .ly-dots{display:inline-flex}
 .ly-dots{display:inline-flex;gap:.42em;align-items:center;vertical-align:middle;color:var(--lyc,var(--accent))}

@@ -73,7 +73,8 @@ jobs:
           run fit-main-side 600 -WaveURL "$LOCAL" -WaveSide YES -WaveFit og,glass,cosmic; python3 tools/tell-fit.py main-side selftest/fit-main-side.json
           if [ -n "$SMALL" ]; then use "$SMALL"; run fit-small 900 -WaveURL "$LOCAL" -WaveFit og,glass,opal,phantom,cosmic,white; python3 tools/tell-fit.py small selftest/fit-small.json
             run fit-small-side 400 -WaveURL "$LOCAL" -WaveSide YES -WaveFit og; python3 tools/tell-fit.py small-side selftest/fit-small-side.json; fi
-          if [ -n "$BIG" ]; then use "$BIG"; run fit-big 600 -WaveURL "$LOCAL" -WaveFit og,blood,ocean; python3 tools/tell-fit.py big selftest/fit-big.json; fi
+          if [ -n "$BIG" ]; then use "$BIG"; run fit-big 600 -WaveURL "$LOCAL" -WaveFit og,blood,ocean; python3 tools/tell-fit.py big selftest/fit-big.json
+            run fit-big-side 600 -WaveURL "$LOCAL" -WaveSide YES -WaveFit og,glass,cosmic; python3 tools/tell-fit.py big-side selftest/fit-big-side.json; fi
           if [ -n "$PAD" ]; then use "$PAD"; run fit-pad 500 -WaveURL "$LOCAL" -WaveFit og,glass; python3 tools/tell-fit.py pad selftest/fit-pad.json; fi
           xcrun simctl terminate "$UDID" com.nightmare.wave 2>/dev/null || true
       - uses: actions/upload-artifact@v4

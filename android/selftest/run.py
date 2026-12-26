@@ -98,7 +98,7 @@ def fit(page, themes, groups=None):
             except Exception: return {'crash': str(v[1])[:500]}
     return {'crash': 'the fit check did not finish in 25 minutes; last at ' + at}
 def tell(name, r):
-    print(f'== fit {name}: {r.get("vw")}x{r.get("vh")} insets {r.get("insets")} | problems {r.get("total")} | page can move: {r.get("root", {}).get("moved")} | scroll bars: {r.get("bars")} | done {r.get("done")} {r.get("crash") or ""} {r.get("notes") or ""}')
+    print(f'== fit {name}: {r.get("vw")}x{r.get("vh")} insets {r.get("insets")} | problems {r.get("total")} | page can move: {r.get("root", {}).get("moved")} | layout: {r.get("layout")} | scroll bars: {r.get("bars")} | done {r.get("done")} {r.get("crash") or ""} {r.get("notes") or ""}')
     for sec in ['start'] + list(r.get('themes', {})):
         d = r.get('start') if sec == 'start' else r['themes'][sec]
         if not d: continue

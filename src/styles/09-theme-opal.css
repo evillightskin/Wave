@@ -10,13 +10,13 @@ html.th-opal .btn.ghost{background:var(--op-card2);border-color:var(--o-line2);c
 html.th-opal .btn.ghost:hover{background:#fff}
 html.th-opal .playbtn{box-shadow:0 10px 22px -10px color-mix(in srgb,var(--btn) 70%,transparent)}
 /* the rail: white rounded squares, the open one tinted */
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover),(min-width:900px) and (min-height:501px),(min-width:900px) and (orientation:portrait){
   html.th-opal .nav{background:none;border-right:0}
   html.th-opal .nav button{background:var(--op-card2);border:1px solid rgba(255,255,255,.95);border-radius:calc(17px*var(--rk));box-shadow:var(--op-sh2);color:color-mix(in srgb,var(--text) 82%,transparent)}
   html.th-opal .nav button:hover{background:#fff;color:var(--text)}
   html.th-opal .nav button.on{background:color-mix(in srgb,var(--accent) 17%,#fff);border-color:color-mix(in srgb,var(--accent) 26%,#fff);color:var(--btn);box-shadow:var(--op-sh2),inset 0 1px 0 #fff}
 }
-@media (max-width:899px){html.th-opal .nav{background:rgba(255,255,255,.86);border-top:1px solid var(--o-line)}html.th-opal .nav button.on{color:var(--btn)}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-opal .nav{background:rgba(255,255,255,.86);border-top:1px solid var(--o-line)}html.th-opal .nav button.on{color:var(--btn)}}
 /* the top buttons: quiet white pills */
 html.th-opal .topbar{margin-bottom:6px}
 html.th-opal .topbar .me .links .donate,html.th-opal .topbar .tlink,html.th-opal .topbar .logout{height:38px;padding:0 16px;font-size:14.5px;font-weight:500;background:var(--op-card);border:1px solid rgba(255,255,255,.9);box-shadow:var(--op-sh2)}
@@ -72,8 +72,8 @@ html.th-opal .op-new:hover{color:var(--btn)}
 .op-card b{font-size:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .op-card small{font-size:14.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1050px){.op-two{grid-template-columns:1fr;gap:26px}}
-@media (max-width:899px){.op-pls{grid-auto-columns:136px;gap:16px}.op-cards{grid-auto-columns:200px;gap:16px}html.th-opal #greetH{font-size:30px}html.th-opal .gh-sub{font-size:16px}.op-line .t-cov{width:54px;height:54px}.op-line b,.op-pl b,.op-card b{font-size:16.5px}}
-@media (max-width:899px){html.th-opal .topbar .me .links .donate,html.th-opal .topbar .tlink,html.th-opal .topbar .logout{padding:0 11px;font-size:13.5px;height:36px}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){.op-pls{grid-auto-columns:136px;gap:16px}.op-cards{grid-auto-columns:200px;gap:16px}html.th-opal #greetH{font-size:30px}html.th-opal .gh-sub{font-size:16px}.op-line .t-cov{width:54px;height:54px}.op-line b,.op-pl b,.op-card b{font-size:16.5px}}
+@media (max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none){html.th-opal .topbar .me .links .donate,html.th-opal .topbar .tlink,html.th-opal .topbar .logout{padding:0 11px;font-size:13.5px;height:36px}}
 /* a light theme: the places that were written for light words on a dark screen */
 html.th-light #big{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.84)),var(--panel)}
 html.th-light .m-card .seg button.on{background:var(--btn);color:var(--on-btn);box-shadow:none}html.th-light .m-card .seg .seg-th{background:var(--btn);box-shadow:none}

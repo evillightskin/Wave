@@ -130,6 +130,9 @@ const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platfor
 // Phones and tablets: the device's own volume buttons control loudness (web apps can't read or change the phone's volume),
 // so Wave plays at full level and lets the phone's volume slider be the only one.
 const PHONE_VOLUME = isIOS || (matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches);
+// Is the phone layout on screen (tabs along the bottom)? Narrower than 900 — or a touch screen on its side no taller than 500
+// (a big phone turned sideways is wider than 900 but has no room for the computer layout). The styles use the same rule.
+const phoneLayout = () => { try { return matchMedia('(max-width:899px),(max-height:500px) and (orientation:landscape) and (hover:none)').matches; } catch (e) { return innerWidth < 900; } };
 // iPhone/iPad ignore volume changes from web pages, so fades there aren't possible without Web Audio
 const CAN_SET_VOLUME = (() => { try { const a = document.createElement('audio'); a.volume = .5; return Math.abs(a.volume - .5) < .01; } catch (e) { return false; } })();
 let toastT;
