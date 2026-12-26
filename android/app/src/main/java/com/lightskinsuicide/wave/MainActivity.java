@@ -7,12 +7,15 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.net.ConnectivityManager;
+import android.net.Network;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.View;
@@ -170,8 +173,63 @@ public class MainActivity extends Activity {
 
         if (state != null) web.restoreState(state);
         if (web.getUrl() == null) web.loadUrl(WebFiles.SITE);
-        // a newer Wave is looked for quietly; it's used the next time Wave opens
-        main.postDelayed(() -> files.check((updated, build) -> { if (updated) command("updated", String.valueOf(build)); }), 8000);
+        // a newer Wave is looked for quietly, soon after Wave opens (and again when Wave comes back after a while: onStart)
+        main.postDelayed(this::lookForNewer, 1500);
+        // …and the moment the internet is there, if Wave was opened without it
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (cm != null) {
+                netCb = new ConnectivityManager.NetworkCallback() {
+                    @Override public void onAvailable(Network n) { main.postDelayed(() -> { if (web != null && missed > 0) lookForNewer(); }, 2500); }
+                };
+                cm.registerDefaultNetworkCallback(netCb);
+            }
+        } catch (Exception e) { netCb = null; }
+    }
+    private ConnectivityManager.NetworkCallback netCb;
+
+    // ---- a newer Wave ----
+    private long lookedAt = 0;     // the last look that reached the website
+    private int missed = 0;        // looks in a row that did not (no internet at that moment)
+    private boolean lookSoon = false;
+    private static final long LOOK_AGAIN_MS = 3 * 60 * 60 * 1000L;   // coming back to a Wave that was never closed: at most every 3 hours
+    private static final long[] TRY_AGAIN_MS = { 20000L, 60000L, 5 * 60000L, 15 * 60000L };   // the website could not be reached: again after 20 s, 1 min, 5 min, then every 15 min
+
+    private void lookForNewer() {
+        lookSoon = false;
+        files.check((updated, build) -> main.post(() -> {
+            android.util.Log.i("WaveUpdate", "looked: reached the website " + files.reached() + ", newer downloaded " + updated + ", newest here " + build + ", the page has " + files.served());
+            if (web == null) return;
+            if (files.reached()) { lookedAt = SystemClock.elapsedRealtime(); missed = 0; }
+            else if (!lookSoon) {   // opened with no internet yet (a phone just unlocked, Wi-Fi still joining): it used to give up until Wave was opened again
+                lookSoon = true;
+                main.postDelayed(() -> { if (web != null && lookSoon) lookForNewer(); }, TRY_AGAIN_MS[Math.min(missed, TRY_AGAIN_MS.length - 1)]);
+                missed++;
+            }
+            // newer than what the page was given: just downloaded — or downloaded a moment ago by a Wave screen that Android has since replaced
+            if (updated || build > files.served()) gotNewer(build);
+        }));
+    }
+
+    /** A newer Wave was downloaded. The page decides when it is used (at once if nothing is going on, never over playing music);
+     *  if the page isn't up yet there is nothing to interrupt, so it is simply loaded again. */
+    private void gotNewer(int build) {
+        if (web == null) return;
+        web.evaluateJavascript("window.__waveNative ? (window.__waveNative('updated', '" + build + "'), true) : false", v -> {
+            android.util.Log.i("WaveUpdate", "told the page about build " + build + ": " + v);
+            if (!"true".equals(v)) useNewer();
+        });
+    }
+    private void useNewer() {
+        android.util.Log.i("WaveUpdate", "using the newer Wave now");
+        files.refresh();
+        if (web != null) web.reload();
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        // back in front of you: look again if the last look is hours old, or if the website has not been reached yet
+        if (lookedAt != 0 ? SystemClock.elapsedRealtime() - lookedAt > LOOK_AGAIN_MS : missed > 0) lookForNewer();
     }
 
     /** Is Wave's page there to take a command? (the home-screen widget asks) */
@@ -229,6 +287,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         if (current == this) current = null;
+        if (netCb != null) { try { ((ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).unregisterNetworkCallback(netCb); } catch (Exception e) { /* gone */ } netCb = null; }
         PlaybackService.stopAll();
         if (web != null) { web.destroy(); web = null; }
         try { WaveWidget.idle(this); } catch (Throwable e) { /* no widget */ }
@@ -250,6 +309,7 @@ public class MainActivity extends Activity {
             return true;
         }
         @JavascriptInterface public void state(String json) { PlaybackService.update(MainActivity.this, json); }
+        @JavascriptInterface public void apply() { main.post(MainActivity.this::useNewer); }   // the newer Wave that was already downloaded: use it now
         @JavascriptInterface public void update() {   // Settings → About → Update now
             files.check((updated, build) -> main.post(() -> {
                 files.refresh();

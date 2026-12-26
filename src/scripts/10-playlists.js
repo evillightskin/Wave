@@ -106,20 +106,26 @@ function openPlOpts(p){
 function openSound(p){
   p.fx = { reverb: 0, room: 'hall', ...(p.fx || {}) }; if (p.any) S.settings.anyFx = p.fx;
   const f = p.fx, engine = S.settings.fxEngine && !isIOS;
+  // (build 68) the sheet only offers what this device can do. An iPhone or iPad can change the speed and skip silent parts, nothing
+  // else (Apple stops Wave's sound effects whenever Wave isn't on the screen, so they are never switched on there); with the
+  // sound effects engine switched off, or not working on this device, Mono audio says so instead of being a switch that does nothing.
+  const noFx = (() => { try { return !!Player.fxOff; } catch (e) { return !engine; } })(), gone = isIOS ? ' style="display:none"' : '';
   f.speed = +f.speed > 0 ? +f.speed : 1; f.pitch = +f.pitch || 0; f.link = !!f.link;
   const sl = (id, min, max, step, v, pct) => `<input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}" style="--p:${pct}%">`;
-  openModal(`<h3>Speed &amp; pitch${p.any ? '' : ' · ' + esc(p.name)}</h3><p class="sub">${p.any ? 'Used for everything you play outside a playlist — the queue, smart playlists, Wave picks, a single song. (A playlist keeps its own.)' : 'Used whenever you play this playlist.'}${engine ? '' : ' Pitch and reverb need “Sound effects engine” (Settings → Playback).'}</p>${fxElsewhere(p) ? `<p class="m-note snd-else">${ic('info', 16)}<span>What is playing right now isn’t from this playlist, so you won’t hear these changes until you play “${esc(p.name)}”.</span></p>` : ''}
-    <div class="seg snd-pre" id="sndPre">${[['normal', 'Normal'], ['slowed', 'Slowed + reverb'], ['nightcore', 'Nightcore']].map(([k, l]) => `<button data-pre="${k}">${l}</button>`).join('')}</div>
+  openModal(`<h3>Speed &amp; pitch${p.any ? '' : ' · ' + esc(p.name)}</h3><p class="sub">${p.any ? 'Used for everything you play outside a playlist — the queue, smart playlists, Wave picks, a single song. (A playlist keeps its own.)' : 'Used whenever you play this playlist.'}${isIOS ? ' On an iPhone or iPad the speed is what can be changed here — pitch, reverb and mono are not available on them.' : engine ? '' : ' Pitch and reverb need “Sound effects engine” (Settings → Playback).'}</p>${fxElsewhere(p) ? `<p class="m-note snd-else">${ic('info', 16)}<span>What is playing right now isn’t from this playlist, so you won’t hear these changes until you play “${esc(p.name)}”.</span></p>` : ''}
+    <div class="seg snd-pre" id="sndPre">${[['normal', 'Normal'], ['slowed', isIOS ? 'Slowed' : 'Slowed + reverb'], ['nightcore', 'Nightcore']].map(([k, l]) => `<button data-pre="${k}">${l}</button>`).join('')}</div>
     <div class="snd-row"><div class="top"><span>Speed</span><b id="sndSpV"></b></div>${sl('sndSp', .5, 1.5, .05, f.speed, (f.speed - .5) * 100)}</div>
     <label class="snd-tog"><span><b>Pitch follows speed</b><small>Slower sounds deeper, faster sounds higher — like slowed and nightcore songs</small></span><input type="checkbox" id="sndLink"${f.link ? ' checked' : ''}><span class="sw"></span></label>
-    <div class="snd-row" id="sndPitchRow"><div class="top"><span>Pitch</span><b id="sndPiV"></b></div>${sl('sndPi', -12, 12, 1, f.pitch, (f.pitch + 12) / 24 * 100)}</div>
-    <div class="snd-row"><div class="top"><span>Reverb</span><b id="sndRvV"></b></div>${sl('sndRv', 0, 100, 1, f.reverb, f.reverb)}</div>
-    <div class="seg snd-room" id="sndRoom">${[['room', 'Room'], ['hall', 'Hall'], ['cathedral', 'Cathedral']].map(([v, l]) => `<button data-room="${v}">${l}</button>`).join('')}</div>
+    <div class="snd-row" id="sndPitchRow"${gone}><div class="top"><span>Pitch</span><b id="sndPiV"></b></div>${sl('sndPi', -12, 12, 1, f.pitch, (f.pitch + 12) / 24 * 100)}</div>
+    <div class="snd-row"${gone}><div class="top"><span>Reverb</span><b id="sndRvV"></b></div>${sl('sndRv', 0, 100, 1, f.reverb, f.reverb)}</div>
+    <div class="seg snd-room" id="sndRoom"${gone}>${[['room', 'Room'], ['hall', 'Hall'], ['cathedral', 'Cathedral']].map(([v, l]) => `<button data-room="${v}">${l}</button>`).join('')}</div>
     <div class="subhead snd-sub">For everything you play</div>
-    <label class="snd-tog"><span><b>Mono audio</b><small>Left and right are mixed together, so both ears get the whole song</small></span><input type="checkbox" id="sndMono"${S.settings.mono ? ' checked' : ''}><span class="sw"></span></label>
+    ${isIOS ? `<div class="snd-tog" id="sndMonoNote" style="cursor:default"><span><b>Mono audio</b><small>On an iPhone or iPad this is the phone’s own switch: Settings → Accessibility → Audio &amp; Visual → Mono Audio</small></span></div>`
+      : noFx ? `<label class="snd-tog" style="opacity:.55"><span><b>Mono audio</b><small>Needs “Sound effects engine” (Settings → Playback)</small></span><input type="checkbox" id="sndMono" disabled><span class="sw"></span></label>`
+      : `<label class="snd-tog"><span><b>Mono audio</b><small>Left and right are mixed together, so both ears get the whole song</small></span><input type="checkbox" id="sndMono"${S.settings.mono ? ' checked' : ''}><span class="sw"></span></label>`}
     <label class="snd-tog"><span><b>Skip silent parts</b><small>Jumps over silence at the start, the end and in the middle of a song</small></span><input type="checkbox" id="sndQuiet"${S.settings.skipSilence ? ' checked' : ''}><span class="sw"></span></label>
     <div class="m-row"><button class="btn ghost" id="sndReset">${ic('reset', 16)}Reset</button><button class="btn primary" data-m="close">Done</button></div>`);
-  $('#sndMono').onchange = e => setSetting('mono', e.target.checked); $('#sndQuiet').onchange = e => { setSetting('skipSilence', e.target.checked); if (e.target.checked) { Quiet.ahead(); toast('Wave skips silent parts from now on', 2400); } };
+  { const mo = $('#sndMono'); if (mo) mo.onchange = e => setSetting('mono', e.target.checked); } $('#sndQuiet').onchange = e => { setSetting('skipSilence', e.target.checked); if (e.target.checked) { Quiet.ahead(); toast('Wave skips silent parts from now on', 2400); } };
   let saveT = 0;
   const save = () => { clearTimeout(saveT); saveT = setTimeout(async () => { await saveFx(p); if (!p.any) renderPlaylistsPage(); }, 250); if (fxLive(p)) { Player.applyAudio(); Player.render(true); } };
   const paint = () => {
@@ -146,7 +152,8 @@ function openSound(p){
 const soundSet = p => { const f = p.fx || {}; return (+f.speed > 0 && Math.abs(+f.speed - 1) > .001) || !!+f.pitch || !!+f.reverb; };
 // 8D audio for a playlist: while it plays, the music circles around your head (best with headphones)
 async function toggle8D(p){
-  if (!S.settings.fxEngine || isIOS) return toastMust('8D needs “Sound effects engine” — turn it on in Settings → Playback');
+  if (isIOS) return toastMust('8D audio isn’t available on an iPhone or iPad');   // (there is no such setting to switch on there)
+  if (!S.settings.fxEngine) return toastMust('8D needs “Sound effects engine” — turn it on in Settings → Playback');
   p.fx = { ...(p.fx || { reverb: 0, room: 'hall' }), e8d: !(p.fx && p.fx.e8d) }; await saveFx(p);
   if (fxLive(p)) { Player.applyAudio(); Player.render(true); }
   if (!p.any) renderPlaylistsPage(); toast(p.fx.e8d ? (p.any ? '8D audio on — use headphones' : fxElsewhere(p) ? `8D audio is on for “${p.name}” — you’ll hear it when you play this playlist (something else is playing now)` : '8D audio on for this playlist — use headphones') : '8D audio off', p.fx.e8d && fxElsewhere(p) ? 5200 : undefined);
@@ -201,7 +208,7 @@ function renderPlaylistsPage(){
           <button class="btn sm ghost pa-more" data-pp="more" aria-haspopup="dialog">${ic('dots', 16)}More</button>
           <button class="btn sm ghost pa-x" data-pp="flow" title="Choose whether the music carries on to the next song by itself">${flowLabel()}</button>
           <button class="btn sm ghost pa-x${soundSet(p) ? ' is-on' : ''}" data-pp="sound">${ic('sliders', 16)}Speed &amp; pitch</button>
-          <button class="btn sm ghost pa-x${p.fx && p.fx.e8d ? ' is-on' : ''}" data-pp="8d" aria-pressed="${!!(p.fx && p.fx.e8d)}">${ic('orbit', 16)}8D audio</button>
+          ${isIOS ? '' : `<button class="btn sm ghost pa-x${p.fx && p.fx.e8d ? ' is-on' : ''}" data-pp="8d" aria-pressed="${!!(p.fx && p.fx.e8d)}">${ic('orbit', 16)}8D audio</button>`}
           <button class="btn sm ghost pa-x${p.xfade != null || st.plResume ? ' is-on' : ''}" data-pp="plopts">${ic('gear', 16)}Playback options</button>
           <button class="btn sm ghost pa-x" data-pp="sleep">${ic('moon', 16)}Sleep timer</button>
           <button class="btn sm ghost pa-x" data-pp="car">${ic('car', 16)}Car mode</button>

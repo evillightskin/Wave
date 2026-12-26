@@ -9,7 +9,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
 :focus,:focus-visible{outline:none!important}
 html,body{height:100%;background:transparent;overflow:hidden;font-family:var(--font);color:var(--text);-webkit-font-smoothing:antialiased}
-.card{position:absolute;inset:0;border-radius:18px;background:rgba(var(--bgc),var(--alpha));border:1px solid rgba(255,255,255,.1);overflow:hidden;-webkit-app-region:drag}
+.card{position:absolute;left:0;right:0;top:0;height:132px;border-radius:18px;background:rgba(var(--bgc),var(--alpha));border:1px solid rgba(255,255,255,.1);overflow:hidden;-webkit-app-region:drag}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%);pointer-events:none}
 .top{position:absolute;left:12px;right:12px;top:12px;height:72px;display:flex;gap:12px}
 .art{width:62px;height:62px;margin-top:5px;border-radius:12px;flex:none;overflow:hidden;display:grid;place-items:center;font:800 26px/1 var(--font);color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent))}
@@ -43,6 +43,7 @@ button .one{position:absolute;right:3px;bottom:3px;font:800 8px/1 system-ui,sans
 .seek{position:absolute;left:12px;right:12px;top:94px;height:22px;display:flex;align-items:center;gap:8px}
 .seek span{flex:none;width:38px;font-size:11px;line-height:22px;opacity:.65;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
 .seek span:last-child{text-align:right}
+body.tall .card{height:auto;bottom:0}   /* (the card is only as tall as the player until the list is really open) */
 .more{display:none;position:absolute;left:0;right:0;top:128px;bottom:0;flex-direction:column;border-top:1px solid rgba(255,255,255,.08);-webkit-app-region:no-drag}
 body.tall .more{display:flex}
 .tabs{display:flex;gap:6px;padding:8px 12px;flex:none}
@@ -58,6 +59,8 @@ body.tall .more{display:flex}
 .row .m small{display:block;height:16px;font-size:11.5px;line-height:16px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.cur b{color:var(--accent)}
 .empty{padding:18px 12px;font-size:12.5px;opacity:.6;text-align:center}
+/* draws the part of the window the list has just left as empty, for a few frames, before the window shrinks (see setTall) */
+#wipe{display:none;position:fixed;inset:0;pointer-events:none;background:#000;opacity:0;will-change:opacity}
 </style>
 </head>
 <body>
@@ -90,6 +93,7 @@ body.tall .more{display:flex}
     <div class="list" id="list"></div>
   </div>
 </div>
+<div id="wipe" aria-hidden="true"></div>
 <script>
 (() => {
   const D = window.waveDesktop && window.waveDesktop.widget; if (!D) return;
@@ -178,7 +182,34 @@ body.tall .more{display:flex}
   $('rep').onclick = () => { S.repeat = { all: 'one', one: 'off', off: 'all' }[S.repeat] || 'all'; paint(); send('repeat'); };
   $('mute').onclick = () => { const v = S.vol > 0 ? 0 : (S.lastVol || 60); if (S.vol > 0) S.lastVol = S.vol; S.vol = v; paintVol(); volSent = Date.now(); send('volSet', v); };
   $('fullBtn').onclick = () => send('full');
-  $('listBtn').onclick = () => { const tall = !document.body.classList.contains('tall'); document.body.classList.toggle('tall', tall); $('listBtn').classList.toggle('on', tall); send('size', tall); lastList = ''; paintList(); };
+  /* The list. The app resizes this window for it, and on Windows the part of a window that has just grown can show, for a
+     moment, the last picture that was drawn there (the list as it was the time before) or the list squeezed into the small
+     window. So the order matters:
+       opening — the window grows first; the list is drawn once it has;
+       closing — the list goes first and the part it leaves is drawn empty for a few frames, then the window shrinks,
+                 so the picture left behind for the next time is a blank one. */
+  let sizing = false;
+  function wipe(done){
+    // about an eighth of a second, each tick making the whole window draw afresh — and until at least two frames have really been drawn
+    const w = $('wipe'); let k = 0, drawn = 0; w.style.display = 'block';
+    const fr = () => { drawn++; if (w.style.display === 'block') requestAnimationFrame(fr); }; requestAnimationFrame(fr);
+    const t = setInterval(() => { w.style.opacity = k % 2 ? '.008' : '.004'; if (++k > 7 && (drawn >= 2 || k > 22)) { clearInterval(t); w.style.display = 'none'; w.style.opacity = '0'; done(); } }, 16);
+  }
+  function setTall(tall){
+    if (sizing || tall === document.body.classList.contains('tall')) return;
+    sizing = true; $('listBtn').classList.toggle('on', tall);
+    if (tall) {
+      let shown = false;
+      const show = () => { if (shown) return; shown = true; removeEventListener('resize', grown); clearInterval(look); document.body.classList.add('tall'); lastList = ''; paintList(); sizing = false; };
+      const grown = () => { if (innerHeight > 300) show(); };
+      addEventListener('resize', grown); const look = setInterval(grown, 16); send('size', true); setTimeout(show, 500);   // (never left waiting, should the window not grow)
+    } else {
+      let sent = false;
+      const shrink = () => { if (sent) return; sent = true; send('size', false); sizing = false; };
+      document.body.classList.remove('tall'); wipe(shrink); setTimeout(shrink, 500);   // (frames stop while the widget is hidden: the timer still shrinks it)
+    }
+  }
+  $('listBtn').onclick = () => setTall(!document.body.classList.contains('tall'));
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; paintList(); });
   $('list').addEventListener('click', e => { const r = e.target.closest('[data-id]'), p = e.target.closest('[data-pl]'); if (r) send('play', r.dataset.id); else if (p) { send('playPl', p.dataset.pl); S.tab = 'next'; lastList = ''; } });
   addEventListener('wheel', e => { if (e.target.closest('.list')) return; e.preventDefault(); const dv = e.deltaY < 0 ? 5 : -5; S.vol = Math.max(0, Math.min(S.volMax, S.vol + dv)); paintVol(); volSent = Date.now(); send('volSet', S.vol); }, { passive: false });

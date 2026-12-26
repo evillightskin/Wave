@@ -166,7 +166,7 @@ const Quiet = (() => {
   }
   let line = Promise.resolve();   // (one file at a time: listening through a big video needs room)
   function scan(m){
-    if (!m || busy.has(m.id) || (m.sil && m.silV === VER)) return; if (!m.blob || m.blob.size > 400e6 || (m.duration || 0) > 2400) { m.sil = []; m.silV = VER; return; }   // (build 66: up to 400 MB — big music videos were never listened through, so nothing in them was skipped)
+    if (!m || busy.has(m.id) || (m.sil && m.silV === VER)) return; if (!m.blob || m.blob.size > (isIOS ? 80e6 : 400e6) || (m.duration || 0) > 2400) { m.sil = []; m.silV = VER; return; }   // (an iPhone has far less room to listen through a file in: bigger videos are left alone there)   // (build 66: up to 400 MB — big music videos were never listened through, so nothing in them was skipped)
     busy.add(m.id); line = line.then(() => scan1(m)).catch(() => {}).then(() => { busy.delete(m.id); }); return line;
   }
   async function scan1(m){

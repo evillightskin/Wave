@@ -189,6 +189,6 @@ function openTerms(){
   openModal(`<h3>Terms of Service</h3><p class="sub">You agreed to these when you set up Wave.mp4.</p><div class="tos-body in-modal">${tosHTML()}</div><div class="m-row"><button class="btn primary" data-m="close">Done</button></div>`);
 }
 /* The app shows ONE version ("Release 1.0") until the owner says otherwise. BUILD is never shown anywhere: it only tells Wave whether a newer upload is out. */
-const APP_VERSION = 1, BUILD = 67;
+const APP_VERSION = 1, BUILD = 68;
 const PC_VERSION = '1.0';   // what Wave calls the computer app. It stays 1.0 until it is deliberately changed here (the number the updater compares is separate and never shown)
 const RELEASE = '1.0';   // the version Wave shows. When you send out an update, change it here ("1.1", "1.2", "2.0"…)

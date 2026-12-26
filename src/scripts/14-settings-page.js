@@ -173,7 +173,7 @@ const UI = [
     { t: 'info', l: 'Add buttons from the playlist page to the bar at the bottom. They work on the playlist that’s playing.' },
     T('pbFlow', 'Whole playlist or one song', 'Whether the music carries on to the next song by itself'),
     T('pbSound', 'Speed & pitch', 'Change the speed, pitch and reverb of the playlist that’s playing'),
-    T('pb8d', '8D audio', 'The music circles around your head — best with headphones'),
+    { ...T('pb8d', '8D audio', 'The music circles around your head — best with headphones'), when: () => !isIOS },
     T('pbAB', 'A-B repeat', 'Pick two points in a song — Wave plays the part between them over and over. Press once where it should start, again where it should end, and once more to stop')] },
   { id: 'blackhole', g: 'Black hole', icon: 'orbit', items: [
     T('bhOn', 'Show black hole'),

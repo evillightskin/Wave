@@ -37,11 +37,14 @@ final class WebFiles {
     private static final String[] FILES = { "index.html", "cinema.js", "lang.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png" };
     private static final Pattern BUILD = Pattern.compile("const APP_VERSION = \\d+, BUILD = (\\d+);");
     private static final Pattern SAFE = Pattern.compile("^[A-Za-z0-9][\\w.-]{0,80}$");
+    private static final Pattern MARK = Pattern.compile("wave-mp4-v(\\d{1,6})\\b");
 
     private final Context ctx;
     private final File store;
     private final SharedPreferences prefs;
     private volatile boolean busy = false;
+    private volatile boolean reached = false;   // did the last look get an answer from the website at all? (no internet at that moment: it is looked for again)
+    boolean reached() { return reached; }
 
     WebFiles(Context c) {
         ctx = c.getApplicationContext();
@@ -74,10 +77,13 @@ final class WebFiles {
     private volatile File useDir = null;
     private volatile boolean useKnown = false;
     void refresh() { useKnown = false; }
+    private volatile int served = 0;   // the build the page has been given
     private File useDir() {
-        if (!useKnown) { File d = downloaded(); useDir = d != null && downloadedBuild() > bundledBuild() ? d : null; useKnown = true; }
+        if (!useKnown) { File d = downloaded(); int in = bundledBuild(), got = d != null ? downloadedBuild() : 0; useDir = got > in ? d : null; served = Math.max(in, got); useKnown = true; }
         return useDir;
     }
+    /** Which build is the page being given? (A newer one may have arrived since: then the page is told.) */
+    int served() { useDir(); return served; }
 
     /** Answers a request for one of Wave's files from the phone, or null to let it go to the internet. */
     WebResourceResponse answer(Uri u, String method) {
@@ -118,47 +124,58 @@ final class WebFiles {
     interface Done { void done(boolean updated, int build); }
 
     /** Looks for a newer Wave on the website and downloads it. Never throws; runs on its own thread. */
+    // one download at a time — also when Android has just made Wave's screen afresh and two copies of this class are alive for a moment
+    private static final Object LOCK = new Object();
+
     void check(final Done cb) {
         if (busy) return;
-        busy = true;
+        busy = true; reached = false;
         new Thread(() -> {
-            boolean ok = false; int have = build(), got = have;
-            try {
-                byte[] html = get(SITE + "index.html?t=" + System.currentTimeMillis());
-                String text = html == null ? null : new String(html, StandardCharsets.UTF_8);
-                int b = buildOf(text);
-                if (text != null && b > have && text.length() > 50000 && text.contains("Wave.mp4") && text.trim().endsWith("</html>")) {
-                    store.mkdirs();
-                    File part = new File(store, "web-" + b + ".part"), dir = new File(store, "web-" + b);
-                    deleteAll(part); part.mkdirs();
-                    write(new File(part, "index.html"), html);
-                    List<String> list = new ArrayList<>();
-                    for (String f : FILES) list.add(f);
-                    try {   // the website can list more files in files.json
-                        byte[] j = get(SITE + "files.json?t=" + System.currentTimeMillis());
-                        if (j != null) { Matcher m = Pattern.compile("\"([^\"]+)\"").matcher(new String(j, StandardCharsets.UTF_8)); while (m.find() && list.size() < 60) { String f = m.group(1); if (SAFE.matcher(f).matches() && !list.contains(f)) list.add(f); } }
-                    } catch (Exception e) { /* none */ }
-                    for (String f : list) {
-                        if (f.equals("index.html")) continue;
-                        byte[] data = null;
-                        try { data = get(SITE + f + "?t=" + System.currentTimeMillis()); } catch (Exception e) { data = null; }
-                        if (data != null && data.length > 0) write(new File(part, f), data);
-                    }
-                    deleteAll(dir);
-                    if (part.renameTo(dir)) {
-                        String old = prefs.getString("dir", "");
-                        prefs.edit().putString("dir", dir.getName()).apply();
-                        if (!old.isEmpty() && !old.equals(dir.getName())) deleteAll(new File(store, old));
-                        ok = true; got = b;
-                    }
-                }
-            } catch (Exception e) {
-                ok = false;
-            } finally {
-                busy = false;
-            }
-            if (cb != null) cb.done(ok, got);
+            boolean ok = false; int best = 0;
+            try { synchronized (LOCK) { int[] r = look(); ok = r[0] == 1; best = r[1]; } }
+            catch (Exception e) { ok = false; }
+            finally { busy = false; }
+            if (best == 0) { try { best = build(); } catch (Exception e) { best = 0; } }
+            if (cb != null) cb.done(ok, best);
         }, "wave-update").start();
+    }
+
+    /** { 1 if a newer Wave was downloaded just now (else 0), the newest build that is on the phone }. */
+    private int[] look() throws IOException {
+        int have = build();
+        // a quick look first: the website's small sw.js names its build ("wave-mp4-v68"). Nothing newer there: done, with a
+        // kilobyte used instead of the whole page. (If that file can't be read or understood, the page itself is checked as before.)
+        int there = 0;
+        try { byte[] sw = get(SITE + "sw.js?t=" + System.currentTimeMillis()); if (sw != null) { Matcher m = MARK.matcher(new String(sw, StandardCharsets.UTF_8)); if (m.find()) there = Integer.parseInt(m.group(1)); } } catch (Exception e) { there = 0; }
+        if (there > 0) reached = true;
+        if (there > 0 && there <= have) return new int[] { 0, have };
+        byte[] html = get(SITE + "index.html?t=" + System.currentTimeMillis());
+        if (html != null) reached = true;
+        String text = html == null ? null : new String(html, StandardCharsets.UTF_8);
+        int b = buildOf(text);
+        if (text == null || b <= have || text.length() <= 50000 || !text.contains("Wave.mp4") || !text.trim().endsWith("</html>")) return new int[] { 0, have };
+        store.mkdirs();
+        File part = new File(store, "web-" + b + ".part"), dir = new File(store, "web-" + b);
+        deleteAll(part); part.mkdirs();
+        write(new File(part, "index.html"), html);
+        List<String> list = new ArrayList<>();
+        for (String f : FILES) list.add(f);
+        try {   // the website can list more files in files.json
+            byte[] j = get(SITE + "files.json?t=" + System.currentTimeMillis());
+            if (j != null) { Matcher m = Pattern.compile("\"([^\"]+)\"").matcher(new String(j, StandardCharsets.UTF_8)); while (m.find() && list.size() < 60) { String f = m.group(1); if (SAFE.matcher(f).matches() && !list.contains(f)) list.add(f); } }
+        } catch (Exception e) { /* none */ }
+        for (String f : list) {
+            if (f.equals("index.html")) continue;
+            byte[] data = null;
+            try { data = get(SITE + f + "?t=" + System.currentTimeMillis()); } catch (Exception e) { data = null; }
+            if (data != null && data.length > 0) write(new File(part, f), data);
+        }
+        deleteAll(dir);
+        if (!part.renameTo(dir)) return new int[] { 0, have };
+        String old = prefs.getString("dir", "");
+        prefs.edit().putString("dir", dir.getName()).apply();
+        if (!old.isEmpty() && !old.equals(dir.getName())) deleteAll(new File(store, old));
+        return new int[] { 1, b };
     }
 
     private static byte[] get(String url) throws IOException {
