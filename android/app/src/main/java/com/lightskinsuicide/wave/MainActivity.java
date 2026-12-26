@@ -198,6 +198,7 @@ public class MainActivity extends Activity {
     private void lookForNewer() {
         lookSoon = false;
         files.check((updated, build) -> main.post(() -> {
+            android.util.Log.i("WaveUpdate", "looked: reached the website " + files.reached() + ", newer downloaded " + updated + ", build " + build);
             if (web == null) return;
             if (files.reached()) { lookedAt = SystemClock.elapsedRealtime(); missed = 0; }
             else if (!lookSoon) {   // opened with no internet yet (a phone just unlocked, Wi-Fi still joining): it used to give up until Wave was opened again
@@ -214,10 +215,12 @@ public class MainActivity extends Activity {
     private void gotNewer(int build) {
         if (web == null) return;
         web.evaluateJavascript("window.__waveNative ? (window.__waveNative('updated', '" + build + "'), true) : false", v -> {
+            android.util.Log.i("WaveUpdate", "told the page about build " + build + ": " + v);
             if (!"true".equals(v)) useNewer();
         });
     }
     private void useNewer() {
+        android.util.Log.i("WaveUpdate", "using the newer Wave now");
         files.refresh();
         if (web != null) web.reload();
     }

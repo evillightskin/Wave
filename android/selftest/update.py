@@ -18,11 +18,19 @@ def ck(name, ok, info=''):
     print(('PASS ' if ok else 'FAIL ') + name + ('' if ok else ' — ' + str(info)[:600]))
     if not ok: fails.append(name)
 
+def why():
+    """what Android itself logged about Wave lately (printed when something did not go as expected)"""
+    try:
+        print('   Wave running as:', adb('shell', 'pidof', PKG).strip() or 'not running', '| on screen:', ' ¦ '.join(l.strip()[:130] for l in adb('shell', 'dumpsys', 'activity', 'activities').splitlines() if re.search(r'topResumedActivity|mResumedActivity', l))[:300])
+        print('   crash log:', ' ¦ '.join(l[-220:] for l in adb('logcat', '-d', '-b', 'crash', '-t', '40').splitlines())[-2600:] or 'empty')
+        print('   Android said:', ' ¦ '.join(l[-200:] for l in adb('logcat', '-d', '-t', '4000').splitlines() if re.search(r'AndroidRuntime|FATAL|lightskinsuicide|has died|Killing|ANR in|Force stop|OutOfMemory|render process|RenderProcessGone|Scheduling restart|WaveUpdate', l, re.I))[-3800:])
+    except Exception as e: print('   (could not read the log:', e, ')')
+
 def live():
     try: return int(re.search(r'wave-mp4-v(\d+)', urllib.request.urlopen('https://evillightskin.github.io/Wave/sw.js?t=%d' % time.time(), timeout=20).read().decode()).group(1))
     except Exception as e: print('could not read the website:', e); return 0
 def start(apk, wait=3):
-    adb('uninstall', PKG, t=120); print('install:', adb('install', '-r', apk, t=240).strip()[-40:])
+    adb('uninstall', PKG, t=120); adb('logcat', '-c'); print('install:', adb('install', '-r', apk, t=240).strip()[-40:])
     adb('shell', 'am', 'start', '-n', f'{PKG}/.MainActivity'); time.sleep(wait)
     return Page()
 def files(): return [x for x in adb('shell', 'run-as', PKG, 'ls', 'files/wave-web').split() if x.startswith('web-')]
@@ -60,13 +68,14 @@ def new(apk):
     kind = page.js("(performance.getEntriesByType('navigation')[0] || {}).type || ''")
     ck('the test app opens with a Wave marked as older than the website\'s', isinstance(first, int) and 0 < first < now, [first, now])
     ck('with nothing touched and no song loaded, the newer Wave is on the screen by itself (no closing and opening)', bool(seen) and seen[-1][1] == now, seen)
+    if not (seen and seen[-1][1] == now): print('   files kept by the app:', files(), '| the page says:', page.js("JSON.stringify({ touched: !WaveAPI.AndUp.untouched(), waiting: WaveAPI.AndUp.waiting, apply: typeof WaveAndroid.apply, song: !!WaveAPI.Player.cur() })")); why()
     ck('…because the page was loaded again by the app (not by starting it again)', kind == 'reload' or (first == now), kind)
     pid = adb('shell', 'pidof', PKG).strip(); print('   took about', seen[-1][0] if seen else '?', 'seconds; Wave still running as', pid)
     shot('update-new')
 
 def late(apk):
     now = live()
-    adb('uninstall', PKG, t=120); print('install:', adb('install', '-r', apk, t=240).strip()[-40:])
+    adb('uninstall', PKG, t=120); adb('logcat', '-c'); print('install:', adb('install', '-r', apk, t=240).strip()[-40:])
     adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable'); time.sleep(5)
     print('   internet switched off; the phone can reach the website:', 'yes' if '1 received' in adb('shell', 'ping', '-c', '1', '-W', '3', 'github.com') else 'no')
     adb('shell', 'am', 'start', '-n', f'{PKG}/.MainActivity'); time.sleep(10)
@@ -142,6 +151,6 @@ if __name__ == '__main__':
     print(f'===== {mode} =====')
     try: {'old': old, 'new': new, 'late': late, 'play': play}[mode](apk)
     except Exception as e:
-        import traceback; traceback.print_exc(); fails.append('the try-out stopped: ' + str(e)[:100])
+        import traceback; traceback.print_exc(); fails.append('the try-out stopped: ' + str(e)[:100]); why()
     print(f'VERDICT {mode}:', 'all good' if not fails else '; '.join(fails))
     sys.exit(1 if fails else 0)
