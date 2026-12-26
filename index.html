@@ -2556,9 +2556,9 @@ html.th-glass .main-col:has(>.selbar:not([hidden])) .page{padding-bottom:calc(va
   .selbar #selCount{flex:0 1 auto;min-width:96px;line-height:1.15;font-size:13px}
 }
 
-/* …and on the shortest screens (a small phone on its side) the player bar steps aside while you choose songs,
+/* …and on a phone on its side (any size) the player bar steps aside while you choose songs,
    so there is a list left to choose from; it is back the moment you press Done */
-@media (max-height:420px) and (orientation:landscape){
+@media (max-height:420px) and (orientation:landscape),(max-height:500px) and (orientation:landscape) and (hover:none){
   .main-col:has(>.selbar:not([hidden]))>.pbar{display:none}
 }
 
@@ -2586,6 +2586,19 @@ html.th-glass .main-col:has(>.selbar:not([hidden])) .page{padding-bottom:calc(va
    not the computer one with the side panel, which has no room there. That is what the long form of the two layout rules
    throughout these files says:   phone layout = narrower than 900, OR a touch screen on its side no taller than 500;
    computer layout = 900 or wider AND (a mouse, OR taller than 500, OR upright). On a computer nothing changes. */
+
+/* Car mode on a short screen (iPhone SE, small Androids, a phone on its side): the picture gives way first,
+   so the song name and "Playing from…" never run over the Exit button or the line that shows where the song is.
+   With room to spare the picture is the size it always was. */
+.car-main{overflow:hidden}
+.car-art{flex:1 1 0;width:auto;height:auto;min-width:0;min-height:0;max-width:min(52vw,32vh);max-height:min(52vw,32vh)}
+.car-meta{flex:none}
+@media (orientation:landscape) and (max-height:620px){
+  .car-art{width:auto;max-width:min(30vw,44vh);max-height:min(30vw,44vh)}
+}
+@media (max-height:600px){
+  .car-art{font-size:clamp(28px,7vh,96px);border-radius:16px}
+}
 </style>
 <script>
 /* Runs before the page is drawn: on iPhone/iPad home-screen apps, stretch the page to the real screen right away
