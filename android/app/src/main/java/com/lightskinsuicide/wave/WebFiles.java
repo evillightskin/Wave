@@ -43,6 +43,8 @@ final class WebFiles {
     private final File store;
     private final SharedPreferences prefs;
     private volatile boolean busy = false;
+    private volatile boolean reached = false;   // did the last look get an answer from the website at all? (no internet at that moment: it is looked for again)
+    boolean reached() { return reached; }
 
     WebFiles(Context c) {
         ctx = c.getApplicationContext();
@@ -121,7 +123,7 @@ final class WebFiles {
     /** Looks for a newer Wave on the website and downloads it. Never throws; runs on its own thread. */
     void check(final Done cb) {
         if (busy) return;
-        busy = true;
+        busy = true; reached = false;
         new Thread(() -> {
             boolean ok = false; int have = build(), got = have;
             try {
@@ -129,8 +131,10 @@ final class WebFiles {
                 // kilobyte used instead of the whole page. (If that file can't be read or understood, the page itself is checked as before.)
                 int there = 0;
                 try { byte[] sw = get(SITE + "sw.js?t=" + System.currentTimeMillis()); if (sw != null) { Matcher m = MARK.matcher(new String(sw, StandardCharsets.UTF_8)); if (m.find()) there = Integer.parseInt(m.group(1)); } } catch (Exception e) { there = 0; }
+                if (there > 0) reached = true;
                 if (there > 0 && there <= have) { busy = false; if (cb != null) cb.done(false, have); return; }
                 byte[] html = get(SITE + "index.html?t=" + System.currentTimeMillis());
+                if (html != null) reached = true;
                 String text = html == null ? null : new String(html, StandardCharsets.UTF_8);
                 int b = buildOf(text);
                 if (text != null && b > have && text.length() > 50000 && text.contains("Wave.mp4") && text.trim().endsWith("</html>")) {

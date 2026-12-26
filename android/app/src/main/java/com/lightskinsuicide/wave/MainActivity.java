@@ -7,6 +7,8 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.net.ConnectivityManager;
+import android.net.Network;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -173,15 +175,38 @@ public class MainActivity extends Activity {
         if (web.getUrl() == null) web.loadUrl(WebFiles.SITE);
         // a newer Wave is looked for quietly, soon after Wave opens (and again when Wave comes back after a while: onStart)
         main.postDelayed(this::lookForNewer, 1500);
+        // …and the moment the internet is there, if Wave was opened without it
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (cm != null) {
+                netCb = new ConnectivityManager.NetworkCallback() {
+                    @Override public void onAvailable(Network n) { main.postDelayed(() -> { if (web != null && missed > 0) lookForNewer(); }, 2500); }
+                };
+                cm.registerDefaultNetworkCallback(netCb);
+            }
+        } catch (Exception e) { netCb = null; }
     }
+    private ConnectivityManager.NetworkCallback netCb;
 
     // ---- a newer Wave ----
-    private long lookedAt = 0;
+    private long lookedAt = 0;     // the last look that reached the website
+    private int missed = 0;        // looks in a row that did not (no internet at that moment)
+    private boolean lookSoon = false;
     private static final long LOOK_AGAIN_MS = 3 * 60 * 60 * 1000L;   // coming back to a Wave that was never closed: at most every 3 hours
+    private static final long[] TRY_AGAIN_MS = { 20000L, 60000L, 5 * 60000L, 15 * 60000L };   // the website could not be reached: again after 20 s, 1 min, 5 min, then every 15 min
 
     private void lookForNewer() {
-        lookedAt = SystemClock.elapsedRealtime();
-        files.check((updated, build) -> { if (updated) main.post(() -> gotNewer(build)); });
+        lookSoon = false;
+        files.check((updated, build) -> main.post(() -> {
+            if (web == null) return;
+            if (files.reached()) { lookedAt = SystemClock.elapsedRealtime(); missed = 0; }
+            else if (!lookSoon) {   // opened with no internet yet (a phone just unlocked, Wi-Fi still joining): it used to give up until Wave was opened again
+                lookSoon = true;
+                main.postDelayed(() -> { if (web != null && lookSoon) lookForNewer(); }, TRY_AGAIN_MS[Math.min(missed, TRY_AGAIN_MS.length - 1)]);
+                missed++;
+            }
+            if (updated) gotNewer(build);
+        }));
     }
 
     /** A newer Wave was downloaded. The page decides when it is used (at once if nothing is going on, never over playing music);
@@ -199,7 +224,8 @@ public class MainActivity extends Activity {
 
     @Override protected void onStart() {
         super.onStart();
-        if (lookedAt != 0 && SystemClock.elapsedRealtime() - lookedAt > LOOK_AGAIN_MS) lookForNewer();
+        // back in front of you: look again if the last look is hours old, or if the website has not been reached yet
+        if (lookedAt != 0 ? SystemClock.elapsedRealtime() - lookedAt > LOOK_AGAIN_MS : missed > 0) lookForNewer();
     }
 
     /** Is Wave's page there to take a command? (the home-screen widget asks) */
@@ -257,6 +283,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         if (current == this) current = null;
+        if (netCb != null) { try { ((ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).unregisterNetworkCallback(netCb); } catch (Exception e) { /* gone */ } netCb = null; }
         PlaybackService.stopAll();
         if (web != null) { web.destroy(); web = null; }
         try { WaveWidget.idle(this); } catch (Throwable e) { /* no widget */ }

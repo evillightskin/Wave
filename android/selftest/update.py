@@ -4,6 +4,8 @@
 #        how it used to be: an old Wave's pages only show the newer Wave after the app is closed and opened again
 #   update.py new  <test app with THIS Wave inside, marked as an older build>
 #        how it is now: the newer Wave from the website is used by itself, with nothing touched and no song loaded
+#   update.py late <test app with THIS Wave inside, marked as an older build>
+#        opened with the internet off, which comes back a little later: the app looks again by itself
 #   update.py play <test app>
 #        the notification's Pause and Play reach Wave while it is in the background (as after another app took the sound),
 #        and what a phone call does
@@ -62,6 +64,24 @@ def new(apk):
     pid = adb('shell', 'pidof', PKG).strip(); print('   took about', seen[-1][0] if seen else '?', 'seconds; Wave still running as', pid)
     shot('update-new')
 
+def late(apk):
+    now = live()
+    adb('uninstall', PKG, t=120); print('install:', adb('install', '-r', apk, t=240).strip()[-40:])
+    adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable'); time.sleep(5)
+    print('   internet switched off; the phone can reach the website:', 'yes' if '1 received' in adb('shell', 'ping', '-c', '1', '-W', '3', 'github.com') else 'no')
+    adb('shell', 'am', 'start', '-n', f'{PKG}/.MainActivity'); time.sleep(10)
+    page = Page(); b0 = build_of(page)
+    ck('opened with no internet: the Wave that is inside the app is on the screen', isinstance(b0, int) and 0 < b0 < now, [b0, now])
+    time.sleep(5); b1 = build_of(page); adb('shell', 'svc', 'wifi', 'enable'); adb('shell', 'svc', 'data', 'enable'); t0 = time.time(); seen = [[0, b1]]
+    while time.time() - t0 < 170:
+        b = build_of(page)
+        if seen[-1][1] != b: seen.append([round(time.time() - t0), b])
+        if b == now: break
+        time.sleep(2)
+    print('   builds on the screen, by the second after the internet came back:', seen)
+    ck('the internet comes back a little later: the app looks again by itself and the newer Wave is on the screen (it used to give up until the next opening)', seen[-1][1] == now, seen)
+    shot('update-late')
+
 SETUP = r"""(async function(){
   var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }, $ = function(s){ return document.querySelector(s); };
   var until = async function(f, ms){ var t = Date.now(); while (Date.now() - t < (ms || 15000)) { try { if (f()) return true; } catch (e) {} await sleep(150); } return false; };
@@ -73,10 +93,13 @@ SETUP = r"""(async function(){
   if (!A.S.user) { if ($('#guestBtn')) { $('#guestBtn').click(); await sleep(900); } if ($('#tos.on')) { $('#tosChk').click(); $('#tosAgree').click(); } await until(function(){ return $('#app.on') && A.S.user; }, 15000); await sleep(1500); }
   document.querySelectorAll('#modal.on [data-m=close]').forEach(function(b){ b.click(); }); await sleep(400);
   if (!$('#app.on') || !A.S.user) return 'not signed in';
-  var dt = new DataTransfer(); dt.items.add(wav('Try Out - One.wav', 240, 440)); dt.items.add(wav('Try Out - Two.wav', 240, 550));
+  var gaps = function(name){ var sr = 8000, plan = [[3, 0], [6, 440], [6, 0], [6, 550], [5, 0]], secs = 26, n = sr * secs, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = function(o, s){ for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    var i = 0; plan.forEach(function(x){ for (var k = 0; k < sr * x[0]; k++, i++) v.setInt16(44 + i * 2, x[1] ? Math.round(Math.sin(i / sr * x[1] * 6.283) * 9000) : 0, true); }); return new File([b], name, { type: 'audio/wav' }); };
+  var dt = new DataTransfer(); dt.items.add(wav('Try Out - One.wav', 240, 440)); dt.items.add(wav('Try Out - Two.wav', 240, 550)); dt.items.add(gaps('Try Out - Gaps.wav'));
   var inp = $('#fileIn'); inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true }));
-  if (!(await until(function(){ return A.S.media.length >= 2; }, 40000))) return 'the songs did not come in'; await sleep(900);
-  var ids = A.S.media.map(function(m){ return m.id; }), now = Date.now(), p = { id: 'pl' + now, user: A.S.user, name: 'Alpha', icon: null, iconType: '', songs: ids, fx: { reverb: 0, room: 'hall' }, pinned: false, created: now, updated: now };
+  if (!(await until(function(){ return A.S.media.length >= 3; }, 40000))) return 'the songs did not come in'; await sleep(900);
+  var ids = A.S.media.filter(function(m){ return !/Gaps/.test(m.title); }).map(function(m){ return m.id; }), now = Date.now(), p = { id: 'pl' + now, user: A.S.user, name: 'Alpha', icon: null, iconType: '', songs: ids, fx: { reverb: 0, room: 'hall' }, pinned: false, created: now, updated: now };
   A.S.playlists.push(p); await A.DB.put('playlists', p); A.Player.start(ids, { type: 'playlist', id: p.id }, ids[0]); await sleep(2500);
   return 'ok';
 })()"""
@@ -103,11 +126,21 @@ def play(apk):
     print('   while it rings:', c1); adb('emu', 'gsm', 'cancel', '5551234'); time.sleep(8); ok, c2 = moving(page)
     print('   after the call is gone:', c2, '| playing again by itself:', ok)
     shot('play-background')
+    # the sound sheet's two switches in the Android app: Mono audio engages, Skip silent parts jumps the quiet parts
+    adb('shell', 'am', 'start', '-n', f'{PKG}/.MainActivity'); time.sleep(4)
+    m = json.loads(page.js("(function(){ WaveAPI.setSetting('mono', true); var on = WaveAPI.Player.monoOn; WaveAPI.setSetting('mono', false); return JSON.stringify({ off: WaveAPI.Player.fxOff, on: on, back: WaveAPI.Player.monoOn }) })()"))
+    ck('Mono audio switches the sound to mono in the Android app (and back)', m == {'off': False, 'on': True, 'back': False}, m)
+    page.js("(function(){ var A = WaveAPI, g = A.S.media.filter(function(m){ return /Gaps/.test(m.title); })[0]; A.setSetting('skipSilence', true); A.Player.start([g.id], { type: 'all' }, g.id); return 1 })()")
+    tr = []
+    for _ in range(30): time.sleep(.5); tr.append(state(page)['t'])
+    page.js("WaveAPI.setSetting('skipSilence', false)")
+    print('   the song with silent parts (0–3, 9–15, 21–26), every half second:', tr)
+    ck('Skip silent parts in the Android app: the silent start and the silent middle are jumped over', any(2.6 <= t <= 4.4 for t in tr[:6]) and not any(10.3 < t < 14.2 for t in tr) and any(t > 15 for t in tr), tr)
 
 if __name__ == '__main__':
     mode, apk = sys.argv[1], sys.argv[2]
     print(f'===== {mode} =====')
-    try: {'old': old, 'new': new, 'play': play}[mode](apk)
+    try: {'old': old, 'new': new, 'late': late, 'play': play}[mode](apk)
     except Exception as e:
         import traceback; traceback.print_exc(); fails.append('the try-out stopped: ' + str(e)[:100])
     print(f'VERDICT {mode}:', 'all good' if not fails else '; '.join(fails))

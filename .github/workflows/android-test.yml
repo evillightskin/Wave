@@ -141,6 +141,7 @@ jobs:
           script: |
             OUT=selftest python3 android/selftest/update.py old apks/old-wave.apk || echo old >> failed.txt
             OUT=selftest python3 android/selftest/update.py new apks/marked-older.apk || echo new >> failed.txt
+            OUT=selftest python3 android/selftest/update.py late apks/marked-older.apk || echo late >> failed.txt
             OUT=selftest python3 android/selftest/update.py play apks/now.apk || echo play >> failed.txt
             if [ -f failed.txt ]; then echo "These did not pass:"; cat failed.txt; exit 1; fi
       - uses: actions/upload-artifact@v4

@@ -594,6 +594,16 @@ const Player = (() => {
     for (const c of cutsOf(tr)) if (t >= c[0] && t < c[1] - .3) { log('trim: jumping over a removed part'); try { e.currentTime = c[1]; } catch (er) {} break; }
     return false;
   }
+  // "Skip silent parts" on iPhone (build 68: the switch was there but this player never looked at it). The same remembered map
+  // of quiet parts as everywhere else: a quiet stretch is a plain jump, and a silent end goes to the next song the way a trimmed end does.
+  function quietStep(e, m, t){
+    const s = st(); if (!s.skipSilence || !m || e.paused || e.seeking || !P.ran) return false;
+    const d = m.trim && m.trim.b > 0 && m.trim.b < e.duration ? m.trim.b : e.duration; if (!d || !isFinite(d)) return false;
+    const j = Quiet.jump(m, t, d); if (!j) return false;
+    if (j === 'next') { if (!(s.autoplay && s.repeat !== 'one' && (P.i < P.order.length - 1 || s.repeat === 'all'))) return false; log('skip silent parts: only silence is left'); onEnded(e); return true; }
+    log('skip silent parts: jumping over a quiet part'); try { e.currentTime = j; P.lastT = P.pos = j; } catch (er) {}
+    return false;
+  }
 
   /* =====================================================================
      iPhone playback. Deliberately plain: one player; what the screen shows is always read straight from that player.
@@ -740,6 +750,7 @@ const Player = (() => {
       P.lastT = t; if (!e.paused && !e.seeking && P.want == null) P.pos = t;
       progress();
       if (P.want == null && trimStep(e, m, t)) return;
+      if (P.want == null && quietStep(e, m, t)) return;
       if (now - (P.savedAt || 0) > 2000) { P.savedAt = now; saveResume(); }
       sBeat();
     });
@@ -943,7 +954,7 @@ const Player = (() => {
     R.push(`<button class="iconbtn pb-x pb-core${P.sleep ? ' on' : ''}" data-pl-act="sleep" aria-label="Sleep timer">${ic('moon', 17)}</button>`);
     if (so.pbFlow) opt.push(`<button class="iconbtn pb-x pb-opt${so.autoplay ? ' on' : ''}" data-pl-act="flow" aria-label="${so.autoplay ? 'Whole playlist' : 'One song'}">${ic(so.autoplay ? 'list' : 'note', 17)}</button>`);
     if (so.pbSound) opt.push(`<button class="iconbtn pb-x pb-opt${pl && soundSet(pl) ? ' on' : ''}" data-pl-act="sound" aria-label="Speed and pitch">${ic('sliders', 17)}</button>`);
-    if (so.pb8d) opt.push(`<button class="iconbtn pb-x pb-opt pb-8d${P.is8d ? ' on' : ''}" data-pl-act="e8d" aria-label="8D audio">8D</button>`);
+    if (so.pb8d && !isIOS) opt.push(`<button class="iconbtn pb-x pb-opt pb-8d${P.is8d ? ' on' : ''}" data-pl-act="e8d" aria-label="8D audio">8D</button>`);
     if (so.pbAB !== false) { const a = abOf(); opt.push(`<button class="iconbtn pb-x pb-opt pb-8d pb-ab${a ? (a.b != null ? ' on' : ' half') : ''}" data-pl-act="ab" aria-label="A-B repeat${a ? ': ' + esc(abLabel()) : ''}">A-B</button>`); }
     for (const o of opt) (L.length < R.length ? L : R).push(o);
     return [L.slice().reverse().join(''), R.join('')];
@@ -1208,7 +1219,7 @@ const Player = (() => {
     // no seekforward/seekbackward handlers: on iPhone they replace the lock screen's next/previous buttons with ±10s
   } catch (e) {}
 
-  return { get sleeping(){ return !!P.sleep; }, peekNext, start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop, remote, androidState, setSleep, duck, get ducked(){ return (P.duckBy || 1) < 1; }, barOn, songVol, get monoOn(){ return !!P.isMono; }, get monoNode(){ return P.mono || null; },
+  return { get sleeping(){ return !!P.sleep; }, peekNext, start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop, remote, androidState, setSleep, duck, get ducked(){ return (P.duckBy || 1) < 1; }, barOn, songVol, get monoOn(){ return !!P.isMono; }, get monoNode(){ return P.mono || null; }, get fxOff(){ return SIMPLE || !st().fxEngine || !!P.failed || !(window.AudioContext || window.webkitAudioContext); },
     upNext(){ if (!P.order.length || P.i < 0) return null; const k = P.i < P.order.length - 1 ? P.i + 1 : 0; return P.order.length > 1 || st().repeat === 'all' ? mediaById(P.order[k]) : null; }, get sleepLeft(){ return !P.sleep ? 0 : P.sleep.end === 'song' ? -1 : Math.max(0, P.sleep.end - Date.now()); }, abPress, abSet, abClear(){ P.ab = null; paintAB(); }, get ab(){ return abOf() ? { ...P.ab } : null; },
     pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, is8D: () => !!P.is8d, soundState: () => ({ rate: els[P.active].playbackRate, keep: els[P.active].preservesPitch, shifting: !!P.shifting, ratio: P.shift ? P.shift.parameters.get('ratio').value : 1, reverb: P.wet ? Math.round(P.wet.gain.value / 1.1 * 100) : 0 }), audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, gainTo: P.master ? P.gainTo ?? null : null, limiter: P.limIn ? +P.limIn.gain.value.toFixed(3) : null, boosted: !!P.boosted, sleepFading: !!(P.sleep && P.sleep.fading), sleepGain: P.sleepGain ? +P.sleepGain.gain.value.toFixed(3) : null }), eqState: () => (P.eq ? P.eq.map(f => +f.gain.value.toFixed(2)) : null), xfading: () => !!P.xfading, toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
     get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, uses: u => els.some(e => e.getAttribute('src') === u), get latency(){ try { const c = P.ctx; return c && c.state === 'running' ? Math.min(.4, (c.outputLatency || 0) + (c.baseLatency || 0)) : 0; } catch (e) { return 0; } }, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },

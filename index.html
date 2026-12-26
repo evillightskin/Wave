@@ -4369,6 +4369,16 @@ const Player = (() => {
     for (const c of cutsOf(tr)) if (t >= c[0] && t < c[1] - .3) { log('trim: jumping over a removed part'); try { e.currentTime = c[1]; } catch (er) {} break; }
     return false;
   }
+  // "Skip silent parts" on iPhone (build 68: the switch was there but this player never looked at it). The same remembered map
+  // of quiet parts as everywhere else: a quiet stretch is a plain jump, and a silent end goes to the next song the way a trimmed end does.
+  function quietStep(e, m, t){
+    const s = st(); if (!s.skipSilence || !m || e.paused || e.seeking || !P.ran) return false;
+    const d = m.trim && m.trim.b > 0 && m.trim.b < e.duration ? m.trim.b : e.duration; if (!d || !isFinite(d)) return false;
+    const j = Quiet.jump(m, t, d); if (!j) return false;
+    if (j === 'next') { if (!(s.autoplay && s.repeat !== 'one' && (P.i < P.order.length - 1 || s.repeat === 'all'))) return false; log('skip silent parts: only silence is left'); onEnded(e); return true; }
+    log('skip silent parts: jumping over a quiet part'); try { e.currentTime = j; P.lastT = P.pos = j; } catch (er) {}
+    return false;
+  }
 
   /* =====================================================================
      iPhone playback. Deliberately plain: one player; what the screen shows is always read straight from that player.
@@ -4515,6 +4525,7 @@ const Player = (() => {
       P.lastT = t; if (!e.paused && !e.seeking && P.want == null) P.pos = t;
       progress();
       if (P.want == null && trimStep(e, m, t)) return;
+      if (P.want == null && quietStep(e, m, t)) return;
       if (now - (P.savedAt || 0) > 2000) { P.savedAt = now; saveResume(); }
       sBeat();
     });
@@ -4718,7 +4729,7 @@ const Player = (() => {
     R.push(`<button class="iconbtn pb-x pb-core${P.sleep ? ' on' : ''}" data-pl-act="sleep" aria-label="Sleep timer">${ic('moon', 17)}</button>`);
     if (so.pbFlow) opt.push(`<button class="iconbtn pb-x pb-opt${so.autoplay ? ' on' : ''}" data-pl-act="flow" aria-label="${so.autoplay ? 'Whole playlist' : 'One song'}">${ic(so.autoplay ? 'list' : 'note', 17)}</button>`);
     if (so.pbSound) opt.push(`<button class="iconbtn pb-x pb-opt${pl && soundSet(pl) ? ' on' : ''}" data-pl-act="sound" aria-label="Speed and pitch">${ic('sliders', 17)}</button>`);
-    if (so.pb8d) opt.push(`<button class="iconbtn pb-x pb-opt pb-8d${P.is8d ? ' on' : ''}" data-pl-act="e8d" aria-label="8D audio">8D</button>`);
+    if (so.pb8d && !isIOS) opt.push(`<button class="iconbtn pb-x pb-opt pb-8d${P.is8d ? ' on' : ''}" data-pl-act="e8d" aria-label="8D audio">8D</button>`);
     if (so.pbAB !== false) { const a = abOf(); opt.push(`<button class="iconbtn pb-x pb-opt pb-8d pb-ab${a ? (a.b != null ? ' on' : ' half') : ''}" data-pl-act="ab" aria-label="A-B repeat${a ? ': ' + esc(abLabel()) : ''}">A-B</button>`); }
     for (const o of opt) (L.length < R.length ? L : R).push(o);
     return [L.slice().reverse().join(''), R.join('')];
@@ -4983,7 +4994,7 @@ const Player = (() => {
     // no seekforward/seekbackward handlers: on iPhone they replace the lock screen's next/previous buttons with ±10s
   } catch (e) {}
 
-  return { get sleeping(){ return !!P.sleep; }, peekNext, start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop, remote, androidState, setSleep, duck, get ducked(){ return (P.duckBy || 1) < 1; }, barOn, songVol, get monoOn(){ return !!P.isMono; }, get monoNode(){ return P.mono || null; },
+  return { get sleeping(){ return !!P.sleep; }, peekNext, start, toggle, play, pause, next: () => next(false), prev, seekBy, seekTo, stop, remote, androidState, setSleep, duck, get ducked(){ return (P.duckBy || 1) < 1; }, barOn, songVol, get monoOn(){ return !!P.isMono; }, get monoNode(){ return P.mono || null; }, get fxOff(){ return SIMPLE || !st().fxEngine || !!P.failed || !(window.AudioContext || window.webkitAudioContext); },
     upNext(){ if (!P.order.length || P.i < 0) return null; const k = P.i < P.order.length - 1 ? P.i + 1 : 0; return P.order.length > 1 || st().repeat === 'all' ? mediaById(P.order[k]) : null; }, get sleepLeft(){ return !P.sleep ? 0 : P.sleep.end === 'song' ? -1 : Math.max(0, P.sleep.end - Date.now()); }, abPress, abSet, abClear(){ P.ab = null; paintAB(); }, get ab(){ return abOf() ? { ...P.ab } : null; },
     pos(){ const e = el(), m = cur(); return { t: m ? (e.currentTime || 0) : 0, d: m ? ((isFinite(e.duration) && e.duration) || m.duration || 0) : 0 }; }, get order(){ return P.order.slice(); }, render, refresh, markPlaying, applyAudio, restore, cur, setVolume, volMax, is8D: () => !!P.is8d, soundState: () => ({ rate: els[P.active].playbackRate, keep: els[P.active].preservesPitch, shifting: !!P.shifting, ratio: P.shift ? P.shift.parameters.get('ratio').value : 1, reverb: P.wet ? Math.round(P.wet.gain.value / 1.1 * 100) : 0 }), audioState: () => ({ engine: !!P.master, gain: P.master ? P.master.gain.value : null, gainTo: P.master ? P.gainTo ?? null : null, limiter: P.limIn ? +P.limIn.gain.value.toFixed(3) : null, boosted: !!P.boosted, sleepFading: !!(P.sleep && P.sleep.fading), sleepGain: P.sleepGain ? +P.sleepGain.gain.value.toFixed(3) : null }), eqState: () => (P.eq ? P.eq.map(f => +f.gain.value.toFixed(2)) : null), xfading: () => !!P.xfading, toggleMute, toggleShuffle, cycleRepeat, openBig, closeBig, sleepMenu,
     get src(){ return P.src; }, get analyser(){ return P.analyser; }, isPlaying: playing, uses: u => els.some(e => e.getAttribute('src') === u), get latency(){ try { const c = P.ctx; return c && c.state === 'running' ? Math.min(.4, (c.outputLatency || 0) + (c.baseLatency || 0)) : 0; } catch (e) { return 0; } }, label: stateLabel, srcName, gotoSource, castMenu, presence: () => desktopPresence(), resession(){ mediaSession(); mediaSessionState(); progress(); },
@@ -5889,7 +5900,7 @@ const Quiet = (() => {
   }
   let line = Promise.resolve();   // (one file at a time: listening through a big video needs room)
   function scan(m){
-    if (!m || busy.has(m.id) || (m.sil && m.silV === VER)) return; if (!m.blob || m.blob.size > 400e6 || (m.duration || 0) > 2400) { m.sil = []; m.silV = VER; return; }   // (build 66: up to 400 MB — big music videos were never listened through, so nothing in them was skipped)
+    if (!m || busy.has(m.id) || (m.sil && m.silV === VER)) return; if (!m.blob || m.blob.size > (isIOS ? 80e6 : 400e6) || (m.duration || 0) > 2400) { m.sil = []; m.silV = VER; return; }   // (an iPhone has far less room to listen through a file in: bigger videos are left alone there)   // (build 66: up to 400 MB — big music videos were never listened through, so nothing in them was skipped)
     busy.add(m.id); line = line.then(() => scan1(m)).catch(() => {}).then(() => { busy.delete(m.id); }); return line;
   }
   async function scan1(m){
@@ -6294,20 +6305,26 @@ function openPlOpts(p){
 function openSound(p){
   p.fx = { reverb: 0, room: 'hall', ...(p.fx || {}) }; if (p.any) S.settings.anyFx = p.fx;
   const f = p.fx, engine = S.settings.fxEngine && !isIOS;
+  // (build 68) the sheet only offers what this device can do. An iPhone or iPad can change the speed and skip silent parts, nothing
+  // else (Apple stops Wave's sound effects whenever Wave isn't on the screen, so they are never switched on there); with the
+  // sound effects engine switched off, or not working on this device, Mono audio says so instead of being a switch that does nothing.
+  const noFx = (() => { try { return !!Player.fxOff; } catch (e) { return !engine; } })(), gone = isIOS ? ' style="display:none"' : '';
   f.speed = +f.speed > 0 ? +f.speed : 1; f.pitch = +f.pitch || 0; f.link = !!f.link;
   const sl = (id, min, max, step, v, pct) => `<input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}" style="--p:${pct}%">`;
-  openModal(`<h3>Speed &amp; pitch${p.any ? '' : ' · ' + esc(p.name)}</h3><p class="sub">${p.any ? 'Used for everything you play outside a playlist — the queue, smart playlists, Wave picks, a single song. (A playlist keeps its own.)' : 'Used whenever you play this playlist.'}${engine ? '' : ' Pitch and reverb need “Sound effects engine” (Settings → Playback).'}</p>${fxElsewhere(p) ? `<p class="m-note snd-else">${ic('info', 16)}<span>What is playing right now isn’t from this playlist, so you won’t hear these changes until you play “${esc(p.name)}”.</span></p>` : ''}
-    <div class="seg snd-pre" id="sndPre">${[['normal', 'Normal'], ['slowed', 'Slowed + reverb'], ['nightcore', 'Nightcore']].map(([k, l]) => `<button data-pre="${k}">${l}</button>`).join('')}</div>
+  openModal(`<h3>Speed &amp; pitch${p.any ? '' : ' · ' + esc(p.name)}</h3><p class="sub">${p.any ? 'Used for everything you play outside a playlist — the queue, smart playlists, Wave picks, a single song. (A playlist keeps its own.)' : 'Used whenever you play this playlist.'}${isIOS ? ' On an iPhone or iPad the speed is what can be changed here — pitch, reverb and mono are not available on them.' : engine ? '' : ' Pitch and reverb need “Sound effects engine” (Settings → Playback).'}</p>${fxElsewhere(p) ? `<p class="m-note snd-else">${ic('info', 16)}<span>What is playing right now isn’t from this playlist, so you won’t hear these changes until you play “${esc(p.name)}”.</span></p>` : ''}
+    <div class="seg snd-pre" id="sndPre">${[['normal', 'Normal'], ['slowed', isIOS ? 'Slowed' : 'Slowed + reverb'], ['nightcore', 'Nightcore']].map(([k, l]) => `<button data-pre="${k}">${l}</button>`).join('')}</div>
     <div class="snd-row"><div class="top"><span>Speed</span><b id="sndSpV"></b></div>${sl('sndSp', .5, 1.5, .05, f.speed, (f.speed - .5) * 100)}</div>
     <label class="snd-tog"><span><b>Pitch follows speed</b><small>Slower sounds deeper, faster sounds higher — like slowed and nightcore songs</small></span><input type="checkbox" id="sndLink"${f.link ? ' checked' : ''}><span class="sw"></span></label>
-    <div class="snd-row" id="sndPitchRow"><div class="top"><span>Pitch</span><b id="sndPiV"></b></div>${sl('sndPi', -12, 12, 1, f.pitch, (f.pitch + 12) / 24 * 100)}</div>
-    <div class="snd-row"><div class="top"><span>Reverb</span><b id="sndRvV"></b></div>${sl('sndRv', 0, 100, 1, f.reverb, f.reverb)}</div>
-    <div class="seg snd-room" id="sndRoom">${[['room', 'Room'], ['hall', 'Hall'], ['cathedral', 'Cathedral']].map(([v, l]) => `<button data-room="${v}">${l}</button>`).join('')}</div>
+    <div class="snd-row" id="sndPitchRow"${gone}><div class="top"><span>Pitch</span><b id="sndPiV"></b></div>${sl('sndPi', -12, 12, 1, f.pitch, (f.pitch + 12) / 24 * 100)}</div>
+    <div class="snd-row"${gone}><div class="top"><span>Reverb</span><b id="sndRvV"></b></div>${sl('sndRv', 0, 100, 1, f.reverb, f.reverb)}</div>
+    <div class="seg snd-room" id="sndRoom"${gone}>${[['room', 'Room'], ['hall', 'Hall'], ['cathedral', 'Cathedral']].map(([v, l]) => `<button data-room="${v}">${l}</button>`).join('')}</div>
     <div class="subhead snd-sub">For everything you play</div>
-    <label class="snd-tog"><span><b>Mono audio</b><small>Left and right are mixed together, so both ears get the whole song</small></span><input type="checkbox" id="sndMono"${S.settings.mono ? ' checked' : ''}><span class="sw"></span></label>
+    ${isIOS ? `<div class="snd-tog" id="sndMonoNote" style="cursor:default"><span><b>Mono audio</b><small>On an iPhone or iPad this is the phone’s own switch: Settings → Accessibility → Audio &amp; Visual → Mono Audio</small></span></div>`
+      : noFx ? `<label class="snd-tog" style="opacity:.55"><span><b>Mono audio</b><small>Needs “Sound effects engine” (Settings → Playback)</small></span><input type="checkbox" id="sndMono" disabled><span class="sw"></span></label>`
+      : `<label class="snd-tog"><span><b>Mono audio</b><small>Left and right are mixed together, so both ears get the whole song</small></span><input type="checkbox" id="sndMono"${S.settings.mono ? ' checked' : ''}><span class="sw"></span></label>`}
     <label class="snd-tog"><span><b>Skip silent parts</b><small>Jumps over silence at the start, the end and in the middle of a song</small></span><input type="checkbox" id="sndQuiet"${S.settings.skipSilence ? ' checked' : ''}><span class="sw"></span></label>
     <div class="m-row"><button class="btn ghost" id="sndReset">${ic('reset', 16)}Reset</button><button class="btn primary" data-m="close">Done</button></div>`);
-  $('#sndMono').onchange = e => setSetting('mono', e.target.checked); $('#sndQuiet').onchange = e => { setSetting('skipSilence', e.target.checked); if (e.target.checked) { Quiet.ahead(); toast('Wave skips silent parts from now on', 2400); } };
+  { const mo = $('#sndMono'); if (mo) mo.onchange = e => setSetting('mono', e.target.checked); } $('#sndQuiet').onchange = e => { setSetting('skipSilence', e.target.checked); if (e.target.checked) { Quiet.ahead(); toast('Wave skips silent parts from now on', 2400); } };
   let saveT = 0;
   const save = () => { clearTimeout(saveT); saveT = setTimeout(async () => { await saveFx(p); if (!p.any) renderPlaylistsPage(); }, 250); if (fxLive(p)) { Player.applyAudio(); Player.render(true); } };
   const paint = () => {
@@ -6334,7 +6351,8 @@ function openSound(p){
 const soundSet = p => { const f = p.fx || {}; return (+f.speed > 0 && Math.abs(+f.speed - 1) > .001) || !!+f.pitch || !!+f.reverb; };
 // 8D audio for a playlist: while it plays, the music circles around your head (best with headphones)
 async function toggle8D(p){
-  if (!S.settings.fxEngine || isIOS) return toastMust('8D needs “Sound effects engine” — turn it on in Settings → Playback');
+  if (isIOS) return toastMust('8D audio isn’t available on an iPhone or iPad');   // (there is no such setting to switch on there)
+  if (!S.settings.fxEngine) return toastMust('8D needs “Sound effects engine” — turn it on in Settings → Playback');
   p.fx = { ...(p.fx || { reverb: 0, room: 'hall' }), e8d: !(p.fx && p.fx.e8d) }; await saveFx(p);
   if (fxLive(p)) { Player.applyAudio(); Player.render(true); }
   if (!p.any) renderPlaylistsPage(); toast(p.fx.e8d ? (p.any ? '8D audio on — use headphones' : fxElsewhere(p) ? `8D audio is on for “${p.name}” — you’ll hear it when you play this playlist (something else is playing now)` : '8D audio on for this playlist — use headphones') : '8D audio off', p.fx.e8d && fxElsewhere(p) ? 5200 : undefined);
@@ -6389,7 +6407,7 @@ function renderPlaylistsPage(){
           <button class="btn sm ghost pa-more" data-pp="more" aria-haspopup="dialog">${ic('dots', 16)}More</button>
           <button class="btn sm ghost pa-x" data-pp="flow" title="Choose whether the music carries on to the next song by itself">${flowLabel()}</button>
           <button class="btn sm ghost pa-x${soundSet(p) ? ' is-on' : ''}" data-pp="sound">${ic('sliders', 16)}Speed &amp; pitch</button>
-          <button class="btn sm ghost pa-x${p.fx && p.fx.e8d ? ' is-on' : ''}" data-pp="8d" aria-pressed="${!!(p.fx && p.fx.e8d)}">${ic('orbit', 16)}8D audio</button>
+          ${isIOS ? '' : `<button class="btn sm ghost pa-x${p.fx && p.fx.e8d ? ' is-on' : ''}" data-pp="8d" aria-pressed="${!!(p.fx && p.fx.e8d)}">${ic('orbit', 16)}8D audio</button>`}
           <button class="btn sm ghost pa-x${p.xfade != null || st.plResume ? ' is-on' : ''}" data-pp="plopts">${ic('gear', 16)}Playback options</button>
           <button class="btn sm ghost pa-x" data-pp="sleep">${ic('moon', 16)}Sleep timer</button>
           <button class="btn sm ghost pa-x" data-pp="car">${ic('car', 16)}Car mode</button>
@@ -7285,7 +7303,7 @@ const UI = [
     { t: 'info', l: 'Add buttons from the playlist page to the bar at the bottom. They work on the playlist that’s playing.' },
     T('pbFlow', 'Whole playlist or one song', 'Whether the music carries on to the next song by itself'),
     T('pbSound', 'Speed & pitch', 'Change the speed, pitch and reverb of the playlist that’s playing'),
-    T('pb8d', '8D audio', 'The music circles around your head — best with headphones'),
+    { ...T('pb8d', '8D audio', 'The music circles around your head — best with headphones'), when: () => !isIOS },
     T('pbAB', 'A-B repeat', 'Pick two points in a song — Wave plays the part between them over and over. Press once where it should start, again where it should end, and once more to stop')] },
   { id: 'blackhole', g: 'Black hole', icon: 'orbit', items: [
     T('bhOn', 'Show black hole'),
