@@ -1,14 +1,16 @@
-name: Android try-out (test branch)
+name: Try Wave for Android in an emulator
 
-# Only on the test branch: builds a test copy of the Android app and tries it in Android emulators
-# (a current Android, an older one, and a small phone): is anything under the status bar or the bottom buttons,
-# does every screen fit, upright and on its side, with the keyboard up. Nothing is published from here.
+# By hand only: Actions tab -> "Try Wave for Android in an emulator" -> Run workflow.
+# It builds a test copy of the Android app and tries it in Android emulators (a current Android, the same with a small
+# screen, and an older Android): is anything under the status bar or the bottom buttons, does every screen fit,
+# upright and on its side, with the keyboard up. Nothing is published from here.
+# (The big Android 15 rows use the emulator's other graphics setting, "swangle": with the usual one GitHub's
+# Android 15 emulator shut itself down part-way through, on its own.)
 on:
-  push:
-    branches: [fit-test]
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   emu:
@@ -65,20 +67,14 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: ${{ matrix.profile }}
-          ram-size: ${{ matrix.ram || '3072M' }}
+          ram-size: 3072M
           disk-size: 4096M
           emulator-options: -no-snapshot-save -no-window -gpu ${{ matrix.gpu || 'swiftshader_indirect' }} -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: OUT=selftest SMALL=${{ matrix.small }} python3 android/selftest/run.py android/app/build/outputs/apk/debug/app-debug.apk "${{ matrix.themes }}" old/Wave.apk
-      - name: Keep the pictures
+      - uses: actions/upload-artifact@v4
         if: always()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cd selftest
-          sudo apt-get install -y -qq imagemagick > /dev/null 2>&1 || true
-          for f in *.png; do convert "$f" -resize 540x -quality 60 "${f%.png}.jpg" 2>/dev/null && rm "$f"; done
-          git init -q && git checkout -q -b "android-selftest-${{ matrix.name }}" && git add -A
-          git -c user.name="Wave" -c user.email="wave@users.noreply.github.com" commit -q -m "self-test"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "android-selftest-${{ matrix.name }}"
+        with:
+          name: Wave-Android-tryout-${{ matrix.name }}
+          path: selftest
+          if-no-files-found: warn

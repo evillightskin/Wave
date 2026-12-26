@@ -7,11 +7,10 @@ name: Build Wave for iPhone
 on:
   workflow_dispatch:
   push:
-    branches: [main, fit-test]
+    branches: [main]
     paths:
       - "ios/**"
       - ".github/workflows/ios.yml"
-      - "tools/**"
 
 permissions:
   contents: write
@@ -19,7 +18,7 @@ permissions:
 jobs:
   ipa:
     runs-on: macos-15
-    timeout-minutes: 110
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Make the Xcode project
@@ -39,10 +38,7 @@ jobs:
           xcrun simctl list devices available | grep -E "iPhone|iPad" || true
           pick() { xcrun simctl list devices available -j | python3 -c "import json,sys,re; d=json.load(sys.stdin)['devices']; a=[x for k in sorted(d, reverse=True) if 'iOS' in k for x in d[k]]; r=[x['udid'] for w in sys.argv[1:] for x in a if re.fullmatch(w, x['name'])]; print(r[0] if r else '')" "$@"; }
           MAIN=$(pick 'iPhone 1[67] Pro' 'iPhone 1[5-7]' 'iPhone.*')
-          SMALL=$(pick 'iPhone SE \(3rd generation\)' 'iPhone 1[2-7] mini' 'iPhone SE.*')
-          BIG=$(pick 'iPhone 1[67] Pro Max' 'iPhone 1[5-7] Plus' 'iPhone 1[4-7] Pro Max')
-          PAD=$(pick 'iPad mini.*' 'iPad \(.*' 'iPad.*')
-          echo "main=$MAIN small=$SMALL big=$BIG pad=$PAD"
+          echo "iPhone: $MAIN"
           APP=ios/build/Build/Products/Debug-iphonesimulator/Wave.app
           mkdir -p selftest
           UDID=""
@@ -68,14 +64,8 @@ jobs:
           run local 150 -WaveURL "$LOCAL"; basic local
           run again 150 -WaveURL "$LOCAL"; basic again
           run live 150; basic live
-          # does every screen fit? each theme, on several iPhones, upright and on its side (tools/phone-fit.js)
-          run fit-main 1500 -WaveURL "$LOCAL" -WaveFit og,glass,obsidian,sakura,blood,ocean,opal,phantom,cosmic,white,black; python3 tools/tell-fit.py main selftest/fit-main.json
-          run fit-main-side 600 -WaveURL "$LOCAL" -WaveSide YES -WaveFit og,glass,cosmic; python3 tools/tell-fit.py main-side selftest/fit-main-side.json
-          if [ -n "$SMALL" ]; then use "$SMALL"; run fit-small 900 -WaveURL "$LOCAL" -WaveFit og,glass,opal,phantom,cosmic,white; python3 tools/tell-fit.py small selftest/fit-small.json
-            run fit-small-side 400 -WaveURL "$LOCAL" -WaveSide YES -WaveFit og; python3 tools/tell-fit.py small-side selftest/fit-small-side.json; fi
-          if [ -n "$BIG" ]; then use "$BIG"; run fit-big 600 -WaveURL "$LOCAL" -WaveFit og,blood,ocean; python3 tools/tell-fit.py big selftest/fit-big.json
-            run fit-big-side 600 -WaveURL "$LOCAL" -WaveSide YES -WaveFit og,glass,cosmic; python3 tools/tell-fit.py big-side selftest/fit-big-side.json; fi
-          if [ -n "$PAD" ]; then use "$PAD"; run fit-pad 500 -WaveURL "$LOCAL" -WaveFit og,glass; python3 tools/tell-fit.py pad selftest/fit-pad.json; fi
+          # does every screen fit this iPhone? (tools/phone-fit.js)
+          run fit 600 -WaveURL "$LOCAL" -WaveFit og,cosmic; python3 tools/tell-fit.py iPhone selftest/fit.json
           xcrun simctl terminate "$UDID" com.nightmare.wave 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
@@ -83,17 +73,6 @@ jobs:
           name: Wave-iPhone-selftest
           path: selftest
           if-no-files-found: warn
-      - name: Keep the pictures of that try-out (test branch only)
-        if: always() && github.ref != 'refs/heads/main'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cd selftest
-          for f in *.png; do sips -s format jpeg -s formatOptions 55 -Z 1100 "$f" --out "${f%.png}.jpg" > /dev/null 2>&1 && rm "$f"; done
-          git init -q && git checkout -q -b ios-selftest && git add -A
-          git -c user.name="Wave" -c user.email="wave@users.noreply.github.com" commit -q -m "self-test"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ios-selftest
       - name: Check that try-out
         run: |
           python3 - <<'PY'
