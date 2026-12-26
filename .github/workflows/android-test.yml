@@ -19,7 +19,7 @@ jobs:
       matrix:
         include:
           - { name: a15, api: 35, profile: pixel_6, themes: "og,cosmic,opal,glass" }
-          - { name: a15-small, api: 35, profile: "Nexus One", themes: "og,phantom,white" }
+          - { name: a15-small, api: 35, profile: pixel_6, themes: "og,phantom,white", small: "1" }
           - { name: a13, api: 33, profile: pixel_6, themes: "og" }
     steps:
       - uses: actions/checkout@v4
@@ -68,7 +68,7 @@ jobs:
           disk-size: 4096M
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: OUT=selftest python3 android/selftest/run.py android/app/build/outputs/apk/debug/app-debug.apk "${{ matrix.themes }}" old/Wave.apk
+          script: OUT=selftest SMALL=${{ matrix.small }} python3 android/selftest/run.py android/app/build/outputs/apk/debug/app-debug.apk "${{ matrix.themes }}" old/Wave.apk
       - name: Keep the pictures
         if: always()
         continue-on-error: true

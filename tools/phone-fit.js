@@ -49,6 +49,7 @@
       n = n.parentElement;
     }
   };
+  var roomFor = function (e) { var n = e.parentElement; while (n && n !== document.documentElement) { var c = css(n); if ((c.overflowY === 'auto' || c.overflowY === 'scroll') && n.scrollHeight - n.clientHeight > 1) { var nr = n.getBoundingClientRect(); return Math.min(nr.bottom, vh - sab) - Math.max(nr.top, sat); } n = n.parentElement; } return vh - sat - sab; };
   var scrollsX = function (c) { return c.overflowX === 'auto' || c.overflowX === 'scroll'; };
   var scrollsY = function (c) { return c.overflowY === 'auto' || c.overflowY === 'scroll'; };
   var clipsX = function (c) { return c.overflowX !== 'visible'; };
@@ -75,7 +76,7 @@
     if (!(scrollsX(c) || scrollsY(c))) continue; if (!shown(e)) continue;
     var dx = e.scrollWidth - e.clientWidth, dy = e.scrollHeight - e.clientHeight;
     if (dx > T) {
-      var meant = scrollsX(c) && (dy <= T || c.overflowY === 'hidden') && e.clientHeight < vh * 0.5;   // a row of chips / tabs made to slide sideways
+      var meant = e.matches('.s-scroll, .g-scroll, .st2-bar, .n-cmd code') || (scrollsX(c) && (dy <= T || c.overflowY === 'hidden') && e.clientHeight < vh * 0.5 && !e.matches('.m-card, .set-list, .content, .page'));   // a row of cards / chips made to slide sideways
       if (meant) { hsc.add(e); info.scrollers.push(name(e) + ' slides sideways (+' + dx + 'px)'); }
       else add('slides sideways', e, { by: dx });
     }
@@ -101,13 +102,13 @@
   for (var j = 0; j < press.length; j++) {
     var b = press[j]; info.checked++;
     reveal(b);
-    var r = b.getBoundingClientRect(), leaf = isLeaf(b), fixedTall = r.height > vh - sat - sab;
+    var r = b.getBoundingClientRect(), leaf = isLeaf(b), fixedTall = r.height > roomFor(b) - 2;   // (taller than the list it scrolls in: it can never be on screen whole, e.g. a big picture on a phone turned on its side)
     // sideways: inside the screen and clear of the notch side
     if (r.left < sal - T || r.right > vw - sar + T) add(r.right <= 0 || r.left >= vw ? 'off the screen' : 'sticks out sideways', b, { by: Math.round(Math.max(sal - r.left, r.right - (vw - sar))) });
     // up and down: can it be brought fully on screen, clear of the status bar and the home bar?
     else if (!fixedTall && leaf && (r.top < sat - T || r.bottom > vh - sab + T)) add(r.top < sat - T ? 'under the status bar / notch' : 'under the home bar / off the bottom', b, { by: Math.round(Math.max(sat - r.top, r.bottom - (vh - sab))) });
     // covered by something else?
-    if (leaf && r.width > 3 && r.height > 3 && r.right > 0 && r.left < vw && r.bottom > 0 && r.top < vh) {
+    if (leaf && !fixedTall && r.width > 3 && r.height > 3 && r.right > 0 && r.left < vw && r.bottom > 0 && r.top < vh) {
       var cx = r.left + r.width / 2, cy = r.top + r.height / 2, h1 = hit(b, cx, cy);
       if (h1 !== true) { var tries = [0.2, 0.8, 0.08, 0.92, 0.35, 0.65]; for (var tq = 0; tq < tries.length && h1 !== true; tq++) { reveal(b, tries[tq]); var r9 = b.getBoundingClientRect(); if (r9.top < sat - T || r9.bottom > vh - sab + T) continue; var h9 = hit(b, r9.left + r9.width / 2, r9.top + r9.height / 2); if (h9 === true) { h1 = true; r = r9; cx = r.left + r.width / 2; cy = r.top + r.height / 2; } } }
       if (h1 !== true) {
@@ -164,6 +165,7 @@
     var vis = []; for (var i = 0; i < leafs.length; i++) { var r = leafs[i].getBoundingClientRect(); if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw || r.width < 3) continue; if (hit(leafs[i], r.left + r.width / 2, r.top + r.height / 2) !== true) continue; vis.push([leafs[i], r]); }
     for (var a = 0; a < vis.length; a++) for (var b2 = a + 1; b2 < vis.length; b2++) {
       var A = vis[a], B = vis[b2]; if (A[0].contains(B[0]) || B[0].contains(A[0])) continue;
+      if (A[0].closest('.n-menu, .fd-list, .menu.on, .pop.on') || B[0].closest('.n-menu, .fd-list, .menu.on, .pop.on')) continue;   // (an open drop-down list lies over other things: that is how it works)
       if (!lists.has(A[0])) lists.set(A[0], listOf(A[0])); if (!lists.has(B[0])) lists.set(B[0], listOf(B[0])); if (lists.get(A[0]) !== lists.get(B[0])) continue;
       var ox = Math.min(A[1].right, B[1].right) - Math.max(A[1].left, B[1].left), oy = Math.min(A[1].bottom, B[1].bottom) - Math.max(A[1].top, B[1].top);
       if (ox > 4 && oy > 4) add('on top of each other', A[0], { by: Math.round(Math.min(ox, oy)), other: path(B[0]) });
@@ -257,10 +259,10 @@
       A.Player.start(ids, { type: 'playlist', id: pl }, ids[0]); await sleep(1200); try { if (A.Player.isPlaying()) A.Player.toggle(); } catch (e) {}
       var openPl = function(){ A.S.openPl = pl; A.renderPlaylistsPage(); };
       var big = async function(){ A.Player.openBig(); await until(function(){ var b = $('#big.open'); return b && Math.abs(b.getBoundingClientRect().top) < 2; }, 8000); await sleep(250); };
-      var themes = o.themes || [A.S.settings.theme || 'og'], first = A.S.settings.theme, tone0 = A.S.settings.inkTone;
+      var themes = o.themes || [A.S.settings.theme || 'og'], first = A.S.settings.theme;
       for (var ti = 0; ti < themes.length; ti++) {
         var th = themes[ti]; places = R.themes[th] = {};
-        try { if (th === 'white' || th === 'black') { A.pickTheme('ink'); A.setSetting('inkTone', th); } else A.pickTheme(th); } catch (e) { R.notes.push('theme ' + th + ': ' + String(e).slice(0, 80)); continue; }
+        try { if (th === 'white' || th === 'black') { A.Ink.setHour(th === 'white' ? 12 : 22); A.pickTheme('ink'); } else A.pickTheme(th); } catch (e) { R.notes.push('theme ' + th + ': ' + String(e).slice(0, 80)); continue; }
         await sleep(1300);
         await go('home'); await look('home');
         if (click('#qTools')) { await sleep(450); await look('home:tools'); }
@@ -281,10 +283,12 @@
         for (var gi = 0; gi < groups.length; gi++) { if (want.indexOf(groups[gi]) < 0) continue; await go('settings'); A.openSetAt(groups[gi]); await sleep(450); await look('settings:' + groups[gi]); }
         await go('home');
       }
-      try { A.pickTheme(first || 'og'); if (tone0) A.setSetting('inkTone', tone0); await sleep(600); await go('home'); } catch (e) {}
+      try { A.pickTheme(first || 'og'); await sleep(600); await go('home'); } catch (e) {}
       // the page itself must have nothing to scroll, and no list may show a scrollbar
       var de = document.documentElement, b = document.body; window.scrollTo(0, 240); b.scrollTop = 240; de.scrollTop = 240;
-      R.root = { moved: [window.scrollY, b.scrollTop, de.scrollTop], doc: [de.scrollHeight, de.clientHeight, innerHeight], overflow: [getComputedStyle(de).overflowY, getComputedStyle(b).overflowY] };
+      var atOnce = [window.scrollY, b.scrollTop, de.scrollTop], appAt = Math.round(($('#app') || b).getBoundingClientRect().top); await sleep(600);
+      // "moved" = where the page is a moment after being pushed (it must be back at 0); "atOnce" = straight after the push
+      R.root = { moved: [window.scrollY, b.scrollTop, de.scrollTop], atOnce: atOnce, appTopAtOnce: appAt, appTop: Math.round(($('#app') || b).getBoundingClientRect().top), doc: [de.scrollHeight, de.clientHeight, innerHeight], overflow: [getComputedStyle(de).overflowY, getComputedStyle(b).overflowY] };
       window.scrollTo(0, 0); b.scrollTop = 0; de.scrollTop = 0;
       var c = $('#content'); R.bars = c ? { scrollbarWidth: getComputedStyle(c).scrollbarWidth, webkit: (function(){ try { return getComputedStyle(c, '::-webkit-scrollbar').display; } catch (e) { return 'n/a'; } })(), taken: c.offsetWidth - c.clientWidth } : null;
       R.done = true;

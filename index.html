@@ -2543,6 +2543,33 @@ html.th-glass .main-col:has(>.selbar:not([hidden])) .page{padding-bottom:calc(va
 @media (max-width:380px){
   .th-card b{flex-wrap:wrap;gap:4px 8px}
 }
+
+/* A phone turned on its side: the selection bar keeps to one line, so the songs keep their strip of the screen */
+@media (max-height:480px) and (orientation:landscape) and (min-width:561px){
+  :root:root .selbar{gap:8px;padding:8px 12px;flex-wrap:nowrap}
+  :root:root .selbar .btn,:root:root .selbar #selAll{flex:none;height:34px;min-width:0;padding:0 12px;font-size:13px}
+  .selbar #selCount{flex:0 1 auto;min-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+}
+
+/* Trim (in Edit song) on a narrow phone: the time stays on one line; what is kept goes on a line of its own */
+#trTime{white-space:nowrap}
+@media (max-width:380px){
+  .tr-top{flex-wrap:wrap;gap:6px 8px}
+  .tr-top .tr-keep{flex:1 0 100%;margin-left:0;text-align:left}
+}
+
+/* Settings rows on a narrow phone: the words give way before a row grows wider than its box */
+.item .lbl{min-width:0}
+@media (max-width:380px){
+  .item .lbl{overflow-wrap:anywhere}
+  .colorpick{gap:8px}
+  .colorpick .hex{min-width:0}
+}
+
+/* The Queue's line under its name, in the themes that kept it to one line: on a phone it may take a second line instead of losing its end */
+@media (max-width:640px){
+  html.th-rows #qPanel .q-head .sub{white-space:normal}
+}
 </style>
 <script>
 /* Runs before the page is drawn: on iPhone/iPad home-screen apps, stretch the page to the real screen right away

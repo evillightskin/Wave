@@ -52,7 +52,11 @@ class Page:
                 if pg: break
             except Exception: pass
             time.sleep(1)
-        if not pg: raise RuntimeError('no page to look at')
+        if not pg:
+            try: print('   the door says:', urllib.request.urlopen(f'http://127.0.0.1:{port}/json', timeout=5).read()[:600])
+            except Exception as e: print('   the door does not answer:', e)
+            print('   on screen:', ' ¦ '.join(l.strip()[:150] for l in adb('shell', 'dumpsys', 'activity', 'activities').splitlines() if re.search(r'ResumedActivity|topResumedActivity', l))[:500])
+            raise RuntimeError('no page to look at')
         s.url = pg[0].get('url'); s.ws = websocket.create_connection(pg[0]['webSocketDebuggerUrl'], timeout=2400, suppress_origin=True); s.i = 0
     def js(s, expr, wait=True, again=True):
         try:
@@ -63,7 +67,8 @@ class Page:
         except Exception as e:
             # the page went away under us (Android restarted the app's window, or the page was reloaded): say what Android logged, look at the page again, once
             R['notes'].append('lost the page: ' + str(e)[:80]); print('LOST THE PAGE:', e)
-            print('   Android said:', ' ¦ '.join(l[-170:] for l in adb('logcat', '-d', '-t', '400').splitlines() if re.search(r'AndroidRuntime|FATAL|chromium.*(crash|kill|Rendere)|ActivityManager.*(Kill|died|crash|ANR)|lowmemory|WaveSelf|Force stop', l, re.I))[:2400])
+            print('   Android said:', ' ¦ '.join(l[-190:] for l in adb('logcat', '-d', '-t', '1500').splitlines() if re.search(r'AndroidRuntime|FATAL|chromium|cr_|WebView|lightskinsuicide|lmkd|lowmemory|has died|Killing|ANR in|Force stop|OutOfMemory|Low on memory', l, re.I))[-3500:])
+            shot('lost-' + str(len(R['notes'])))
             if not again: raise
             time.sleep(4); adb('shell', 'am', 'start', '-n', f'{PKG}/.MainActivity'); time.sleep(8); s.connect(); time.sleep(2)
             return s.js(expr, wait, again=False)
@@ -91,7 +96,9 @@ def main():
     R['webview'] = (re.search(r'versionName=(\S+)', adb('shell', 'dumpsys', 'package', 'com.google.android.webview')) or re.search(r'versionName=(\S+)', adb('shell', 'dumpsys', 'package', 'com.android.webview')) or [None, '?'])[1]
     R['nav'] = adb('shell', 'settings', 'get', 'secure', 'navigation_mode').strip()   # 0 = three buttons, 2 = gestures
     adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0'); adb('shell', 'settings', 'put', 'system', 'user_rotation', '0')
-    print('phone:', {k: R[k] for k in ('android', 'api', 'webview', 'nav')}, adb('shell', 'wm', 'size').strip(), adb('shell', 'wm', 'density').strip())
+    if os.environ.get('SMALL'):   # a small phone's screen (320 wide for the page) on this emulator
+        adb('shell', 'wm', 'size', '720x1280'); adb('shell', 'wm', 'density', '360'); time.sleep(4)
+    print('phone:', {k: R[k] for k in ('android', 'api', 'webview', 'nav')}, adb('shell', 'wm', 'size').strip().replace('\n', ' '), adb('shell', 'wm', 'density').strip().replace('\n', ' '))
     # the Wave people have now (if given): one picture of how it sits on this Android version
     if old and os.path.exists(old):
         print('older app:', adb('install', '-r', old, t=240).strip()[-60:]); adb('shell', 'am', 'start', '-n', f'{PKG}/.MainActivity'); time.sleep(18)
@@ -102,7 +109,10 @@ def main():
     adb('shell', 'am', 'start', '-n', f'{PKG}/.MainActivity'); time.sleep(14)
     name = socket_name(); R['steps']['door'] = bool(name)
     if not name: print('The page could not be looked at (no inspection door).'); shot('start'); return
-    page = Page(); R['url'] = page.url
+    try: page = Page()
+    except Exception as e:      # (once more, with Wave brought to the front again)
+        print('first look failed:', e); shot('no-page'); adb('shell', 'input', 'keyevent', '3'); time.sleep(2); adb('shell', 'am', 'start', '-n', f'{PKG}/.MainActivity'); time.sleep(12); page = Page()
+    R['url'] = page.url
     R['page'] = json.loads(page.js("JSON.stringify({w:innerWidth,h:innerHeight,dpr:devicePixelRatio,sw:screen.width,sh:screen.height,app:!!window.WaveAndroid,build:(window.WaveAPI||{}).build,ua:navigator.userAgent.slice(0,150)})") or '{}')
     shot('start'); b = bars(); wb = webview_box(); R['upright'] = {'bars': b, 'page': wb}
     print('page:', R['page']); print('upright: bars', b, '| page box', wb)
